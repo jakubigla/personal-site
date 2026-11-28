@@ -64,6 +64,10 @@ reject top-id-token "" "" "  id-token: write"
 reject deploy-installs "" '      - run: npm ci --ignore-scripts' ""
 reject deploy-npx "" '      - run: npx wrangler deploy' ""
 reject deploy-delete "" '      - run: aws s3 sync site s3://b --delete' ""
+# A prune that leaves the hashed-asset prefix alone is what ADR-0011 asks for.
+write deploy-prune-scoped "" '      - run: aws s3 sync site s3://b --exclude "_astro/*" --delete' ""
+"$check" --require-deploy "$work/deploy-prune-scoped.yml" >/dev/null 2>&1; expect "a --delete that excludes _astro/* passes" 0 $?
+reject deploy-delete-other-exclude "" '      - run: aws s3 sync site s3://b --exclude "*.map" --delete' ""
 reject deploy-rm "" '      - run: aws s3 rm s3://b/_astro --recursive' ""
 reject deploy-mise "" "      - uses: jdx/mise-action@$sha" ""
 write deploy-no-token "" "" ""
@@ -78,9 +82,27 @@ sed -i.bak 's/npm ci --ignore-scripts/npm ci/' "$work/unlocked-install.yml"
 write unlocked-install2 "" "" ""
 sed -i.bak 's/npm ci --ignore-scripts/npm install --ignore-scripts/' "$work/unlocked-install2.yml"
 "$check" "$work/unlocked-install2.yml" >/dev/null 2>&1; expect "npm install outside the lockfile is rejected" 1 $?
+# The deploy job must fetch the artifact it publishes: with the download step gone it has nothing
+# to check against what a needed job uploads, and would publish whatever is on the runner.
+write no-download "" '      - run: echo publish' ""
+sed -i.bak '/download-artifact/,/path: site/d' "$work/no-download.yml"
+"$check" --require-deploy "$work/no-download.yml" >/dev/null 2>&1; expect "a deploy job that does not download the artifact is rejected" 1 $?
 write missing-artifact "" "" ""
 sed -i.bak '/download-artifact/,$ s/name: site/name: other/' "$work/missing-artifact.yml"
 "$check" --require-deploy "$work/missing-artifact.yml" >/dev/null 2>&1; expect "an artifact no needed job uploads is rejected" 1 $?
+# A job-level `uses:` runs another workflow with this one's token scope and secrets.
+reusable() { # name, uses value
+  write "$1" "" "" ""
+  printf '  reuse:\n    uses: %s\n    secrets: inherit\n' "$2" >>"$work/$1.yml"
+}
+reusable reusable-branch "someone/else/.github/workflows/x.yml@main"
+"$check" --require-deploy "$work/reusable-branch.yml" >/dev/null 2>&1; expect "a reusable workflow pinned by branch is rejected" 1 $?
+reusable reusable-short "someone/else/.github/workflows/x.yml@3d3c42e"
+"$check" --require-deploy "$work/reusable-short.yml" >/dev/null 2>&1; expect "a reusable workflow pinned by short sha is rejected" 1 $?
+reusable reusable-pinned "someone/else/.github/workflows/x.yml@$sha"
+"$check" --require-deploy "$work/reusable-pinned.yml" >/dev/null 2>&1; expect "a reusable workflow pinned by full sha passes" 0 $?
+reusable reusable-local "./.github/workflows/x.yml"
+"$check" --require-deploy "$work/reusable-local.yml" >/dev/null 2>&1; expect "a local reusable workflow passes" 0 $?
 printf 'on: push\njobs:\n  build:\n    runs-on: x\n    steps: []\n' >"$work/nodeploy.yml"
 "$check" --require-deploy "$work/nodeploy.yml" >/dev/null 2>&1; expect "a missing deploy job is rejected when required" 1 $?
 "$check" "$work/nodeploy.yml" >/dev/null 2>&1; expect "a missing deploy job is fine when not required" 0 $?

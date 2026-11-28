@@ -85,7 +85,7 @@ run = "scripts/denylist-check.sh"
 
 [tasks."repo:test"]
 description = "Behaviour tests for the repo's own scripts"
-run = ["bash scripts/denylist-check.test.sh", "bash scripts/check-workflow-security.test.sh"]
+run = ["bash scripts/denylist-check.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh"]
 
 [tasks."repo:workflows"]
 description = "Only the deploy job holds the OIDC token, every action is SHA-pinned, installs are locked"

@@ -46,8 +46,13 @@ run_fixture trust-other-branch CKV_PS_010
 run_fixture trust-other-repo CKV_PS_010
 run_fixture trust-wildcard CKV_PS_010
 run_fixture trust-no-subject CKV_PS_010
+run_fixture trust-wrong-aud CKV_PS_010
+run_fixture trust-no-aud CKV_PS_010
 run_fixture deploy-wildcard-action CKV_PS_011
 run_fixture deploy-wildcard-resource CKV_PS_011
+run_fixture deploy-wildcard-s3-objects CKV_PS_011
+run_fixture deploy-wildcard-s3-bucket CKV_PS_011
+run_fixture deploy-delete-unprotected CKV_PS_011
 
 # A root without a budget must fail the presence assertion.
 if "$here/policies/check.sh" --require-budget "$here/policies/tests/budget-missing" >/dev/null 2>&1; then
@@ -56,6 +61,16 @@ else
   echo "ok   budget-missing rejected by CKV_PS_009 presence"
 fi
 
-"$here/policies/check.sh" --require-budget "$here/environments/prod" || status=1
+# A deploy role the checks cannot read must not pass by being unreadable: the refusal must be the
+# presence one, not some other finding on the fixture.
+if out="$("$here/policies/check.sh" --require-deploy-role "$here/policies/tests/deploy-role-unrendered" 2>&1)"; then
+  echo "FAIL deploy-role-unrendered passed the deploy-role requirement"; status=1
+elif printf '%s' "$out" | grep -q "no deploy role passes CKV_PS_010, CKV_PS_011"; then
+  echo "ok   deploy-role-unrendered rejected by CKV_PS_010/011 presence"
+else
+  echo "FAIL deploy-role-unrendered refused for the wrong reason: $out"; status=1
+fi
+
+"$here/policies/check.sh" --require-budget --require-deploy-role "$here/environments/prod" || status=1
 "$here/policies/check.sh" "$here/bootstrap" || status=1
 exit "$status"

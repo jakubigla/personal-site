@@ -22,6 +22,8 @@ import yaml
 DEPLOY = "deploy"
 SHA = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
 INSTALL = re.compile(r"\b(npm\s+(ci|install|i|add)|yarn(\s+(install|add))?|pnpm\s+(install|i|add)|pip3?\s+install|uv\s+(sync|pip)|bundle\s+install|mise\s+run\s+\S*install)\b")
+# A sync that deletes is only safe when it leaves the hashed-asset prefix alone (ADR-0011).
+SCOPED = re.compile(r"""--exclude[ =]["']?_astro/\*["']?""")
 NODE_INSTALL = re.compile(r"\bnpm\s+(ci|install|i|add)\b[^\n;&|]*")
 
 
@@ -34,7 +36,7 @@ def perms(node):
 
 
 def steps_of(job):
-    return [s for s in job.get("steps", []) if isinstance(s, dict)]
+    return [s for s in (job.get("steps") or []) if isinstance(s, dict)]
 
 
 def runs_of(job):
@@ -65,8 +67,10 @@ def check(workflow, tasks, require_deploy, forbid_deploy=False):
         for run in runs_of(deploy):
             if INSTALL.search(run) or re.search(r"\bnpx\b", run):
                 bad.append(f"job {DEPLOY!r} runs a package install: {run.strip().splitlines()[0]}")
-            if re.search(r"--delete\b|\bs3\s+(rm|rb|mv)\b|\bs3api\s+delete", run):
+            if re.search(r"\bs3\s+(rm|rb|mv)\b|\bs3api\s+delete", run):
                 bad.append(f"job {DEPLOY!r} deletes from the bucket, which would remove hashed assets: {run.strip().splitlines()[0]}")
+            if re.search(r"--delete\b", run) and not SCOPED.search(run):
+                bad.append(f"job {DEPLOY!r} syncs with --delete without excluding _astro/*, which would remove hashed assets: {run.strip().splitlines()[0]}")
         needs = deploy.get("needs", [])
         needs = [needs] if isinstance(needs, str) else needs
         wanted = {str(s.get("with", {}).get("name")) for s in steps_of(deploy) if str(s.get("uses", "")).startswith("actions/download-artifact@")}
@@ -81,6 +85,11 @@ def check(workflow, tasks, require_deploy, forbid_deploy=False):
         if wanted and not wanted <= uploaded:
             bad.append(f"job {DEPLOY!r} downloads {sorted(wanted - uploaded)}, which no job it needs uploads")
     for name, job in jobs.items():
+        # A job-level `uses:` calls a reusable workflow, which runs with the caller's token scope
+        # and secrets; a local ./ workflow is this repository's own reviewed code.
+        reusable = job.get("uses")
+        if reusable and not str(reusable).startswith("./") and not SHA.match(str(reusable)):
+            bad.append(f"job {name!r} calls reusable workflow {reusable}, not pinned by a full commit SHA")
         for step in steps_of(job):
             uses = step.get("uses")
             if uses and not str(uses).startswith("./") and not SHA.match(str(uses)):

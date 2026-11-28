@@ -31,8 +31,8 @@ locals {
   subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
 }
 
-# GitHub's OIDC provider is owned by another Terraform stack in this account (tags
-# app=keeper-manager). This module only reads it: it never creates, imports or changes it.
+# GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads
+# it: it never creates, imports or changes it.
 data "aws_iam_openid_connect_provider" "github" {
   url = "https://${local.issuer}"
 }
@@ -59,8 +59,9 @@ resource "aws_iam_role" "deploy" {
   })
 }
 
-# Writing objects and invalidating one distribution is all a deploy does. No delete: hashed
-# assets are never removed (ADR-0011) and every changed file is overwritten in place.
+# Writing objects, pruning stale pages and invalidating one distribution is all a deploy does.
+# ADR-0011: stale non-hashed files go, content-hashed assets never do. The Deny below makes that
+# a property of the role, not only of the sync command: it wins over the Allow on the same bucket.
 resource "aws_iam_role_policy" "deploy" {
   name = "site-deploy"
   role = aws_iam_role.deploy.id
@@ -78,6 +79,18 @@ resource "aws_iam_role_policy" "deploy" {
         Effect   = "Allow"
         Action   = "s3:PutObject"
         Resource = "${var.bucket_arn}/*"
+      },
+      {
+        Sid      = "PruneStaleSiteObjects"
+        Effect   = "Allow"
+        Action   = "s3:DeleteObject"
+        Resource = "${var.bucket_arn}/*"
+      },
+      {
+        Sid      = "NeverDeleteHashedAssets"
+        Effect   = "Deny"
+        Action   = "s3:DeleteObject"
+        Resource = "${var.bucket_arn}/_astro/*"
       },
       {
         Sid      = "InvalidateSiteDistribution"
