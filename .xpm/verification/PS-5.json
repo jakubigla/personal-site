@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "PS-5",
+  "ticket": "PS-5",
+  "title": "PS-5 acceptance criteria",
+  "kind": "tooling",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/35/files",
+  "feature_label": "PR #35 diff",
+  "frs": [],
+  "pr": 35,
+  "steps": [
+    {
+      "label": "Open a documentation-only pull request and confirm the CI workflow runs and reports a status check."
+    },
+    {
+      "label": "Read .github/workflows/ci.yml and confirm only the deploy job holds id-token: write and it has no install step."
+    },
+    {
+      "label": "Read infra/modules/deploy-role/main.tf and confirm the trust policy names this repository and the main branch only, with permissions limited to the site bucket and the distribution invalidation."
+    },
+    {
+      "label": "Run mise run repo:workflows and confirm it passes on the current workflows."
+    },
+    {
+      "label": "After the attended first apply, set the three repository variables, merge to main and confirm the deploy run syncs the build and finishes the CloudFront invalidation."
+    }
+  ],
+  "generated_at": "2026-11-28T16:05:28Z"
+}
