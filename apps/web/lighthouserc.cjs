@@ -1,6 +1,6 @@
 // Lighthouse CI over the production build. Lighthouse's default profile is mobile (emulated phone,
-// throttled network), which is the one the budgets are written for. Three runs, median taken, so a
-// noisy shared runner does not fail a good page.
+// throttled network), which is the one the budgets are written for. Three runs, judged on the median
+// run, so a noisy shared runner neither fails a good page nor passes a slow one.
 const { chromium } = require("@playwright/test");
 
 module.exports = {
@@ -16,6 +16,9 @@ module.exports = {
       },
     },
     assert: {
+      // lhci's default aggregation is "optimistic", the best of the runs, which lets one lucky run
+      // carry a page that misses the budget most of the time. The median run is the typical one.
+      aggregationMethod: "median-run",
       assertions: {
         "categories:performance": ["error", { minScore: 0.95 }],
         "categories:accessibility": ["error", { minScore: 0.95 }],

@@ -39,6 +39,17 @@ test.describe("a page that breaks the rule fails the check", () => {
         res.end("<p>hi</p>");
       } else if (req.url === "/script-cookie") {
         res.end("<script>document.cookie = 'visitor=1; path=/'</script>");
+      } else if (req.url === "/unused-font") {
+        // No text on the page uses the family, so the font is named but never fetched.
+        res.end(
+          `<style>@font-face { font-family: Unused; src: url("${otherUrl}/f.woff2"); }</style><p>hi</p>`,
+        );
+      } else if (req.url === "/srcset") {
+        res.end(`<img alt="" src="/a.png" srcset="/a.png 1x, ${otherUrl}/b.png 9x">`);
+      } else if (req.url === "/poster") {
+        res.end(`<video poster="${otherUrl}/p.png" preload="none"></video>`);
+      } else if (req.url === "/late-request") {
+        res.end(`<script>setTimeout(() => fetch("${otherUrl}/late"), 1200)</script>`);
       } else res.end("<p>clean</p>");
     });
     siteUrl = await listen(site);
@@ -72,5 +83,29 @@ test.describe("a page that breaks the rule fails the check", () => {
   test("a cookie set by script fails", async ({ browser }) => {
     const found = await thirdPartyViolations(browser, `${siteUrl}/script-cookie`);
     expect(found).toContain("cookie visitor");
+  });
+
+  test("a font from another origin fails even when this page never loads it", async ({
+    browser,
+  }) => {
+    const found = await thirdPartyViolations(browser, `${siteUrl}/unused-font`);
+    expect(found.join("\n")).toContain(`reference to ${otherUrl}/f.woff2`);
+  });
+
+  test("an image candidate from another origin fails even when another one is picked", async ({
+    browser,
+  }) => {
+    const found = await thirdPartyViolations(browser, `${siteUrl}/srcset`);
+    expect(found.join("\n")).toContain(`reference to ${otherUrl}/b.png`);
+  });
+
+  test("a video poster from another origin fails", async ({ browser }) => {
+    const found = await thirdPartyViolations(browser, `${siteUrl}/poster`);
+    expect(found.join("\n")).toContain(`reference to ${otherUrl}/p.png`);
+  });
+
+  test("a request a script makes after the network goes quiet fails", async ({ browser }) => {
+    const found = await thirdPartyViolations(browser, `${siteUrl}/late-request`);
+    expect(found.join("\n")).toContain(`request to ${otherUrl}/late`);
   });
 });

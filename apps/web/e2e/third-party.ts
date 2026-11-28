@@ -2,6 +2,67 @@ import type { Browser } from "@playwright/test";
 
 const isLocalScheme = (url: string) => /^(data|blob|about):/.test(url);
 
+const SETTLE_MS = 2_000;
+
+// Runs in the page. Every URL the page names for a runtime resource, made absolute against the
+// document or the stylesheet it sits in. A resource the page names but this load never fetched
+// still counts: a font for a glyph this page lacks, a srcset candidate for another screen, a video
+// poster, or an @import, all reach another origin on some visitor's load.
+function collectReferences(): string[] {
+  const refs: string[] = [];
+  const add = (value: string | null, base: string) => {
+    if (!value) return;
+    try {
+      refs.push(new URL(value.trim(), base).href);
+    } catch {
+      refs.push(value.trim());
+    }
+  };
+  const cssUrls = (text: string, base: string) => {
+    for (const match of text.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/g)) add(match[2], base);
+  };
+  const doc = document.baseURI;
+
+  for (const el of document.querySelectorAll("[src]")) add(el.getAttribute("src"), doc);
+  for (const el of document.querySelectorAll("link[href]")) add(el.getAttribute("href"), doc);
+  for (const el of document.querySelectorAll("[poster]")) add(el.getAttribute("poster"), doc);
+  for (const el of document.querySelectorAll("object[data]")) add(el.getAttribute("data"), doc);
+  for (const el of document.querySelectorAll("[srcset]")) {
+    // Candidates are "url descriptor" pairs split by commas; a comma inside a data: URL only
+    // yields fragments that resolve to this origin, so splitting on every comma is safe.
+    for (const candidate of (el.getAttribute("srcset") ?? "").split(",")) {
+      add(candidate.trim().split(/\s+/)[0] ?? "", doc);
+    }
+  }
+  for (const el of document.querySelectorAll("[style]"))
+    cssUrls(el.getAttribute("style") ?? "", doc);
+
+  const walk = (rules: CSSRuleList, base: string) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSImportRule) {
+        add(rule.href, base);
+        if (rule.styleSheet) readSheet(rule.styleSheet);
+      } else {
+        cssUrls(rule.cssText, base);
+        if ("cssRules" in rule) walk((rule as CSSGroupingRule).cssRules, base);
+      }
+    }
+  };
+  const readSheet = (sheet: CSSStyleSheet) => {
+    let rules: CSSRuleList;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      // A sheet from another origin cannot be read, but its <link> is already reported.
+      return;
+    }
+    walk(rules, sheet.href ?? doc);
+  };
+  for (const sheet of document.styleSheets) readSheet(sheet);
+  // A grouping rule's text repeats its children's, so one URL can be read twice.
+  return [...new Set(refs)];
+}
+
 // Everything that would make the page depend on, or tell, a third party: a request to another
 // origin, an element that names one (a preconnect makes no request but still reaches out), and any
 // cookie, whether set by a header or by script. JavaScript stays on so a script that phones home
@@ -25,14 +86,12 @@ export async function thirdPartyViolations(browser: Browser, pageUrl: string): P
       );
     });
     await page.goto(pageUrl, { waitUntil: "networkidle" });
+    // networkidle only means half a second of quiet: a script that waits longer before it calls
+    // out would slip past, so the request listener stays on for a further settle period.
+    await page.waitForTimeout(SETTLE_MS);
     await Promise.all(pending);
 
-    const referenced = await page.evaluate(() =>
-      [...document.querySelectorAll("[src], link[href]")].map(
-        (el) => el.getAttribute("src") ?? el.getAttribute("href") ?? "",
-      ),
-    );
-    for (const ref of referenced) {
+    for (const ref of await page.evaluate(collectReferences)) {
       if (!isLocalScheme(ref) && new URL(ref, pageUrl).origin !== origin) {
         found.push(`reference to ${ref}`);
       }
