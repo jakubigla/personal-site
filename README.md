@@ -38,6 +38,8 @@ committed content file, which holds published details only.
 
 CI fails closed unless the `DENYLIST` Actions secret (one term per line) is set; no term is ever
 printed. To check locally, put the same terms in a gitignored `.denylist.local` and run
-`mise run repo:denylist`, and `mise run web:denylist` after a build for the CV PDF's text. Run
+`mise run repo:denylist`, and `mise run web:denylist` after a build for the CV PDF's text. In CI the
+secret reaches only two jobs that install nothing (`denylist`, `denylist-pdf`); `repo:workflows`
+enforces it. Run
 `pre-commit install --hook-type pre-commit --hook-type pre-push` (or `xpm init hooks`) once so the
 hooks guard every commit and push.

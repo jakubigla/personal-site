@@ -27,3 +27,4 @@ The PO chose this option in the autopilot decisions batch, Q14.
 - Good, because the repo is public from the first commit, and a leaked name could never be removed from history (NFR-015 AC5).
 - Good, because an optional gitignored local file feeds the same check in the pre-commit hook; no term is ever printed.
 - Bad, because Jakub must set the secret before the build starts, or every CI run fails.
+- Good, because in CI the secret reaches only jobs that install nothing (`denylist`, `denylist-pdf`), so no package or tool fetched beside it can read it; `repo:workflows` enforces the rule.

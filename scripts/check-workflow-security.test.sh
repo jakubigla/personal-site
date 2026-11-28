@@ -103,6 +103,53 @@ reusable reusable-pinned "someone/else/.github/workflows/x.yml@$sha"
 "$check" --require-deploy "$work/reusable-pinned.yml" >/dev/null 2>&1; expect "a reusable workflow pinned by full sha passes" 0 $?
 reusable reusable-local "./.github/workflows/x.yml"
 "$check" --require-deploy "$work/reusable-local.yml" >/dev/null 2>&1; expect "a local reusable workflow passes" 0 $?
+# The denylist secret may sit only in a job that installs nothing and holds no OIDC token.
+denylist_job() { # name, extra step yaml, extra job yaml, top-level env
+  write "$1" "" "" "$4"
+  cat >>"$work/$1.yml" <<YAML
+  scan:
+    runs-on: ubuntu-latest
+$3
+    steps:
+      - uses: actions/checkout@$sha
+      - run: mise run repo:denylist
+        env:
+          DENYLIST: \${{ secrets.DENYLIST }}
+$2
+YAML
+}
+cat >"$work/tasks.toml" <<'TOML'
+[tasks."web:install"]
+run = "npm ci --ignore-scripts"
+[tasks."repo:denylist"]
+run = "scripts/denylist-check.sh"
+[tasks."web:build"]
+run = "npm run build"
+depends = ["web:install"]
+[tasks."infra:validate"]
+run = "terraform init -backend=false"
+TOML
+denylist_job denylist-clean "" "" ""
+"$check" --require-deploy "$work/denylist-clean.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in a job that installs nothing passes" 0 $?
+denylist_job denylist-web-install '      - run: mise run web:install' "" ""
+"$check" --require-deploy "$work/denylist-web-install.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in a job running web:install is rejected" 1 $?
+denylist_job denylist-npm-ci '      - run: npm ci --ignore-scripts' "" ""
+"$check" --require-deploy "$work/denylist-npm-ci.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in a job running npm ci is rejected" 1 $?
+denylist_job denylist-npx '      - run: npx something' "" ""
+"$check" --require-deploy "$work/denylist-npx.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in a job running npx is rejected" 1 $?
+denylist_job denylist-task-depends '      - run: mise run web:build' "" ""
+"$check" --require-deploy "$work/denylist-task-depends.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in a job whose mise task depends on an install is rejected" 1 $?
+denylist_job denylist-tf-init '      - run: mise run infra:validate' "" ""
+"$check" --require-deploy "$work/denylist-tf-init.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in a job whose mise task runs terraform init is rejected" 1 $?
+denylist_job denylist-id-token "" '    permissions:
+      id-token: write' ""
+"$check" --require-deploy "$work/denylist-id-token.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in a job with id-token: write is rejected" 1 $?
+denylist_job denylist-top-env "" "" "env:
+  DENYLIST: \${{ secrets.DENYLIST }}"
+"$check" --require-deploy "$work/denylist-top-env.yml" "$work/tasks.toml" >/dev/null 2>&1; expect "DENYLIST in the workflow env is rejected" 1 $?
+printf 'on: push\njobs:\n  build:\n    runs-on: x\n    steps:\n      - run: npm ci --ignore-scripts\n        env:\n          DENYLIST: ${{ secrets.DENYLIST }}\n' >"$work/denylist-install-same-step.yml"
+"$check" "$work/denylist-install-same-step.yml" >/dev/null 2>&1; expect "DENYLIST on the install step itself is rejected" 1 $?
+
 printf 'on: push\njobs:\n  build:\n    runs-on: x\n    steps: []\n' >"$work/nodeploy.yml"
 "$check" --require-deploy "$work/nodeploy.yml" >/dev/null 2>&1; expect "a missing deploy job is rejected when required" 1 $?
 "$check" "$work/nodeploy.yml" >/dev/null 2>&1; expect "a missing deploy job is fine when not required" 0 $?
