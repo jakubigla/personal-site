@@ -1,0 +1,96 @@
+{
+  "evidence_id": "PS-5",
+  "files": [
+    {
+      "path": "media/local/AC1/terminal.cast",
+      "sha256": "6c940bcd0aa528d3698ef8b2c9e987a4f2445a5b41f836f7b462621daacd1022",
+      "bytes": 648,
+      "location": ".xpm/state/evidence/PS-5/media/local/AC1/terminal.cast",
+      "kind": "cast",
+      "ac": "AC1",
+      "duration_s": 0.0,
+      "recorder": "asciinema==2.4.0",
+      "head": "60a32bae852c08b2b68f61ade3caa5687dad5e72",
+      "sealed_at": "2026-11-28T16:04:49Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC2/terminal.cast",
+      "sha256": "3e07fe3754c0ee495ad8cf36628adff728a43a227233a0ca58ef6cfaf1261cdb",
+      "bytes": 3068,
+      "location": ".xpm/state/evidence/PS-5/media/local/AC2/terminal.cast",
+      "kind": "cast",
+      "ac": "AC2",
+      "duration_s": 20.5,
+      "recorder": "asciinema==2.4.0",
+      "head": "e525332138f692aed444c00cfcc9a4dc11e293cf",
+      "sealed_at": "2026-11-28T15:57:58Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC3/terminal.cast",
+      "sha256": "5186d74905a452bfdf9782a5ad4425386074f446e1a12f17003bf6ee7b2857d8",
+      "bytes": 1249,
+      "location": ".xpm/state/evidence/PS-5/media/local/AC3/terminal.cast",
+      "kind": "cast",
+      "ac": "AC3",
+      "duration_s": 1.7,
+      "recorder": "asciinema==2.4.0",
+      "head": "60a32bae852c08b2b68f61ade3caa5687dad5e72",
+      "sealed_at": "2026-11-28T16:03:57Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC5/terminal.cast",
+      "sha256": "29dfd61c9dbbd6e72ba1166e68734f4d600784850a49567d55340e9dae273094",
+      "bytes": 1012,
+      "location": ".xpm/state/evidence/PS-5/media/local/AC5/terminal.cast",
+      "kind": "cast",
+      "ac": "AC5",
+      "duration_s": 0.0,
+      "recorder": "asciinema==2.4.0",
+      "head": "60a32bae852c08b2b68f61ade3caa5687dad5e72",
+      "sealed_at": "2026-11-28T16:04:49Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC6/terminal.cast",
+      "sha256": "3d046b58032422c3054d5de8fda9654c2370f059b5aeddf165c94a9f056ceb4c",
+      "bytes": 4581,
+      "location": ".xpm/state/evidence/PS-5/media/local/AC6/terminal.cast",
+      "kind": "cast",
+      "ac": "AC6",
+      "duration_s": 3.3,
+      "recorder": "asciinema==2.4.0",
+      "head": "e525332138f692aed444c00cfcc9a4dc11e293cf",
+      "sealed_at": "2026-11-28T15:57:58Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC7/terminal.cast",
+      "sha256": "e2e42f85745dec63da8ab308b510a1f6a637ffcc314e568b3bed5b4e1c4c0347",
+      "bytes": 1740,
+      "location": ".xpm/state/evidence/PS-5/media/local/AC7/terminal.cast",
+      "kind": "cast",
+      "ac": "AC7",
+      "duration_s": 0.2,
+      "recorder": "asciinema==2.4.0",
+      "head": "60a32bae852c08b2b68f61ade3caa5687dad5e72",
+      "sealed_at": "2026-11-28T16:04:49Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC8/terminal.cast",
+      "sha256": "c3ff9cea2228cb69885f8c92106cd993c1abfcd9bb2527780c3a7c7d0ffa01ad",
+      "bytes": 6394,
+      "location": ".xpm/state/evidence/PS-5/media/local/AC8/terminal.cast",
+      "kind": "cast",
+      "ac": "AC8",
+      "duration_s": 73.3,
+      "recorder": "asciinema==2.4.0",
+      "head": "60a32bae852c08b2b68f61ade3caa5687dad5e72",
+      "sealed_at": "2026-11-28T16:03:57Z",
+      "sealed": true
+    }
+  ]
+}

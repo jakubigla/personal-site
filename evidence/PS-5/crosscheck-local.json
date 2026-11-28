@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "surface": "local",
+ "acs": {
+  "AC1": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+  },
+  "AC2": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "e525332138f692aed444c00cfcc9a4dc11e293cf"
+  },
+  "AC3": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+  },
+  "AC5": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+  },
+  "AC6": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "e525332138f692aed444c00cfcc9a4dc11e293cf"
+  },
+  "AC7": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+  },
+  "AC8": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+  }
+ }
+}

@@ -1,0 +1,39 @@
+::xpm-ac AC1::
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main, 'xpm/land/**']
+
+permissions:
+CHECK PASS: pull_request trigger present
+CHECK PASS: no paths or paths-ignore filter anywhere (docs-only PR still triggers)
+CHECK PASS: ci-ok status job runs always
+CHECK PASS: negative: a path filter in a fixture would be caught
+::xpm-ac AC5::
+CHECK PASS: deploy runs on push to main
+122:        run: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "public, max-age=31536000, immutable"
+127:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-control "public, max-age=300"
+132:          id="$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text)"
+133:          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
+CHECK PASS: sync present
+CHECK PASS: invalidation created
+CHECK PASS: negative: PR event cannot deploy (condition requires push)
+::xpm-ac AC7::
+97:    # Inert until the attended first apply sets DEPLOY_ROLE_ARN (ADR-0010). Every check must pass
+99:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''
+116:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+122:        run: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "public, max-age=31536000, immutable"
+127:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-control "public, max-age=300"
+133:          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
+CHECK PASS: deploy skipped while DEPLOY_ROLE_ARN unset
+CHECK PASS: ci-ok accepts skipped
+CHECK PASS: hashed assets uploaded before HTML (lines 122 < 127)
+CHECK PASS: hashed: immutable 31536000
+CHECK PASS: HTML max-age=300 (<=300)
+CHECK PASS: no --delete anywhere
+CHECK PASS: waits for invalidation
+[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/…
+.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+EXIT[repo:workflows]=0

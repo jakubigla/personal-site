@@ -1,0 +1,99 @@
+{
+ "surface": "local",
+ "planned": [
+  "cast"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC2": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC2/terminal.cast",
+    "bytes": 3068,
+    "sha256": "3e07fe3754c0ee495ad8cf36628adff728a43a227233a0ca58ef6cfaf1261cdb",
+    "status": "ok",
+    "duration_s": 20.5,
+    "commit_sha": "e525332138f692aed444c00cfcc9a4dc11e293cf"
+   }
+  ],
+  "AC6": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC6/terminal.cast",
+    "bytes": 4581,
+    "sha256": "3d046b58032422c3054d5de8fda9654c2370f059b5aeddf165c94a9f056ceb4c",
+    "status": "ok",
+    "duration_s": 3.3,
+    "commit_sha": "e525332138f692aed444c00cfcc9a4dc11e293cf"
+   }
+  ],
+  "AC3": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC3/terminal.cast",
+    "bytes": 1249,
+    "sha256": "5186d74905a452bfdf9782a5ad4425386074f446e1a12f17003bf6ee7b2857d8",
+    "status": "ok",
+    "duration_s": 1.7,
+    "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+   }
+  ],
+  "AC8": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC8/terminal.cast",
+    "bytes": 6394,
+    "sha256": "c3ff9cea2228cb69885f8c92106cd993c1abfcd9bb2527780c3a7c7d0ffa01ad",
+    "status": "ok",
+    "duration_s": 73.3,
+    "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+   }
+  ],
+  "AC1": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC1/terminal.cast",
+    "bytes": 648,
+    "sha256": "6c940bcd0aa528d3698ef8b2c9e987a4f2445a5b41f836f7b462621daacd1022",
+    "status": "ok",
+    "duration_s": 0.0,
+    "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+   }
+  ],
+  "AC5": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC5/terminal.cast",
+    "bytes": 1012,
+    "sha256": "29dfd61c9dbbd6e72ba1166e68734f4d600784850a49567d55340e9dae273094",
+    "status": "ok",
+    "duration_s": 0.0,
+    "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+   }
+  ],
+  "AC7": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC7/terminal.cast",
+    "bytes": 1740,
+    "sha256": "e2e42f85745dec63da8ab308b510a1f6a637ffcc314e568b3bed5b4e1c4c0347",
+    "status": "ok",
+    "duration_s": 0.2,
+    "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72"
+   }
+  ]
+ },
+ "unassigned": [],
+ "unavailable": {},
+ "warnings": [
+  "mp4: agg not on PATH - casts only (xpm doctor names the install)"
+ ],
+ "run_acs": [
+  "AC1",
+  "AC5",
+  "AC7"
+ ],
+ "recorders": {
+  "cast": "asciinema==2.4.0"
+ }
+}

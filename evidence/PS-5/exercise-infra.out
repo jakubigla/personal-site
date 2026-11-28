@@ -1,0 +1,195 @@
++ R=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5
++ echo '=== AC4 ==='
+=== AC4 ===
++ terraform fmt -check -recursive /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra
++ echo EXIT=0
+EXIT=0
++ for r in infra/bootstrap infra/environments/prod
++ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/bootstrap init -backend=false -input=false
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
++ echo EXIT=0
+EXIT=0
++ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/bootstrap validate
+Success! The configuration is valid.
+
++ echo EXIT=0
+EXIT=0
++ for r in infra/bootstrap infra/environments/prod
++ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/environments/prod init -backend=false -input=false
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
++ echo EXIT=0
+EXIT=0
++ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/environments/prod validate
+Success! The configuration is valid.
+
++ echo EXIT=0
+EXIT=0
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/test.sh
+ok   public-bucket rejected by CKV_AWS_53
+ok   open-bucket-policy rejected by CKV_PS_001
+ok   unscoped-bucket-policy rejected by CKV_PS_001
+ok   no-oac rejected by CKV_PS_002
+ok   plain-http rejected by CKV_PS_003
+ok   old-tls rejected by CKV_PS_003
+ok   headers-incomplete rejected by CKV_PS_004
+ok   no-custom-404 rejected by CKV_PS_005
+ok   no-www-redirect rejected by CKV_PS_006
+ok   waf rejected by CKV_PS_007
+ok   nat-gateway rejected by CKV_PS_007
+ok   compute rejected by CKV_PS_007
+ok   logging rejected by CKV_PS_008
+ok   realtime-logging rejected by CKV_PS_008
+ok   log-store rejected by CKV_PS_008
+ok   budget-wrong rejected by CKV_PS_009
+ok   trust-pull-request rejected by CKV_PS_010
+ok   trust-other-branch rejected by CKV_PS_010
+ok   trust-other-repo rejected by CKV_PS_010
+ok   trust-wildcard rejected by CKV_PS_010
+ok   trust-no-subject rejected by CKV_PS_010
+ok   deploy-wildcard-action rejected by CKV_PS_011
+ok   deploy-wildcard-resource rejected by CKV_PS_011
+ok   budget-missing rejected by CKV_PS_009 presence
+policies pass
+policies pass
++ echo TEST_EXIT=0
+TEST_EXIT=0
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/check.sh --require-budget /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/environments/prod
+policies pass
++ echo PROD_EXIT=0
+PROD_EXIT=0
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/check.sh /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/bootstrap
+policies pass
++ echo BOOT_EXIT=0
+BOOT_EXIT=0
++ cat /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/checks/deploy_role_trust.py /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/checks/deploy_role_permissions.py
+import json
+import re
+
+from checkov.common.models.enums import CheckCategories, CheckResult
+from checkov.terraform.checks.resource.base_resource_check import BaseResourceCheck
+
+from _conf import first
+
+# The one subject a deploy may present: this repository's main branch. Pinned here so a change
+# of repository is a reviewed change to the policy, not only to the role.
+SUBJECT = "repo:jakubigla/personal-site:ref:refs/heads/main"
+ISSUER = "token.actions.githubusercontent.com"
+
+
+class DeployRoleTrustsOnlyMain(BaseResourceCheck):
+    def __init__(self):
+        super().__init__(
+            name="A role trusting GitHub's OIDC issuer is limited by an exact subject to this repository's main branch",
+            id="CKV_PS_010",
+            categories=[CheckCategories.IAM],
+            supported_resources=["aws_iam_role"],
+        )
+
+    def scan_resource_conf(self, conf):
+        raw = first(conf.get("assume_role_policy"))
+        try:
+            doc = json.loads(raw) if isinstance(raw, str) else raw
+        except ValueError:
+            return CheckResult.UNKNOWN
+        if not isinstance(doc, dict):
+            return CheckResult.UNKNOWN
+        statements = doc.get("Statement", [])
+        if isinstance(statements, dict):
+            statements = [statements]
+        federated = False
+        for st in statements:
+            if st.get("Effect") != "Allow":
+                continue
+            principal = st.get("Principal")
+            fed = principal.get("Federated") if isinstance(principal, dict) else None
+            if not fed:
+                continue
+            federated = True
+            cond = st.get("Condition", {})
+            # Only StringEquals binds an exact value; StringLike and the others admit patterns.
+            if set(cond) != {"StringEquals"}:
+                return CheckResult.FAILED
+            eq = cond["StringEquals"]
+            if eq.get(f"{ISSUER}:sub") != SUBJECT or eq.get(f"{ISSUER}:aud") != "sts.amazonaws.com":
+                return CheckResult.FAILED
+        return CheckResult.PASSED if federated else CheckResult.UNKNOWN
+
+
+check = DeployRoleTrustsOnlyMain()
+import json
+
+from checkov.common.models.enums import CheckCategories, CheckResult
+from checkov.terraform.checks.resource.base_resource_check import BaseResourceCheck
+
+from _conf import first
+
+# What a site deploy needs and nothing more: write objects, list the bucket, invalidate.
+ALLOWED = {
+    "s3:PutObject",
+    "s3:ListBucket",
+    "cloudfront:CreateInvalidation",
+    "cloudfront:GetInvalidation",
+}
+
+
+class DeployRolePermissionsAreNarrow(BaseResourceCheck):
+    def __init__(self):
+        super().__init__(
+            name="The deploy role's inline policy allows only the site bucket write and the distribution invalidation",
+            id="CKV_PS_011",
+            categories=[CheckCategories.IAM],
+            supported_resources=["aws_iam_role_policy"],
+        )
+
+    def scan_resource_conf(self, conf):
+        raw = first(conf.get("policy"))
+        try:
+            doc = json.loads(raw) if isinstance(raw, str) else raw
+        except ValueError:
+            return CheckResult.UNKNOWN
+        if not isinstance(doc, dict):
+            return CheckResult.UNKNOWN
+        statements = doc.get("Statement", [])
+        if isinstance(statements, dict):
+            statements = [statements]
+        for st in statements:
+            if st.get("Effect") != "Allow":
+                return CheckResult.FAILED
+            actions = st.get("Action")
+            actions = actions if isinstance(actions, list) else [actions]
+            if not set(actions) <= ALLOWED:
+                return CheckResult.FAILED
+            resources = st.get("Resource")
+            resources = resources if isinstance(resources, list) else [resources]
+            if any(r == "*" or r is None for r in resources):
+                return CheckResult.FAILED
+        return CheckResult.PASSED
+
+
+check = DeployRolePermissionsAreNarrow()

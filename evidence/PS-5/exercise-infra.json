@@ -1,0 +1,52 @@
+{
+ "exerciser": "infra",
+ "display_name": "Infrastructure (static checks)",
+ "acs": [
+  {
+   "id": "AC4",
+   "text": "The OIDC role trust policy is restricted to this repository and the main branch, and its permissions are limited to the site bucket and the distribution invalidation.",
+   "command": "bash exercise-infra.sh > exercise-infra.out",
+   "paths": [
+    "infra/modules/deploy-role/main.tf",
+    "infra/policies/checks/deploy_role_trust.py",
+    "infra/policies/checks/deploy_role_permissions.py",
+    "infra/policies/tests/",
+    "infra/environments/prod/",
+    "infra/bootstrap/"
+   ],
+   "raw_artifact": "+ R=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5\n+ echo '=== AC4 ==='\n=== AC4 ===\n+ terraform fmt -check -recursive /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra\n+ echo EXIT=0\nEXIT=0\n+ for r in infra/bootstrap infra/environments/prod\n+ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/bootstrap init -backend=false -input=false\n\u001b[0m\u001b[1mInitializing provider plugins...\u001b[0m\n- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file\n- Using previously-installed hashicorp/aws v6.74.0\n\n...\n+ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/test.sh\nok   public-bucket rejected by CKV_AWS_53\nok   open-bucket-policy rejected by CKV_PS_001\nok   unscoped-bucket-policy rejected by CKV_PS_001\nok   no-oac rejected by CKV_PS_002\nok   plain-http rejected by CKV_PS_003\nok   old-tls rejected by CKV_PS_003\nok   headers-incomplete rejected by CKV_PS_004\nok   no-custom-404 rejected by CKV_PS_005\nok   no-www-redirect rejected by CKV_PS_006\nok   waf rejected by CKV_PS_007\nok   nat-gateway rejected by CKV_PS_007\nok   compute rejected by CKV_PS_007\nok   logging rejected by CKV_PS_008\nok   realtime-logging rejected by CKV_PS_008\nok   log-store rejected by CKV_PS_008\nok   budget-wrong rejected by CKV_PS_009\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   deploy-wildcard-action rejected by CKV_PS_011\nok   deploy-wildcard-resource rejected by CKV_PS_011\nok   budget-missing rejected by CKV_PS_009 presence\npolicies pass\npolicies pass\n+ echo TEST_EXIT=0\nTEST_EXIT=0\n+ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/check.sh --require-budget /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/environments/prod\npolicies pass\n+ echo PROD_EXIT=0\nPROD_EXIT=0\n+ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/check.sh /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/bootstrap\npolicies pass\n+ echo BOOT_EXIT=0\nBOOT_EXIT=0\n+ cat /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/checks/deploy_role_trust.py /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/infra/policies/checks/deploy_role_permissions.py",
+   "verdict_reason": "fmt/validate exit 0; negative fixtures trust-pull-request/other-branch/other-repo/wildcard/no-subject rejected by CKV_PS_010, deploy-wildcard-* by CKV_PS_011; real roots pass (PROD_EXIT=0, BOOT_EXIT=0)",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC3",
+   "text": "skipped",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "claimed by local",
+   "verdict_reason": "claimed by local",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC8",
+   "text": "skipped",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "claimed by local",
+   "verdict_reason": "claimed by local",
+   "verdict": "skipped"
+  }
+ ],
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 2,
+  "total": 3
+ },
+ "branch": "feature/PS-5-merges-to-main-deploy-through-a-keyless",
+ "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}
