@@ -7,33 +7,169 @@ on:
 
 permissions:
 CHECK PASS: pull_request trigger present
-CHECK PASS: no paths or paths-ignore filter anywhere (docs-only PR still triggers)
+CHECK PASS: no paths or paths-ignore filter in ci.yml (docs-only PR still triggers)
 CHECK PASS: ci-ok status job runs always
 CHECK PASS: negative: a path filter in a fixture would be caught
+::xpm-ac AC2::
+main CI result lives on GitHub (live API not allowed from a seat); static facts only:
+CHECK PASS: push to main triggers ci
+CHECK PASS: web job runs build and unit tests
+::xpm-ac AC3::
+CHECK PASS: deploy assumes role through configure-aws-credentials role-to-assume
+--- scan workflows and infra for long-lived credential patterns
+grep exit=1 (1 = none found)
+--- every secrets.* reference in workflows
+.github/workflows/ci.yml:59:          DENYLIST: ${{ secrets.DENYLIST }}
+CHECK PASS: negative: pattern catches a planted key
+[repo:secrets] $ gitleaks git --redact --no-banner .
+5:26PM INF 108 commits scanned.
+5:26PM INF scanned ~1964980 bytes (1.96 MB) in 388ms
+5:26PM INF no leaks found
+EXIT[mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5 run repo:secrets]=0
 ::xpm-ac AC5::
-CHECK PASS: deploy runs on push to main
 122:        run: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "public, max-age=31536000, immutable"
 127:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-control "public, max-age=300"
-132:          id="$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text)"
-133:          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
+133:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete
+138:          id="$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text)"
+139:          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
+CHECK PASS: deploy runs on push to main
 CHECK PASS: sync present
 CHECK PASS: invalidation created
 CHECK PASS: negative: PR event cannot deploy (condition requires push)
+--- behavioural: the workflow's sync commands run against a local S3 stand-in
+(system python3 lacks PyYAML; shim puts a python3 with pyyaml==6.0.4 first on PATH, test unchanged)
+ok   the S3 stand-in starts
+ok   the deploy job syncs hashed assets, the rest and a prune
+ok   the test bucket is created
+ok   the previous release is uploaded
+ok   runs: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "publ
+ok   runs: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-contro
+ok   runs: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete
+ok   a stale page is removed
+ok   a hashed asset from the previous release stays
+ok   the new hashed asset is uploaded
+ok   the page is replaced by the new release
+EXIT[deploy-sync.test.sh]=0
+::xpm-ac AC6::
+[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/…
+.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+EXIT[mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5 run repo:workflows]=0
+ok   a conforming workflow passes
+ok   build-id-token is rejected
+ok   build-write-all is rejected
+ok   top-id-token is rejected
+ok   deploy-installs is rejected
+ok   deploy-npx is rejected
+ok   deploy-delete is rejected
+ok   a --delete that excludes _astro/* passes
+ok   deploy-delete-other-exclude is rejected
+ok   deploy-rm is rejected
+ok   deploy-mise is rejected
+ok   a deploy job without id-token is rejected
+ok   unpinned-tag is rejected
+ok   short-sha is rejected
+ok   npm ci with scripts on is rejected
+ok   npm install outside the lockfile is rejected
+ok   a deploy job that does not download the artifact is rejected
+ok   an artifact no needed job uploads is rejected
+ok   a reusable workflow pinned by branch is rejected
+ok   a reusable workflow pinned by short sha is rejected
+ok   a reusable workflow pinned by full sha passes
+ok   a local reusable workflow passes
+ok   a missing deploy job is rejected when required
+ok   a missing deploy job is fine when not required
+ok   a workflow without a deploy job passes when one is forbidden
+ok   a deploy job in a non-deploying workflow is rejected
+ok   a mise task installing with scripts on is rejected
+/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+ok   ci.yml passes
+/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+ok   github-config.yml passes
+EXIT[bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/check-workflow-security.test.sh]=0
+CHECK PASS: build/test jobs hold no id-token (only deploy block has it)
+CHECK PASS: build job uploads the release artifact
+CHECK PASS: installs use npm ci --ignore-scripts
 ::xpm-ac AC7::
 97:    # Inert until the attended first apply sets DEPLOY_ROLE_ARN (ADR-0010). Every check must pass
 99:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''
 116:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
 122:        run: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "public, max-age=31536000, immutable"
 127:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-control "public, max-age=300"
-133:          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
+133:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete
+139:          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
 CHECK PASS: deploy skipped while DEPLOY_ROLE_ARN unset
 CHECK PASS: ci-ok accepts skipped
 CHECK PASS: hashed assets uploaded before HTML (lines 122 < 127)
 CHECK PASS: hashed: immutable 31536000
 CHECK PASS: HTML max-age=300 (<=300)
-CHECK PASS: no --delete anywhere
+CHECK PASS: every --delete is scoped by --exclude _astro/*
 CHECK PASS: waits for invalidation
-[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/…
-.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
-.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
-EXIT[repo:workflows]=0
+CHECK PASS: behavioural: stale page removed, previous hashed asset stays (deploy-sync.test.sh exit 0)
+::xpm-ac AC8::
+[infra:policies] $ infra/policies/test.sh
+ok   public-bucket rejected by CKV_AWS_53
+ok   open-bucket-policy rejected by CKV_PS_001
+ok   unscoped-bucket-policy rejected by CKV_PS_001
+ok   no-oac rejected by CKV_PS_002
+ok   plain-http rejected by CKV_PS_003
+ok   old-tls rejected by CKV_PS_003
+ok   headers-incomplete rejected by CKV_PS_004
+ok   no-custom-404 rejected by CKV_PS_005
+ok   no-www-redirect rejected by CKV_PS_006
+ok   waf rejected by CKV_PS_007
+ok   nat-gateway rejected by CKV_PS_007
+ok   compute rejected by CKV_PS_007
+ok   logging rejected by CKV_PS_008
+ok   realtime-logging rejected by CKV_PS_008
+ok   log-store rejected by CKV_PS_008
+ok   budget-wrong rejected by CKV_PS_009
+ok   trust-pull-request rejected by CKV_PS_010
+ok   trust-other-branch rejected by CKV_PS_010
+ok   trust-other-repo rejected by CKV_PS_010
+ok   trust-wildcard rejected by CKV_PS_010
+ok   trust-no-subject rejected by CKV_PS_010
+ok   trust-wrong-aud rejected by CKV_PS_010
+ok   trust-no-aud rejected by CKV_PS_010
+ok   deploy-wildcard-action rejected by CKV_PS_011
+ok   deploy-wildcard-resource rejected by CKV_PS_011
+ok   deploy-wildcard-s3-objects rejected by CKV_PS_011
+ok   deploy-wildcard-s3-bucket rejected by CKV_PS_011
+ok   deploy-delete-unprotected rejected by CKV_PS_011
+ok   budget-missing rejected by CKV_PS_009 presence
+ok   deploy-role-unrendered rejected by CKV_PS_010/011 presence
+policies pass
+policies pass
+EXIT[mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5 run infra:policies]=0
+ok   a conforming workflow passes
+ok   build-id-token is rejected
+ok   build-write-all is rejected
+ok   top-id-token is rejected
+ok   deploy-installs is rejected
+ok   deploy-npx is rejected
+ok   deploy-delete is rejected
+ok   a --delete that excludes _astro/* passes
+ok   deploy-delete-other-exclude is rejected
+ok   deploy-rm is rejected
+ok   deploy-mise is rejected
+ok   a deploy job without id-token is rejected
+ok   unpinned-tag is rejected
+ok   short-sha is rejected
+ok   npm ci with scripts on is rejected
+ok   npm install outside the lockfile is rejected
+ok   a deploy job that does not download the artifact is rejected
+ok   an artifact no needed job uploads is rejected
+ok   a reusable workflow pinned by branch is rejected
+ok   a reusable workflow pinned by short sha is rejected
+ok   a reusable workflow pinned by full sha passes
+ok   a local reusable workflow passes
+ok   a missing deploy job is rejected when required
+ok   a missing deploy job is fine when not required
+ok   a workflow without a deploy job passes when one is forbidden
+ok   a deploy job in a non-deploying workflow is rejected
+ok   a mise task installing with scripts on is rejected
+/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+ok   ci.yml passes
+/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked
+ok   github-config.yml passes
+EXIT[bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/check-workflow-security.test.sh]=0

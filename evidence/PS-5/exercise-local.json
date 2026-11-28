@@ -4,59 +4,133 @@
  "acs": [
   {
    "id": "AC1",
-   "text": "A pull request, including one that changes only documentation, triggers the CI workflow and it reports a status check. (EN-003 AC1)",
+   "text": "A pull request, including one that changes only documentation, triggers the CI workflow and it reports a status check. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC1)",
    "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
    "paths": [
     ".github/workflows/ci.yml",
-    "scripts/check-workflow-security.py",
     "mise.toml",
     ".xpm/state/evidence/PS-5/exercise-local.sh"
    ],
-   "raw_artifact": "on:\n  pull_request:\n    types: [opened, synchronize, reopened, edited]\n  push:\n    branches: [main, 'xpm/land/**']\n\npermissions:\nCHECK PASS: pull_request trigger present\nCHECK PASS: no paths or paths-ignore filter anywhere (docs-only PR still triggers)\nCHECK PASS: ci-ok status job runs always\nCHECK PASS: negative: a path filter in a fixture would be caught",
+   "raw_artifact": "on:\n  pull_request:\n    types: [opened, synchronize, reopened, edited]\n  push:\n    branches: [main, 'xpm/land/**']\n\npermissions:\nCHECK PASS: pull_request trigger present\nCHECK PASS: no paths or paths-ignore filter in ci.yml (docs-only PR still triggers)\nCHECK PASS: ci-ok status job runs always\nCHECK PASS: negative: a path filter in a fixture would be caught",
    "verdict": "pass",
-   "verdict_reason": "pull_request trigger with no paths filter and always-run ci-ok check, all CHECK PASS",
-   "no_visual_reason": "static workflow checks, no rendered state"
+   "verdict_reason": "pull_request trigger, no paths filter, always-run ci-ok: all CHECK PASS incl. negative fixture",
+   "no_visual_reason": "static/tooling checks, no rendered state"
+  },
+  {
+   "id": "AC2",
+   "text": "CI passes on main for the walking skeleton build and tests. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC2)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
+   "paths": [
+    ".github/workflows/ci.yml",
+    "mise.toml",
+    ".xpm/state/evidence/PS-5/exercise-local.sh"
+   ],
+   "raw_artifact": "main CI result lives on GitHub (live API not allowed from a seat); static facts only:\nCHECK PASS: push to main triggers ci\nCHECK PASS: web job runs build and unit tests",
+   "verdict": "pending",
+   "hypothesis": "negative/main-run evidence needs live GitHub Actions status for main; not available locally",
+   "verdict_reason": "CI result on main lives on GitHub; live API not allowed from a seat, only static trigger/task facts shown",
+   "no_visual_reason": "static/tooling checks, no rendered state"
+  },
+  {
+   "id": "AC3",
+   "text": "The deploy job authenticates to AWS by assuming an OIDC role; the repository and workflows contain no AWS access keys or other long-lived secrets. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC3)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
+   "paths": [
+    ".github/workflows/ci.yml",
+    "mise.toml",
+    ".xpm/state/evidence/PS-5/exercise-local.sh",
+    "infra/modules/deploy-role/main.tf",
+    "foundation/github/"
+   ],
+   "raw_artifact": "CHECK PASS: deploy assumes role through configure-aws-credentials role-to-assume\n--- scan workflows and infra for long-lived credential patterns\ngrep exit=1 (1 = none found)\n--- every secrets.* reference in workflows\n.github/workflows/ci.yml:59:          DENYLIST: ${{ secrets.DENYLIST }}\nCHECK PASS: negative: pattern catches a planted key\n[repo:secrets] $ gitleaks git --redact --no-banner .\n5:26PM INF 108 commits scanned.\n5:26PM INF scanned ~1964980 bytes (1.96 MB) in 388ms\n5:26PM INF no leaks found\nEXIT[mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5 run repo:secrets]=0",
+   "verdict": "pass",
+   "verdict_reason": "role-to-assume via OIDC, grep for key patterns exit 1, only secrets.DENYLIST, gitleaks no leaks, negative fixture caught",
+   "no_visual_reason": "static/tooling checks, no rendered state"
   },
   {
    "id": "AC5",
-   "text": "On merge to main the workflow syncs the build output and creates a CloudFront invalidation (verifiable once the attended first apply has run). (EN-003 AC5)",
+   "text": "On merge to main the workflow syncs the build output and creates a CloudFront invalidation (verifiable once the attended first apply has run). ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC5)",
    "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
    "paths": [
     ".github/workflows/ci.yml",
-    "scripts/check-workflow-security.py",
     "mise.toml",
-    ".xpm/state/evidence/PS-5/exercise-local.sh"
+    ".xpm/state/evidence/PS-5/exercise-local.sh",
+    "scripts/deploy-sync.test.sh"
    ],
-   "raw_artifact": "CHECK PASS: deploy runs on push to main\n122:        run: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\n127:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\n132:          id=\"$(aws cloudfront create-invalidation --distribution-id \"$DISTRIBUTION_ID\" --paths \"/*\" --query Invalidation.Id --output text)\"\n133:          aws cloudfront wait invalidation-completed --distribution-id \"$DISTRIBUTION_ID\" --id \"$id\"\nCHECK PASS: sync present\nCHECK PASS: invalidation created\nCHECK PASS: negative: PR event cannot deploy (condition requires push)",
+   "raw_artifact": "122:        run: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\n127:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\n133:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete\n138:          id=\"$(aws cloudfront create-invalidation --distribution-id \"$DISTRIBUTION_ID\" --paths \"/*\" --query Invalidation.Id --output text)\"\n139:          aws cloudfront wait invalidation-completed --distribution-id \"$DISTRIBUTION_ID\" --id \"$id\"\nCHECK PASS: deploy runs on push to main\nCHECK PASS: sync present\nCHECK PASS: invalidation created\nCHECK PASS: negative: PR event cannot deploy (condition requires push)\n--- behavioural: the workflow's sync commands run against a local S3 stand-in\n(system python3 lacks PyYAML; shim puts a python3 with pyyaml==6.0.4 first on PATH, test unchanged)\nok   the S3 stand-in starts\nok   the deploy job syncs hashed assets, the rest and a prune\nok   the test bucket is created\nok   the previous release is uploaded\nok   runs: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"publ\nok   runs: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-contro\nok   runs: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete\nok   a stale page is removed\nok   a hashed asset from the previous release stays\nok   the new hashed asset is uploaded\nok   the page is replaced by the new release\nEXIT[deploy-sync.test.sh]=0",
    "verdict": "pass",
-   "verdict_reason": "push-to-main deploy has s3 sync and create-invalidation, all CHECK PASS",
-   "no_visual_reason": "static workflow checks, no rendered state"
+   "verdict_reason": "push-to-main deploy has sync and create-invalidation; sync commands run against S3 stand-in, EXIT 0",
+   "no_visual_reason": "static/tooling checks, no rendered state"
+  },
+  {
+   "id": "AC6",
+   "text": "Build and test jobs hold no id-token permission and upload the release artifact; the deploy job alone holds id-token: write, downloads the artifact and runs no package install; every third-party action is pinned by full commit SHA and installs run from the lockfile with lifecycle scripts off, all checked in CI ([NFR-033](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/nfr/NFR-033.md)). ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC6)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
+   "paths": [
+    ".github/workflows/ci.yml",
+    "mise.toml",
+    ".xpm/state/evidence/PS-5/exercise-local.sh",
+    "scripts/check-workflow-security.py",
+    "scripts/check-workflow-security.test.sh",
+    ".github/workflows/"
+   ],
+   "raw_artifact": "[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/\u2026\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\n.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\nEXIT[mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5 run repo:workflows]=0\nok   a conforming workflow passes\nok   build-id-token is rejected\nok   build-write-all is rejected\nok   top-id-token is rejected\nok   deploy-installs is rejected\nok   deploy-npx is rejected\nok   deploy-delete is rejected\nok   a --delete that excludes _astro/* passes\nok   deploy-delete-other-exclude is rejected\nok   deploy-rm is rejected\nok   deploy-mise is rejected\nok   a deploy job without id-token is rejected\nok   unpinned-tag is rejected\nok   short-sha is rejected\nok   npm ci with scripts on is rejected\nok   npm install outside the lockfile is rejected\nok   a deploy job that does not download the artifact is rejected\nok   an artifact no needed job uploads is rejected\nok   a reusable workflow pinned by branch is rejected\nok   a reusable workflow pinned by short sha is rejected\nok   a reusable workflow pinned by full sha passes\nok   a local reusable workflow passes\nok   a missing deploy job is rejected when required\nok   a missing deploy job is fine when not required\nok   a workflow without a deploy job passes when one is forbidden\nok   a deploy job in a non-deploying workflow is rejected\nok   a mise task installing with scripts on is rejected\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\nok   ci.yml passes\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\nok   github-config.yml passes\nEXIT[bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/check-workflow-security.test.sh]=0\nCHECK PASS: build/test jobs hold no id-token (only deploy block has it)\nCHECK PASS: build job uploads the release artifact\nCHECK PASS: installs use npm ci --ignore-scripts",
+   "verdict": "pass",
+   "verdict_reason": "repo:workflows EXIT 0 and workflow-security test fixtures rejected/accepted as expected, single id-token: write",
+   "no_visual_reason": "static/tooling checks, no rendered state"
   },
   {
    "id": "AC7",
-   "text": "The deploy job is skipped cleanly while the deploy role variable is unset, and uploads hashed assets before HTML, sets long immutable caching on hashed assets and at most 300 s on HTML, never deletes hashed assets, and waits for the invalidation (EN-003 AC7)",
+   "text": "The deploy job is skipped cleanly while the deploy role variable is unset, and uploads hashed assets before HTML, sets long immutable caching on hashed assets and at most 300 s on HTML, never deletes hashed assets, and waits for the invalidation ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC6 to AC8, [ADR-0011](https://github.com/jakubigla/personal-site/blob/main/docs/adr/0011-never-delete-hashed-assets.md), [NFR-022](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/nfr/NFR-022.md) AC2). ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC7)",
    "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
    "paths": [
     ".github/workflows/ci.yml",
-    "scripts/check-workflow-security.py",
     "mise.toml",
-    ".xpm/state/evidence/PS-5/exercise-local.sh"
+    ".xpm/state/evidence/PS-5/exercise-local.sh",
+    "scripts/deploy-sync.test.sh",
+    "scripts/check-workflow-security.py"
    ],
-   "raw_artifact": "97:    # Inert until the attended first apply sets DEPLOY_ROLE_ARN (ADR-0010). Every check must pass\n99:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n116:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n122:        run: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\n127:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\n133:          aws cloudfront wait invalidation-completed --distribution-id \"$DISTRIBUTION_ID\" --id \"$id\"\nCHECK PASS: deploy skipped while DEPLOY_ROLE_ARN unset\nCHECK PASS: ci-ok accepts skipped\nCHECK PASS: hashed assets uploaded before HTML (lines 122 < 127)\nCHECK PASS: hashed: immutable 31536000\nCHECK PASS: HTML max-age=300 (<=300)\nCHECK PASS: no --delete anywhere\nCHECK PASS: waits for invalidation\n[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/\u2026\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\n.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\nEXIT[repo:workflows]=0",
+   "raw_artifact": "97:    # Inert until the attended first apply sets DEPLOY_ROLE_ARN (ADR-0010). Every check must pass\n99:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n116:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n122:        run: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\n127:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\n133:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete\n139:          aws cloudfront wait invalidation-completed --distribution-id \"$DISTRIBUTION_ID\" --id \"$id\"\nCHECK PASS: deploy skipped while DEPLOY_ROLE_ARN unset\nCHECK PASS: ci-ok accepts skipped\nCHECK PASS: hashed assets uploaded before HTML (lines 122 < 127)\nCHECK PASS: hashed: immutable 31536000\nCHECK PASS: HTML max-age=300 (<=300)\nCHECK PASS: every --delete is scoped by --exclude _astro/*\nCHECK PASS: waits for invalidation\nCHECK PASS: behavioural: stale page removed, previous hashed asset stays (deploy-sync.test.sh exit 0)",
    "verdict": "pass",
-   "verdict_reason": "gate on DEPLOY_ROLE_ARN, hashed before HTML, immutable/300, no --delete, wait invalidation, repo:workflows EXIT=0",
-   "no_visual_reason": "static workflow checks, no rendered state"
+   "verdict_reason": "skip gate, order, cache headers, scoped --delete, wait invalidation all CHECK PASS; behavioural sync test EXIT 0",
+   "no_visual_reason": "static/tooling checks, no rendered state"
+  },
+  {
+   "id": "AC8",
+   "text": "Negative: the deploy role's trust policy rejects a token from a pull request, a fork, another branch or another repository, and a CI check fails a workflow change that grants id-token: write to any job other than deploy.",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
+   "paths": [
+    ".github/workflows/ci.yml",
+    "mise.toml",
+    ".xpm/state/evidence/PS-5/exercise-local.sh",
+    "scripts/check-workflow-security.py",
+    "scripts/check-workflow-security.test.sh",
+    "infra/policies/",
+    "infra/modules/deploy-role/main.tf"
+   ],
+   "raw_artifact": "[infra:policies] $ infra/policies/test.sh\nok   public-bucket rejected by CKV_AWS_53\nok   open-bucket-policy rejected by CKV_PS_001\nok   unscoped-bucket-policy rejected by CKV_PS_001\nok   no-oac rejected by CKV_PS_002\nok   plain-http rejected by CKV_PS_003\nok   old-tls rejected by CKV_PS_003\nok   headers-incomplete rejected by CKV_PS_004\nok   no-custom-404 rejected by CKV_PS_005\nok   no-www-redirect rejected by CKV_PS_006\nok   waf rejected by CKV_PS_007\nok   nat-gateway rejected by CKV_PS_007\nok   compute rejected by CKV_PS_007\nok   logging rejected by CKV_PS_008\nok   realtime-logging rejected by CKV_PS_008\nok   log-store rejected by CKV_PS_008\nok   budget-wrong rejected by CKV_PS_009\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   deploy-wildcard-action rejected by CKV_PS_011\nok   deploy-wildcard-resource rejected by CKV_PS_011\nok   deploy-wildcard-s3-objects rejected by CKV_PS_011\nok   deploy-wildcard-s3-bucket rejected by CKV_PS_011\nok   deploy-delete-unprotected rejected by CKV_PS_011\nok   budget-missing rejected by CKV_PS_009 presence\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\nEXIT[mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5 run infra:policies]=0\nok   a conforming workflow passes\nok   build-id-token is rejected\nok   build-write-all is rejected\nok   top-id-token is rejected\nok   deploy-installs is rejected\nok   deploy-npx is rejected\nok   deploy-delete is rejected\nok   a --delete that excludes _astro/* passes\nok   deploy-delete-other-exclude is rejected\nok   deploy-rm is rejected\nok   deploy-mise is rejected\nok   a deploy job without id-token is rejected\nok   unpinned-tag is rejected\nok   short-sha is rejected\nok   npm ci with scripts on is rejected\nok   npm install outside the lockfile is rejected\nok   a deploy job that does not download the artifact is rejected\nok   an artifact no needed job uploads is rejected\nok   a reusable workflow pinned by branch is rejected\nok   a reusable workflow pinned by short sha is rejected\nok   a reusable workflow pinned by full sha passes\nok   a local reusable workflow passes\nok   a missing deploy job is rejected when required\nok   a missing deploy job is fine when not required\nok   a workflow without a deploy job passes when one is forbidden\nok   a deploy job in a non-deploying workflow is rejected\nok   a mise task installing with scripts on is rejected\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\nok   ci.yml passes\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/../.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked\nok   github-config.yml passes\nEXIT[bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/scripts/check-workflow-security.test.sh]=0",
+   "verdict": "pass",
+   "verdict_reason": "trust fixtures (pull-request, other-branch, other-repo, wildcard) rejected by CKV_PS_010; build-id-token/top-id-token/write-all rejected by workflow check",
+   "no_visual_reason": "static/tooling checks, no rendered state"
+  },
+  {
+   "id": "AC4",
+   "text": "The OIDC role trust policy is restricted to this repository and the main branch, and its permissions are limited to the site bucket and the distribution invalidation. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC4)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-5/.xpm/state/evidence/PS-5/exercise-local.sh",
+   "raw_artifact": "claimed by infra",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by infra"
   }
  ],
  "summary": {
-  "passed": 3,
+  "passed": 5,
   "failed": 0,
-  "pending": 0,
-  "skipped": 0,
-  "total": 3
+  "pending": 1,
+  "skipped": 1,
+  "total": 8
  },
  "branch": "feature/PS-5-merges-to-main-deploy-through-a-keyless",
- "commit_sha": "60a32bae852c08b2b68f61ade3caa5687dad5e72",
+ "commit_sha": "9ddfc6a64873e5fecee483ac0e1fe905f41a689c",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"
