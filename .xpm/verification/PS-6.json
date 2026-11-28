@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "PS-6",
+  "ticket": "PS-6",
+  "title": "PS-6 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/41/files",
+  "feature_label": "Quality budgets on the built site - PR #41 diff (not deployed)",
+  "frs": [
+    "NFR-025"
+  ],
+  "pr": 41,
+  "steps": [
+    {
+      "label": "Open the pull request checks and confirm the web job runs the Lighthouse step and passes."
+    },
+    {
+      "label": "Build the site and run the Lighthouse task; confirm each category scores 95 or more and LCP is under 2.5 s."
+    },
+    {
+      "label": "Run the browser specs; confirm the accessibility scan passes in light and dark and the third-party check passes on the real page."
+    },
+    {
+      "label": "Open a negative test page that loads a script from another origin or sets a cookie; confirm the third-party check fails on it."
+    },
+    {
+      "label": "Add an em dash to a source file and run the dash check; confirm it fails and names the file."
+    }
+  ],
+  "generated_at": "2026-11-28T17:33:29Z"
+}
