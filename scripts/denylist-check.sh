@@ -9,6 +9,10 @@
 # --optional lets a local hook skip when no list is on the machine; CI never passes it.
 # DENYLIST_COMMITS (a rev range such as base..head) adds those commits' messages, and
 # DENYLIST_TITLE (a PR title) adds that text: a squash merge copies both into main's history.
+#
+# Every text is read with its whitespace runs, line breaks included, folded to one space, and so is
+# every term: a two-word name that a PDF or a YAML file wraps onto two lines still matches.
+# Plain bash, git, grep, sed and tr only, no mise: CI runs it in a job that installs nothing.
 set -u
 
 # Case folding must reach non-ASCII letters (a Polish name in capitals), and a runner can start in the
@@ -39,8 +43,8 @@ elif [ -f .denylist.local ]; then
 fi
 # Blank lines would match every file. Drop CRs from a pasted secret, trim each term's leading and
 # trailing whitespace (padding is not part of a name, so a padded term must still match) and skip
-# the lines left empty.
-tr -d '\r' <"$terms" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' >"$terms.clean" || true
+# the lines left empty. Whitespace inside a term folds to one space, as it does in the text read.
+tr -d '\r' <"$terms" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/[[:space:]][[:space:]]*/ /g' | grep -v '^$' >"$terms.clean" || true
 mv "$terms.clean" "$terms"
 
 if [ ! -s "$terms" ]; then
@@ -52,7 +56,13 @@ if [ ! -s "$terms" ]; then
   exit 2
 fi
 
+# Folds every whitespace run, line breaks included, to one space. Byte-wise (LC_ALL=C): a binary
+# file is no valid UTF-8, and only ASCII whitespace separates words here.
+flat() { LC_ALL=C tr -s '[:space:]' ' '; }
+
+named=0
 if [ "$#" -gt 0 ]; then
+  named=1
   files=("$@")
 else
   files=()
@@ -63,27 +73,33 @@ fi
 bad=0
 unreadable=0
 for f in "${files[@]}"; do
-  [ -f "$f" ] || continue
-  if printf '%s\n' "$f" | grep -qiFf "$terms"; then
+  if printf '%s\n' "$f" | flat | grep -qiFf "$terms"; then
     # The name itself holds a term, so printing it would print the term.
     echo "denylist-check: a file name holds a denied term (name withheld)" >&2
     bad=1
     continue
   fi
-  # -a: binary files are scanned too, so a term inside one cannot slip through. grep exits 1 for
-  # "no match" and 2 for "could not read": a file the check cannot read is a failure, not clean.
-  grep -aqiFf "$terms" -- "$f" 2>/dev/null
-  case $? in
-    0)
-      echo "denylist-check: denied term in $f" >&2
-      bad=1
-      ;;
-    1) ;;
-    *)
-      echo "denylist-check: cannot read $f; failing closed" >&2
+  if [ ! -f "$f" ]; then
+    # git ls-files still lists a file deleted from the work tree; a file named on the command line
+    # that is not there was never read, so it cannot count as clean.
+    if [ "$named" = 1 ]; then
+      echo "denylist-check: $f is not a file; failing closed" >&2
       unreadable=1
-      ;;
-  esac
+    fi
+    continue
+  fi
+  # -a: binary files are scanned too, so a term inside one cannot slip through. A file the check
+  # cannot read is a failure, not clean: the read (tr) must succeed, and grep exits 1 only for
+  # "no match". A match can end tr early with SIGPIPE, so grep's 0 is read first.
+  flat <"$f" 2>/dev/null | grep -aqiFf "$terms"
+  status=("${PIPESTATUS[@]}")
+  if [ "${status[1]}" = 0 ]; then
+    echo "denylist-check: denied term in $f" >&2
+    bad=1
+  elif [ "${status[0]}" != 0 ] || [ "${status[1]}" != 1 ]; then
+    echo "denylist-check: cannot read $f; failing closed" >&2
+    unreadable=1
+  fi
 done
 
 if [ -n "${DENYLIST_COMMITS:-}" ]; then
@@ -92,14 +108,14 @@ if [ -n "${DENYLIST_COMMITS:-}" ]; then
     exit 2
   }
   for sha in $shas; do
-    if git log -1 --format=%B "$sha" | grep -qiFf "$terms"; then
+    if git log -1 --format=%B "$sha" | flat | grep -qiFf "$terms"; then
       echo "denylist-check: denied term in the message of commit $(git rev-parse --short "$sha")" >&2
       bad=1
     fi
   done
 fi
 
-if [ -n "${DENYLIST_TITLE:-}" ] && printf '%s\n' "$DENYLIST_TITLE" | grep -qiFf "$terms"; then
+if [ -n "${DENYLIST_TITLE:-}" ] && printf '%s\n' "$DENYLIST_TITLE" | flat | grep -qiFf "$terms"; then
   echo "denylist-check: denied term in DENYLIST_TITLE (the pull request title)" >&2
   bad=1
 fi
