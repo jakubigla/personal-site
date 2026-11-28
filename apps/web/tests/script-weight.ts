@@ -27,3 +27,17 @@ export function scriptWeight(outDir: string, html: string) {
   }
   return { total, blocking };
 }
+
+// The page JavaScript budget (ADR-0005): 50 KB gzipped in total, at most 1 KB render-blocking.
+export const JS_BUDGET_BYTES = 50 * 1024;
+export const BLOCKING_JS_BUDGET_BYTES = 1024;
+
+export function budgetViolations({ total, blocking }: { total: number; blocking: number }) {
+  const over: string[] = [];
+  if (total > JS_BUDGET_BYTES)
+    over.push(`JavaScript is ${total} B gzipped, budget ${JS_BUDGET_BYTES} B`);
+  if (blocking > BLOCKING_JS_BUDGET_BYTES) {
+    over.push(`render-blocking JavaScript is ${blocking} B, budget ${BLOCKING_JS_BUDGET_BYTES} B`);
+  }
+  return over;
+}
