@@ -129,9 +129,10 @@ jobs:
         env:
           SITE_BUCKET: ${{ vars.SITE_BUCKET }}
       # Only now, with the new HTML live, drop pages the release no longer has. The _astro
-      # exclusion keeps every hashed asset of every earlier release (ADR-0011).
+      # exclusion keeps every hashed asset of every earlier release (ADR-0011). The sync can still
+      # re-send a file the previous step uploaded, so it carries the same cache header.
       - name: Prune stale non-hashed files
-        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete
+        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete --cache-control "public, max-age=300"
         env:
           SITE_BUCKET: ${{ vars.SITE_BUCKET }}
       - name: Invalidate the cache and wait for it

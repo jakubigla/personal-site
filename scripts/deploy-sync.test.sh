@@ -48,6 +48,9 @@ PY
 )"
 [ "$(printf '%s\n' "$cmds" | grep -c .)" -ge 3 ]; expect "the deploy job syncs hashed assets, the rest and a prune" $?
 
+first_cmd="$(printf '%s\n' "$cmds" | head -n1)"
+grep -q '/_astro' <<<"$first_cmd" && ! grep -q -- '--delete' <<<"$first_cmd"; expect "hashed assets are uploaded before the HTML, and never with delete" $?
+
 aws s3 mb "s3://$SITE_BUCKET" >/dev/null 2>&1; expect "the test bucket is created" $?
 # The previous release is live: a hashed asset, a page, and a page the new release drops.
 mkdir -p "$work/prev/_astro" "$work/site/_astro"
@@ -69,5 +72,10 @@ listing="$(aws s3 ls "s3://$SITE_BUCKET" --recursive 2>&1)"
 grep -q "_astro/app.OLD1234.js" <<<"$listing"; expect "a hashed asset from the previous release stays" $?
 grep -q "_astro/app.NEW5678.js" <<<"$listing"; expect "the new hashed asset is uploaded" $?
 [ "$(aws s3 cp "s3://$SITE_BUCKET/index.html" - 2>/dev/null)" = new-index ]; expect "the page is replaced by the new release" $?
+
+cache_control() { aws s3api head-object --bucket "$SITE_BUCKET" --key "$1" --query CacheControl --output text 2>/dev/null; }
+[ "$(cache_control _astro/app.NEW5678.js)" = "public, max-age=31536000, immutable" ]; expect "a hashed asset is served immutable for a year" $?
+max_age="$(cache_control index.html | sed -n 's/.*max-age=\([0-9]*\).*/\1/p')"
+[ -n "$max_age" ] && [ "$max_age" -le 300 ]; expect "HTML is cached for at most 300 s" $?
 
 exit "$fails"
