@@ -19,7 +19,8 @@ function build(name: string, contentText: string) {
   writeFileSync(contentFile, contentText);
   const run = spawnSync("npx", ["astro", "build", "--outDir", outDir], {
     cwd: root,
-    env: { ...process.env, CONTENT_FILE: contentFile },
+    // The PDF has its own test file; these builds only read the page, so they skip the browser.
+    env: { ...process.env, CONTENT_FILE: contentFile, SKIP_CV_PDF: "1" },
     encoding: "utf8",
   });
   const html = existsSync(join(outDir, "index.html"))
@@ -110,6 +111,15 @@ describe("static build", () => {
     expect(footer).toMatch(/href="https:\/\/github\.example\.org\/someone"[^>]*>\s*GitHub/);
     expect(moved.html).not.toContain("linkedin.com/in/jakubigla");
     expect(moved.html).not.toContain("github.com/jacops");
+  });
+
+  it("offers the CV PDF as a download link from the page footer", () => {
+    expect(base.html).toMatch(/<footer[\s\S]*href="\/cv\.pdf"[^>]*>\s*CV \(PDF\)/);
+    const relabelled = build(
+      "cv-label",
+      committed.replace(/^( {4}- label:) CV \(PDF\)$/m, "$1 Download my CV"),
+    );
+    expect(relabelled.html).toMatch(/href="\/cv\.pdf"[^>]*>\s*Download my CV/);
   });
 
   it("is readable without JavaScript: the text is in the HTML and no script ships", () => {

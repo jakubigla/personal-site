@@ -1,0 +1,87 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/manrope";
+import "../design/tokens.css";
+import { loadContent } from "../content/load";
+
+// The print source of cv.pdf: the build renders this page to PDF, then drops it from the output.
+const { sections, hero, how_i_deliver, footer } = loadContent();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{hero.name} - {hero.role}</title>
+  </head>
+  <body>
+    <main>
+      {
+        sections.hero && (
+          <header>
+            <h1>{hero.name}</h1>
+            <p class="role">{hero.role}</p>
+            <p class="headline">{hero.headline}</p>
+            <p>{hero.value_statement}</p>
+          </header>
+        )
+      }
+      {
+        sections.how_i_deliver && (
+          <section>
+            <h2>{how_i_deliver.title}</h2>
+            <p>{how_i_deliver.body}</p>
+          </section>
+        )
+      }
+      {
+        sections.footer && (
+          <footer>
+            <ul>
+              {footer.links
+                .filter((link) => link.href !== "/cv.pdf")
+                .map((link) => (
+                  <li>
+                    {link.label}: {link.href.replace(/^mailto:/, "")}
+                  </li>
+                ))}
+            </ul>
+          </footer>
+        )
+      }
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  /* Paper, not the dark stage: a CV is read and printed on white. */
+  body {
+    background: #fff;
+    color: #1a1a1a;
+    font-size: 11pt;
+  }
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    margin: 0 0 var(--space-2);
+  }
+  .role {
+    margin: 0;
+    color: #555;
+  }
+  .headline {
+    font-weight: 600;
+  }
+  footer ul {
+    padding: 0;
+    list-style: none;
+  }
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+</style>

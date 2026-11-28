@@ -19,3 +19,13 @@ test("the page makes no request to another origin", async ({ page, baseURL }) =>
   await page.goto("/");
   expect(requested.filter((url) => !url.startsWith(`${baseURL}/`))).toEqual([]);
 });
+
+test("the CV link downloads a PDF", async ({ page, request }) => {
+  await page.goto("/");
+  const link = page.locator("#contact").getByRole("link", { name: "CV (PDF)" });
+  await expect(link).toBeVisible();
+  const response = await request.get((await link.getAttribute("href")) ?? "");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});
