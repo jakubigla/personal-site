@@ -14,6 +14,15 @@ variable "domain" {
   type        = string
 }
 
+variable "legacy_cv_paths" {
+  description = "Request paths where the 2020 CV PDFs were served on the old site; each answers 301 to /cv.pdf. Any other .pdf path is redirected too, so the list only needs a path the owner wants named."
+  type        = list(string)
+  default = [
+    "/files/jakub_igla_cv.pdf",
+    "/files/jakubigla_cv.pdf",
+  ]
+}
+
 variable "bucket_name" {
   description = "Globally unique name of the private site bucket"
   type        = string
@@ -171,21 +180,33 @@ resource "aws_cloudfront_response_headers_policy" "security" {
   }
 }
 
-# Viewer-request function: www redirects to the apex; directory paths resolve to
+# Viewer-request function: www redirects to the apex; retired CV PDF paths redirect to /cv.pdf; directory paths resolve to
 # their index.html because the S3 REST origin does not.
 resource "aws_cloudfront_function" "router" {
   name    = "${var.bucket_name}-router"
   runtime = "cloudfront-js-2.0"
   publish = true
   code    = <<-JS
+    var legacyCvPaths = ${jsonencode(var.legacy_cv_paths)};
     function handler(event) {
       var request = event.request;
       var host = request.headers.host.value;
+      var uri = request.uri;
+      // The new site serves one PDF, so any other PDF path is the retired 2020 file. Redirecting
+      // straight to the apex keeps a www visitor to one hop.
+      var legacyCv = uri !== "/cv.pdf" && (legacyCvPaths.indexOf(uri) !== -1 || uri.toLowerCase().endsWith(".pdf"));
+      if (legacyCv) {
+        return {
+          statusCode: 301,
+          statusDescription: "Moved Permanently",
+          headers: { location: { value: "https://${var.domain}/cv.pdf" } }
+        };
+      }
       if (host === "${local.www}") {
         return {
           statusCode: 301,
           statusDescription: "Moved Permanently",
-          headers: { location: { value: "https://${var.domain}" + request.uri } }
+          headers: { location: { value: "https://${var.domain}" + uri } }
         };
       }
       if (request.uri.endsWith("/")) {

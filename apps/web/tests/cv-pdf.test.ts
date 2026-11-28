@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { extractText, getDocumentProxy } from "unpdf";
@@ -41,6 +41,14 @@ describe("CV PDF", () => {
   it("is written into the static output by the build, with no manual step", () => {
     expect(base.run.status).toBe(0);
     expect(readFileSync(base.pdf).subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  // The deploy writes into a fresh bucket, so a 2020 file can only reach visitors by being in this output.
+  it("publishes exactly one PDF, the current CV", () => {
+    const pdfs = readdirSync(base.outDir, { recursive: true })
+      .map(String)
+      .filter((f) => f.toLowerCase().endsWith(".pdf"));
+    expect(pdfs).toEqual(["cv.pdf"]);
   });
 
   it("keeps the print page out of the published files", () => {
