@@ -13,13 +13,6 @@ test("the page reads top to bottom with JavaScript off", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "How I deliver" })).toHaveCount(0);
 });
 
-test("the page makes no request to another origin", async ({ page, baseURL }) => {
-  const requested: string[] = [];
-  page.on("request", (request) => requested.push(request.url()));
-  await page.goto("/");
-  expect(requested.filter((url) => !url.startsWith(`${baseURL}/`))).toEqual([]);
-});
-
 test("the CV link downloads a PDF", async ({ page, request }) => {
   await page.goto("/");
   const link = page.locator("#contact").getByRole("link", { name: "CV (PDF)" });

@@ -5,6 +5,9 @@ dist/
 # The CV PDF's extracted text, read by the denylist (mise run web:cv-text)
 cv-text/
 
+# Lighthouse CI reports
+.lighthouseci/
+
 # Playwright
 test-results/
 playwright-report/

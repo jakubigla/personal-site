@@ -10,7 +10,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:jakubigla/personal-site:*"]
+      values   = ["repo:jakubigla@204480/personal-site@1474254794:*"]
     }
   }
 }

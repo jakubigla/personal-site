@@ -3,15 +3,11 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { scriptWeight } from "./script-weight";
+import { budgetViolations, scriptWeight } from "./script-weight";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
-
-// The page JavaScript budget (ADR-0005): 50 KB gzipped in total, at most 1 KB render-blocking.
-const JS_BUDGET_BYTES = 50 * 1024;
-const BLOCKING_JS_BUDGET_BYTES = 1024;
 
 function build(name: string, contentText: string) {
   const contentFile = join(work, `${name}.yaml`);
@@ -128,9 +124,7 @@ describe("static build", () => {
   });
 
   it("keeps page JavaScript inside its size budget", () => {
-    const weight = scriptWeight(base.outDir, base.html);
-    expect(weight.total).toBeLessThanOrEqual(JS_BUDGET_BYTES);
-    expect(weight.blocking).toBeLessThanOrEqual(BLOCKING_JS_BUDGET_BYTES);
+    expect(budgetViolations(scriptWeight(base.outDir, base.html))).toEqual([]);
   });
 
   it("fails the build readably on an invalid content file", () => {

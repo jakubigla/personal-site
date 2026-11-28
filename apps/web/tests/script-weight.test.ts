@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { scriptWeight } from "./script-weight";
+import { budgetViolations, scriptWeight } from "./script-weight";
 
 const dir = mkdtempSync(join(tmpdir(), "script-weight-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -45,5 +45,19 @@ describe("scriptWeight", () => {
     writeFileSync(join(out, "gate.js"), noise(700));
     const { blocking } = scriptWeight(out, '<script src="/gate.js"></script>');
     expect(blocking).toBeGreaterThan(400);
+  });
+});
+
+describe("budgetViolations", () => {
+  it("passes a page inside both budgets", () => {
+    expect(budgetViolations({ total: 50 * 1024, blocking: 1024 })).toEqual([]);
+  });
+
+  it("fails a page whose total JavaScript is over 50 KB gzipped", () => {
+    expect(budgetViolations({ total: 50 * 1024 + 1, blocking: 0 })).toHaveLength(1);
+  });
+
+  it("fails a page with over 1 KB of render-blocking JavaScript", () => {
+    expect(budgetViolations({ total: 2000, blocking: 1025 })).toHaveLength(1);
   });
 });

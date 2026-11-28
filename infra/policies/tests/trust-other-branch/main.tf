@@ -10,7 +10,7 @@ resource "aws_iam_role" "deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:jakubigla/personal-site:ref:refs/heads/develop"
+          "token.actions.githubusercontent.com:sub" = "repo:jakubigla@204480/personal-site@1474254794:ref:refs/heads/develop"
         }
       }
     }]
