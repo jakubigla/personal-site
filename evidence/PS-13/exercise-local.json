@@ -3,122 +3,61 @@
  "display_name": "Local tooling",
  "acs": [
   {
-   "id": "AC5",
-   "text": "Every pull request, docs-only ones included, runs the build and test pipeline. (FR-025 AC1)",
-   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-local.sh",
-   "paths": [
-    ".github/workflows/ci.yml",
-    "scripts/check-workflow-security.py",
-    "mise.toml"
-   ],
-   "raw_artifact": "--- pull_request trigger block (no paths/paths-ignore/branches filter expected)\non:\n  pull_request:\n    # edited: the denylist reads the PR title, which a squash merge writes into main's history, so\n    # a title changed without a push must re-run every job. Skipping jobs on a body-only edit would\n    # report ci-ok as skipped, which GitHub counts as passing over an earlier red run.\n    types: [opened, synchronize, reopened, edited]\n  push:\n    branches: [main, 'xpm/land/**']\n\npermissions:\nOK: no paths filter on ci.yml triggers\nOK: pull_request trigger present\n--- jobs with an if: condition (deploy only expected)\n11:  push:\n25:  repo:\n55:  web:\n102:  denylist:\n122:  denylist-pdf:\n146:  deploy:\n150:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n195:  infra:\n224:  ci-ok:\n226:    if: always()\n--- build/test steps\n49:        run: mise run repo:test\n77:      - run: mise run web:lint\n78:      - run: mise run web:test\n79:      - run: mise run web:build\n84:      - run: mise run web:e2e\n--- ci-ok needs\n151:    needs: [repo, web, denylist, denylist-pdf, infra]\n227:    needs: [repo, web, denylist, denylist-pdf, infra, deploy]\n--- workflow check\n[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/\u2026\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nrepo:workflows exit=0",
-   "no_visual_reason": "CI workflow file claim, no rendered state",
-   "verdict_reason": "pull_request trigger has no paths filter, build/test steps present, workflow check exit=0",
-   "verdict": "pass"
-  },
-  {
    "id": "AC12",
    "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run, so a visitor holding the old HTML still loads every asset it references. (FR-025 AC8)",
-   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-local.sh",
+   "command": "bash scripts/deploy-sync.test.sh",
    "paths": [
+    "scripts/deploy-sync.test.sh",
     ".github/workflows/ci.yml"
    ],
-   "raw_artifact": "--- deploy step order\n172:      - name: Upload hashed assets\n173:        run: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\n177:      - name: Upload HTML and the rest\n178:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\n184:      - name: Prune stale non-hashed files\n185:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\n188:      - name: Invalidate the cache and wait for it\nhashed=173 html=178 prune=185\nOK: hashed assets uploaded before HTML\n--- every --delete sync excludes _astro\n        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\nOK: delete sync excludes _astro/*\n--- hashed sync has no --delete\nOK: no --delete on _astro sync",
-   "no_visual_reason": "CI workflow file claim, no rendered state",
-   "verdict_reason": "hashed sync (line 173) precedes HTML sync (178); the only --delete sync excludes _astro/*",
-   "verdict": "pass"
-  },
-  {
-   "id": "AC1",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC2",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC3",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC4",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "::xpm-ac AC12::\nok   the S3 stand-in starts\nok   the deploy job syncs hashed assets, the rest and a prune\nok   hashed assets are uploaded before the HTML, and never with delete\nok   the test bucket is created\nok   the previous release is uploaded\nok   runs: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"publ\nok   runs: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-contro\nok   runs: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cac\nok   a stale page is removed\nok   a hashed asset from the previous release stays\nok   the new hashed asset is uploaded\nok   the page is replaced by the new release, the prune's copy last\nok   a hashed asset is served immutable for a year\nok   HTML is cached for at most 300 s, a page the prune re-sent included\nexit=0\n",
+   "verdict": "pass",
+   "verdict_reason": "All 13 ok lines, exit=0: _astro synced first without --delete, old hashed asset stays, new lands, stale page removed.",
+   "no_visual_reason": "script behaviour test, no rendered state"
   },
   {
    "id": "AC8",
-   "text": "claimed by infra",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
+   "text": "skipped",
+   "verdict": "skipped",
    "verdict_reason": "claimed by infra",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC13",
-   "text": "claimed by web",
    "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC14",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC15",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "n/a",
+   "paths": [
+    ".github/"
+   ]
   },
   {
    "id": "AC21",
-   "text": "claimed by infra",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
+   "text": "skipped",
+   "verdict": "skipped",
    "verdict_reason": "claimed by infra",
-   "verdict": "skipped"
+   "command": "n/a",
+   "raw_artifact": "n/a",
+   "paths": [
+    ".github/"
+   ]
+  },
+  {
+   "id": "AC4",
+   "text": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web",
+   "command": "n/a",
+   "raw_artifact": "n/a",
+   "paths": [
+    "scripts/"
+   ]
   }
  ],
  "summary": {
-  "passed": 2,
+  "passed": 1,
   "failed": 0,
   "pending": 0,
-  "skipped": 9,
-  "total": 11
+  "skipped": 3,
+  "total": 4
  },
  "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
- "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
+ "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

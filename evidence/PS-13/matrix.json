@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-13",
   "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
-  "local_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
+  "local_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
   "nonprd_sha": null,
-  "captured": "2026-11-28T18:42:19Z",
+  "captured": "2026-11-28T21:17:50Z",
   "exercisers_dispatched": [
     "web",
     "local",
@@ -31,20 +31,13 @@
         "media": [
           {
             "kind": "trace",
-            "path": "media/web/AC1/trace.zip",
-            "bytes": 45074,
-            "sha256": "3da198975f9c3105c15616ec9c7b821b9d2170cf3809bbff8e5f2f4ccd659517",
-            "status": "ok",
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "har",
-            "path": "media/web/AC1/http.har",
-            "bytes": 4146,
-            "sha256": "af4ac7add3ce3783621cf28373b8dad5b7fd965938295295311c0ee2db126a5a",
-            "status": "ok",
-            "requests": 2,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "video",
@@ -98,20 +91,13 @@
         "media": [
           {
             "kind": "trace",
-            "path": "media/web/AC2/trace.zip",
-            "bytes": 4577,
-            "sha256": "9bd29959d06f3ab06d9b4e3fd64642ca497a2a01929746497ccab51b338ef7bf",
-            "status": "ok",
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "har",
-            "path": "media/web/AC2/http.har",
-            "bytes": 2157,
-            "sha256": "e69af0aff12a72cd84f62ffdf0e420b43d9c08ad4ad2ad1312a2709a6effd62c",
-            "status": "ok",
-            "requests": 1,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "video",
@@ -165,20 +151,13 @@
         "media": [
           {
             "kind": "trace",
-            "path": "media/web/AC3/trace.zip",
-            "bytes": 4796,
-            "sha256": "c4844ea357e38f01d0a4f9ceffa03ac93db8a8dbd095d3ee0d2747fd9fca3206",
-            "status": "ok",
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "har",
-            "path": "media/web/AC3/http.har",
-            "bytes": 4166,
-            "sha256": "22790f3be45230e9f04348ba211c78576ce5598a98cfc9500dc9657af515cdfc",
-            "status": "ok",
-            "requests": 2,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "video",
@@ -215,64 +194,64 @@
       "web": {
         "display_name": "Web",
         "text": "The PDF text is selectable (not an image) and contains no real client name. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC4)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=65145 xpm evidence record --surface web --evidence-dir <evidence_dir> -- mise -C apps/web exec -- node_modules/.bin/playwright test --config .xpm/state/evidence/PS-13/exercise-web.config.ts --reporter=line",
+        "verdict": "pass",
         "paths": [
-          "apps/web/src/print/cv-pdf.ts",
           "scripts/pdf-text.py",
           "scripts/denylist-check.sh",
+          "apps/web/src/pages/cv.astro",
           ".github/workflows/",
           ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC4::\nHTTP/ status 200 application/pdf\npdf-text exweb-Ci3mF6/served.pdf exit 0 chars 291\nselectable text chars: 291 head: Jakub Igla Principal Data Platform Architect Principal Data Platform Architect. Databricks Partner Champion. I design data platforms on Databricks and lead the teams that run them. Email: jakub.igla@g\nabsent placeholder term: exit 0 printed: false\npresent placeholder term: exit 1 printed: false | denylist-check: denied term in cv-text.txt / denylist-check: failed; terms are never printed\nDENYLIST unset: exit 2 | denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed\nNo client denylist is held on this machine (orchestrator ruling). No-real-client-name half rests on CI job denylist-pdf at PR head 00e23e8: workflow run https://github.com/jakubigla/personal-site/actions/runs/46176824810, job https://github.com/jakubigla/personal-site/actions/runs/46176824810/job/141077719008, concluded success on ubuntu-latest.\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:129:1 \u203a AC13: the page offers a link to download the CV as a PDF",
-        "verdict_reason": "PDF text extracted (291 chars); placeholder denylist exits 0/1/2 without printing the term; real-name half rests on CI job denylist-pdf at 00e23e8 (run 46176824810, success) per orchestrator ruling.",
-        "verdict": "pass",
-        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
-        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
+        "raw_artifact": "::xpm-ac AC4::\nHTTP/ served /cv.pdf status=200 type=application/pdf\npdf-text.py exit=0 chars=291 words=32\nabsent term: exit=0 out=denylist-check: clean (1 files)\npresent term: exit=1 stderr=denylist-check: denied term in /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ac4-qKuItT/seeded.txt\ndenylist-check: failed; terms are never printed\nunset list: exit=2 stderr=denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed\nno-real-client-name half: CI job denylist-pdf at PR head 26697c7, run https://github.com/jakubigla/personal-site/actions/runs/46190060133 job https://github.com/jakubigla/personal-site/actions/runs/46190060133/job/141119928892 concluded success on ubuntu-latest\n  1 passed (2.8s)",
+        "no_visual_reason": "PDF text extraction and script exit codes; no rendered state",
+        "verdict_reason": "cv.pdf served 200 with 32 selectable words (pdf-text.py exit 0); placeholder denylist exits 0/1/2 as specified; real-name half rests on CI denylist-pdf job success at 26697c7 per orchestrator ruling",
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
         "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC4/video.webm",
+            "bytes": 8181,
+            "sha256": "e697ef571ade85884a70bceab2579889de8296523c91d16af8e6daf4a5ad1e65",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
+          },
           {
             "kind": "trace",
             "path": "media/web/AC4/trace.zip",
-            "bytes": 45500,
-            "sha256": "b9cadf6b174aff1794707e9eb071f92deb6e7cc6bc1116daf68dc4fbea291bba",
+            "bytes": 63736,
+            "sha256": "ad5c7f1843d8aafbacf35ec52f5fd2ab571d9b67ce2de6f0e0efc6605d019546",
             "status": "ok",
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
           },
           {
             "kind": "har",
             "path": "media/web/AC4/http.har",
-            "bytes": 2135,
-            "sha256": "3b608df9a4f74ac84baa0a9d61500283a133bf8d6f5724359ab0e05226b9459c",
+            "bytes": 4997,
+            "sha256": "1638e6b9c338f44f0512e007a09573160c4483403cd7366cd45fbf8da3205b87",
             "status": "ok",
-            "requests": 1,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
-          },
-          {
-            "kind": "video",
-            "status": "unavailable",
-            "reason": "no recording for this AC"
+            "requests": 2,
+            "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "routed elsewhere",
-        "command": "n/a",
-        "paths": [],
-        "raw_artifact": "skipped",
-        "verdict_reason": "claimed by web",
+        "text": "skipped",
         "verdict": "skipped",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+        "verdict_reason": "claimed by web",
+        "command": "n/a",
+        "raw_artifact": "n/a",
+        "paths": [
+          "scripts/"
+        ],
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
-        "text": "",
-        "command": "",
-        "paths": [],
-        "raw_artifact": "",
-        "verdict_reason": "claimed by web",
-        "verdict": "skipped",
-        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+        "verdict": "not_run"
       },
       "text": "The PDF text is selectable (not an image) and contains no real client name. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC4)"
     },
@@ -296,29 +275,18 @@
         "media": [
           {
             "kind": "video",
-            "path": "media/web/AC13/video.webm",
-            "bytes": 107148,
-            "sha256": "b0aafeb11e29bee31fb8f78b80e4b2afb3b47e7e2a0353efa881006fd67479c0",
-            "status": "ok",
-            "duration_s": 2.0,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "trace",
-            "path": "media/web/AC13/trace.zip",
-            "bytes": 296165,
-            "sha256": "9b75d566a668ce1702ef9ef65be4297176e49f190974286a641667c65a0624e1",
-            "status": "ok",
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "har",
-            "path": "media/web/AC13/http.har",
-            "bytes": 16251,
-            "sha256": "305ab9e0b55e2e2b33f510115d9e283ed6c3631448c0b672ea970b887129f1fa",
-            "status": "ok",
-            "requests": 6,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           }
         ],
         "crosscheck": "no-claims"
@@ -365,20 +333,13 @@
         "media": [
           {
             "kind": "trace",
-            "path": "media/web/AC14/trace.zip",
-            "bytes": 4568,
-            "sha256": "8c70861a3f9fe45c28c8b0a6e808b072d54786dc029e0d4a63a75fd1c454193a",
-            "status": "ok",
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "har",
-            "path": "media/web/AC14/http.har",
-            "bytes": 153,
-            "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
-            "status": "ok",
-            "requests": 0,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "video",
@@ -431,20 +392,13 @@
         "media": [
           {
             "kind": "trace",
-            "path": "media/web/AC15/trace.zip",
-            "bytes": 4463,
-            "sha256": "eb1cd7cdd8636c9824e7066a4d49b3bda347a1969e402411065b1fca14c5b890",
-            "status": "ok",
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "har",
-            "path": "media/web/AC15/http.har",
-            "bytes": 153,
-            "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
-            "status": "ok",
-            "requests": 0,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "status": "unavailable",
+            "reason": "file missing"
           },
           {
             "kind": "video",
@@ -485,33 +439,38 @@
       "local": {
         "display_name": "Local tooling",
         "text": "Every pull request, docs-only ones included, runs the build and test pipeline. (FR-025 AC1)",
-        "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-local.sh",
+        "command": "xpm evidence record --surface local --evidence-dir <evidence_dir> -- bash exercise-local.sh",
         "paths": [
           ".github/workflows/ci.yml",
           "scripts/check-workflow-security.py",
-          "mise.toml"
+          ".xpm/state/evidence/PS-13/exercise-local.sh"
         ],
-        "raw_artifact": "--- pull_request trigger block (no paths/paths-ignore/branches filter expected)\non:\n  pull_request:\n    # edited: the denylist reads the PR title, which a squash merge writes into main's history, so\n    # a title changed without a push must re-run every job. Skipping jobs on a body-only edit would\n    # report ci-ok as skipped, which GitHub counts as passing over an earlier red run.\n    types: [opened, synchronize, reopened, edited]\n  push:\n    branches: [main, 'xpm/land/**']\n\npermissions:\nOK: no paths filter on ci.yml triggers\nOK: pull_request trigger present\n--- jobs with an if: condition (deploy only expected)\n11:  push:\n25:  repo:\n55:  web:\n102:  denylist:\n122:  denylist-pdf:\n146:  deploy:\n150:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n195:  infra:\n224:  ci-ok:\n226:    if: always()\n--- build/test steps\n49:        run: mise run repo:test\n77:      - run: mise run web:lint\n78:      - run: mise run web:test\n79:      - run: mise run web:build\n84:      - run: mise run web:e2e\n--- ci-ok needs\n151:    needs: [repo, web, denylist, denylist-pdf, infra]\n227:    needs: [repo, web, denylist, denylist-pdf, infra, deploy]\n--- workflow check\n[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/\u2026\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nrepo:workflows exit=0",
-        "no_visual_reason": "CI workflow file claim, no rendered state",
-        "verdict_reason": "pull_request trigger has no paths filter, build/test steps present, workflow check exit=0",
+        "raw_artifact": "pull_request trigger: {'types': ['opened', 'synchronize', 'reopened', 'edited']}\nfilters on pull_request: []\njob repo present: True if: None\njob web present: True if: None\njob infra present: True if: None\njob denylist present: True if: None\njob ci-ok present: True if: always()\nweb steps: ['mise run web:install', 'mise run web:e2e-install', 'mise run web:lint', 'mise run web:test', 'mise run web:build', 'mise run web:cv-text', 'mise run web:e2e', 'mise run web:lighthouse']\nRESULT OK\nexit=0\n--- negative control: same workflow with paths-ignore added must be rejected\npull_request trigger: {'types': ['opened', 'synchronize', 'reopened', 'edited'], 'paths-ignore': ['**.md']}\nfilters on pull_request: ['paths-ignore']\njob repo present: True if: None\njob web present: True if: None\njob infra present: True if: None\njob denylist present: True if: None\njob ci-ok present: True if: always()\nweb steps: ['mise run web:install', 'mise run web:e2e-install', 'mise run web:lint', 'mise run web:test', 'mise run web:build', 'mise run web:cv-text', 'mise run web:e2e', 'mise run web:lighthouse']\nRESULT BAD\nmutant exit=1 (nonzero expected)\n--- repo workflow trust check\n[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/\u2026\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nrepo:workflows exit=0",
         "verdict": "pass",
-        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
+        "no_visual_reason": "workflow configuration check, no rendered state",
+        "verdict_reason": "pull_request trigger has no paths/branches filter, build/test jobs unconditional, and a paths-ignore mutant is rejected (negative case)",
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
         "media": [
           {
             "kind": "cast",
             "path": "media/local/AC5/terminal.cast",
-            "bytes": 2191,
-            "sha256": "4216ddd6864bb8df033c21d5a6d460b6e5cb6f5a83aa82fe2ac88177d286b7ef",
+            "bytes": 2072,
+            "sha256": "29d12a9fbc12403c885da546ca7e4640a37978eba7d4b0f14cbd2dba6bfeae59",
             "status": "ok",
             "duration_s": 0.2,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
           }
         ],
         "crosscheck": "no-claims"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
-        "verdict": "not_run"
+        "text": "Every pull request, docs-only ones included, runs the build and test pipeline.",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by local",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
       },
       "text": "Every pull request, docs-only ones included, runs the build and test pipeline. (FR-025 AC1)"
     },
@@ -519,29 +478,33 @@
       "id": "AC12",
       "web": {
         "display_name": "Web",
-        "verdict": "not_run"
+        "text": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by local",
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
       },
       "local": {
         "display_name": "Local tooling",
         "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run, so a visitor holding the old HTML still loads every asset it references. (FR-025 AC8)",
-        "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-local.sh",
+        "command": "bash scripts/deploy-sync.test.sh",
         "paths": [
+          "scripts/deploy-sync.test.sh",
           ".github/workflows/ci.yml"
         ],
-        "raw_artifact": "--- deploy step order\n172:      - name: Upload hashed assets\n173:        run: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\n177:      - name: Upload HTML and the rest\n178:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\n184:      - name: Prune stale non-hashed files\n185:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\n188:      - name: Invalidate the cache and wait for it\nhashed=173 html=178 prune=185\nOK: hashed assets uploaded before HTML\n--- every --delete sync excludes _astro\n        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\nOK: delete sync excludes _astro/*\n--- hashed sync has no --delete\nOK: no --delete on _astro sync",
-        "no_visual_reason": "CI workflow file claim, no rendered state",
-        "verdict_reason": "hashed sync (line 173) precedes HTML sync (178); the only --delete sync excludes _astro/*",
+        "raw_artifact": "::xpm-ac AC12::\nok   the S3 stand-in starts\nok   the deploy job syncs hashed assets, the rest and a prune\nok   hashed assets are uploaded before the HTML, and never with delete\nok   the test bucket is created\nok   the previous release is uploaded\nok   runs: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"publ\nok   runs: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-contro\nok   runs: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cac\nok   a stale page is removed\nok   a hashed asset from the previous release stays\nok   the new hashed asset is uploaded\nok   the page is replaced by the new release, the prune's copy last\nok   a hashed asset is served immutable for a year\nok   HTML is cached for at most 300 s, a page the prune re-sent included\nexit=0\n",
         "verdict": "pass",
-        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
+        "verdict_reason": "All 13 ok lines, exit=0: _astro synced first without --delete, old hashed asset stays, new lands, stale page removed.",
+        "no_visual_reason": "script behaviour test, no rendered state",
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
         "media": [
           {
             "kind": "cast",
             "path": "media/local/AC12/terminal.cast",
-            "bytes": 1288,
-            "sha256": "89d75bc7783fb22f5527f29117b048e95e312a16f570cdcbac7e2f27d729728b",
+            "bytes": 1354,
+            "sha256": "630f9f9128a33dcd4d3f7ae25be4798ec333a1ddf5ac4d9263649654c52471cb",
             "status": "ok",
-            "duration_s": 0.0,
-            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+            "duration_s": 3.9,
+            "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
           }
         ],
         "crosscheck": "no-claims"
@@ -550,7 +513,7 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run, so a visitor holding the old HTML still loads every asset it references. (FR-025 AC8)"
+      "text": "skipped"
     },
     {
       "id": "AC8",
@@ -566,13 +529,13 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "routed elsewhere",
-        "command": "n/a",
-        "paths": [],
-        "raw_artifact": "skipped",
-        "verdict_reason": "claimed by infra",
+        "text": "claimed by infra",
         "verdict": "skipped",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+        "verdict_reason": "claimed by infra",
+        "command": "-",
+        "raw_artifact": "-",
+        "paths": [],
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -580,15 +543,15 @@
         "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
         "paths": [
           ".github/workflows/ci.yml",
-          ".github/workflows/github-config.yml",
           "infra/modules/deploy-role/main.tf",
           "scripts/check-workflow-security.py",
-          "infra/policies/checks/deploy_role_trust.py"
+          "scripts/check-workflow-security.test.sh"
         ],
-        "raw_artifact": "=== AC8 ===\n+ grep -n 'id-token\\|role-to-assume\\|aws-actions' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n158:      id-token: write\n165:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1\n167:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ grep -n -i 'AWS_ACCESS_KEY\\|AWS_SECRET\\|aws-access-key\\|aws-secret' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml\n+ echo 'KEYGREP_EXIT=1 (1 = none found)'\nKEYGREP_EXIT=1 (1 = none found)\n+ grep -rn -i 'AWS_ACCESS_KEY\\|AWS_SECRET_ACCESS\\|AKIA' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/docs\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/deploy-sync.test.sh:34:export AWS_ENDPOINT_URL=\"http://127.0.0.1:$port\" AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=eu-central-1\n+ echo 'KEYGREP_REPO_EXIT=0 (1 = none found)'\nKEYGREP_REPO_EXIT=0 (1 = none found)\n+ grep -n 'issuer\\|subject\\|:aud\\|:sub\\|AssumeRoleWithWebIdentity' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n28:  issuer = \"token.actions.githubusercontent.com\"\n29:  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n37:  url = \"https://${local.issuer}\"\n40:# The subject claim of a push to main is exactly this string. A pull request's is\n51:      Action    = \"sts:AssumeRoleWithWebIdentity\"\n54:          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n55:          \"${local.issuer}:sub\" = local.subject\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ bash infra/policies/check.sh --require-budget --require-deploy-role infra/environments/prod\npolicies pass\n+ echo CHECK_PROD_EXIT=0\nCHECK_PROD_EXIT=0\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ python3 -I -c 'print(1)'\n+ uv run --script --quiet scripts/check-workflow-security.py --require-deploy .github/workflows/ci.yml mise.toml\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n+ echo WFSEC_CI_EXIT=0\nWFSEC_CI_EXIT=0",
-        "verdict_reason": "Only OIDC (id-token, role-to-assume) in ci.yml; no AWS key in workflows/infra/docs (only dummy mock creds in a local test); check.sh and workflow-security exit 0.",
+        "raw_artifact": "+ grep -n -E 'id-token|role-to-assume|aws-access-key|AWS_ACCESS_KEY|AWS_SECRET|secret-access' .github/workflows/ci.yml\n161:      id-token: write\n170:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ echo GREP_EXIT=0\nGREP_EXIT=0\n+ grep -n -E 'AWS_ACCESS_KEY|AWS_SECRET|aws-access-key|aws-secret' .github/workflows/ci.yml .github/workflows/github-config.yml\n+ echo 'NOKEY_GREP_EXIT=1 (1 = no static key)'\nNOKEY_GREP_EXIT=1 (1 = no static key)\n+ grep -n -E 'AWS_ACCESS_KEY|AWS_SECRET' infra/modules/deploy-role/main.tf infra/environments/prod/main.tf infra/bootstrap/main.tf\n+ echo 'TF_KEY_GREP_EXIT=1 (1 = none)'\nTF_KEY_GREP_EXIT=1 (1 = none)\n+ grep -n -E 'aws_iam_access_key|aws_iam_user' infra/modules/deploy-role/main.tf infra/environments/prod/main.tf infra/bootstrap/main.tf\n+ echo 'IAM_USER_GREP_EXIT=1 (1 = none)'\nIAM_USER_GREP_EXIT=1 (1 = none)\n+ sed -n 24,62p infra/modules/deploy-role/main.tf\n  type        = string\n}\n\nlocals {\n  issuer = \"token.actions.githubusercontent.com\"\n  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n  # check proves it on the module alone, and trusting another repository is a change to this line.\n  subject = \"repo:jakubigla@204480/personal-site@1474254794:ref:refs/heads/main\"\n}\n\n# GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads\n# it: it never creates, imports or changes it.\ndata \"aws_iam_openid_connect_provider\" \"github\" {\n  url = \"https://${local.issuer}\"\n}\n\n# The subject claim of a push to main is exactly this string. The repository issues immutable\n# subjects (owner and repository ids after the names: a re-created or renamed repository gets a\n# new id, so it is never trusted by accident). A pull request's ends :pull_request, a fork's names\n# the fork, another branch's names its ref, so an exact match on it rejects them all; StringLike\n# or a wildcard would not.\nresource \"aws_iam_role\" \"deploy\" {\n  name                 = var.role_name\n  max_session_duration = 3600\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect    = \"Allow\"\n      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }\n      Action    = \"sts:AssumeRoleWithWebIdentity\"\n      Condition = {\n        StringEquals = {\n          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n          \"${local.issuer}:sub\" = local.subject\n        }\n      }\n    }]\n  })\n}\n+ python3 -I scripts/check-workflow-security.py\nFail a workflow that weakens the deploy trust boundary.\n\nOnly the deploy job may hold the OIDC token and it must not install anything; every action is\npinned by commit SHA; the client-name denylist secret (DENYLIST) reaches only jobs that install\nnothing, run on a fresh GitHub-hosted machine, use no action but checkout and download-artifact,\nrun only bash or sh scripts and hold no OIDC token, since anything installed or left behind beside\nit could read it; package installs come from the lockfile with lifecycle scripts off; and the\nrelease artifact the deploy job publishes is uploaded by a job it needs. The role's trust policy\ngates only on the repository and the main branch, not on a workflow or job, so every workflow file\nis checked: the one that deploys with --require-deploy, every other with --forbid-deploy.\n\nusage: check-workflow-security.py [--require-deploy | --forbid-deploy] <workflow.yml> [<mise.toml>]\n\n+ echo WORKFLOW_SECURITY_EXIT=1\nWORKFLOW_SECURITY_EXIT=1\n+ bash scripts/check-workflow-security.test.sh\nscripts/../.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nok   ci.yml passes\nscripts/../.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nok   github-config.yml passes\n+ echo WORKFLOW_SECURITY_TEST_EXIT=0\nWORKFLOW_SECURITY_TEST_EXIT=0",
         "verdict": "pass",
-        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+        "no_visual_reason": "static config check, no rendered state",
+        "verdict_reason": "ci.yml uses role-to-assume with id-token only; no static AWS key or IAM user in workflows or Terraform (grep exit 1); workflow security test passes ci.yml.",
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
       },
       "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC4)"
     },
@@ -606,29 +569,28 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "routed elsewhere",
-        "command": "n/a",
-        "paths": [],
-        "raw_artifact": "skipped",
-        "verdict_reason": "claimed by infra",
+        "text": "claimed by infra",
         "verdict": "skipped",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+        "verdict_reason": "claimed by infra",
+        "command": "-",
+        "raw_artifact": "-",
+        "paths": [],
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing.",
         "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
         "paths": [
+          ".github/workflows/ci.yml",
           "infra/modules/deploy-role/main.tf",
-          "infra/policies/checks/deploy_role_trust.py",
-          "infra/policies/tests/",
-          "infra/policies/test.sh",
-          ".github/workflows/ci.yml"
+          "infra/policies/"
         ],
-        "raw_artifact": "+ echo '=== AC21 ==='\n=== AC21 ===\n+ sed -n 28,60p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n  issuer = \"token.actions.githubusercontent.com\"\n  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n  # check proves it on the module alone, and trusting another repository is a change to this line.\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n}\n\n# GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads\n# it: it never creates, imports or changes it.\ndata \"aws_iam_openid_connect_provider\" \"github\" {\n  url = \"https://${local.issuer}\"\n}\n\n# The subject claim of a push to main is exactly this string. A pull request's is\n# repo:<owner>/<name>:pull_request, a fork's names the fork, another branch's names its ref, so an\n# exact match on it rejects them all; StringLike or a wildcard would not.\nresource \"aws_iam_role\" \"deploy\" {\n  name                 = var.role_name\n  max_session_duration = 3600\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect    = \"Allow\"\n      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }\n...\n=== AC21 ===\n  issuer = \"token.actions.githubusercontent.com\"\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\nok   budget-wrong rejected by CKV_PS_009\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   budget-missing rejected by CKV_PS_009 presence\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo POLICY_TEST_EXIT=0\nPOLICY_TEST_EXIT=0\nok   ci.yml passes\nok   github-config.yml passes\nWFSEC_TEST_EXIT=0",
-        "verdict_reason": "Trust policy StringEquals sub = main ref only; trust-pull-request/other-branch/other-repo/wildcard fixtures rejected, real root passes, deploy job gated to push on main.",
+        "raw_artifact": "+ sed -n 149,155p .github/workflows/ci.yml\n  deploy:\n    name: deploy\n    # Inert until the attended first apply sets DEPLOY_ROLE_ARN (ADR-0010). Every check must pass\n    # first: a failed denylist or secret scan must never reach the public site.\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n    needs: [repo, web, denylist, denylist-pdf, infra]\n    # Always a fresh GitHub-hosted machine, never the self-hosted runner: the build jobs run\n+ bash infra/policies/test.sh\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   deploy-wildcard-action rejected by CKV_PS_011\nok   deploy-wildcard-resource rejected by CKV_PS_011\nok   deploy-wildcard-s3-objects rejected by CKV_PS_011\nok   deploy-wildcard-s3-bucket rejected by CKV_PS_011\nok   deploy-delete-unprotected rejected by CKV_PS_011\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo POLICY_TEST_EXIT=0\nPOLICY_TEST_EXIT=0\n+ bash infra/policies/check.sh --require-budget infra/environments/prod\npolicies pass\n+ echo CHECK_PROD_EXIT=0\nCHECK_PROD_EXIT=0\n+ bash infra/policies/check.sh infra/bootstrap\npolicies pass\n+ echo CHECK_BOOTSTRAP_EXIT=0\nCHECK_BOOTSTRAP_EXIT=0\n+ terraform fmt -check -recursive infra\n+ echo FMT_EXIT=0\nFMT_EXIT=0",
         "verdict": "pass",
-        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+        "no_visual_reason": "static config check, no rendered state",
+        "verdict_reason": "Trust sub pinned to refs/heads/main; fixtures trust-pull-request/other-branch/other-repo/wildcard rejected by CKV_PS_010; real roots pass; deploy job gated on main push.",
+        "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
       },
       "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing."
     },
@@ -828,8 +790,8 @@
       "passed": 7,
       "failed": 0,
       "pending": 0,
-      "skipped": 2,
-      "total": 9
+      "skipped": 3,
+      "total": 10
     },
     "local": {
       "passed": 2,

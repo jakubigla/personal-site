@@ -1,44 +1,29 @@
 + R=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13
 + echo '=== AC8 ==='
 === AC8 ===
-+ grep -n 'id-token\|role-to-assume\|aws-actions' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml
-158:      id-token: write
-165:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
-167:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
-+ grep -n -i 'AWS_ACCESS_KEY\|AWS_SECRET\|aws-access-key\|aws-secret' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml
-+ echo 'KEYGREP_EXIT=1 (1 = none found)'
-KEYGREP_EXIT=1 (1 = none found)
-+ grep -rn -i 'AWS_ACCESS_KEY\|AWS_SECRET_ACCESS\|AKIA' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/docs
-/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/deploy-sync.test.sh:34:export AWS_ENDPOINT_URL="http://127.0.0.1:$port" AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=eu-central-1
-+ echo 'KEYGREP_REPO_EXIT=0 (1 = none found)'
-KEYGREP_REPO_EXIT=0 (1 = none found)
-+ grep -n 'issuer\|subject\|:aud\|:sub\|AssumeRoleWithWebIdentity' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf
-28:  issuer = "token.actions.githubusercontent.com"
-29:  # Written out, not passed in: the module then states the one subject it trusts, so the policy
-31:  subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
-37:  url = "https://${local.issuer}"
-40:# The subject claim of a push to main is exactly this string. A pull request's is
-51:      Action    = "sts:AssumeRoleWithWebIdentity"
-54:          "${local.issuer}:aud" = "sts.amazonaws.com"
-55:          "${local.issuer}:sub" = local.subject
-+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13
-+ bash infra/policies/check.sh --require-budget --require-deploy-role infra/environments/prod
-policies pass
-+ echo CHECK_PROD_EXIT=0
-CHECK_PROD_EXIT=0
-+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13
-+ python3 -I -c 'print(1)'
-+ uv run --script --quiet scripts/check-workflow-security.py --require-deploy .github/workflows/ci.yml mise.toml
-.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine
-+ echo WFSEC_CI_EXIT=0
-WFSEC_CI_EXIT=0
-+ echo '=== AC21 ==='
-=== AC21 ===
-+ sed -n 28,60p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf
++ grep -n -E 'id-token|role-to-assume|aws-access-key|AWS_ACCESS_KEY|AWS_SECRET|secret-access' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml
+161:      id-token: write
+170:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
++ echo GREP_EXIT=0
+GREP_EXIT=0
++ grep -n -E 'AWS_ACCESS_KEY|AWS_SECRET|aws-access-key|aws-secret' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml
++ echo 'NOKEY_GREP_EXIT=1 (1 = no static key)'
+NOKEY_GREP_EXIT=1 (1 = no static key)
++ grep -n -E 'AWS_ACCESS_KEY|AWS_SECRET' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/bootstrap/main.tf
++ echo 'TF_KEY_GREP_EXIT=1 (1 = none)'
+TF_KEY_GREP_EXIT=1 (1 = none)
++ grep -n -E 'aws_iam_access_key|aws_iam_user' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/bootstrap/main.tf
++ echo 'IAM_USER_GREP_EXIT=1 (1 = none)'
+IAM_USER_GREP_EXIT=1 (1 = none)
++ sed -n 24,62p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf
+  type        = string
+}
+
+locals {
   issuer = "token.actions.githubusercontent.com"
   # Written out, not passed in: the module then states the one subject it trusts, so the policy
   # check proves it on the module alone, and trusting another repository is a change to this line.
-  subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
+  subject = "repo:jakubigla@204480/personal-site@1474254794:ref:refs/heads/main"
 }
 
 # GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads
@@ -47,9 +32,11 @@ data "aws_iam_openid_connect_provider" "github" {
   url = "https://${local.issuer}"
 }
 
-# The subject claim of a push to main is exactly this string. A pull request's is
-# repo:<owner>/<name>:pull_request, a fork's names the fork, another branch's names its ref, so an
-# exact match on it rejects them all; StringLike or a wildcard would not.
+# The subject claim of a push to main is exactly this string. The repository issues immutable
+# subjects (owner and repository ids after the names: a re-created or renamed repository gets a
+# new id, so it is never trusted by accident). A pull request's ends :pull_request, a fork's names
+# the fork, another branch's names its ref, so an exact match on it rejects them all; StringLike
+# or a wildcard would not.
 resource "aws_iam_role" "deploy" {
   name                 = var.role_name
   max_session_duration = 3600
@@ -68,101 +55,23 @@ resource "aws_iam_role" "deploy" {
     }]
   })
 }
-+ grep -n 'if: github.event_name' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml
-150:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''
-+ for t in trust-pull-request trust-other-branch trust-other-repo trust-wildcard trust-no-subject trust-wrong-aud trust-no-aud
-+ head -4
-+ grep -n 'sub\|aud' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/tests/trust-pull-request/main.tf
-1:# A pull request's token carries the pull_request subject and must not assume the role.
-12:          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-13:          "token.actions.githubusercontent.com:sub" = "repo:jakubigla/personal-site:pull_request"
-+ for t in trust-pull-request trust-other-branch trust-other-repo trust-wildcard trust-no-subject trust-wrong-aud trust-no-aud
-+ head -4
-+ grep -n 'sub\|aud' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/tests/trust-other-branch/main.tf
-12:          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-13:          "token.actions.githubusercontent.com:sub" = "repo:jakubigla/personal-site:ref:refs/heads/develop"
-+ for t in trust-pull-request trust-other-branch trust-other-repo trust-wildcard trust-no-subject trust-wrong-aud trust-no-aud
-+ head -4
-+ grep -n 'sub\|aud' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/tests/trust-other-repo/main.tf
-12:          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-13:          "token.actions.githubusercontent.com:sub" = "repo:someone-else/personal-site:ref:refs/heads/main"
-+ for t in trust-pull-request trust-other-branch trust-other-repo trust-wildcard trust-no-subject trust-wrong-aud trust-no-aud
-+ head -4
-+ grep -n 'sub\|aud' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/tests/trust-wildcard/main.tf
-1:# A pattern subject admits pull requests and every branch.
-12:          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-13:          "token.actions.githubusercontent.com:sub" = "repo:jakubigla/personal-site:*"
-+ for t in trust-pull-request trust-other-branch trust-other-repo trust-wildcard trust-no-subject trust-wrong-aud trust-no-aud
-+ head -4
-+ grep -n 'sub\|aud' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/tests/trust-no-subject/main.tf
-1:# Without a subject condition any repository on GitHub could assume the role.
-12:          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-+ for t in trust-pull-request trust-other-branch trust-other-repo trust-wildcard trust-no-subject trust-wrong-aud trust-no-aud
-+ head -4
-+ grep -n 'sub\|aud' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/tests/trust-wrong-aud/main.tf
-1:# The right subject but another audience: any token minted for another service would do.
-12:          "token.actions.githubusercontent.com:aud" = "sts.example.com"
-13:          "token.actions.githubusercontent.com:sub" = "repo:jakubigla/personal-site:ref:refs/heads/main"
-+ for t in trust-pull-request trust-other-branch trust-other-repo trust-wildcard trust-no-subject trust-wrong-aud trust-no-aud
-+ head -4
-+ grep -n 'sub\|aud' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/tests/trust-no-aud/main.tf
-1:# The right subject and no audience condition at all.
-13:          "token.actions.githubusercontent.com:sub" = "repo:jakubigla/personal-site:ref:refs/heads/main"
-+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13
-+ bash infra/policies/test.sh
-ok   public-bucket rejected by CKV_AWS_53
-ok   open-bucket-policy rejected by CKV_PS_001
-ok   unscoped-bucket-policy rejected by CKV_PS_001
-ok   no-oac rejected by CKV_PS_002
-ok   plain-http rejected by CKV_PS_003
-ok   old-tls rejected by CKV_PS_003
-ok   headers-incomplete rejected by CKV_PS_004
-ok   no-custom-404 rejected by CKV_PS_005
-ok   no-www-redirect rejected by CKV_PS_006
-ok   waf rejected by CKV_PS_007
-ok   nat-gateway rejected by CKV_PS_007
-ok   compute rejected by CKV_PS_007
-ok   logging rejected by CKV_PS_008
-ok   realtime-logging rejected by CKV_PS_008
-ok   log-store rejected by CKV_PS_008
-ok   budget-wrong rejected by CKV_PS_009
-ok   trust-pull-request rejected by CKV_PS_010
-ok   trust-other-branch rejected by CKV_PS_010
-ok   trust-other-repo rejected by CKV_PS_010
-ok   trust-wildcard rejected by CKV_PS_010
-ok   trust-no-subject rejected by CKV_PS_010
-ok   trust-wrong-aud rejected by CKV_PS_010
-ok   trust-no-aud rejected by CKV_PS_010
-ok   deploy-wildcard-action rejected by CKV_PS_011
-ok   deploy-wildcard-resource rejected by CKV_PS_011
-ok   deploy-wildcard-s3-objects rejected by CKV_PS_011
-ok   deploy-wildcard-s3-bucket rejected by CKV_PS_011
-ok   deploy-delete-unprotected rejected by CKV_PS_011
-ok   budget-missing rejected by CKV_PS_009 presence
-ok   deploy-role-unrendered rejected by CKV_PS_010/011 presence
-ok   https://www.jacops.pl/ answers 301 to https://jacops.pl/
-ok   the redirect keeps the request path
-ok   the apex is served, not redirected
-ok   the default list names paths
-ok   /files/jakub_igla_cv.pdf answers 301 to /cv.pdf
-ok   /files/jakubigla_cv.pdf answers 301 to /cv.pdf
-ok   an unlisted /x/old-cv.PDF answers 301 to /cv.pdf
-ok   /cv.pdf is served with no redirect
-ok   a non-PDF path passes through untouched
-ok   the two known 2020 paths are listed
-ok   www plus /files/jakub_igla_cv.pdf is one 301 straight to /cv.pdf
-ok   www plus /files/jakubigla_cv.pdf is one 301 straight to /cv.pdf
-ok   www plus an unlisted PDF is one 301 straight to /cv.pdf
-ok   www keeps a non-PDF path
-ok   www keeps the query string
-ok   www keeps every parameter: a repeated key once per value, an empty value as a bare key, each value as given
-ok   www with no query adds no ?
-policies pass
-policies pass
-+ echo POLICY_TEST_EXIT=0
-POLICY_TEST_EXIT=0
-+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13
-+ bash scripts/check-workflow-security.test.sh
++ python3 -I /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/check-workflow-security.py
+Fail a workflow that weakens the deploy trust boundary.
+
+Only the deploy job may hold the OIDC token and it must not install anything; every action is
+pinned by commit SHA; the client-name denylist secret (DENYLIST) reaches only jobs that install
+nothing, run on a fresh GitHub-hosted machine, use no action but checkout and download-artifact,
+run only bash or sh scripts and hold no OIDC token, since anything installed or left behind beside
+it could read it; package installs come from the lockfile with lifecycle scripts off; and the
+release artifact the deploy job publishes is uploaded by a job it needs. The role's trust policy
+gates only on the repository and the main branch, not on a workflow or job, so every workflow file
+is checked: the one that deploys with --require-deploy, every other with --forbid-deploy.
+
+usage: check-workflow-security.py [--require-deploy | --forbid-deploy] <workflow.yml> [<mise.toml>]
+
++ echo WORKFLOW_SECURITY_EXIT=1
+WORKFLOW_SECURITY_EXIT=1
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/check-workflow-security.test.sh
 ok   a conforming workflow passes
 ok   build-id-token is rejected
 ok   build-write-all is rejected
@@ -217,5 +126,78 @@ ok   a mise task installing with scripts on is rejected
 ok   ci.yml passes
 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/../.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine
 ok   github-config.yml passes
-+ echo WFSEC_TEST_EXIT=0
-WFSEC_TEST_EXIT=0
++ echo WORKFLOW_SECURITY_TEST_EXIT=0
+WORKFLOW_SECURITY_TEST_EXIT=0
++ echo '=== AC21 ==='
+=== AC21 ===
++ sed -n 149,155p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml
+  deploy:
+    name: deploy
+    # Inert until the attended first apply sets DEPLOY_ROLE_ARN (ADR-0010). Every check must pass
+    # first: a failed denylist or secret scan must never reach the public site.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''
+    needs: [repo, web, denylist, denylist-pdf, infra]
+    # Always a fresh GitHub-hosted machine, never the self-hosted runner: the build jobs run
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/test.sh
+ok   public-bucket rejected by CKV_AWS_53
+ok   open-bucket-policy rejected by CKV_PS_001
+ok   unscoped-bucket-policy rejected by CKV_PS_001
+ok   no-oac rejected by CKV_PS_002
+ok   plain-http rejected by CKV_PS_003
+ok   old-tls rejected by CKV_PS_003
+ok   headers-incomplete rejected by CKV_PS_004
+ok   no-custom-404 rejected by CKV_PS_005
+ok   no-www-redirect rejected by CKV_PS_006
+ok   waf rejected by CKV_PS_007
+ok   nat-gateway rejected by CKV_PS_007
+ok   compute rejected by CKV_PS_007
+ok   logging rejected by CKV_PS_008
+ok   realtime-logging rejected by CKV_PS_008
+ok   log-store rejected by CKV_PS_008
+ok   budget-wrong rejected by CKV_PS_009
+ok   trust-pull-request rejected by CKV_PS_010
+ok   trust-other-branch rejected by CKV_PS_010
+ok   trust-other-repo rejected by CKV_PS_010
+ok   trust-wildcard rejected by CKV_PS_010
+ok   trust-no-subject rejected by CKV_PS_010
+ok   trust-wrong-aud rejected by CKV_PS_010
+ok   trust-no-aud rejected by CKV_PS_010
+ok   deploy-wildcard-action rejected by CKV_PS_011
+ok   deploy-wildcard-resource rejected by CKV_PS_011
+ok   deploy-wildcard-s3-objects rejected by CKV_PS_011
+ok   deploy-wildcard-s3-bucket rejected by CKV_PS_011
+ok   deploy-delete-unprotected rejected by CKV_PS_011
+ok   budget-missing rejected by CKV_PS_009 presence
+ok   deploy-role-unrendered rejected by CKV_PS_010/011 presence
+ok   https://www.jacops.pl/ answers 301 to https://jacops.pl/
+ok   the redirect keeps the request path
+ok   the apex is served, not redirected
+ok   the default list names paths
+ok   /files/jakub_igla_cv.pdf answers 301 to /cv.pdf
+ok   /files/jakubigla_cv.pdf answers 301 to /cv.pdf
+ok   an unlisted /x/old-cv.PDF answers 301 to /cv.pdf
+ok   /cv.pdf is served with no redirect
+ok   a non-PDF path passes through untouched
+ok   the two known 2020 paths are listed
+ok   www plus /files/jakub_igla_cv.pdf is one 301 straight to /cv.pdf
+ok   www plus /files/jakubigla_cv.pdf is one 301 straight to /cv.pdf
+ok   www plus an unlisted PDF is one 301 straight to /cv.pdf
+ok   www keeps a non-PDF path
+ok   www keeps the query string
+ok   www keeps every parameter: a repeated key once per value, an empty value as a bare key, each value as given
+ok   www with no query adds no ?
+policies pass
+policies pass
++ echo POLICY_TEST_EXIT=0
+POLICY_TEST_EXIT=0
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/check.sh --require-budget /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod
+policies pass
++ echo CHECK_PROD_EXIT=0
+CHECK_PROD_EXIT=0
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/check.sh /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/bootstrap
+policies pass
++ echo CHECK_BOOTSTRAP_EXIT=0
+CHECK_BOOTSTRAP_EXIT=0
++ terraform fmt -check -recursive /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra
++ echo FMT_EXIT=0
+FMT_EXIT=0

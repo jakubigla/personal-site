@@ -1,55 +1,16 @@
-::xpm-ac AC5::
---- pull_request trigger block (no paths/paths-ignore/branches filter expected)
-on:
-  pull_request:
-    # edited: the denylist reads the PR title, which a squash merge writes into main's history, so
-    # a title changed without a push must re-run every job. Skipping jobs on a body-only edit would
-    # report ci-ok as skipped, which GitHub counts as passing over an earlier red run.
-    types: [opened, synchronize, reopened, edited]
-  push:
-    branches: [main, 'xpm/land/**']
-
-permissions:
-OK: no paths filter on ci.yml triggers
-OK: pull_request trigger present
---- jobs with an if: condition (deploy only expected)
-11:  push:
-25:  repo:
-55:  web:
-102:  denylist:
-122:  denylist-pdf:
-146:  deploy:
-150:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''
-195:  infra:
-224:  ci-ok:
-226:    if: always()
---- build/test steps
-49:        run: mise run repo:test
-77:      - run: mise run web:lint
-78:      - run: mise run web:test
-79:      - run: mise run web:build
-84:      - run: mise run web:e2e
---- ci-ok needs
-151:    needs: [repo, web, denylist, denylist-pdf, infra]
-227:    needs: [repo, web, denylist, denylist-pdf, infra, deploy]
---- workflow check
-[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/…
-.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine
-.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine
-repo:workflows exit=0
 ::xpm-ac AC12::
---- deploy step order
-172:      - name: Upload hashed assets
-173:        run: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "public, max-age=31536000, immutable"
-177:      - name: Upload HTML and the rest
-178:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-control "public, max-age=300"
-184:      - name: Prune stale non-hashed files
-185:        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete --cache-control "public, max-age=300"
-188:      - name: Invalidate the cache and wait for it
-hashed=173 html=178 prune=185
-OK: hashed assets uploaded before HTML
---- every --delete sync excludes _astro
-        run: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete --cache-control "public, max-age=300"
-OK: delete sync excludes _astro/*
---- hashed sync has no --delete
-OK: no --delete on _astro sync
+ok   the S3 stand-in starts
+ok   the deploy job syncs hashed assets, the rest and a prune
+ok   hashed assets are uploaded before the HTML, and never with delete
+ok   the test bucket is created
+ok   the previous release is uploaded
+ok   runs: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "publ
+ok   runs: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-contro
+ok   runs: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete --cac
+ok   a stale page is removed
+ok   a hashed asset from the previous release stays
+ok   the new hashed asset is uploaded
+ok   the page is replaced by the new release, the prune's copy last
+ok   a hashed asset is served immutable for a year
+ok   HTML is cached for at most 300 s, a page the prune re-sent included
+exit=0

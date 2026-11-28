@@ -8,103 +8,47 @@
    "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
    "paths": [
     ".github/workflows/ci.yml",
-    ".github/workflows/github-config.yml",
     "infra/modules/deploy-role/main.tf",
     "scripts/check-workflow-security.py",
-    "infra/policies/checks/deploy_role_trust.py"
+    "scripts/check-workflow-security.test.sh"
    ],
-   "raw_artifact": "=== AC8 ===\n+ grep -n 'id-token\\|role-to-assume\\|aws-actions' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n158:      id-token: write\n165:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1\n167:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ grep -n -i 'AWS_ACCESS_KEY\\|AWS_SECRET\\|aws-access-key\\|aws-secret' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml\n+ echo 'KEYGREP_EXIT=1 (1 = none found)'\nKEYGREP_EXIT=1 (1 = none found)\n+ grep -rn -i 'AWS_ACCESS_KEY\\|AWS_SECRET_ACCESS\\|AKIA' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/docs\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/deploy-sync.test.sh:34:export AWS_ENDPOINT_URL=\"http://127.0.0.1:$port\" AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=eu-central-1\n+ echo 'KEYGREP_REPO_EXIT=0 (1 = none found)'\nKEYGREP_REPO_EXIT=0 (1 = none found)\n+ grep -n 'issuer\\|subject\\|:aud\\|:sub\\|AssumeRoleWithWebIdentity' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n28:  issuer = \"token.actions.githubusercontent.com\"\n29:  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n37:  url = \"https://${local.issuer}\"\n40:# The subject claim of a push to main is exactly this string. A pull request's is\n51:      Action    = \"sts:AssumeRoleWithWebIdentity\"\n54:          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n55:          \"${local.issuer}:sub\" = local.subject\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ bash infra/policies/check.sh --require-budget --require-deploy-role infra/environments/prod\npolicies pass\n+ echo CHECK_PROD_EXIT=0\nCHECK_PROD_EXIT=0\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ python3 -I -c 'print(1)'\n+ uv run --script --quiet scripts/check-workflow-security.py --require-deploy .github/workflows/ci.yml mise.toml\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n+ echo WFSEC_CI_EXIT=0\nWFSEC_CI_EXIT=0",
-   "verdict_reason": "Only OIDC (id-token, role-to-assume) in ci.yml; no AWS key in workflows/infra/docs (only dummy mock creds in a local test); check.sh and workflow-security exit 0.",
-   "verdict": "pass"
+   "raw_artifact": "+ grep -n -E 'id-token|role-to-assume|aws-access-key|AWS_ACCESS_KEY|AWS_SECRET|secret-access' .github/workflows/ci.yml\n161:      id-token: write\n170:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ echo GREP_EXIT=0\nGREP_EXIT=0\n+ grep -n -E 'AWS_ACCESS_KEY|AWS_SECRET|aws-access-key|aws-secret' .github/workflows/ci.yml .github/workflows/github-config.yml\n+ echo 'NOKEY_GREP_EXIT=1 (1 = no static key)'\nNOKEY_GREP_EXIT=1 (1 = no static key)\n+ grep -n -E 'AWS_ACCESS_KEY|AWS_SECRET' infra/modules/deploy-role/main.tf infra/environments/prod/main.tf infra/bootstrap/main.tf\n+ echo 'TF_KEY_GREP_EXIT=1 (1 = none)'\nTF_KEY_GREP_EXIT=1 (1 = none)\n+ grep -n -E 'aws_iam_access_key|aws_iam_user' infra/modules/deploy-role/main.tf infra/environments/prod/main.tf infra/bootstrap/main.tf\n+ echo 'IAM_USER_GREP_EXIT=1 (1 = none)'\nIAM_USER_GREP_EXIT=1 (1 = none)\n+ sed -n 24,62p infra/modules/deploy-role/main.tf\n  type        = string\n}\n\nlocals {\n  issuer = \"token.actions.githubusercontent.com\"\n  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n  # check proves it on the module alone, and trusting another repository is a change to this line.\n  subject = \"repo:jakubigla@204480/personal-site@1474254794:ref:refs/heads/main\"\n}\n\n# GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads\n# it: it never creates, imports or changes it.\ndata \"aws_iam_openid_connect_provider\" \"github\" {\n  url = \"https://${local.issuer}\"\n}\n\n# The subject claim of a push to main is exactly this string. The repository issues immutable\n# subjects (owner and repository ids after the names: a re-created or renamed repository gets a\n# new id, so it is never trusted by accident). A pull request's ends :pull_request, a fork's names\n# the fork, another branch's names its ref, so an exact match on it rejects them all; StringLike\n# or a wildcard would not.\nresource \"aws_iam_role\" \"deploy\" {\n  name                 = var.role_name\n  max_session_duration = 3600\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect    = \"Allow\"\n      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }\n      Action    = \"sts:AssumeRoleWithWebIdentity\"\n      Condition = {\n        StringEquals = {\n          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n          \"${local.issuer}:sub\" = local.subject\n        }\n      }\n    }]\n  })\n}\n+ python3 -I scripts/check-workflow-security.py\nFail a workflow that weakens the deploy trust boundary.\n\nOnly the deploy job may hold the OIDC token and it must not install anything; every action is\npinned by commit SHA; the client-name denylist secret (DENYLIST) reaches only jobs that install\nnothing, run on a fresh GitHub-hosted machine, use no action but checkout and download-artifact,\nrun only bash or sh scripts and hold no OIDC token, since anything installed or left behind beside\nit could read it; package installs come from the lockfile with lifecycle scripts off; and the\nrelease artifact the deploy job publishes is uploaded by a job it needs. The role's trust policy\ngates only on the repository and the main branch, not on a workflow or job, so every workflow file\nis checked: the one that deploys with --require-deploy, every other with --forbid-deploy.\n\nusage: check-workflow-security.py [--require-deploy | --forbid-deploy] <workflow.yml> [<mise.toml>]\n\n+ echo WORKFLOW_SECURITY_EXIT=1\nWORKFLOW_SECURITY_EXIT=1\n+ bash scripts/check-workflow-security.test.sh\nscripts/../.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nok   ci.yml passes\nscripts/../.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nok   github-config.yml passes\n+ echo WORKFLOW_SECURITY_TEST_EXIT=0\nWORKFLOW_SECURITY_TEST_EXIT=0",
+   "verdict": "pass",
+   "no_visual_reason": "static config check, no rendered state",
+   "verdict_reason": "ci.yml uses role-to-assume with id-token only; no static AWS key or IAM user in workflows or Terraform (grep exit 1); workflow security test passes ci.yml."
   },
   {
    "id": "AC21",
    "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing.",
    "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
    "paths": [
+    ".github/workflows/ci.yml",
     "infra/modules/deploy-role/main.tf",
-    "infra/policies/checks/deploy_role_trust.py",
-    "infra/policies/tests/",
-    "infra/policies/test.sh",
-    ".github/workflows/ci.yml"
+    "infra/policies/"
    ],
-   "raw_artifact": "+ echo '=== AC21 ==='\n=== AC21 ===\n+ sed -n 28,60p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n  issuer = \"token.actions.githubusercontent.com\"\n  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n  # check proves it on the module alone, and trusting another repository is a change to this line.\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n}\n\n# GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads\n# it: it never creates, imports or changes it.\ndata \"aws_iam_openid_connect_provider\" \"github\" {\n  url = \"https://${local.issuer}\"\n}\n\n# The subject claim of a push to main is exactly this string. A pull request's is\n# repo:<owner>/<name>:pull_request, a fork's names the fork, another branch's names its ref, so an\n# exact match on it rejects them all; StringLike or a wildcard would not.\nresource \"aws_iam_role\" \"deploy\" {\n  name                 = var.role_name\n  max_session_duration = 3600\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect    = \"Allow\"\n      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }\n...\n=== AC21 ===\n  issuer = \"token.actions.githubusercontent.com\"\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\nok   budget-wrong rejected by CKV_PS_009\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   budget-missing rejected by CKV_PS_009 presence\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo POLICY_TEST_EXIT=0\nPOLICY_TEST_EXIT=0\nok   ci.yml passes\nok   github-config.yml passes\nWFSEC_TEST_EXIT=0",
-   "verdict_reason": "Trust policy StringEquals sub = main ref only; trust-pull-request/other-branch/other-repo/wildcard fixtures rejected, real root passes, deploy job gated to push on main.",
-   "verdict": "pass"
+   "raw_artifact": "+ sed -n 149,155p .github/workflows/ci.yml\n  deploy:\n    name: deploy\n    # Inert until the attended first apply sets DEPLOY_ROLE_ARN (ADR-0010). Every check must pass\n    # first: a failed denylist or secret scan must never reach the public site.\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n    needs: [repo, web, denylist, denylist-pdf, infra]\n    # Always a fresh GitHub-hosted machine, never the self-hosted runner: the build jobs run\n+ bash infra/policies/test.sh\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   deploy-wildcard-action rejected by CKV_PS_011\nok   deploy-wildcard-resource rejected by CKV_PS_011\nok   deploy-wildcard-s3-objects rejected by CKV_PS_011\nok   deploy-wildcard-s3-bucket rejected by CKV_PS_011\nok   deploy-delete-unprotected rejected by CKV_PS_011\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo POLICY_TEST_EXIT=0\nPOLICY_TEST_EXIT=0\n+ bash infra/policies/check.sh --require-budget infra/environments/prod\npolicies pass\n+ echo CHECK_PROD_EXIT=0\nCHECK_PROD_EXIT=0\n+ bash infra/policies/check.sh infra/bootstrap\npolicies pass\n+ echo CHECK_BOOTSTRAP_EXIT=0\nCHECK_BOOTSTRAP_EXIT=0\n+ terraform fmt -check -recursive infra\n+ echo FMT_EXIT=0\nFMT_EXIT=0",
+   "verdict": "pass",
+   "no_visual_reason": "static config check, no rendered state",
+   "verdict_reason": "Trust sub pinned to refs/heads/main; fixtures trust-pull-request/other-branch/other-repo/wildcard rejected by CKV_PS_010; real roots pass; deploy job gated on main push."
   },
   {
-   "id": "AC1",
-   "text": "",
-   "command": "",
-   "paths": [],
-   "raw_artifact": "",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC2",
-   "text": "",
-   "command": "",
-   "paths": [],
-   "raw_artifact": "",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC3",
-   "text": "",
-   "command": "",
-   "paths": [],
-   "raw_artifact": "",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC4",
-   "text": "",
-   "command": "",
-   "paths": [],
-   "raw_artifact": "",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC13",
-   "text": "",
-   "command": "",
-   "paths": [],
-   "raw_artifact": "",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC14",
-   "text": "",
-   "command": "",
-   "paths": [],
-   "raw_artifact": "",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
-  },
-  {
-   "id": "AC15",
-   "text": "",
-   "command": "",
-   "paths": [],
-   "raw_artifact": "",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "id": "AC5",
+   "text": "Every pull request, docs-only ones included, runs the build and test pipeline.",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by local",
+   "command": "n/a",
+   "raw_artifact": "skipped"
   }
  ],
  "summary": {
   "passed": 2,
   "failed": 0,
   "pending": 0,
-  "skipped": 7,
-  "total": 9
+  "skipped": 1,
+  "total": 3
  },
  "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
- "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
+ "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

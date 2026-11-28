@@ -1,30 +1,30 @@
 {
  "version": 1,
  "surface": "local",
- "head": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
- "sealed_at": "2026-11-28T18:42:06Z",
+ "head": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
+ "sealed_at": "2026-11-28T21:17:24Z",
  "files": [
   {
    "path": "media/local/AC5/terminal.cast",
    "kind": "cast",
    "ac": "AC5",
-   "sha256": "4216ddd6864bb8df033c21d5a6d460b6e5cb6f5a83aa82fe2ac88177d286b7ef",
-   "bytes": 2191,
+   "sha256": "29d12a9fbc12403c885da546ca7e4640a37978eba7d4b0f14cbd2dba6bfeae59",
+   "bytes": 2072,
    "recorder": "asciinema==2.4.0",
-   "head": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
-   "sealed_at": "2026-11-28T18:42:06Z",
+   "head": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
+   "sealed_at": "2026-11-28T21:14:54Z",
    "duration_s": 0.2
   },
   {
    "path": "media/local/AC12/terminal.cast",
    "kind": "cast",
    "ac": "AC12",
-   "sha256": "89d75bc7783fb22f5527f29117b048e95e312a16f570cdcbac7e2f27d729728b",
-   "bytes": 1288,
+   "sha256": "630f9f9128a33dcd4d3f7ae25be4798ec333a1ddf5ac4d9263649654c52471cb",
+   "bytes": 1354,
    "recorder": "asciinema==2.4.0",
-   "head": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
-   "sealed_at": "2026-11-28T18:42:06Z",
-   "duration_s": 0.0
+   "head": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d",
+   "sealed_at": "2026-11-28T21:17:24Z",
+   "duration_s": 3.9
   }
  ],
  "not_recorded": []

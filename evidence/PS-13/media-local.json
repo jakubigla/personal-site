@@ -9,22 +9,22 @@
    {
     "kind": "cast",
     "path": "media/local/AC5/terminal.cast",
-    "bytes": 2191,
-    "sha256": "4216ddd6864bb8df033c21d5a6d460b6e5cb6f5a83aa82fe2ac88177d286b7ef",
+    "bytes": 2072,
+    "sha256": "29d12a9fbc12403c885da546ca7e4640a37978eba7d4b0f14cbd2dba6bfeae59",
     "status": "ok",
     "duration_s": 0.2,
-    "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+    "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
    }
   ],
   "AC12": [
    {
     "kind": "cast",
     "path": "media/local/AC12/terminal.cast",
-    "bytes": 1288,
-    "sha256": "89d75bc7783fb22f5527f29117b048e95e312a16f570cdcbac7e2f27d729728b",
+    "bytes": 1354,
+    "sha256": "630f9f9128a33dcd4d3f7ae25be4798ec333a1ddf5ac4d9263649654c52471cb",
     "status": "ok",
-    "duration_s": 0.0,
-    "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+    "duration_s": 3.9,
+    "commit_sha": "26697c7e77a511d47b7f9c0ecb8613d1e43b290d"
    }
   ]
  },
@@ -34,8 +34,7 @@
   "mp4: agg not on PATH - casts only (xpm doctor names the install)"
  ],
  "run_acs": [
-  "AC12",
-  "AC5"
+  "AC12"
  ],
  "recorders": {
   "cast": "asciinema==2.4.0"
