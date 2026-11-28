@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "PS-13",
+  "ticket": "PS-13",
+  "title": "PS-13 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/42/files",
+  "feature_label": "CV PDF download on the site - PR #42 diff (not deployed)",
+  "frs": [
+    "FR-025",
+    "FR-026",
+    "FR-029"
+  ],
+  "pr": 42,
+  "steps": [
+    {
+      "label": "Run the web build and open apps/web/dist/cv.pdf: it exists and its text can be selected."
+    },
+    {
+      "label": "Open the page footer and follow the CV download link to /cv.pdf."
+    },
+    {
+      "label": "Change a fact in the content file, rebuild, and check the same fact changes on the page and in the PDF."
+    },
+    {
+      "label": "Switch a section off by its flag, rebuild, and check it is gone from the PDF."
+    },
+    {
+      "label": "Run the infra policies task and read the router function results: the two old CV paths and any other .pdf path give one 301 to /cv.pdf, and www gives one 301 to the apex keeping the path."
+    },
+    {
+      "label": "Open the PR checks and confirm the denylist-pdf job passed on the head commit."
+    }
+  ],
+  "generated_at": "2026-11-28T18:11:23Z"
+}

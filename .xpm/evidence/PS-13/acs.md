@@ -20,7 +20,7 @@ Source: taken from the ticket as written.
 - AC14: The PDF is generated from the content file during the build; no hand-maintained PDF is committed. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC2)
 - AC15: Changing a fact in the content file changes both the page and the PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC3)
 - AC16: [post-merge] The 2020 CV PDF is no longer served. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC4)
-- AC17: [post-merge] A request for the 2020 CV PDF's old URL returns a permanent redirect (HTTP 301) to the current CV PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC5)
+- AC17: [post-merge] A request for the 2020 CV PDF's old URL (/files/jakub_igla_cv.pdf, /files/jakubigla_cv.pdf, or any other .pdf path) returns a permanent redirect (HTTP 301) to the current CV PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC5)
 - AC18: [post-merge] A request to https://www.jacops.pl/ returns a permanent redirect to https://jacops.pl/. ([FR-029](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-029.md) AC1)
 - AC19: [post-merge] The redirect keeps the request path. ([FR-029](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-029.md) AC2)
 - AC20: [post-merge] A request to http://www.jacops.pl/ ends on https://jacops.pl/. ([FR-029](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-029.md) AC3)
