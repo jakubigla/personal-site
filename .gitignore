@@ -3,6 +3,9 @@ node_modules/
 dist/
 .astro/
 
+# Lighthouse CI reports
+.lighthouseci/
+
 # Playwright
 test-results/
 playwright-report/
