@@ -9,11 +9,11 @@
    {
     "kind": "cast",
     "path": "media/local/AC6/terminal.cast",
-    "bytes": 815,
-    "sha256": "aa7b0e95aafed9c78c8c6667301417df3f0a495711f55b6cde20c4a993374aea",
+    "bytes": 1493,
+    "sha256": "a2509c45f087bf4a6309e12790ecf66a2dac2e47ecd6889a8b1de7e0252da78b",
     "status": "ok",
-    "duration_s": 0.5,
-    "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+    "duration_s": 1.0,
+    "commit_sha": "c19dba39cab93b18502fc330b32b61d4f8f48c20"
    }
   ]
  },

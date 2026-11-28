@@ -4,70 +4,48 @@
  "acs": [
   {
    "id": "AC6",
-   "text": "A check fails a pull request that adds an em or en dash to the content file or source code",
-   "command": "xpm evidence record --surface local -- bash .xpm/state/evidence/PS-6/exercise-local.sh",
+   "text": "A check fails a pull request that adds an em or en dash to the content file or source code ([NFR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/nfr/NFR-025.md) AC3). ([EN-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-004.md) AC6)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/.xpm/state/evidence/PS-6 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/.xpm/state/evidence/PS-6/exercise-local.sh",
    "paths": [
     "scripts/dash-check.sh",
     "scripts/dash-check.test.sh",
     "mise.toml",
-    ".github/workflows/ci.yml"
+    ".github/workflows/ci.yml",
+    ".xpm/state/evidence/PS-6/exercise-local.sh"
    ],
-   "raw_artifact": "::xpm-ac AC6::\n--- behaviour tests\nok   a tree with plain hyphens passes\nok   an em dash in the content file fails\nok   the file and line are named\nok   an en dash in source code fails\nok   prose under docs is not source code and passes\nok   an untracked file is not scanned\nok   a file named on the command line is scanned\ntest exit=0\n--- real tree (positive: clean)\n[repo:dashes] $ scripts/dash-check.sh\nmise exit=0\n",
-   "verdict": "pass",
-   "verdict_reason": "Tests show em dash and en dash cases exit 1 with file:line named, plain tree exits 0, real task exits 0.",
-   "no_visual_reason": "CLI check, no rendered state"
+   "raw_artifact": "--- positive: real tree scan (clean tree must pass)\n[repo:dashes] $ scripts/dash-check.sh\nEXIT=0\n--- negative: behaviour tests (em/en dash in content and source must fail)\nok   a tree with plain hyphens passes\nok   an em dash in the content file fails\nok   the file and line are named\nok   an en dash in source code fails\nok   prose under docs is not source code and passes\nok   an untracked file is not scanned\nok   a file named on the command line is scanned\nok   an unreadable input fails, never passes\nok   a path with a space is scanned\nok   the spaced path is named whole\nEXIT=0\n--- negative direct: file with em dash and en dash\nem or en dash found (use a plain hyphen):\n  /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.QNJNo0Sz0o/em.txt:1\nEXIT(em)=1\nem or en dash found (use a plain hyphen):\n  /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.QNJNo0Sz0o/en.txt:1\nEXIT(en)=1\n",
+   "verdict_reason": "Clean tree exits 0; em and en dash inputs exit 1 with file:line, and behaviour tests all ok.",
+   "verdict": "pass"
   },
   {
    "id": "AC1",
-   "text": "claimed by web",
+   "text": "A Lighthouse CI run on every pull request asserts a score of 95 or more for performance, accessibility, best practices and SEO, with a mobile profile, and fails the check below that.",
    "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
+   "raw_artifact": "claimed by web",
    "verdict": "skipped",
    "verdict_reason": "claimed by web"
   },
   {
    "id": "AC2",
-   "text": "claimed by web",
+   "text": "The Lighthouse run asserts LCP under 2.5 s and fails the check above it.",
    "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
-   "verdict_reason": "claimed by web"
-  },
-  {
-   "id": "AC3",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
-   "verdict_reason": "claimed by web"
-  },
-  {
-   "id": "AC4",
-   "text": "claimed by web",
-   "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
+   "raw_artifact": "claimed by web",
    "verdict": "skipped",
    "verdict_reason": "claimed by web"
   },
   {
    "id": "AC5",
-   "text": "claimed by web",
+   "text": "A check fails when the built page references a script, font or other runtime resource from an external origin, or sets a cookie.",
    "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
+   "raw_artifact": "claimed by web",
    "verdict": "skipped",
    "verdict_reason": "claimed by web"
   },
   {
    "id": "AC7",
-   "text": "claimed by web",
+   "text": "Negative: a test build that loads a script from another origin, or sets a cookie, fails the third-party origin check on the pull request.",
    "command": "n/a",
-   "paths": [],
-   "raw_artifact": "skipped",
+   "raw_artifact": "claimed by web",
    "verdict": "skipped",
    "verdict_reason": "claimed by web"
   }
@@ -76,11 +54,11 @@
   "passed": 1,
   "failed": 0,
   "pending": 0,
-  "skipped": 6,
-  "total": 7
+  "skipped": 4,
+  "total": 5
  },
  "branch": "feature/PS-6-quality-budgets-gate-every-pull-request",
- "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5",
+ "commit_sha": "c19dba39cab93b18502fc330b32b61d4f8f48c20",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

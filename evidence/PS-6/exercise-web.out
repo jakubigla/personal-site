@@ -37,7 +37,7 @@ config assertions: {
   "largest-contentful-paint": [
    "error",
    {
-    "maxNumericValue": 2500
+    "maxNumericValue": 2499
    }
   ]
  }
@@ -50,8 +50,8 @@ $ lhci autorun
 ⚠️   GitHub token not set
 Healthcheck passed!
 
-Started a web server on port 58406...
-Running Lighthouse 3 time(s) on http://localhost:58406/index.html
+Started a web server on port 63924...
+Running Lighthouse 3 time(s) on http://localhost:63924/index.html
 Run #1...done.
 Run #2...done.
 Run #3...done.
@@ -71,17 +71,17 @@ exit=0
 
 lhr files: 3
 
-lhr-1795887074453-220333.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 752.7564
+lhr-1795888383566-884916.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 753.9491
 
-lhr-1795887084818-876291.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 753.2689
+lhr-1795888394210-921166.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 754.5889999999999
 
-lhr-1795887094777-693250.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 752.2374
+lhr-1795888404862-871916.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 753.4955
 
 $ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-score.cjs
 
 Checking assertions against 1 URL(s), 3 total run(s)
 
-1 result(s) for http://localhost:58406/index.html :
+1 result(s) for http://localhost:63924/index.html :
 
   ✘  categories.performance failure for minScore assertion
         expected: >=1.01
@@ -96,21 +96,21 @@ exit=1
 e2e/exercise-web.spec.ts:86:1 › AC2: lighthouse asserts LCP under 2.5 s, fails above
 ::xpm-ac AC2::
 
-LCP budget: ["error",{"maxNumericValue":2500}]
+LCP budget: ["error",{"maxNumericValue":2499}]
 
 $ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-lcp.cjs
 
 Checking assertions against 1 URL(s), 3 total run(s)
 
-1 result(s) for http://localhost:58406/index.html :
+1 result(s) for http://localhost:63924/index.html :
 
   ✘  largest-contentful-paint failure for maxNumericValue assertion
        Largest Contentful Paint
        https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/
 
         expected: <=1
-           found: 752.7564
-      all values: 752.7564
+           found: 754.5889999999999
+      all values: 754.5889999999999
 
 Assertion failed. Exiting with status code 1.
 
@@ -126,12 +126,14 @@ violations on built page: []
 e2e/exercise-web.spec.ts:109:1 › AC7: a build loading another origin's script, or setting a cookie, fails
 ::xpm-ac AC7::
 
+ping: ["reference to http://127.0.0.1:64143/beacon"]
+
 clean: []
 
-script: ["request to http://127.0.0.1:58546/x.js","reference to http://127.0.0.1:58546/x.js"]
+script: ["request to http://127.0.0.1:64143/x.js","reference to http://127.0.0.1:64143/x.js"]
 
-header cookie: ["Set-Cookie header from http://127.0.0.1:58547/cookie","cookie visitor"]
+header cookie: ["Set-Cookie header from http://127.0.0.1:64144/cookie","cookie visitor"]
 
 script cookie: ["cookie visitor"]
 
-  4 passed (1.0m)
+  4 passed (1.3m)

@@ -4,69 +4,79 @@
  "acs": [
   {
    "id": "AC1",
-   "text": "A Lighthouse CI run on every pull request asserts a score of 95 or more for performance, accessibility, best practices and SEO, with a mobile profile, and fails the check below that. (EN-004 AC1)",
-   "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
-   "verdict": "pass",
-   "raw_artifact": "config assertions: {\n \"aggregationMethod\": \"median-run\",\n \"assertions\": {\n  \"categories:performance\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:accessibility\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:best-practices\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:seo\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"largest-contentful-paint\": [\n   \"error\",\n   {\n    \"maxNumericValue\": 2500\n   }\n  ]\n }\n}\n$ lhci autorun\n\u2705  .lighthouseci/ directory writable\n\u2705  Configuration file found\n\u2705  Chrome installation found\n\u26a0\ufe0f   GitHub token not set\nHealthcheck passed!\nStarted a web server on port 58406...\nRunning Lighthouse 3 time(s) on http://localhost:58406/index.html\nRun #1...done.\nRun #2...done.\nRun #3...done.\nDone running Lighthouse!\nDumping 3 reports to disk at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.lighthouseci...\nDone writing reports to disk.\nDone running autorun.\nChecking assertions against 1 URL(s), 3 total run(s)\nAll results processed!\nexit=0\nlhr files: 3\nlhr-1795887074453-220333.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 752.7564\nlhr-1795887084818-876291.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 753.2689\nlhr-1795887094777-693250.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 752.2374\n$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-score.cjs\nChecking assertions against 1 URL(s), 3 total run(s)\n1 result(s) for http://localhost:58406/index.html :\n  \u2718  categories.performance failure for minScore assertion\n        expected: >=1.01\n           found: 1\n      all values: 1\nAssertion failed. Exiting with status code 1.\nexit=1\n\ne2e/exercise-web.spec.ts:86:1 \u203a AC2: lighthouse asserts LCP under 2.5 s, fails above",
+   "text": "A Lighthouse CI run on every pull request asserts a score of 95 or more for performance, accessibility, best practices and SEO, with a mobile profile, and fails the check below that. ([EN-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-004.md) AC1)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-6 PORT=63263 mise -C apps/web exec -- xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-6 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/lighthouserc.cjs",
     "apps/web/package.json",
     ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
    ],
-   "verdict_reason": "Real lhci autorun exited 0 on 3 mobile runs (all categories >=0.96); a minScore 1.01 assert over the same results exited 1.",
-   "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph"
+   "raw_artifact": "::xpm-ac AC1::\nconfig assertions: {\n \"aggregationMethod\": \"median-run\",\n \"assertions\": {\n  \"categories:performance\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:accessibility\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:best-practices\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:seo\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"largest-contentful-paint\": [\n   \"error\",\n   {\n    \"maxNumericValue\": 2499\n   }\n  ]\n }\n}\n$ lhci autorun\n\u2705  .lighthouseci/ directory writable\n\u2705  Configuration file found\n\u2705  Chrome installation found\n\u26a0\ufe0f   GitHub token not set\nHealthcheck passed!\nStarted a web server on port 63924...\nRunning Lighthouse 3 time(s) on http://localhost:63924/index.html\nRun #1...done.\nRun #2...done.\nRun #3...done.\nDone running Lighthouse!\nDumping 3 reports to disk at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.lighthouseci...\nDone writing reports to disk.\nDone running autorun.\nChecking assertions against 1 URL(s), 3 total run(s)\nAll results processed!\nexit=0\nlhr files: 3\nlhr-1795888383566-884916.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 753.9491\nlhr-1795888394210-921166.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 754.5889999999999\nlhr-1795888404862-871916.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 753.4955\n$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-score.cjs\nChecking assertions against 1 URL(s), 3 total run(s)\n1 result(s) for http://localhost:63924/index.html :\n  \u2718  categories.performance failure for minScore assertion\n        expected: >=1.01\n           found: 1\n      all values: 1\nAssertion failed. Exiting with status code 1.\nexit=1\ne2e/exercise-web.spec.ts:86:1 \u203a AC2: lighthouse asserts LCP under 2.5 s, fails above",
+   "verdict": "pass",
+   "verdict_reason": "3 mobile runs all >=0.96 in four categories, autorun exit=0; an unreachable minScore 1.01 fails assert with exit=1",
+   "no_visual_reason": "no rendered state; tool transcript"
   },
   {
    "id": "AC2",
-   "text": "The Lighthouse run asserts LCP under 2.5 s and fails the check above it. (EN-004 AC2)",
-   "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
-   "verdict": "pass",
-   "raw_artifact": "LCP budget: [\"error\",{\"maxNumericValue\":2500}]\n$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-lcp.cjs\nChecking assertions against 1 URL(s), 3 total run(s)\n1 result(s) for http://localhost:58406/index.html :\n  \u2718  largest-contentful-paint failure for maxNumericValue assertion\n       Largest Contentful Paint\n       https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/\n        expected: <=1\n           found: 752.7564\n      all values: 752.7564\nAssertion failed. Exiting with status code 1.\nexit=1\n\ne2e/exercise-web.spec.ts:101:1 \u203a AC5: built page has no external reference and sets no cookie",
+   "text": "The Lighthouse run asserts LCP under 2.5 s and fails the check above it. ([EN-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-004.md) AC2)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-6 PORT=63263 mise -C apps/web exec -- xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-6 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/lighthouserc.cjs",
     ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
    ],
-   "verdict_reason": "LCP 752ms vs budget 2500 passes in autorun; an assert with max 1ms failed with exit 1.",
-   "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph"
+   "raw_artifact": "::xpm-ac AC2::\nLCP budget: [\"error\",{\"maxNumericValue\":2499}]\n$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-lcp.cjs\nChecking assertions against 1 URL(s), 3 total run(s)\n1 result(s) for http://localhost:63924/index.html :\n  \u2718  largest-contentful-paint failure for maxNumericValue assertion\n       Largest Contentful Paint\n       https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/\n        expected: <=1\n           found: 754.5889999999999\n      all values: 754.5889999999999\nAssertion failed. Exiting with status code 1.\nexit=1\ne2e/exercise-web.spec.ts:101:1 \u203a AC5: built page has no external reference and sets no cookie",
+   "verdict": "pass",
+   "verdict_reason": "LCP ~754ms under 2499 budget passes autorun; maxNumericValue 1 fails assert exit=1",
+   "no_visual_reason": "no rendered state; tool transcript"
   },
   {
    "id": "AC5",
-   "text": "A check fails when the built page references a script, font or other runtime resource from an external origin, or sets a cookie. (EN-004 AC5)",
-   "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
-   "verdict": "pass",
-   "raw_artifact": "violations on built page: []\n\ne2e/exercise-web.spec.ts:109:1 \u203a AC7: a build loading another origin's script, or setting a cookie, fails",
+   "text": "A check fails when the built page references a script, font or other runtime resource from an external origin, or sets a cookie. ([EN-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-004.md) AC5)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-6 PORT=63263 mise -C apps/web exec -- xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-6 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/third-party.ts",
     "apps/web/src/",
-    "apps/web/astro.config.mjs",
+    "apps/web/e2e/third-party.spec.ts",
     ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
    ],
-   "verdict_reason": "thirdPartyViolations on the built page returned [] (no external reference, no cookie); AC7 shows the check detects violations.",
-   "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph"
+   "raw_artifact": "::xpm-ac AC5::\nviolations on built page: []\ne2e/exercise-web.spec.ts:109:1 \u203a AC7: a build loading another origin's script, or setting a cookie, fails",
+   "verdict": "pass",
+   "verdict_reason": "violations on built page: [] (requests, references, cookies)",
+   "no_visual_reason": "no rendered state; tool transcript"
   },
   {
    "id": "AC7",
    "text": "Negative: a test build that loads a script from another origin, or sets a cookie, fails the third-party origin check on the pull request.",
-   "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
-   "verdict": "pass",
-   "raw_artifact": "clean: []\nscript: [\"request to http://127.0.0.1:58546/x.js\",\"reference to http://127.0.0.1:58546/x.js\"]\nheader cookie: [\"Set-Cookie header from http://127.0.0.1:58547/cookie\",\"cookie visitor\"]\nscript cookie: [\"cookie visitor\"]\n  4 passed (1.0m)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-6 PORT=63263 mise -C apps/web exec -- xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-6 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/third-party.ts",
+    "apps/web/e2e/third-party.spec.ts",
     ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
    ],
-   "verdict_reason": "Clean page returned []; script from another origin, header cookie and script cookie each produced violations.",
-   "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph"
+   "raw_artifact": "::xpm-ac AC7::\nping: [\"reference to http://127.0.0.1:64143/beacon\"]\nclean: []\nscript: [\"request to http://127.0.0.1:64143/x.js\",\"reference to http://127.0.0.1:64143/x.js\"]\nheader cookie: [\"Set-Cookie header from http://127.0.0.1:64144/cookie\",\"cookie visitor\"]\nscript cookie: [\"cookie visitor\"]\n  4 passed (1.3m)",
+   "verdict": "pass",
+   "verdict_reason": "clean page [] while foreign script, ping, Set-Cookie header and script cookie each produce violations",
+   "no_visual_reason": "no rendered state; tool transcript"
+  },
+  {
+   "id": "AC6",
+   "text": "A check fails a pull request that adds an em or en dash to the content file or source code",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by local"
   }
  ],
  "summary": {
   "passed": 4,
   "failed": 0,
   "pending": 0,
-  "skipped": 0,
-  "total": 4
+  "skipped": 1,
+  "total": 5
  },
  "branch": "feature/PS-6-quality-budgets-gate-every-pull-request",
- "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d",
+ "commit_sha": "c19dba39cab93b18502fc330b32b61d4f8f48c20",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

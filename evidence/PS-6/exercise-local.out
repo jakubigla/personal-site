@@ -1,5 +1,8 @@
 ::xpm-ac AC6::
---- behaviour tests
+--- positive: real tree scan (clean tree must pass)
+[repo:dashes] $ scripts/dash-check.sh
+EXIT=0
+--- negative: behaviour tests (em/en dash in content and source must fail)
 ok   a tree with plain hyphens passes
 ok   an em dash in the content file fails
 ok   the file and line are named
@@ -7,7 +10,14 @@ ok   an en dash in source code fails
 ok   prose under docs is not source code and passes
 ok   an untracked file is not scanned
 ok   a file named on the command line is scanned
-test exit=0
---- real tree (positive: clean)
-[repo:dashes] $ scripts/dash-check.sh
-mise exit=0
+ok   an unreadable input fails, never passes
+ok   a path with a space is scanned
+ok   the spaced path is named whole
+EXIT=0
+--- negative direct: file with em dash and en dash
+em or en dash found (use a plain hyphen):
+  /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.QNJNo0Sz0o/em.txt:1
+EXIT(em)=1
+em or en dash found (use a plain hyphen):
+  /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.QNJNo0Sz0o/en.txt:1
+EXIT(en)=1
