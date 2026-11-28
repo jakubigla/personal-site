@@ -3,6 +3,7 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/manrope";
 import "../design/tokens.css";
 import { loadContent } from "../content/load";
+import { CV_PDF_PATH } from "../content/schema";
 
 // The print source of cv.pdf: the build renders this page to PDF, then drops it from the output.
 const { sections, hero, how_i_deliver, footer } = loadContent();
@@ -39,7 +40,7 @@ const { sections, hero, how_i_deliver, footer } = loadContent();
           <footer>
             <ul>
               {footer.links
-                .filter((link) => link.href !== "/cv.pdf")
+                .filter((link) => link.href !== CV_PDF_PATH)
                 .map((link) => (
                   <li>
                     {link.label}: {link.href.replace(/^mailto:/, "")}

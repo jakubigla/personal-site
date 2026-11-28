@@ -102,7 +102,8 @@ describe("CV PDF", () => {
   });
 
   // Reported as skipped, never as passed, when no list is on this machine. CI does not rely on
-  // this case: its web job runs `mise run web:denylist` over the built PDF, which fails closed.
+  // this case, and its web job never holds the secret: the web job extracts the PDF's text, and
+  // the separate denylist-pdf job, which installs nothing, scans it and fails closed.
   it.skipIf(denied.length === 0)("holds no client name from the local denylist", () => {
     for (const term of denied) expect(baseText.toLowerCase().includes(term)).toBe(false);
   });
