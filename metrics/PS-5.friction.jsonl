@@ -1,0 +1,1 @@
+{"count":1,"err":"ok   a conforming workflow passes ok   build-id-token is rejected ok   build-write-all is rejected FAIL workflow-id-toke","err_sha":"4dec79cfabe25df9","exit":5,"kind":"script-fail","owner":"project","path_class":"repo","ref":"check-workflow-security.test.sh","source":"hook","ts":"2026-11-28T15:31:51Z","unit":"PS-5","v":1}
