@@ -1,0 +1,1 @@
+{"count":1,"err":"Checking formatting... [warn] e2e/third-party.ts [warn] Code style issues found in the above file. Run Prettier with --w","err_sha":"c788e8ee87f15e13","exit":1,"kind":"script-fail","owner":"project","path_class":"repo","ref":"npx","source":"hook","ts":"2026-11-28T17:19:47Z","unit":"PS-6","v":1}
