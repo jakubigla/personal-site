@@ -8,11 +8,6 @@ terraform {
   }
 }
 
-variable "github_repository" {
-  description = "owner/name of the repository whose main branch may assume the role"
-  type        = string
-}
-
 variable "role_name" {
   description = "Name of the one role CI assumes"
   type        = string
@@ -31,6 +26,9 @@ variable "distribution_arn" {
 
 locals {
   issuer = "token.actions.githubusercontent.com"
+  # Written out, not passed in: the module then states the one subject it trusts, so the policy
+  # check proves it on the module alone, and trusting another repository is a change to this line.
+  subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
 }
 
 # One provider per account and issuer. If the account already has one, import it before the
@@ -55,7 +53,7 @@ resource "aws_iam_role" "deploy" {
       Condition = {
         StringEquals = {
           "${local.issuer}:aud" = "sts.amazonaws.com"
-          "${local.issuer}:sub" = "repo:${var.github_repository}:ref:refs/heads/main"
+          "${local.issuer}:sub" = local.subject
         }
       }
     }]

@@ -60,9 +60,8 @@ module "cost_guard" {
 module "deploy_role" {
   source = "../../modules/deploy-role"
 
-  github_repository = "jakubigla/personal-site"
-  bucket_arn        = module.site_hosting.bucket_arn
-  distribution_arn  = module.site_hosting.distribution_arn
+  bucket_arn       = module.site_hosting.bucket_arn
+  distribution_arn = module.site_hosting.distribution_arn
 }
 
 output "deploy_role_arn" {
