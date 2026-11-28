@@ -85,6 +85,12 @@ jobs:
       - run: mise run web:lint
       - run: mise run web:test
       - run: mise run web:build
+      - name: Client-name denylist over the CV PDF
+        # Fails closed when the secret is unset (ADR-0013). The PDF is built here, and its text is
+        # compressed, so the repo job's scan of the tree never reads it.
+        run: mise run web:denylist
+        env:
+          DENYLIST: ${{ secrets.DENYLIST }}
       - run: mise run web:e2e
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

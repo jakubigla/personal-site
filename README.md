@@ -17,16 +17,18 @@ committed content file, which holds published details only.
 
 1. `mise trust && mise install` - installs the pinned tools.
 2. `mise run web:install` - installs the web packages from the lockfile.
-3. `mise run web:dev` - serves the site at http://localhost:4321 and reloads on edits.
-4. Stop it with Ctrl-C in that terminal.
+3. `mise run web:e2e-install` - installs Chromium, once. The build prints the CV PDF with it, so
+   `web:build`, `web:test` and `web:e2e` all fail without it.
+4. `mise run web:dev` - serves the site at http://localhost:4321 and reloads on edits.
+5. Stop it with Ctrl-C in that terminal.
 
 ### Other tasks
 
-- `mise run web:test` - unit tests and build checks (schema, section flags, escaping).
-- `mise run web:e2e-install` once, then `mise run web:e2e` - browser specs against the production
-  build, with JavaScript off. They serve it on port 4173 (set `PORT` to move it).
-- `mise run web:lint`, `mise run web:build` - format and type checks; the static build in
-  `apps/web/dist`.
+- `mise run web:test` - unit tests and build checks (schema, section flags, escaping, the CV PDF).
+- `mise run web:e2e` - browser specs against the production build, with JavaScript off. They
+  serve it on port 4173 (set `PORT` to move it).
+- `mise run web:lint`, `mise run web:build` - format and type checks; the static build, CV PDF
+  included, in `apps/web/dist`.
 - `mise run infra:fmt`, `infra:validate`, `infra:lint` - Terraform checks, no credentials needed.
 - `mise run repo:lint` - every pre-commit hook over every file. `mise run repo:test` - the
   repo's own script tests. `mise run repo:secrets` - gitleaks over every commit in history
@@ -36,5 +38,6 @@ committed content file, which holds published details only.
 
 CI fails closed unless the `DENYLIST` Actions secret (one term per line) is set; no term is ever
 printed. To check locally, put the same terms in a gitignored `.denylist.local` and run
-`mise run repo:denylist`. Run `pre-commit install --hook-type pre-commit --hook-type pre-push`
-(or `xpm init hooks`) once so the hooks guard every commit and push.
+`mise run repo:denylist`, and `mise run web:denylist` after a build for the CV PDF's text. Run
+`pre-commit install --hook-type pre-commit --hook-type pre-push` (or `xpm init hooks`) once so the
+hooks guard every commit and push.

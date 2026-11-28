@@ -64,6 +64,9 @@ echo new-index >"$work/site/index.html"
 
 while IFS= read -r cmd; do
   [ -n "$cmd" ] || continue
+  # A page that differs from the bucket's copy when the prune runs is re-sent by it, so the header
+  # the prune itself sets is what that page is served with.
+  if grep -q -- '--delete' <<<"$cmd"; then echo rebuilt-index >"$work/site/index.html"; fi
   (cd "$work" && eval "$cmd") >/dev/null 2>&1; expect "runs: ${cmd:0:72}" $?
 done <<<"$cmds"
 
@@ -71,11 +74,11 @@ listing="$(aws s3 ls "s3://$SITE_BUCKET" --recursive 2>&1)"
 ! grep -q retired.html <<<"$listing"; expect "a stale page is removed" $?
 grep -q "_astro/app.OLD1234.js" <<<"$listing"; expect "a hashed asset from the previous release stays" $?
 grep -q "_astro/app.NEW5678.js" <<<"$listing"; expect "the new hashed asset is uploaded" $?
-[ "$(aws s3 cp "s3://$SITE_BUCKET/index.html" - 2>/dev/null)" = new-index ]; expect "the page is replaced by the new release" $?
+[ "$(aws s3 cp "s3://$SITE_BUCKET/index.html" - 2>/dev/null)" = rebuilt-index ]; expect "the page is replaced by the new release, the prune's copy last" $?
 
 cache_control() { aws s3api head-object --bucket "$SITE_BUCKET" --key "$1" --query CacheControl --output text 2>/dev/null; }
 [ "$(cache_control _astro/app.NEW5678.js)" = "public, max-age=31536000, immutable" ]; expect "a hashed asset is served immutable for a year" $?
 max_age="$(cache_control index.html | sed -n 's/.*max-age=\([0-9]*\).*/\1/p')"
-[ -n "$max_age" ] && [ "$max_age" -le 300 ]; expect "HTML is cached for at most 300 s" $?
+[ -n "$max_age" ] && [ "$max_age" -le 300 ]; expect "HTML is cached for at most 300 s, a page the prune re-sent included" $?
 
 exit "$fails"

@@ -8,6 +8,13 @@ import { extractText, getDocumentProxy } from "unpdf";
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
 const work = mkdtempSync(join(tmpdir(), "cv-pdf-"));
+const localList = join(root, "../../.denylist.local");
+const denied = (
+  process.env.DENYLIST ?? (existsSync(localList) ? readFileSync(localList, "utf8") : "")
+)
+  .split("\n")
+  .map((t) => t.trim().toLowerCase())
+  .filter(Boolean);
 
 function build(name: string, contentText: string) {
   const contentFile = join(work, `${name}.yaml`);
@@ -94,17 +101,10 @@ describe("CV PDF", () => {
     expect(text).not.toContain("jakub.igla@gmail.com");
   });
 
-  it("holds no client name from the denylist when one is on this machine", () => {
-    const list =
-      process.env.DENYLIST ??
-      (existsSync(join(root, "../../.denylist.local"))
-        ? readFileSync(join(root, "../../.denylist.local"), "utf8")
-        : "");
-    const terms = list
-      .split("\n")
-      .map((t) => t.trim().toLowerCase())
-      .filter(Boolean);
-    for (const term of terms) expect(baseText.toLowerCase().includes(term)).toBe(false);
+  // Reported as skipped, never as passed, when no list is on this machine. CI does not rely on
+  // this case: its web job runs `mise run web:denylist` over the built PDF, which fails closed.
+  it.skipIf(denied.length === 0)("holds no client name from the local denylist", () => {
+    for (const term of denied) expect(baseText.toLowerCase().includes(term)).toBe(false);
   });
 
   it("is never a committed file: no PDF is tracked in the repository", () => {

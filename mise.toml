@@ -83,6 +83,17 @@ run = "gitleaks git --redact --no-banner ."
 description = "Client-name denylist over the tree; fails closed without DENYLIST"
 run = "scripts/denylist-check.sh"
 
+[tasks."web:denylist"]
+description = "Client-name denylist over the built CV PDF's selectable text; fails closed without DENYLIST"
+# The PDF's words sit in compressed streams that repo:denylist's grep cannot read. The extractor is
+# third-party code, so it runs without the secret; only the repo's own check script reads it.
+run = """
+text="$(mktemp)"
+trap 'rm -f "$text"' EXIT
+(cd apps/web && env -u DENYLIST node scripts/pdf-text.mjs dist/cv.pdf) >"$text" || exit 1
+scripts/denylist-check.sh "$text"
+"""
+
 [tasks."repo:test"]
 description = "Behaviour tests for the repo's own scripts"
 run = ["bash scripts/denylist-check.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh"]
