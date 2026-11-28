@@ -1,0 +1,21 @@
+::xpm-ac AC5::
+pull_request trigger: {"types" => ["opened", "synchronize", "reopened", "edited"]}
+no paths/paths-ignore filter on pull_request
+repo if: nil
+web if: nil
+denylist if: nil
+denylist-pdf if: nil
+deploy if: "github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''"
+infra if: nil
+ci-ok if: "always()"
+pipeline jobs unconditional on PRs
+web runs: ["mise run web:install", "mise run web:e2e-install", "mise run web:lint", "mise run web:test", "mise run web:build", "mise run web:e2e"]
+AC5 OK
+exit=0
+::xpm-ac AC12::
+Upload hashed assets :: aws s3 sync site/_astro "s3://$SITE_BUCKET/_astro" --cache-control "public, max-age=31536000, immutable"
+Upload HTML and the rest :: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --cache-control "public, max-age=300"
+Prune stale non-hashed files :: aws s3 sync site "s3://$SITE_BUCKET" --exclude "_astro/*" --delete --cache-control "public, max-age=300"
+order: assets, then HTML, then prune; no delete touches _astro
+AC12 OK
+exit=0

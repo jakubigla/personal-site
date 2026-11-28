@@ -1,0 +1,125 @@
+{
+ "exerciser": "local",
+ "display_name": "Local tooling",
+ "acs": [
+  {
+   "id": "AC5",
+   "text": "Every pull request, docs-only ones included, runs the build and test pipeline. (FR-025 AC1)",
+   "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-13/ -- bash .xpm/state/evidence/PS-13/exercise-local.sh",
+   "paths": [
+    ".github/workflows/ci.yml",
+    ".xpm/state/evidence/PS-13/exercise-local.sh"
+   ],
+   "raw_artifact": "pull_request trigger: {\"types\" => [\"opened\", \"synchronize\", \"reopened\", \"edited\"]}\nno paths/paths-ignore filter on pull_request\nrepo if: nil\nweb if: nil\ndenylist if: nil\ndenylist-pdf if: nil\ndeploy if: \"github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\"\ninfra if: nil\nci-ok if: \"always()\"\npipeline jobs unconditional on PRs\nweb runs: [\"mise run web:install\", \"mise run web:e2e-install\", \"mise run web:lint\", \"mise run web:test\", \"mise run web:build\", \"mise run web:e2e\"]\nAC5 OK\nexit=0",
+   "no_visual_reason": "workflow-file contract check, no rendered state",
+   "verdict_reason": "pull_request has no paths filter, jobs unconditional, web job runs test and build",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC12",
+   "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run. (FR-025 AC8)",
+   "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-13/ -- bash .xpm/state/evidence/PS-13/exercise-local.sh",
+   "paths": [
+    ".github/workflows/ci.yml",
+    ".xpm/state/evidence/PS-13/exercise-local.sh"
+   ],
+   "raw_artifact": "Upload hashed assets :: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\nUpload HTML and the rest :: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\nPrune stale non-hashed files :: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\norder: assets, then HTML, then prune; no delete touches _astro\nAC12 OK\nexit=0",
+   "no_visual_reason": "workflow-file contract check, no rendered state",
+   "verdict_reason": "assets sync precedes HTML sync; only the prune uses --delete and it excludes _astro/*",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC1",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC2",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC3",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC4",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC8",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by infra",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC13",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC14",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC15",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC21",
+   "text": "routed elsewhere",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by infra",
+   "verdict": "skipped"
+  }
+ ],
+ "summary": {
+  "passed": 2,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 9,
+  "total": 11
+ },
+ "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
+ "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

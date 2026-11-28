@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "surface": "local",
+ "acs": {
+  "AC12": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+  },
+  "AC5": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+  }
+ }
+}

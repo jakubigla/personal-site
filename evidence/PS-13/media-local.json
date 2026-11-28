@@ -1,0 +1,43 @@
+{
+ "surface": "local",
+ "planned": [
+  "cast"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC5": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC5/terminal.cast",
+    "bytes": 849,
+    "sha256": "04f609e32faff50e04e59be94205dddbfb0a49de8ebc9ee99c4d76bfc78791ce",
+    "status": "ok",
+    "duration_s": 0.6,
+    "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+   }
+  ],
+  "AC12": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC12/terminal.cast",
+    "bytes": 800,
+    "sha256": "683f73bc9d3a4c24acf8bb418adfa88b8167f60d16b318c75f674613dfdbed3d",
+    "status": "ok",
+    "duration_s": 0.0,
+    "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+   }
+  ]
+ },
+ "unassigned": [],
+ "unavailable": {},
+ "warnings": [
+  "mp4: agg not on PATH - casts only (xpm doctor names the install)"
+ ],
+ "run_acs": [
+  "AC12",
+  "AC5"
+ ],
+ "recorders": {
+  "cast": "asciinema==2.4.0"
+ }
+}

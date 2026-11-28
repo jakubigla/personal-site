@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "surface": "web",
+ "acs": {
+  "AC4": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+  }
+ }
+}

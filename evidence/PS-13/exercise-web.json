@@ -1,0 +1,34 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC4",
+   "text": "The PDF text is selectable (not an image) and contains no real client name. (EN-009 AC4)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=49729 xpm evidence record --surface web -- npx playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "scripts/pdf-text.py",
+    "scripts/denylist-check.sh",
+    "apps/web/src/pages/cv.astro",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC4::\n\nHTTP/ status 200 application/pdf\n\npdf bytes 49075 magic %PDF-\n\npdf-text exit 0 chars 291 stderr\n\ntext head: Jakub Igla | Principal Data Platform Architect | Principal Data Platform Architect. Databricks Partner Champion. | I design data platforms on Databricks and lead the teams that run them. | Email: jakub.igla@gmail.com | LinkedIn: https://www.linkedin.com/in/jakubigla | GitHub: https://github.com/jacops |\n\ntext contains present term: true\n\nabsent term: exit 0 term printed: false denylist-check: clean (1 files)\n\npresent term: exit 1 term printed: false denylist-check: denied term in cv-text.txt\ndenylist-check: failed; terms are never printed\n\nDENYLIST unset: exit 2 denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed\n\nCI evidence (orchestrator-recorded, not re-run here): PR #42 head e6e0922f94dd851953d26536208394dc754d89ff, workflow run https://github.com/jakubigla/personal-site/actions/runs/46173277283, job denylist-pdf (https://github.com/jakubigla/personal-site/actions/runs/46173277283/job/141066582088), conclusion success; runs mise run web:denylist over the built CV PDF text (scripts/pdf-text.py) with the DENYLIST secret, fail-closed (ADR-0013).",
+   "verdict_reason": "Selectable text and the denylist mechanism were exercised locally with a placeholder term (/cv.pdf 200 application/pdf, 291 chars extracted, absent term exit 0, present term exit 1 unprinted, unset exit 2); absence of the real client names rests on CI job denylist-pdf in run 46173277283, not re-run here.",
+   "verdict": "pass",
+   "no_visual_reason": "Claim is about PDF text content and a script exit-code contract, no rendered state."
+  }
+ ],
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 1
+ },
+ "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
+ "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

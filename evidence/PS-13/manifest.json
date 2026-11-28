@@ -1,0 +1,80 @@
+{
+  "evidence_id": "PS-13",
+  "files": [
+    {
+      "path": "media/local/AC12/terminal.cast",
+      "sha256": "683f73bc9d3a4c24acf8bb418adfa88b8167f60d16b318c75f674613dfdbed3d",
+      "bytes": 800,
+      "location": ".xpm/state/evidence/PS-13/media/local/AC12/terminal.cast",
+      "kind": "cast",
+      "ac": "AC12",
+      "duration_s": 0.0,
+      "recorder": "asciinema==2.4.0",
+      "head": "e6e0922f94dd851953d26536208394dc754d89ff",
+      "sealed_at": "2026-11-28T18:09:59Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC5/terminal.cast",
+      "sha256": "04f609e32faff50e04e59be94205dddbfb0a49de8ebc9ee99c4d76bfc78791ce",
+      "bytes": 849,
+      "location": ".xpm/state/evidence/PS-13/media/local/AC5/terminal.cast",
+      "kind": "cast",
+      "ac": "AC5",
+      "duration_s": 0.6,
+      "recorder": "asciinema==2.4.0",
+      "head": "e6e0922f94dd851953d26536208394dc754d89ff",
+      "sealed_at": "2026-11-28T18:09:59Z",
+      "sealed": true
+    },
+    {
+      "path": "media/web/AC4/http.har",
+      "sha256": "92ffb7a13bb8ed09d383d7ffc5efbe6792b67c8b7dba3390d5032dba0f05034e",
+      "bytes": 14256,
+      "location": ".xpm/state/evidence/PS-13/media/web/AC4/http.har",
+      "kind": "har",
+      "ac": "AC4",
+      "recorder": "mitmproxy==11.0.2",
+      "head": "e6e0922f94dd851953d26536208394dc754d89ff",
+      "sealed_at": "2026-11-28T18:05:44Z",
+      "sealed": true
+    },
+    {
+      "path": "media/web/AC4/trace.zip",
+      "sha256": "70ede9598f5a33462b33e1c46caa5ff61d14ab9c11f8ab40c9515123571e2eb5",
+      "bytes": 268307,
+      "location": ".xpm/state/evidence/PS-13/media/web/AC4/trace.zip",
+      "kind": "trace",
+      "ac": "AC4",
+      "recorder": "playwright 1.65.1",
+      "head": "e6e0922f94dd851953d26536208394dc754d89ff",
+      "sealed_at": "2026-11-28T18:05:44Z",
+      "sealed": true
+    },
+    {
+      "path": "media/web/AC4/video.webm",
+      "sha256": "237cef223c03aa01998ee848d3ed17c996e6e0ae6913849e589f304e88474003",
+      "bytes": 81146,
+      "location": ".xpm/state/evidence/PS-13/media/web/AC4/video.webm",
+      "kind": "video",
+      "ac": "AC4",
+      "duration_s": 0.7,
+      "recorder": "playwright 1.65.1",
+      "head": "e6e0922f94dd851953d26536208394dc754d89ff",
+      "sealed_at": "2026-11-28T18:05:44Z",
+      "sealed": true
+    },
+    {
+      "path": "media/web/_surface/http.har",
+      "sha256": "237acf580095726d4d8c107a2eff9e92df73c7af27515e025d00918b73dfd8eb",
+      "bytes": 12532,
+      "location": ".xpm/state/evidence/PS-13/media/web/_surface/http.har",
+      "kind": "har",
+      "ac": null,
+      "recorder": "mitmproxy==11.0.2",
+      "head": "e6e0922f94dd851953d26536208394dc754d89ff",
+      "sealed_at": "2026-11-28T18:05:44Z",
+      "sealed": true
+    }
+  ]
+}

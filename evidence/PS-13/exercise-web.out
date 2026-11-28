@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:9:1 › AC4: CV PDF text is selectable; denylist mechanism reads it
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:9:1 › AC4: CV PDF text is selectable; denylist mechanism reads it
+::xpm-ac AC4::
+
+HTTP/ status 200 application/pdf
+
+pdf bytes 49075 magic %PDF-
+
+pdf-text exit 0 chars 291 stderr
+
+text head: Jakub Igla | Principal Data Platform Architect | Principal Data Platform Architect. Databricks Partner Champion. | I design data platforms on Databricks and lead the teams that run them. | Email: jakub.igla@gmail.com | LinkedIn: https://www.linkedin.com/in/jakubigla | GitHub: https://github.com/jacops |
+
+text contains present term: true
+
+absent term: exit 0 term printed: false denylist-check: clean (1 files)
+
+present term: exit 1 term printed: false denylist-check: denied term in cv-text.txt
+denylist-check: failed; terms are never printed
+
+DENYLIST unset: exit 2 denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed
+
+CI evidence (orchestrator-recorded, not re-run here): PR #42 head e6e0922f94dd851953d26536208394dc754d89ff, workflow run https://github.com/jakubigla/personal-site/actions/runs/46173277283, job denylist-pdf (https://github.com/jakubigla/personal-site/actions/runs/46173277283/job/141066582088), conclusion success; runs mise run web:denylist over the built CV PDF text (scripts/pdf-text.py) with the DENYLIST secret, fail-closed (ADR-0013).
+
+  1 passed (3.9s)

@@ -1,0 +1,60 @@
+{
+ "surface": "web",
+ "planned": [
+  "video",
+  "trace",
+  "har"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC4": [
+   {
+    "kind": "video",
+    "path": "media/web/AC4/video.webm",
+    "bytes": 81146,
+    "sha256": "237cef223c03aa01998ee848d3ed17c996e6e0ae6913849e589f304e88474003",
+    "status": "ok",
+    "duration_s": 0.7,
+    "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC4/trace.zip",
+    "bytes": 268307,
+    "sha256": "70ede9598f5a33462b33e1c46caa5ff61d14ab9c11f8ab40c9515123571e2eb5",
+    "status": "ok",
+    "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC4/http.har",
+    "bytes": 14256,
+    "sha256": "92ffb7a13bb8ed09d383d7ffc5efbe6792b67c8b7dba3390d5032dba0f05034e",
+    "status": "ok",
+    "requests": 5,
+    "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+   }
+  ]
+ },
+ "unassigned": [
+  {
+   "kind": "har",
+   "path": "media/web/_surface/http.har",
+   "bytes": 12532,
+   "sha256": "237acf580095726d4d8c107a2eff9e92df73c7af27515e025d00918b73dfd8eb",
+   "status": "ok",
+   "requests": 9,
+   "ac": null,
+   "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+  }
+ ],
+ "unavailable": {},
+ "warnings": [],
+ "run_acs": [
+  "AC4"
+ ],
+ "recorders": {
+  "playwright": "1.65.1",
+  "har": "mitmproxy==11.0.2"
+ }
+}

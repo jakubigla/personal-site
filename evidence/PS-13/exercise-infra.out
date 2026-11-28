@@ -1,0 +1,108 @@
++ R=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13
++ echo '=== AC8 ==='
+=== AC8 ===
++ grep -n -E 'id-token|role-to-assume|configure-aws-credentials' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml
+152:      id-token: write
+159:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+161:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
++ echo 'oidc-wiring EXIT=0'
+oidc-wiring EXIT=0
++ grep -n -i -E 'AWS_ACCESS_KEY|AWS_SECRET|aws-access-key|aws-secret|secrets\.AWS' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml
++ echo 'long-lived-key-in-workflows EXIT=1 (1 = none found)'
+long-lived-key-in-workflows EXIT=1 (1 = none found)
++ grep -n -E 'AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AKIA[0-9A-Z]{16}' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/bootstrap/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod/main.tf
++ echo 'long-lived-key-in-infra EXIT=1 (1 = none found)'
+long-lived-key-in-infra EXIT=1 (1 = none found)
++ gh secret list --repo jakubigla/personal-site
+DENYLIST	2026-11-28T14:36:56Z
++ echo 'gh secret list EXIT=0'
+gh secret list EXIT=0
++ gh variable list --repo jakubigla/personal-site
+CI_FALLBACK	ubuntu-latest	2026-11-27T15:22:06Z
+CI_RUNNER	["self-hosted","site-mac"]	2026-11-27T09:54:27Z
+DEPLOY_ROLE_ARN	arn:aws:iam::334810780224:role/site-deploy	2026-11-28T16:40:17Z
+DISTRIBUTION_ID	E2BCC7PFGGSEUW	2026-11-28T16:40:15Z
+SITE_BUCKET	jacops-pl-site	2026-11-28T16:40:14Z
++ echo 'gh variable list EXIT=0'
+gh variable list EXIT=0
++ grep -n -E 'AssumeRoleWithWebIdentity|token.actions|:aud|:sub|subject =' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf
+28:  issuer = "token.actions.githubusercontent.com"
+31:  subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
+51:      Action    = "sts:AssumeRoleWithWebIdentity"
+54:          "${local.issuer}:aud" = "sts.amazonaws.com"
+55:          "${local.issuer}:sub" = local.subject
++ echo 'trust EXIT=0'
+trust EXIT=0
++ terraform fmt -check -recursive /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra
++ echo 'fmt EXIT=0'
+fmt EXIT=0
++ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod init -backend=false -input=false
++ echo 'init EXIT=0'
+init EXIT=0
++ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod validate
+Success! The configuration is valid.
+
++ echo 'validate EXIT=0'
+validate EXIT=0
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/check.sh --require-budget --require-deploy-role /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod
+policies pass
++ echo 'check prod EXIT=0'
+check prod EXIT=0
++ echo '=== AC21 ==='
+=== AC21 ===
++ sed -n 143,146p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml
+    # first: a failed denylist or secret scan must never reach the public site.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''
+    needs: [repo, web, denylist, denylist-pdf, infra]
+    # Always a fresh GitHub-hosted machine, never the self-hosted runner: the build jobs run
++ grep -n 'subject =' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf
+31:  subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
++ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/test.sh
+ok   public-bucket rejected by CKV_AWS_53
+ok   open-bucket-policy rejected by CKV_PS_001
+ok   unscoped-bucket-policy rejected by CKV_PS_001
+ok   no-oac rejected by CKV_PS_002
+ok   plain-http rejected by CKV_PS_003
+ok   old-tls rejected by CKV_PS_003
+ok   headers-incomplete rejected by CKV_PS_004
+ok   no-custom-404 rejected by CKV_PS_005
+ok   no-www-redirect rejected by CKV_PS_006
+ok   waf rejected by CKV_PS_007
+ok   nat-gateway rejected by CKV_PS_007
+ok   compute rejected by CKV_PS_007
+ok   logging rejected by CKV_PS_008
+ok   realtime-logging rejected by CKV_PS_008
+ok   log-store rejected by CKV_PS_008
+ok   budget-wrong rejected by CKV_PS_009
+ok   trust-pull-request rejected by CKV_PS_010
+ok   trust-other-branch rejected by CKV_PS_010
+ok   trust-other-repo rejected by CKV_PS_010
+ok   trust-wildcard rejected by CKV_PS_010
+ok   trust-no-subject rejected by CKV_PS_010
+ok   trust-wrong-aud rejected by CKV_PS_010
+ok   trust-no-aud rejected by CKV_PS_010
+ok   deploy-wildcard-action rejected by CKV_PS_011
+ok   deploy-wildcard-resource rejected by CKV_PS_011
+ok   deploy-wildcard-s3-objects rejected by CKV_PS_011
+ok   deploy-wildcard-s3-bucket rejected by CKV_PS_011
+ok   deploy-delete-unprotected rejected by CKV_PS_011
+ok   budget-missing rejected by CKV_PS_009 presence
+ok   deploy-role-unrendered rejected by CKV_PS_010/011 presence
+ok   https://www.jacops.pl/ answers 301 to https://jacops.pl/
+ok   the redirect keeps the request path
+ok   the apex is served, not redirected
+ok   the default list names paths
+ok   /files/jakub_igla_cv.pdf answers 301 to /cv.pdf
+ok   /files/jakubigla_cv.pdf answers 301 to /cv.pdf
+ok   an unlisted /x/old-cv.PDF answers 301 to /cv.pdf
+ok   /cv.pdf is served with no redirect
+ok   a non-PDF path passes through untouched
+ok   the two known 2020 paths are listed
+ok   www plus /files/jakub_igla_cv.pdf is one 301 straight to /cv.pdf
+ok   www plus /files/jakubigla_cv.pdf is one 301 straight to /cv.pdf
+ok   www plus an unlisted PDF is one 301 straight to /cv.pdf
+ok   www keeps a non-PDF path
+policies pass
+policies pass
++ echo 'policies test EXIT=0'
+policies test EXIT=0
