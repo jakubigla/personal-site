@@ -1,0 +1,31 @@
+{
+ "surface": "local",
+ "planned": [
+  "cast"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC6": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC6/terminal.cast",
+    "bytes": 815,
+    "sha256": "aa7b0e95aafed9c78c8c6667301417df3f0a495711f55b6cde20c4a993374aea",
+    "status": "ok",
+    "duration_s": 0.5,
+    "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+   }
+  ]
+ },
+ "unassigned": [],
+ "unavailable": {},
+ "warnings": [
+  "mp4: agg not on PATH - casts only (xpm doctor names the install)"
+ ],
+ "run_acs": [
+  "AC6"
+ ],
+ "recorders": {
+  "cast": "asciinema==2.4.0"
+ }
+}

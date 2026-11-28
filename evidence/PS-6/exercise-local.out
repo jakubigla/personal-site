@@ -1,0 +1,13 @@
+::xpm-ac AC6::
+--- behaviour tests
+ok   a tree with plain hyphens passes
+ok   an em dash in the content file fails
+ok   the file and line are named
+ok   an en dash in source code fails
+ok   prose under docs is not source code and passes
+ok   an untracked file is not scanned
+ok   a file named on the command line is scanned
+test exit=0
+--- real tree (positive: clean)
+[repo:dashes] $ scripts/dash-check.sh
+mise exit=0

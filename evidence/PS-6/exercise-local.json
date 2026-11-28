@@ -1,0 +1,87 @@
+{
+ "exerciser": "local",
+ "display_name": "Local tooling",
+ "acs": [
+  {
+   "id": "AC6",
+   "text": "A check fails a pull request that adds an em or en dash to the content file or source code",
+   "command": "xpm evidence record --surface local -- bash .xpm/state/evidence/PS-6/exercise-local.sh",
+   "paths": [
+    "scripts/dash-check.sh",
+    "scripts/dash-check.test.sh",
+    "mise.toml",
+    ".github/workflows/ci.yml"
+   ],
+   "raw_artifact": "::xpm-ac AC6::\n--- behaviour tests\nok   a tree with plain hyphens passes\nok   an em dash in the content file fails\nok   the file and line are named\nok   an en dash in source code fails\nok   prose under docs is not source code and passes\nok   an untracked file is not scanned\nok   a file named on the command line is scanned\ntest exit=0\n--- real tree (positive: clean)\n[repo:dashes] $ scripts/dash-check.sh\nmise exit=0\n",
+   "verdict": "pass",
+   "verdict_reason": "Tests show em dash and en dash cases exit 1 with file:line named, plain tree exits 0, real task exits 0.",
+   "no_visual_reason": "CLI check, no rendered state"
+  },
+  {
+   "id": "AC1",
+   "text": "claimed by web",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC2",
+   "text": "claimed by web",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC3",
+   "text": "claimed by web",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC4",
+   "text": "claimed by web",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC5",
+   "text": "claimed by web",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC7",
+   "text": "claimed by web",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  }
+ ],
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 6,
+  "total": 7
+ },
+ "branch": "feature/PS-6-quality-budgets-gate-every-pull-request",
+ "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

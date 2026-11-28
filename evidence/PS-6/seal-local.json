@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "surface": "local",
+ "head": "d8cdc014595747834e4f5a8ecdf423551a622cf5",
+ "sealed_at": "2026-11-28T17:03:52Z",
+ "files": [
+  {
+   "path": "media/local/AC6/terminal.cast",
+   "kind": "cast",
+   "ac": "AC6",
+   "sha256": "aa7b0e95aafed9c78c8c6667301417df3f0a495711f55b6cde20c4a993374aea",
+   "bytes": 815,
+   "recorder": "asciinema==2.4.0",
+   "head": "d8cdc014595747834e4f5a8ecdf423551a622cf5",
+   "sealed_at": "2026-11-28T17:03:52Z",
+   "duration_s": 0.5
+  }
+ ],
+ "not_recorded": []
+}

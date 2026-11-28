@@ -1,0 +1,426 @@
+{
+  "ticket_key": "PS-6",
+  "branch": "feature/PS-6-quality-budgets-gate-every-pull-request",
+  "local_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d",
+  "nonprd_sha": null,
+  "captured": "2026-11-28T17:32:25Z",
+  "exercisers_dispatched": [
+    "web",
+    "local"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "A Lighthouse CI run on every pull request asserts a score of 95 or more for performance, accessibility, best practices and SEO, with a mobile profile, and fails the check below that. (EN-004 AC1)",
+        "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "verdict": "pass",
+        "raw_artifact": "config assertions: {\n \"aggregationMethod\": \"median-run\",\n \"assertions\": {\n  \"categories:performance\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:accessibility\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:best-practices\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"categories:seo\": [\n   \"error\",\n   {\n    \"minScore\": 0.95\n   }\n  ],\n  \"largest-contentful-paint\": [\n   \"error\",\n   {\n    \"maxNumericValue\": 2500\n   }\n  ]\n }\n}\n$ lhci autorun\n\u2705  .lighthouseci/ directory writable\n\u2705  Configuration file found\n\u2705  Chrome installation found\n\u26a0\ufe0f   GitHub token not set\nHealthcheck passed!\nStarted a web server on port 58406...\nRunning Lighthouse 3 time(s) on http://localhost:58406/index.html\nRun #1...done.\nRun #2...done.\nRun #3...done.\nDone running Lighthouse!\nDumping 3 reports to disk at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.lighthouseci...\nDone writing reports to disk.\nDone running autorun.\nChecking assertions against 1 URL(s), 3 total run(s)\nAll results processed!\nexit=0\nlhr files: 3\nlhr-1795887074453-220333.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 752.7564\nlhr-1795887084818-876291.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 753.2689\nlhr-1795887094777-693250.json formFactor mobile scores {\"performance\":1,\"accessibility\":1,\"best-practices\":0.96,\"seo\":1,\"agentic-browsing\":1} LCP 752.2374\n$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-score.cjs\nChecking assertions against 1 URL(s), 3 total run(s)\n1 result(s) for http://localhost:58406/index.html :\n  \u2718  categories.performance failure for minScore assertion\n        expected: >=1.01\n           found: 1\n      all values: 1\nAssertion failed. Exiting with status code 1.\nexit=1\n\ne2e/exercise-web.spec.ts:86:1 \u203a AC2: lighthouse asserts LCP under 2.5 s, fails above",
+        "paths": [
+          "apps/web/lighthouserc.cjs",
+          "apps/web/package.json",
+          ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
+        ],
+        "verdict_reason": "Real lhci autorun exited 0 on 3 mobile runs (all categories >=0.96); a minScore 1.01 assert over the same results exited 1.",
+        "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph",
+        "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC1/video.webm",
+            "bytes": 1251403,
+            "sha256": "e3411a0b4eb3a9946c03653756619524e09bc70c705507b8245d58267991e207",
+            "status": "ok",
+            "duration_s": 41.3,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC1/trace.zip",
+            "bytes": 1419877,
+            "sha256": "4e65bb50b0b349fdf366a018899458d0da511cb0b9265365053d485a94340cf9",
+            "status": "ok",
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC1/http.har",
+            "bytes": 11385,
+            "sha256": "099d3e873b4e656918c9bdf357556cb89251eec1e59b55292c1369129a457d3e",
+            "status": "ok",
+            "requests": 4,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A Lighthouse CI run on every pull request asserts a score of 95 or more for performance, accessibility, best practices and SEO, with a mobile profile, and fails the check below that. (EN-004 AC1)"
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "text": "The Lighthouse run asserts LCP under 2.5 s and fails the check above it. (EN-004 AC2)",
+        "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "verdict": "pass",
+        "raw_artifact": "LCP budget: [\"error\",{\"maxNumericValue\":2500}]\n$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-lcp.cjs\nChecking assertions against 1 URL(s), 3 total run(s)\n1 result(s) for http://localhost:58406/index.html :\n  \u2718  largest-contentful-paint failure for maxNumericValue assertion\n       Largest Contentful Paint\n       https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/\n        expected: <=1\n           found: 752.7564\n      all values: 752.7564\nAssertion failed. Exiting with status code 1.\nexit=1\n\ne2e/exercise-web.spec.ts:101:1 \u203a AC5: built page has no external reference and sets no cookie",
+        "paths": [
+          "apps/web/lighthouserc.cjs",
+          ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
+        ],
+        "verdict_reason": "LCP 752ms vs budget 2500 passes in autorun; an assert with max 1ms failed with exit 1.",
+        "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph",
+        "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC2/video.webm",
+            "bytes": 79966,
+            "sha256": "f93e072098b6acc1d16190a843f375be9ad23de50df1e83b7fa1647b5ed0bcee",
+            "status": "ok",
+            "duration_s": 0.8,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC2/trace.zip",
+            "bytes": 225543,
+            "sha256": "5cd06c78fe8f6ddd17fa22813efcfaa42af2dbd350e93ae5a8f56385a1947f2d",
+            "status": "ok",
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC2/http.har",
+            "bytes": 11382,
+            "sha256": "4e8c84f2a5ea34a410d425eb2aa315d6ff486a23816bd64609d1748d39c0e744",
+            "status": "ok",
+            "requests": 4,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The Lighthouse run asserts LCP under 2.5 s and fails the check above it. (EN-004 AC2)"
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "text": "An automated accessibility scan (WCAG 2.2 AA rules) runs on the built page in light and dark themes and fails on any violation.",
+        "command": "npx playwright test e2e/exercise-web.spec.ts --reporter=line (via xpm evidence record)",
+        "paths": [
+          "apps/web/e2e/a11y.spec.ts",
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC3::\n\nlight: 0 violations, 11 rules passed\n\ndark: 0 violations, 11 rules passed\n\nbroken page violations: document-title,image-alt\n\ne2e/exercise-web.spec.ts:85:1 \u203a AC4: JavaScript budget on dist passes and fails when exceeded",
+        "no_visual_reason": "handler/CLI contract proven by transcript, no rendered state",
+        "verdict_reason": "0 violations in light and dark; a broken page reports image-alt and document-title",
+        "verdict": "pass",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "An automated accessibility scan (WCAG 2.2 AA rules) runs on the built page in light and dark themes and fails on any violation."
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "text": "A JavaScript size budget is enforced on the build output and the check fails when it is exceeded.",
+        "command": "npx playwright test e2e/exercise-web.spec.ts --reporter=line (via xpm evidence record)",
+        "paths": [
+          "apps/web/tests/script-weight.ts",
+          "apps/web/tests/build.test.ts",
+          ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC4::\n\ndist weight: {\"total\":0,\"blocking\":0} violations: []\n\nover-budget build: [\"JavaScript is 60273 B gzipped, budget 51200 B\"]\n\ne2e/exercise-web.spec.ts:107:1 \u203a AC5: built page has no external origin and no cookie",
+        "no_visual_reason": "handler/CLI contract proven by transcript, no rendered state",
+        "verdict_reason": "dist has no violations; a 60 KB gzipped script yields a budget violation",
+        "verdict": "pass",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5",
+        "media": [
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "no recording for this AC"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A JavaScript size budget is enforced on the build output and the check fails when it is exceeded."
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "text": "A check fails when the built page references a script, font or other runtime resource from an external origin, or sets a cookie. (EN-004 AC5)",
+        "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "verdict": "pass",
+        "raw_artifact": "violations on built page: []\n\ne2e/exercise-web.spec.ts:109:1 \u203a AC7: a build loading another origin's script, or setting a cookie, fails",
+        "paths": [
+          "apps/web/e2e/third-party.ts",
+          "apps/web/src/",
+          "apps/web/astro.config.mjs",
+          ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
+        ],
+        "verdict_reason": "thirdPartyViolations on the built page returned [] (no external reference, no cookie); AC7 shows the check detects violations.",
+        "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph",
+        "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC5/video.webm",
+            "bytes": 102762,
+            "sha256": "e4fd037ef018cef58b3285d869c89672e6072ec549db116c84583ef4602c626d",
+            "status": "ok",
+            "duration_s": 3.4,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC5/trace.zip",
+            "bytes": 302563,
+            "sha256": "8c09e1ecd33383dcbc16a1d14a1167ddfe625b6d1178f2dc823af5c280af4ae7",
+            "status": "ok",
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC5/http.har",
+            "bytes": 23508,
+            "sha256": "b55b24f9a8d54cb9009e9609ccb2ed1bb66708052b1ca5dbd049d1f723ae0bf2",
+            "status": "ok",
+            "requests": 8,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A check fails when the built page references a script, font or other runtime resource from an external origin, or sets a cookie. (EN-004 AC5)"
+    },
+    {
+      "id": "AC6",
+      "web": {
+        "display_name": "Web",
+        "text": "A check fails a pull request that adds an em or en dash to the content file or source code",
+        "command": "n/a",
+        "raw_artifact": "claimed by local",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by local",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "A check fails a pull request that adds an em or en dash to the content file or source code",
+        "command": "xpm evidence record --surface local -- bash .xpm/state/evidence/PS-6/exercise-local.sh",
+        "paths": [
+          "scripts/dash-check.sh",
+          "scripts/dash-check.test.sh",
+          "mise.toml",
+          ".github/workflows/ci.yml"
+        ],
+        "raw_artifact": "::xpm-ac AC6::\n--- behaviour tests\nok   a tree with plain hyphens passes\nok   an em dash in the content file fails\nok   the file and line are named\nok   an en dash in source code fails\nok   prose under docs is not source code and passes\nok   an untracked file is not scanned\nok   a file named on the command line is scanned\ntest exit=0\n--- real tree (positive: clean)\n[repo:dashes] $ scripts/dash-check.sh\nmise exit=0\n",
+        "verdict": "pass",
+        "verdict_reason": "Tests show em dash and en dash cases exit 1 with file:line named, plain tree exits 0, real task exits 0.",
+        "no_visual_reason": "CLI check, no rendered state",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC6/terminal.cast",
+            "bytes": 815,
+            "sha256": "aa7b0e95aafed9c78c8c6667301417df3f0a495711f55b6cde20c4a993374aea",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A check fails a pull request that adds an em or en dash to the content file or source code"
+    },
+    {
+      "id": "AC7",
+      "web": {
+        "display_name": "Web",
+        "text": "Negative: a test build that loads a script from another origin, or sets a cookie, fails the third-party origin check on the pull request.",
+        "command": "cd apps/web && PORT=57766 evidence-record web: npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "verdict": "pass",
+        "raw_artifact": "clean: []\nscript: [\"request to http://127.0.0.1:58546/x.js\",\"reference to http://127.0.0.1:58546/x.js\"]\nheader cookie: [\"Set-Cookie header from http://127.0.0.1:58547/cookie\",\"cookie visitor\"]\nscript cookie: [\"cookie visitor\"]\n  4 passed (1.0m)",
+        "paths": [
+          "apps/web/e2e/third-party.ts",
+          ".xpm/state/evidence/PS-6/exercise-web.spec.ts"
+        ],
+        "verdict_reason": "Clean page returned []; script from another origin, header cookie and script cookie each produced violations.",
+        "no_visual_reason": "command-line and handler-contract result, nothing rendered to photograph",
+        "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC7/video.webm",
+            "bytes": 422112,
+            "sha256": "2479edcd14f03f99d8910786925131608dd028f46072f53bba6f1f75e9712e6b",
+            "status": "ok",
+            "duration_s": 12.5,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC7/trace.zip",
+            "bytes": 626274,
+            "sha256": "cf20a51388f3d08a1506303ab4e6b6b04359fd8e6cdcbf152ffa94f51e893308",
+            "status": "ok",
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC7/http.har",
+            "bytes": 24964,
+            "sha256": "773b257d5900fbe183325d55499481115babd0c2e2667b2349db0466a0d72d11",
+            "status": "ok",
+            "requests": 9,
+            "commit_sha": "9a06f4d8764595a0b4724280ed25e15c33b00a9d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "d8cdc014595747834e4f5a8ecdf423551a622cf5"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Negative: a test build that loads a script from another origin, or sets a cookie, fails the third-party origin check on the pull request."
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 1,
+      "total": 7
+    },
+    "local": {
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 6,
+      "total": 7
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-6/acs.md",
+  "evidence_id": "PS-6"
+}

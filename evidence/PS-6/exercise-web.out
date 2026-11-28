@@ -1,0 +1,137 @@
+
+Running 4 tests using 1 worker
+
+[1/4] e2e/exercise-web.spec.ts:60:1 › AC1: lighthouse asserts 95+ in four categories on mobile, fails below
+e2e/exercise-web.spec.ts:60:1 › AC1: lighthouse asserts 95+ in four categories on mobile, fails below
+build exit 0
+
+::xpm-ac AC1::
+
+config assertions: {
+ "aggregationMethod": "median-run",
+ "assertions": {
+  "categories:performance": [
+   "error",
+   {
+    "minScore": 0.95
+   }
+  ],
+  "categories:accessibility": [
+   "error",
+   {
+    "minScore": 0.95
+   }
+  ],
+  "categories:best-practices": [
+   "error",
+   {
+    "minScore": 0.95
+   }
+  ],
+  "categories:seo": [
+   "error",
+   {
+    "minScore": 0.95
+   }
+  ],
+  "largest-contentful-paint": [
+   "error",
+   {
+    "maxNumericValue": 2500
+   }
+  ]
+ }
+}
+
+$ lhci autorun
+✅  .lighthouseci/ directory writable
+✅  Configuration file found
+✅  Chrome installation found
+⚠️   GitHub token not set
+Healthcheck passed!
+
+Started a web server on port 58406...
+Running Lighthouse 3 time(s) on http://localhost:58406/index.html
+Run #1...done.
+Run #2...done.
+Run #3...done.
+Done running Lighthouse!
+
+
+Dumping 3 reports to disk at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.lighthouseci...
+Done writing reports to disk.
+
+Done running autorun.
+
+Checking assertions against 1 URL(s), 3 total run(s)
+
+All results processed!
+
+exit=0
+
+lhr files: 3
+
+lhr-1795887074453-220333.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 752.7564
+
+lhr-1795887084818-876291.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 753.2689
+
+lhr-1795887094777-693250.json formFactor mobile scores {"performance":1,"accessibility":1,"best-practices":0.96,"seo":1,"agentic-browsing":1} LCP 752.2374
+
+$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-score.cjs
+
+Checking assertions against 1 URL(s), 3 total run(s)
+
+1 result(s) for http://localhost:58406/index.html :
+
+  ✘  categories.performance failure for minScore assertion
+        expected: >=1.01
+           found: 1
+      all values: 1
+
+Assertion failed. Exiting with status code 1.
+
+exit=1
+
+[2/4] e2e/exercise-web.spec.ts:86:1 › AC2: lighthouse asserts LCP under 2.5 s, fails above
+e2e/exercise-web.spec.ts:86:1 › AC2: lighthouse asserts LCP under 2.5 s, fails above
+::xpm-ac AC2::
+
+LCP budget: ["error",{"maxNumericValue":2500}]
+
+$ lhci assert --config=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-6/apps/web/.tmp-lhci-strict-lcp.cjs
+
+Checking assertions against 1 URL(s), 3 total run(s)
+
+1 result(s) for http://localhost:58406/index.html :
+
+  ✘  largest-contentful-paint failure for maxNumericValue assertion
+       Largest Contentful Paint
+       https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/
+
+        expected: <=1
+           found: 752.7564
+      all values: 752.7564
+
+Assertion failed. Exiting with status code 1.
+
+exit=1
+
+[3/4] e2e/exercise-web.spec.ts:101:1 › AC5: built page has no external reference and sets no cookie
+e2e/exercise-web.spec.ts:101:1 › AC5: built page has no external reference and sets no cookie
+::xpm-ac AC5::
+
+violations on built page: []
+
+[4/4] e2e/exercise-web.spec.ts:109:1 › AC7: a build loading another origin's script, or setting a cookie, fails
+e2e/exercise-web.spec.ts:109:1 › AC7: a build loading another origin's script, or setting a cookie, fails
+::xpm-ac AC7::
+
+clean: []
+
+script: ["request to http://127.0.0.1:58546/x.js","reference to http://127.0.0.1:58546/x.js"]
+
+header cookie: ["Set-Cookie header from http://127.0.0.1:58547/cookie","cookie visitor"]
+
+script cookie: ["cookie visitor"]
+
+  4 passed (1.0m)

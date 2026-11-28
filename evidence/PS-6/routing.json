@@ -1,0 +1,20 @@
+{
+ "routing": [
+  {
+   "ac_id": "AC1",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC2",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC5",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC7",
+   "surface": "web"
+  }
+ ]
+}
