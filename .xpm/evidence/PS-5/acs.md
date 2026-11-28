@@ -5,7 +5,7 @@ Source: taken from the ticket as written.
 ## Acceptance Criteria
 
 - AC1: A pull request, including one that changes only documentation, triggers the CI workflow and it reports a status check. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC1)
-- AC2: CI passes on main for the walking skeleton build and tests. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC2)
+- AC2: [post-merge] CI passes on main for the walking skeleton build and tests. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC2)
 - AC3: The deploy job authenticates to AWS by assuming an OIDC role; the repository and workflows contain no AWS access keys or other long-lived secrets. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC3)
 - AC4: The OIDC role trust policy is restricted to this repository and the main branch, and its permissions are limited to the site bucket and the distribution invalidation. ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC4)
 - AC5: On merge to main the workflow syncs the build output and creates a CloudFront invalidation (verifiable once the attended first apply has run). ([EN-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-003.md) AC5)
