@@ -77,6 +77,10 @@ jobs:
       - run: mise run web:lint
       - run: mise run web:test
       - run: mise run web:build
+      # The CV PDF's words sit in compressed streams the denylist's grep cannot read. They are
+      # extracted here, where no secret is held, so the denylist-pdf job runs no Python.
+      - name: CV PDF text for the denylist
+        run: mise run web:cv-text
       - run: mise run web:e2e
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -84,13 +88,20 @@ jobs:
           path: apps/web/dist
           retention-days: 14
           if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cv-text
+          path: cv-text/cv.txt
+          retention-days: 14
+          if-no-files-found: error
 
   # The DENYLIST secret reaches only jobs that install nothing (the workflow check enforces it): a
   # package, a tool download or a build script run beside the secret could read it. Both jobs run
-  # one reviewed script of this repo on mise's pinned tools.
+  # on a fresh GitHub-hosted machine, never the shared runner where the web job runs npm packages,
+  # use only checkout and download-artifact, and run one plain bash script of this repo.
   denylist:
     name: denylist
-    runs-on: *runner
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -98,15 +109,11 @@ jobs:
           persist-credentials: false
           # The scan reads every commit message of the branch, not only the tip.
           fetch-depth: 0
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
-        with:
-          version: ${{ env.MISE_VERSION }}
-          cache: ${{ runner.environment == 'github-hosted' }}
       - name: Client-name denylist
         # Fails closed when the secret is unset (ADR-0013): a missing list must never pass silently.
         # On a PR it also reads the branch's commit messages and the PR title: squash merges copy
         # both into main's history.
-        run: mise run repo:denylist
+        run: scripts/denylist-check.sh
         env:
           DENYLIST: ${{ secrets.DENYLIST }}
           DENYLIST_COMMITS: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}
@@ -114,26 +121,25 @@ jobs:
 
   denylist-pdf:
     name: denylist-pdf
-    # The CV PDF is built in the web job and its text is compressed, so the tree scan never reads
-    # it. This job reads the uploaded site artifact; it installs no package.
+    # The tree scan never reads the CV PDF, which the web job builds. That job extracts its text
+    # and uploads it; this one reads it with the same script as the tree scan.
     needs: web
-    runs-on: *runner
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
-        with:
-          version: ${{ env.MISE_VERSION }}
-          cache: ${{ runner.environment == 'github-hosted' }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: site
-          path: apps/web/dist
-      - name: Client-name denylist over the CV PDF
-        # Fails closed when the secret is unset (ADR-0013).
-        run: mise run web:denylist
+          name: cv-text
+          path: cv-text
+      - name: Client-name denylist over the CV PDF's text
+        # Fails closed when the secret is unset (ADR-0013), and when the text is missing or empty:
+        # an unread PDF must never pass.
+        run: |
+          test -s cv-text/cv.txt || { echo "the CV PDF's text is missing or empty; failing closed" >&2; exit 2; }
+          scripts/denylist-check.sh cv-text/cv.txt
         env:
           DENYLIST: ${{ secrets.DENYLIST }}
 

@@ -5,8 +5,9 @@
 # ///
 """Print the text a reader can select in a PDF, using only the Python standard library.
 
-The client-name denylist reads this text, and the job that runs it holds the secret, so it installs
-no package: the extractor is this one reviewed file. It reads what Chromium writes for the CV
+The client-name denylist reads this text. CI runs the extractor in the web job, which holds no
+secret, and hands the text to the denylist-pdf job, which installs nothing and so cannot run
+Python's toolchain; the extractor itself is this one reviewed file. It reads what Chromium writes for the CV
 (compressed content streams, fonts with a ToUnicode map) and fails closed on anything it cannot
 read: exit 1 when the PDF has no text, a font it cannot map, or a font name that is ambiguous;
 exit 2 on a usage error.

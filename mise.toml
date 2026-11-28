@@ -83,17 +83,17 @@ run = "gitleaks git --redact --no-banner ."
 description = "Client-name denylist over the tree; fails closed without DENYLIST"
 run = "scripts/denylist-check.sh"
 
+[tasks."web:cv-text"]
+description = "Extract the built CV PDF's selectable text into cv-text/cv.txt for the denylist"
+# The PDF's words sit in compressed streams that the denylist's grep cannot read. CI runs this in
+# the web job, which holds no secret, and hands the file to the denylist-pdf job.
+run = "mkdir -p cv-text && scripts/pdf-text.py apps/web/dist/cv.pdf >cv-text/cv.txt"
+
 [tasks."web:denylist"]
 description = "Client-name denylist over the built CV PDF's selectable text; fails closed without DENYLIST"
-# The PDF's words sit in compressed streams that repo:denylist's grep cannot read. The extractor is
-# scripts/pdf-text.py, standard library only: this task runs in a job that holds the secret, so it
-# installs nothing. The PDF comes from the web job's site artifact, downloaded to apps/web/dist.
-run = """
-text="$(mktemp)"
-trap 'rm -f "$text"' EXIT
-scripts/pdf-text.py apps/web/dist/cv.pdf >"$text" || exit 1
-scripts/denylist-check.sh "$text"
-"""
+# What the denylist-pdf job runs over the web job's cv-text artifact, after a local build.
+depends = ["web:cv-text"]
+run = "scripts/denylist-check.sh cv-text/cv.txt"
 
 [tasks."repo:test"]
 description = "Behaviour tests for the repo's own scripts"

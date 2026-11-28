@@ -63,8 +63,10 @@ inputs. CI never holds credentials for these roots (ADR-0010).
 
 **.github** - one `ci.yml`: `web` (install from the lockfile with scripts off, lint, typecheck,
 unit, build, Playwright, Lighthouse, budgets; uploads the release artifact), `infra` (fmt,
-validate, tflint, Checkov), `repo` (pre-commit, secret scan, denylist, action pins, dash check),
-`deploy` (main only, needs `web`, the only job with `id-token: write`, no install, inert until
+validate, tflint, Checkov), `repo` (pre-commit, secret scan, action pins, dash check),
+`denylist` and `denylist-pdf` (the only jobs holding the denylist secret: a fresh GitHub-hosted
+machine, checkout and download-artifact only, no install; `denylist-pdf` reads the CV PDF text the
+`web` job extracts), `deploy` (main only, needs `web`, the only job with `id-token: write`, no install, inert until
 the deploy role variable is set), and `ci-ok`, the one required check.
 
 ## Domain model
