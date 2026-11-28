@@ -25,5 +25,5 @@
       "label": "After the attended first apply, set the three repository variables, merge to main and confirm the deploy run syncs the build and finishes the CloudFront invalidation."
     }
   ],
-  "generated_at": "2026-11-28T16:05:28Z"
+  "generated_at": "2026-11-28T16:28:43Z"
 }
