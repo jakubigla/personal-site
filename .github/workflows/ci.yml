@@ -45,6 +45,8 @@ jobs:
         run: mise run repo:lint
         env:
           SKIP: xpm-sensitive-scan,xpm-sensitive-scan-push
+      - name: No em or en dashes
+        run: mise run repo:dashes
       - name: Repo script tests
         run: mise run repo:test
       - name: Workflow trust boundary

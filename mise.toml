@@ -83,9 +83,13 @@ run = "gitleaks git --redact --no-banner ."
 description = "Client-name denylist over the tree; fails closed without DENYLIST"
 run = "scripts/denylist-check.sh"
 
+[tasks."repo:dashes"]
+description = "Fails on an em or en dash in the content file or source code"
+run = "scripts/dash-check.sh"
+
 [tasks."repo:test"]
 description = "Behaviour tests for the repo's own scripts"
-run = ["bash scripts/denylist-check.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh"]
+run = ["bash scripts/denylist-check.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh", "bash scripts/dash-check.test.sh"]
 
 [tasks."repo:workflows"]
 description = "Only the deploy job holds the OIDC token, every action is SHA-pinned, installs are locked"
