@@ -54,7 +54,7 @@ module imports a section. Scripts are progressive enhancement over complete HTML
   module calls.
 - `modules/site-hosting` - bucket, OAC, distribution, headers policy, CloudFront Function (404,
   www to apex), certificate, records in the existing zone.
-- `modules/deploy-role` - the GitHub OIDC provider and the site-deploy role.
+- `modules/deploy-role` - the site-deploy role; it reads the account's existing GitHub OIDC provider by URL (another stack owns it) and never creates it.
 - `modules/cost-guard` - the 2 USD budget and its email notifications.
 - `policies/` - Checkov custom policies (banned resources, logging off, budget present).
 
