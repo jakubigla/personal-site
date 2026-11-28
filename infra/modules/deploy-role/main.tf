@@ -31,11 +31,10 @@ locals {
   subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
 }
 
-# One provider per account and issuer. If the account already has one, import it before the
-# first apply instead of creating a second (docs/runbooks/deploy-first-apply.md).
-resource "aws_iam_openid_connect_provider" "github" {
-  url            = "https://${local.issuer}"
-  client_id_list = ["sts.amazonaws.com"]
+# GitHub's OIDC provider is owned by another Terraform stack in this account (tags
+# app=keeper-manager). This module only reads it: it never creates, imports or changes it.
+data "aws_iam_openid_connect_provider" "github" {
+  url = "https://${local.issuer}"
 }
 
 # The subject claim of a push to main is exactly this string. A pull request's is
@@ -48,7 +47,7 @@ resource "aws_iam_role" "deploy" {
     Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
-      Principal = { Federated = aws_iam_openid_connect_provider.github.arn }
+      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringEquals = {

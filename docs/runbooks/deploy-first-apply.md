@@ -9,10 +9,11 @@ creates.
 ## 1. Apply
 
 From `infra/environments/prod`, plan and apply as in the hosting runbook. The plan adds the
-GitHub OIDC provider, the `site-deploy` role and its inline policy. The provider exists once per
-account: if the account already has one for `token.actions.githubusercontent.com`, import it
-first (`terraform import module.deploy_role.aws_iam_openid_connect_provider.github <arn>`) and
-check the plan shows no change to it.
+`site-deploy` role and its inline policy only. The account's GitHub OIDC provider
+(`token.actions.githubusercontent.com`) belongs to another Terraform stack: the module reads it by
+URL with a data source, so there is nothing to create or import. The plan must show no change to
+the provider; if the lookup fails, the provider is missing from the account and that stack, not
+this one, creates it.
 
 ## 2. Set the repository variables
 
