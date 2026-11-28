@@ -1,0 +1,2 @@
+- The CV download link lives in the footer links (new link target 'cv' resolving to /cv.pdf), so it follows the footer flag; the /cv print page is removed from the output after rendering so only cv.pdf is published.
+- AC5-AC12, AC18-AC21 were already met by the existing deploy pipeline, router function and trust policy; added runnable proofs (router function executed against sample requests, cache headers and upload order checked against an S3 stand-in) and fixed the prune sync, which could re-send HTML without its cache header.
