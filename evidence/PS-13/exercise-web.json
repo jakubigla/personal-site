@@ -3,31 +3,144 @@
  "display_name": "Web",
  "acs": [
   {
-   "id": "AC4",
-   "text": "The PDF text is selectable (not an image) and contains no real client name. (EN-009 AC4)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=49729 xpm evidence record --surface web -- npx playwright test --config exercise-web.config.ts --reporter=line",
+   "id": "AC1",
+   "text": "The build produces a PDF file in the static output without manual steps. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC1)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
+    "apps/web/src/print/cv-pdf.ts",
+    "apps/web/astro.config.mjs",
+    "apps/web/src/pages/cv.astro",
+    ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC1::\nHTTP/ status 200 application/pdf bytes 49075 magic %PDF-\ndist/cv.pdf exists (made by the webServer `npm run build` alone): true\nbuild base: exit 0\npdfs in fresh output: [\"cv.pdf\"] print page /cv left in output: false\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:58:1 \u203a AC2: changing a fact in content changes it in the PDF",
+   "verdict_reason": "HTTP/ 200 application/pdf with %PDF- magic from a plain build; fresh output holds exactly cv.pdf.",
+   "verdict": "pass",
+   "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph."
+  },
+  {
+   "id": "AC2",
+   "text": "Changing a fact in the content file and rebuilding changes the same fact in the generated PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC2)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/print/cv-pdf.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/content/",
+    "apps/web/src/pages/cv.astro",
+    "scripts/pdf-text.py",
+    ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC2::\npdf-text base-dist/cv.pdf exit 0 chars 291\nbuild changed: exit 0\npdf-text changed-dist/cv.pdf exit 0 chars 247\nbase has old email: true | base has new headline: false\nchanged has new headline: true new email: true | old email: false\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:73:1 \u203a AC3: a section switched off by its flag is absent from the PDF",
+   "verdict_reason": "Changed headline and email appear in the rebuilt PDF text and the old email is gone; base lacks the new headline.",
+   "verdict": "pass",
+   "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph."
+  },
+  {
+   "id": "AC3",
+   "text": "A section switched off by its flag is absent from the PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC3)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/print/cv-pdf.ts",
+    "apps/web/src/pages/cv.astro",
+    "apps/web/src/content/",
+    "apps/web/content/en.yaml",
+    "scripts/pdf-text.py",
+    ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC3::\npdf-text base-dist/cv.pdf exit 0 chars 291\nbase (how_i_deliver: false) has 'How I deliver': false\nbuild deliver-on: exit 0\npdf-text deliver-on-dist/cv.pdf exit 0 chars 353\nflag on has 'How I deliver': true\nbuild hero-footer-off: exit 0\npdf-text hero-footer-off-dist/cv.pdf exit 1 chars 0 pdf-text: no selectable text in <work>/hero-footer-off-dist/cv.pdf\nhero+footer off: PDF has no text at all (extractor fails closed on an empty PDF): true\nhero+footer off: has hero headline: false has footer email: false | base has both: true true\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:93:1 \u203a AC4: PDF text is selectable; denylist mechanics with placeholder terms",
+   "verdict_reason": "Flag-off section absent from the PDF, present with flag on; hero and footer off leave no hero or footer text.",
+   "verdict": "pass",
+   "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph."
+  },
+  {
+   "id": "AC4",
+   "text": "The PDF text is selectable (not an image) and contains no real client name. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC4)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/print/cv-pdf.ts",
     "scripts/pdf-text.py",
     "scripts/denylist-check.sh",
-    "apps/web/src/pages/cv.astro",
+    ".github/workflows/",
+    ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC4::\nHTTP/ status 200 application/pdf\npdf-text exweb-Ci3mF6/served.pdf exit 0 chars 291\nselectable text chars: 291 head: Jakub Igla Principal Data Platform Architect Principal Data Platform Architect. Databricks Partner Champion. I design data platforms on Databricks and lead the teams that run them. Email: jakub.igla@g\nabsent placeholder term: exit 0 printed: false\npresent placeholder term: exit 1 printed: false | denylist-check: denied term in cv-text.txt / denylist-check: failed; terms are never printed\nDENYLIST unset: exit 2 | denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed\nNo client denylist is held on this machine (orchestrator ruling). No-real-client-name half rests on CI job denylist-pdf at PR head 00e23e8: workflow run https://github.com/jakubigla/personal-site/actions/runs/46176824810, job https://github.com/jakubigla/personal-site/actions/runs/46176824810/job/141077719008, concluded success on ubuntu-latest.\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:129:1 \u203a AC13: the page offers a link to download the CV as a PDF",
+   "verdict_reason": "PDF text extracted (291 chars); placeholder denylist exits 0/1/2 without printing the term; real-name half rests on CI job denylist-pdf at 00e23e8 (run 46176824810, success) per orchestrator ruling.",
+   "verdict": "pass",
+   "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph."
+  },
+  {
+   "id": "AC13",
+   "text": "The page offers a link to download the CV as a PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC1)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/sections/Footer.astro",
+    "apps/web/src/content/schema.ts",
     "apps/web/content/en.yaml",
     ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC4::\n\nHTTP/ status 200 application/pdf\n\npdf bytes 49075 magic %PDF-\n\npdf-text exit 0 chars 291 stderr\n\ntext head: Jakub Igla | Principal Data Platform Architect | Principal Data Platform Architect. Databricks Partner Champion. | I design data platforms on Databricks and lead the teams that run them. | Email: jakub.igla@gmail.com | LinkedIn: https://www.linkedin.com/in/jakubigla | GitHub: https://github.com/jacops |\n\ntext contains present term: true\n\nabsent term: exit 0 term printed: false denylist-check: clean (1 files)\n\npresent term: exit 1 term printed: false denylist-check: denied term in cv-text.txt\ndenylist-check: failed; terms are never printed\n\nDENYLIST unset: exit 2 denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed\n\nCI evidence (orchestrator-recorded, not re-run here): PR #42 head e6e0922f94dd851953d26536208394dc754d89ff, workflow run https://github.com/jakubigla/personal-site/actions/runs/46173277283, job denylist-pdf (https://github.com/jakubigla/personal-site/actions/runs/46173277283/job/141066582088), conclusion success; runs mise run web:denylist over the built CV PDF text (scripts/pdf-text.py) with the DENYLIST secret, fail-closed (ADR-0013).",
-   "verdict_reason": "Selectable text and the denylist mechanism were exercised locally with a placeholder term (/cv.pdf 200 application/pdf, 291 chars extracted, absent term exit 0, present term exit 1 unprinted, unset exit 2); absence of the real client names rests on CI job denylist-pdf in run 46173277283, not re-run here.",
+   "raw_artifact": "::xpm-ac AC13::\nlink href: /cv.pdf HTTP/ status 200 application/pdf\nbuild no-link: exit 0\ncontent without the CV link entry: page html mentions cv.pdf: false | base page does: true\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:147:1 \u203a AC14: PDF generated from content during the build; none committed",
+   "verdict_reason": "Footer link /cv.pdf serves application/pdf 200; with the link entry removed the page has no cv.pdf link.",
    "verdict": "pass",
-   "no_visual_reason": "Claim is about PDF text content and a script exit-code contract, no rendered state."
+   "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph."
+  },
+  {
+   "id": "AC14",
+   "text": "The PDF is generated from the content file during the build; no hand-maintained PDF is committed. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC2)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/print/cv-pdf.ts",
+    "apps/web/astro.config.mjs",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC14::\npdf-text changed-dist/cv.pdf exit 0 chars 247\ngit ls-files '*.pdf': exit 0 output: \"\"\nPDF text follows content file edit (AC2 build): true - a built, not hand-kept, PDF\nastro.config.mjs: [\"import { cvPdf } from \\\"./src/print/cv-pdf.ts\\\";\",\"  integrations: [cvPdf()],\"]\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:161:1 \u203a AC15: changing a fact changes both the page and the PDF",
+   "verdict_reason": "git ls-files '*.pdf' is empty and the PDF text follows the content edit, built by the cvPdf integration.",
+   "verdict": "pass",
+   "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph."
+  },
+  {
+   "id": "AC15",
+   "text": "Changing a fact in the content file changes both the page and the PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC3)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/",
+    "apps/web/src/print/cv-pdf.ts",
+    "apps/web/src/pages/",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC15::\npdf-text changed-dist/cv.pdf exit 0 chars 247\nchanged page has new headline: true new email: true | base page has new headline: false\nchanged PDF has new headline: true new email: true\n  7 passed (10.8s)",
+   "verdict_reason": "Changed headline and email appear in both the built page HTML and the PDF; base page lacks them.",
+   "verdict": "pass",
+   "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph."
+  },
+  {
+   "id": "AC8",
+   "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC4)",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "claimed by infra",
+   "verdict_reason": "claimed by infra",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC21",
+   "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing.",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "claimed by infra",
+   "verdict_reason": "claimed by infra",
+   "verdict": "skipped"
   }
  ],
  "summary": {
-  "passed": 1,
+  "passed": 7,
   "failed": 0,
   "pending": 0,
-  "skipped": 0,
-  "total": 1
+  "skipped": 2,
+  "total": 9
  },
  "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
- "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+ "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

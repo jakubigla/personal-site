@@ -4,129 +4,108 @@
  "acs": [
   {
    "id": "AC8",
-   "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings.",
-   "command": "bash .xpm/state/evidence/PS-13/exercise-infra.sh > exercise-infra.out 2>&1",
-   "raw_artifact": "+ grep -n -E 'id-token|role-to-assume|configure-aws-credentials' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n152:      id-token: write\n159:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1\n161:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ echo 'oidc-wiring EXIT=0'\noidc-wiring EXIT=0\n+ grep -n -i -E 'AWS_ACCESS_KEY|AWS_SECRET|aws-access-key|aws-secret|secrets\\.AWS' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml\n+ echo 'long-lived-key-in-workflows EXIT=1 (1 = none found)'\nlong-lived-key-in-workflows EXIT=1 (1 = none found)\n+ grep -n -E 'AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AKIA[0-9A-Z]{16}' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/bootstrap/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod/main.tf\n+ echo 'long-lived-key-in-infra EXIT=1 (1 = none found)'\nlong-lived-key-in-infra EXIT=1 (1 = none found)\n+ gh secret list --repo jakubigla/personal-site\nDENYLIST\t2026-11-28T14:36:56Z\n+ echo 'gh secret list EXIT=0'\ngh secret list EXIT=0\n+ gh variable list --repo jakubigla/personal-site\nCI_FALLBACK\tubuntu-latest\t2026-11-27T15:22:06Z\nCI_RUNNER\t[\"self-hosted\",\"site-mac\"]\t2026-11-27T09:54:27Z\nDEPLOY_ROLE_ARN\tarn:aws:iam::334810780224:role/site-deploy\t2026-11-28T16:40:17Z\nDISTRIBUTION_ID\tE2BCC7PFGGSEUW\t2026-11-28T16:40:15Z\nSITE_BUCKET\tjacops-pl-site\t2026-11-28T16:40:14Z\n+ echo 'gh variable list EXIT=0'\ngh variable list EXIT=0\n+ grep -n -E 'AssumeRoleWithWebIdentity|token.actions|:aud|:sub|subject =' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n28:  issuer = \"token.actions.githubusercontent.com\"\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n51:      Action    = \"sts:AssumeRoleWithWebIdentity\"\n54:          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n55:          \"${local.issuer}:sub\" = local.subject\n+ echo 'trust EXIT=0'\ntrust EXIT=0\n+ terraform fmt -check -recursive /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra\n+ echo 'fmt EXIT=0'\nfmt EXIT=0\n+ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod init -backend=false -input=false\n+ echo 'init EXIT=0'\ninit EXIT=0\n+ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod validate\n\u001b[32m\u001b[1mSuccess!\u001b[0m The configuration is valid.\n\u001b[0m\n+ echo 'validate EXIT=0'\nvalidate EXIT=0\n+ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/check.sh --require-budget --require-deploy-role /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod\npolicies pass\n+ echo 'check prod EXIT=0'\ncheck prod EXIT=0\n",
-   "verdict": "pass",
+   "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC4)",
+   "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
    "paths": [
-    "infra/modules/deploy-role/main.tf",
     ".github/workflows/ci.yml",
     ".github/workflows/github-config.yml",
-    "infra/policies/",
-    "infra/environments/prod/",
-    ".xpm/state/evidence/PS-13/exercise-infra.sh"
+    "infra/modules/deploy-role/main.tf",
+    "scripts/check-workflow-security.py",
+    "infra/policies/checks/deploy_role_trust.py"
    ],
-   "verdict_reason": "Workflow assumes role via id-token/role-to-assume, no AWS key strings in workflows/infra, gh secret list shows only DENYLIST, policy check passes.",
-   "no_visual_reason": "static config check, no rendered state"
+   "raw_artifact": "=== AC8 ===\n+ grep -n 'id-token\\|role-to-assume\\|aws-actions' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n158:      id-token: write\n165:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1\n167:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ grep -n -i 'AWS_ACCESS_KEY\\|AWS_SECRET\\|aws-access-key\\|aws-secret' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml\n+ echo 'KEYGREP_EXIT=1 (1 = none found)'\nKEYGREP_EXIT=1 (1 = none found)\n+ grep -rn -i 'AWS_ACCESS_KEY\\|AWS_SECRET_ACCESS\\|AKIA' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/docs\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/deploy-sync.test.sh:34:export AWS_ENDPOINT_URL=\"http://127.0.0.1:$port\" AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=eu-central-1\n+ echo 'KEYGREP_REPO_EXIT=0 (1 = none found)'\nKEYGREP_REPO_EXIT=0 (1 = none found)\n+ grep -n 'issuer\\|subject\\|:aud\\|:sub\\|AssumeRoleWithWebIdentity' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n28:  issuer = \"token.actions.githubusercontent.com\"\n29:  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n37:  url = \"https://${local.issuer}\"\n40:# The subject claim of a push to main is exactly this string. A pull request's is\n51:      Action    = \"sts:AssumeRoleWithWebIdentity\"\n54:          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n55:          \"${local.issuer}:sub\" = local.subject\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ bash infra/policies/check.sh --require-budget --require-deploy-role infra/environments/prod\npolicies pass\n+ echo CHECK_PROD_EXIT=0\nCHECK_PROD_EXIT=0\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ python3 -I -c 'print(1)'\n+ uv run --script --quiet scripts/check-workflow-security.py --require-deploy .github/workflows/ci.yml mise.toml\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n+ echo WFSEC_CI_EXIT=0\nWFSEC_CI_EXIT=0",
+   "verdict_reason": "Only OIDC (id-token, role-to-assume) in ci.yml; no AWS key in workflows/infra/docs (only dummy mock creds in a local test); check.sh and workflow-security exit 0.",
+   "verdict": "pass"
   },
   {
    "id": "AC21",
    "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing.",
-   "command": "bash .xpm/state/evidence/PS-13/exercise-infra.sh > exercise-infra.out 2>&1",
-   "raw_artifact": "+ sed -n 143,146p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n    # first: a failed denylist or secret scan must never reach the public site.\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n    needs: [repo, web, denylist, denylist-pdf, infra]\n    # Always a fresh GitHub-hosted machine, never the self-hosted runner: the build jobs run\n+ grep -n 'subject =' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n+ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/test.sh\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   deploy-wildcard-action rejected by CKV_PS_011\nok   deploy-wildcard-resource rejected by CKV_PS_011\nok   deploy-wildcard-s3-objects rejected by CKV_PS_011\nok   deploy-wildcard-s3-bucket rejected by CKV_PS_011\nok   deploy-delete-unprotected rejected by CKV_PS_011\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo 'policies test EXIT=0'\npolicies test EXIT=0",
-   "verdict": "pass",
+   "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
    "paths": [
     "infra/modules/deploy-role/main.tf",
-    ".github/workflows/ci.yml",
-    "infra/policies/",
-    ".xpm/state/evidence/PS-13/exercise-infra.sh"
+    "infra/policies/checks/deploy_role_trust.py",
+    "infra/policies/tests/",
+    "infra/policies/test.sh",
+    ".github/workflows/ci.yml"
    ],
-   "verdict_reason": "Trust subject is exact main ref, deploy job gated on push to refs/heads/main, and trust-pull-request/other-branch/other-repo/wildcard fixtures are all rejected by CKV_PS_010.",
-   "no_visual_reason": "static config check, no rendered state"
+   "raw_artifact": "+ echo '=== AC21 ==='\n=== AC21 ===\n+ sed -n 28,60p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n  issuer = \"token.actions.githubusercontent.com\"\n  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n  # check proves it on the module alone, and trusting another repository is a change to this line.\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n}\n\n# GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads\n# it: it never creates, imports or changes it.\ndata \"aws_iam_openid_connect_provider\" \"github\" {\n  url = \"https://${local.issuer}\"\n}\n\n# The subject claim of a push to main is exactly this string. A pull request's is\n# repo:<owner>/<name>:pull_request, a fork's names the fork, another branch's names its ref, so an\n# exact match on it rejects them all; StringLike or a wildcard would not.\nresource \"aws_iam_role\" \"deploy\" {\n  name                 = var.role_name\n  max_session_duration = 3600\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect    = \"Allow\"\n      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }\n...\n=== AC21 ===\n  issuer = \"token.actions.githubusercontent.com\"\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\nok   budget-wrong rejected by CKV_PS_009\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   budget-missing rejected by CKV_PS_009 presence\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo POLICY_TEST_EXIT=0\nPOLICY_TEST_EXIT=0\nok   ci.yml passes\nok   github-config.yml passes\nWFSEC_TEST_EXIT=0",
+   "verdict_reason": "Trust policy StringEquals sub = main ref only; trust-pull-request/other-branch/other-repo/wildcard fixtures rejected, real root passes, deploy job gated to push on main.",
+   "verdict": "pass"
   },
   {
    "id": "AC1",
-   "text": "The build produces a PDF file in the static output without manual steps. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC1)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
+   "text": "",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "",
    "verdict_reason": "claimed by web",
-   "paths": []
+   "verdict": "skipped"
   },
   {
    "id": "AC2",
-   "text": "Changing a fact in the content file and rebuilding changes the same fact in the generated PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC2)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
+   "text": "",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "",
    "verdict_reason": "claimed by web",
-   "paths": []
+   "verdict": "skipped"
   },
   {
    "id": "AC3",
-   "text": "A section switched off by its flag is absent from the PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC3)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
+   "text": "",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "",
    "verdict_reason": "claimed by web",
-   "paths": []
+   "verdict": "skipped"
   },
   {
    "id": "AC4",
-   "text": "The PDF text is selectable (not an image) and contains no real client name. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC4)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
+   "text": "",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "",
    "verdict_reason": "claimed by web",
-   "paths": []
-  },
-  {
-   "id": "AC5",
-   "text": "Every pull request, docs-only ones included, runs the build and test pipeline. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC1)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
-   "verdict_reason": "claimed by local",
-   "paths": []
-  },
-  {
-   "id": "AC12",
-   "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run, so a visitor holding the old HTML still loads every asset it references. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC8)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
-   "verdict_reason": "claimed by local",
-   "paths": []
+   "verdict": "skipped"
   },
   {
    "id": "AC13",
-   "text": "The page offers a link to download the CV as a PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC1)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
+   "text": "",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "",
    "verdict_reason": "claimed by web",
-   "paths": []
+   "verdict": "skipped"
   },
   {
    "id": "AC14",
-   "text": "The PDF is generated from the content file during the build; no hand-maintained PDF is committed. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC2)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
+   "text": "",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "",
    "verdict_reason": "claimed by web",
-   "paths": []
+   "verdict": "skipped"
   },
   {
    "id": "AC15",
-   "text": "Changing a fact in the content file changes both the page and the PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC3)",
-   "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict": "skipped",
+   "text": "",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "",
    "verdict_reason": "claimed by web",
-   "paths": []
+   "verdict": "skipped"
   }
  ],
  "summary": {
   "passed": 2,
   "failed": 0,
   "pending": 0,
-  "skipped": 9,
-  "total": 11
+  "skipped": 7,
+  "total": 9
  },
  "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
- "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+ "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
  "deployed_sha": null,
  "deploy_run_id": null,
- "run_state": "complete",
- "skipped_acs": []
+ "run_state": "complete"
 }

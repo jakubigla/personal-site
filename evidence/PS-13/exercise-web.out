@@ -1,27 +1,103 @@
 
-Running 1 test using 1 worker
+Running 7 tests using 1 worker
 
-[1/1] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:9:1 › AC4: CV PDF text is selectable; denylist mechanism reads it
-../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:9:1 › AC4: CV PDF text is selectable; denylist mechanism reads it
+[1/7] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:40:1 › AC1: build writes a PDF into static output with no manual step
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:40:1 › AC1: build writes a PDF into static output with no manual step
+::xpm-ac AC1::
+
+HTTP/ status 200 application/pdf bytes 49075 magic %PDF-
+
+dist/cv.pdf exists (made by the webServer `npm run build` alone): true
+
+build base: exit 0
+
+pdfs in fresh output: ["cv.pdf"] print page /cv left in output: false
+
+[2/7] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:58:1 › AC2: changing a fact in content changes it in the PDF
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:58:1 › AC2: changing a fact in content changes it in the PDF
+::xpm-ac AC2::
+
+pdf-text base-dist/cv.pdf exit 0 chars 291
+
+build changed: exit 0
+
+pdf-text changed-dist/cv.pdf exit 0 chars 247
+
+base has old email: true | base has new headline: false
+
+changed has new headline: true new email: true | old email: false
+
+[3/7] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:73:1 › AC3: a section switched off by its flag is absent from the PDF
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:73:1 › AC3: a section switched off by its flag is absent from the PDF
+::xpm-ac AC3::
+
+pdf-text base-dist/cv.pdf exit 0 chars 291
+
+base (how_i_deliver: false) has 'How I deliver': false
+
+build deliver-on: exit 0
+
+pdf-text deliver-on-dist/cv.pdf exit 0 chars 353
+
+flag on has 'How I deliver': true
+
+build hero-footer-off: exit 0
+
+pdf-text hero-footer-off-dist/cv.pdf exit 1 chars 0 pdf-text: no selectable text in <work>/hero-footer-off-dist/cv.pdf
+
+
+hero+footer off: PDF has no text at all (extractor fails closed on an empty PDF): true
+
+hero+footer off: has hero headline: false has footer email: false | base has both: true true
+
+[4/7] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:93:1 › AC4: PDF text is selectable; denylist mechanics with placeholder terms
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:93:1 › AC4: PDF text is selectable; denylist mechanics with placeholder terms
 ::xpm-ac AC4::
 
 HTTP/ status 200 application/pdf
 
-pdf bytes 49075 magic %PDF-
+pdf-text exweb-Ci3mF6/served.pdf exit 0 chars 291
 
-pdf-text exit 0 chars 291 stderr
+selectable text chars: 291 head: Jakub Igla Principal Data Platform Architect Principal Data Platform Architect. Databricks Partner Champion. I design data platforms on Databricks and lead the teams that run them. Email: jakub.igla@g
 
-text head: Jakub Igla | Principal Data Platform Architect | Principal Data Platform Architect. Databricks Partner Champion. | I design data platforms on Databricks and lead the teams that run them. | Email: jakub.igla@gmail.com | LinkedIn: https://www.linkedin.com/in/jakubigla | GitHub: https://github.com/jacops |
+absent placeholder term: exit 0 printed: false
 
-text contains present term: true
+present placeholder term: exit 1 printed: false | denylist-check: denied term in cv-text.txt / denylist-check: failed; terms are never printed
 
-absent term: exit 0 term printed: false denylist-check: clean (1 files)
+DENYLIST unset: exit 2 | denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed
 
-present term: exit 1 term printed: false denylist-check: denied term in cv-text.txt
-denylist-check: failed; terms are never printed
+No client denylist is held on this machine (orchestrator ruling). No-real-client-name half rests on CI job denylist-pdf at PR head 00e23e8: workflow run https://github.com/jakubigla/personal-site/actions/runs/46176824810, job https://github.com/jakubigla/personal-site/actions/runs/46176824810/job/141077719008, concluded success on ubuntu-latest.
 
-DENYLIST unset: exit 2 denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed
+[5/7] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:129:1 › AC13: the page offers a link to download the CV as a PDF
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:129:1 › AC13: the page offers a link to download the CV as a PDF
+::xpm-ac AC13::
 
-CI evidence (orchestrator-recorded, not re-run here): PR #42 head e6e0922f94dd851953d26536208394dc754d89ff, workflow run https://github.com/jakubigla/personal-site/actions/runs/46173277283, job denylist-pdf (https://github.com/jakubigla/personal-site/actions/runs/46173277283/job/141066582088), conclusion success; runs mise run web:denylist over the built CV PDF text (scripts/pdf-text.py) with the DENYLIST secret, fail-closed (ADR-0013).
+link href: /cv.pdf HTTP/ status 200 application/pdf
 
-  1 passed (3.9s)
+build no-link: exit 0
+
+content without the CV link entry: page html mentions cv.pdf: false | base page does: true
+
+[6/7] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:147:1 › AC14: PDF generated from content during the build; none committed
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:147:1 › AC14: PDF generated from content during the build; none committed
+::xpm-ac AC14::
+
+pdf-text changed-dist/cv.pdf exit 0 chars 247
+
+git ls-files '*.pdf': exit 0 output: ""
+
+PDF text follows content file edit (AC2 build): true - a built, not hand-kept, PDF
+
+astro.config.mjs: ["import { cvPdf } from \"./src/print/cv-pdf.ts\";","  integrations: [cvPdf()],"]
+
+[7/7] ../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:161:1 › AC15: changing a fact changes both the page and the PDF
+../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:161:1 › AC15: changing a fact changes both the page and the PDF
+::xpm-ac AC15::
+
+pdf-text changed-dist/cv.pdf exit 0 chars 247
+
+changed page has new headline: true new email: true | base page has new headline: false
+
+changed PDF has new headline: true new email: true
+
+  7 passed (10.8s)

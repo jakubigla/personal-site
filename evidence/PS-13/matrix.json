@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-13",
   "branch": "feature/PS-13-merges-publish-the-site-live-with-the",
-  "local_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+  "local_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
   "nonprd_sha": null,
-  "captured": "2026-11-28T18:10:55Z",
+  "captured": "2026-11-28T18:42:19Z",
   "exercisers_dispatched": [
     "web",
     "local",
@@ -16,28 +16,35 @@
       "web": {
         "display_name": "Web",
         "text": "The build produces a PDF file in the static output without manual steps. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC1)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=54411 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- node_modules/.bin/playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/src/print/cv-pdf.ts",
+          "apps/web/astro.config.mjs",
           "apps/web/src/pages/cv.astro",
-          "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC1::\npdfs in dist: [\"cv.pdf\"]\nheader: %PDF- bytes: 49075",
-        "no_visual_reason": "PDF/build content claim proven by transcript; no rendered state to photograph",
+        "raw_artifact": "::xpm-ac AC1::\nHTTP/ status 200 application/pdf bytes 49075 magic %PDF-\ndist/cv.pdf exists (made by the webServer `npm run build` alone): true\nbuild base: exit 0\npdfs in fresh output: [\"cv.pdf\"] print page /cv left in output: false\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:58:1 \u203a AC2: changing a fact in content changes it in the PDF",
+        "verdict_reason": "HTTP/ 200 application/pdf with %PDF- magic from a plain build; fresh output holds exactly cv.pdf.",
         "verdict": "pass",
-        "verdict_reason": "dist holds exactly cv.pdf with a %PDF- header after the build the webServer ran.",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2",
+        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "trace",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC1/trace.zip",
+            "bytes": 45074,
+            "sha256": "3da198975f9c3105c15616ec9c7b821b9d2170cf3809bbff8e5f2f4ccd659517",
+            "status": "ok",
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "har",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC1/http.har",
+            "bytes": 4146,
+            "sha256": "af4ac7add3ce3783621cf28373b8dad5b7fd965938295295311c0ee2db126a5a",
+            "status": "ok",
+            "requests": 2,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "video",
@@ -49,24 +56,23 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "",
+        "text": "routed elsewhere",
         "command": "n/a",
-        "raw_artifact": "skipped: claimed by web",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by web",
         "paths": [],
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "",
         "command": "",
         "paths": [],
-        "raw_artifact": "claimed by web",
-        "verdict": "skipped",
+        "raw_artifact": "",
         "verdict_reason": "claimed by web",
-        "no_visual_reason": "skipped",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "text": "The build produces a PDF file in the static output without manual steps. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC1)"
     },
@@ -75,28 +81,37 @@
       "web": {
         "display_name": "Web",
         "text": "Changing a fact in the content file and rebuilding changes the same fact in the generated PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC2)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=54411 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- node_modules/.bin/playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/src/print/cv-pdf.ts",
-          "apps/web/src/pages/cv.astro",
           "apps/web/content/en.yaml",
+          "apps/web/src/content/",
+          "apps/web/src/pages/cv.astro",
+          "scripts/pdf-text.py",
           ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC2::\nbuild changed: exit 0\nbase has old email: true | base has new headline: false\nchanged has new headline: true new email: true old email: false",
-        "no_visual_reason": "PDF/build content claim proven by transcript; no rendered state to photograph",
+        "raw_artifact": "::xpm-ac AC2::\npdf-text base-dist/cv.pdf exit 0 chars 291\nbuild changed: exit 0\npdf-text changed-dist/cv.pdf exit 0 chars 247\nbase has old email: true | base has new headline: false\nchanged has new headline: true new email: true | old email: false\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:73:1 \u203a AC3: a section switched off by its flag is absent from the PDF",
+        "verdict_reason": "Changed headline and email appear in the rebuilt PDF text and the old email is gone; base lacks the new headline.",
         "verdict": "pass",
-        "verdict_reason": "A rebuild with changed headline and email shows the new values and not the old email in the PDF text.",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2",
+        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "trace",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC2/trace.zip",
+            "bytes": 4577,
+            "sha256": "9bd29959d06f3ab06d9b4e3fd64642ca497a2a01929746497ccab51b338ef7bf",
+            "status": "ok",
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "har",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC2/http.har",
+            "bytes": 2157,
+            "sha256": "e69af0aff12a72cd84f62ffdf0e420b43d9c08ad4ad2ad1312a2709a6effd62c",
+            "status": "ok",
+            "requests": 1,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "video",
@@ -108,24 +123,23 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "",
+        "text": "routed elsewhere",
         "command": "n/a",
-        "raw_artifact": "skipped: claimed by web",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by web",
         "paths": [],
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "",
         "command": "",
         "paths": [],
-        "raw_artifact": "claimed by web",
-        "verdict": "skipped",
+        "raw_artifact": "",
         "verdict_reason": "claimed by web",
-        "no_visual_reason": "skipped",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "text": "Changing a fact in the content file and rebuilding changes the same fact in the generated PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC2)"
     },
@@ -134,28 +148,37 @@
       "web": {
         "display_name": "Web",
         "text": "A section switched off by its flag is absent from the PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC3)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=54411 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- node_modules/.bin/playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/src/print/cv-pdf.ts",
           "apps/web/src/pages/cv.astro",
+          "apps/web/src/content/",
           "apps/web/content/en.yaml",
+          "scripts/pdf-text.py",
           ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC3::\ncommitted (how_i_deliver false) contains 'How I deliver': false\nbuild on: exit 0\nflag on contains 'How I deliver': true\nbuild heroff: exit 0\nhero/footer off: has headline: false has email: false",
-        "no_visual_reason": "PDF/build content claim proven by transcript; no rendered state to photograph",
+        "raw_artifact": "::xpm-ac AC3::\npdf-text base-dist/cv.pdf exit 0 chars 291\nbase (how_i_deliver: false) has 'How I deliver': false\nbuild deliver-on: exit 0\npdf-text deliver-on-dist/cv.pdf exit 0 chars 353\nflag on has 'How I deliver': true\nbuild hero-footer-off: exit 0\npdf-text hero-footer-off-dist/cv.pdf exit 1 chars 0 pdf-text: no selectable text in <work>/hero-footer-off-dist/cv.pdf\nhero+footer off: PDF has no text at all (extractor fails closed on an empty PDF): true\nhero+footer off: has hero headline: false has footer email: false | base has both: true true\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:93:1 \u203a AC4: PDF text is selectable; denylist mechanics with placeholder terms",
+        "verdict_reason": "Flag-off section absent from the PDF, present with flag on; hero and footer off leave no hero or footer text.",
         "verdict": "pass",
-        "verdict_reason": "Flag-off 'How I deliver' is absent from the PDF, present when switched on; hero/footer off removes their text.",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2",
+        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "trace",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC3/trace.zip",
+            "bytes": 4796,
+            "sha256": "c4844ea357e38f01d0a4f9ceffa03ac93db8a8dbd095d3ee0d2747fd9fca3206",
+            "status": "ok",
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "har",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC3/http.har",
+            "bytes": 4166,
+            "sha256": "22790f3be45230e9f04348ba211c78576ce5598a98cfc9500dc9657af515cdfc",
+            "status": "ok",
+            "requests": 2,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "video",
@@ -167,24 +190,23 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "",
+        "text": "routed elsewhere",
         "command": "n/a",
-        "raw_artifact": "skipped: claimed by web",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by web",
         "paths": [],
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "",
         "command": "",
         "paths": [],
-        "raw_artifact": "claimed by web",
-        "verdict": "skipped",
+        "raw_artifact": "",
         "verdict_reason": "claimed by web",
-        "no_visual_reason": "skipped",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "text": "A section switched off by its flag is absent from the PDF. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC3)"
     },
@@ -192,131 +214,134 @@
       "id": "AC4",
       "web": {
         "display_name": "Web",
-        "text": "The PDF text is selectable (not an image) and contains no real client name. (EN-009 AC4)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=49729 xpm evidence record --surface web -- npx playwright test --config exercise-web.config.ts --reporter=line",
+        "text": "The PDF text is selectable (not an image) and contains no real client name. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC4)",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
+          "apps/web/src/print/cv-pdf.ts",
           "scripts/pdf-text.py",
           "scripts/denylist-check.sh",
-          "apps/web/src/pages/cv.astro",
-          "apps/web/content/en.yaml",
+          ".github/workflows/",
           ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC4::\n\nHTTP/ status 200 application/pdf\n\npdf bytes 49075 magic %PDF-\n\npdf-text exit 0 chars 291 stderr\n\ntext head: Jakub Igla | Principal Data Platform Architect | Principal Data Platform Architect. Databricks Partner Champion. | I design data platforms on Databricks and lead the teams that run them. | Email: jakub.igla@gmail.com | LinkedIn: https://www.linkedin.com/in/jakubigla | GitHub: https://github.com/jacops |\n\ntext contains present term: true\n\nabsent term: exit 0 term printed: false denylist-check: clean (1 files)\n\npresent term: exit 1 term printed: false denylist-check: denied term in cv-text.txt\ndenylist-check: failed; terms are never printed\n\nDENYLIST unset: exit 2 denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed\n\nCI evidence (orchestrator-recorded, not re-run here): PR #42 head e6e0922f94dd851953d26536208394dc754d89ff, workflow run https://github.com/jakubigla/personal-site/actions/runs/46173277283, job denylist-pdf (https://github.com/jakubigla/personal-site/actions/runs/46173277283/job/141066582088), conclusion success; runs mise run web:denylist over the built CV PDF text (scripts/pdf-text.py) with the DENYLIST secret, fail-closed (ADR-0013).",
-        "verdict_reason": "Selectable text and the denylist mechanism were exercised locally with a placeholder term (/cv.pdf 200 application/pdf, 291 chars extracted, absent term exit 0, present term exit 1 unprinted, unset exit 2); absence of the real client names rests on CI job denylist-pdf in run 46173277283, not re-run here.",
+        "raw_artifact": "::xpm-ac AC4::\nHTTP/ status 200 application/pdf\npdf-text exweb-Ci3mF6/served.pdf exit 0 chars 291\nselectable text chars: 291 head: Jakub Igla Principal Data Platform Architect Principal Data Platform Architect. Databricks Partner Champion. I design data platforms on Databricks and lead the teams that run them. Email: jakub.igla@g\nabsent placeholder term: exit 0 printed: false\npresent placeholder term: exit 1 printed: false | denylist-check: denied term in cv-text.txt / denylist-check: failed; terms are never printed\nDENYLIST unset: exit 2 | denylist-check: no denylist found (set DENYLIST or create .denylist.local); failing closed\nNo client denylist is held on this machine (orchestrator ruling). No-real-client-name half rests on CI job denylist-pdf at PR head 00e23e8: workflow run https://github.com/jakubigla/personal-site/actions/runs/46176824810, job https://github.com/jakubigla/personal-site/actions/runs/46176824810/job/141077719008, concluded success on ubuntu-latest.\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:129:1 \u203a AC13: the page offers a link to download the CV as a PDF",
+        "verdict_reason": "PDF text extracted (291 chars); placeholder denylist exits 0/1/2 without printing the term; real-name half rests on CI job denylist-pdf at 00e23e8 (run 46176824810, success) per orchestrator ruling.",
         "verdict": "pass",
-        "no_visual_reason": "Claim is about PDF text content and a script exit-code contract, no rendered state.",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
-          {
-            "kind": "video",
-            "path": "media/web/AC4/video.webm",
-            "bytes": 81146,
-            "sha256": "237cef223c03aa01998ee848d3ed17c996e6e0ae6913849e589f304e88474003",
-            "status": "ok",
-            "duration_s": 0.7,
-            "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
-          },
           {
             "kind": "trace",
             "path": "media/web/AC4/trace.zip",
-            "bytes": 268307,
-            "sha256": "70ede9598f5a33462b33e1c46caa5ff61d14ab9c11f8ab40c9515123571e2eb5",
+            "bytes": 45500,
+            "sha256": "b9cadf6b174aff1794707e9eb071f92deb6e7cc6bc1116daf68dc4fbea291bba",
             "status": "ok",
-            "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "har",
             "path": "media/web/AC4/http.har",
-            "bytes": 14256,
-            "sha256": "92ffb7a13bb8ed09d383d7ffc5efbe6792b67c8b7dba3390d5032dba0f05034e",
+            "bytes": 2135,
+            "sha256": "3b608df9a4f74ac84baa0a9d61500283a133bf8d6f5724359ab0e05226b9459c",
             "status": "ok",
-            "requests": 5,
-            "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+            "requests": 1,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
+          },
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "no recording for this AC"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "",
+        "text": "routed elsewhere",
         "command": "n/a",
-        "raw_artifact": "skipped: claimed by web",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by web",
         "paths": [],
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "",
         "command": "",
         "paths": [],
-        "raw_artifact": "claimed by web",
-        "verdict": "skipped",
+        "raw_artifact": "",
         "verdict_reason": "claimed by web",
-        "no_visual_reason": "skipped",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
-      "text": "The PDF text is selectable (not an image) and contains no real client name. (EN-009 AC4)"
+      "text": "The PDF text is selectable (not an image) and contains no real client name. ([EN-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-009.md) AC4)"
     },
     {
       "id": "AC13",
       "web": {
         "display_name": "Web",
         "text": "The page offers a link to download the CV as a PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC1)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=54411 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- node_modules/.bin/playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/print/cv-pdf.ts",
-          "apps/web/src/pages/cv.astro",
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/src/content/schema.ts",
           "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-13/exercise-web.spec.ts",
-          "apps/web/src/pages/index.astro",
-          "apps/web/src/sections/"
+          ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC13::\nhref: /cv.pdf HTTP/ status 200 application/pdf",
-        "no_visual_reason": "PDF/build content claim proven by transcript; no rendered state to photograph",
+        "raw_artifact": "::xpm-ac AC13::\nlink href: /cv.pdf HTTP/ status 200 application/pdf\nbuild no-link: exit 0\ncontent without the CV link entry: page html mentions cv.pdf: false | base page does: true\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:147:1 \u203a AC14: PDF generated from content during the build; none committed",
+        "verdict_reason": "Footer link /cv.pdf serves application/pdf 200; with the link entry removed the page has no cv.pdf link.",
         "verdict": "pass",
-        "verdict_reason": "Footer link 'CV (PDF)' href /cv.pdf returned HTTP 200 application/pdf with %PDF- body.",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2",
+        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "video",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC13/video.webm",
+            "bytes": 107148,
+            "sha256": "b0aafeb11e29bee31fb8f78b80e4b2afb3b47e7e2a0353efa881006fd67479c0",
+            "status": "ok",
+            "duration_s": 2.0,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "trace",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC13/trace.zip",
+            "bytes": 296165,
+            "sha256": "9b75d566a668ce1702ef9ef65be4297176e49f190974286a641667c65a0624e1",
+            "status": "ok",
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "har",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC13/http.har",
+            "bytes": 16251,
+            "sha256": "305ab9e0b55e2e2b33f510115d9e283ed6c3631448c0b672ea970b887129f1fa",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "",
+        "text": "routed elsewhere",
         "command": "n/a",
-        "raw_artifact": "skipped: claimed by web",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by web",
         "paths": [],
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "",
         "command": "",
         "paths": [],
-        "raw_artifact": "claimed by web",
-        "verdict": "skipped",
+        "raw_artifact": "",
         "verdict_reason": "claimed by web",
-        "no_visual_reason": "skipped",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "text": "The page offers a link to download the CV as a PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC1)"
     },
@@ -325,28 +350,35 @@
       "web": {
         "display_name": "Web",
         "text": "The PDF is generated from the content file during the build; no hand-maintained PDF is committed. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC2)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=54411 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- node_modules/.bin/playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/src/print/cv-pdf.ts",
-          "apps/web/src/pages/cv.astro",
+          "apps/web/astro.config.mjs",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC14::\ngit ls-files *.pdf exit 0 output: \"\"\nbuild fresh: exit 0\nfresh build produced cv.pdf: true\nintegration hook astro:build:done present: true",
-        "no_visual_reason": "PDF/build content claim proven by transcript; no rendered state to photograph",
+        "raw_artifact": "::xpm-ac AC14::\npdf-text changed-dist/cv.pdf exit 0 chars 247\ngit ls-files '*.pdf': exit 0 output: \"\"\nPDF text follows content file edit (AC2 build): true - a built, not hand-kept, PDF\nastro.config.mjs: [\"import { cvPdf } from \\\"./src/print/cv-pdf.ts\\\";\",\"  integrations: [cvPdf()],\"]\n../../.xpm/state/evidence/PS-13/exercise-web.spec.ts:161:1 \u203a AC15: changing a fact changes both the page and the PDF",
+        "verdict_reason": "git ls-files '*.pdf' is empty and the PDF text follows the content edit, built by the cvPdf integration.",
         "verdict": "pass",
-        "verdict_reason": "git ls-files lists no PDF and a fresh build produced cv.pdf via the astro:build:done hook.",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2",
+        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "trace",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC14/trace.zip",
+            "bytes": 4568,
+            "sha256": "8c70861a3f9fe45c28c8b0a6e808b072d54786dc029e0d4a63a75fd1c454193a",
+            "status": "ok",
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "har",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC14/http.har",
+            "bytes": 153,
+            "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
+            "status": "ok",
+            "requests": 0,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "video",
@@ -358,24 +390,23 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "",
+        "text": "routed elsewhere",
         "command": "n/a",
-        "raw_artifact": "skipped: claimed by web",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by web",
         "paths": [],
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "",
         "command": "",
         "paths": [],
-        "raw_artifact": "claimed by web",
-        "verdict": "skipped",
+        "raw_artifact": "",
         "verdict_reason": "claimed by web",
-        "no_visual_reason": "skipped",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "text": "The PDF is generated from the content file during the build; no hand-maintained PDF is committed. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC2)"
     },
@@ -384,30 +415,36 @@
       "web": {
         "display_name": "Web",
         "text": "Changing a fact in the content file changes both the page and the PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC3)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 PORT=54411 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- node_modules/.bin/playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=56570 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
+          "apps/web/src/content/",
           "apps/web/src/print/cv-pdf.ts",
-          "apps/web/src/pages/cv.astro",
+          "apps/web/src/pages/",
           "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-13/exercise-web.spec.ts",
-          "apps/web/src/pages/index.astro",
-          "apps/web/src/sections/"
+          ".xpm/state/evidence/PS-13/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC15::\nbuild both: exit 0\npage has new headline: true new email: true old email: false\npdf  has new headline: true new email: true old email: false",
-        "no_visual_reason": "PDF/build content claim proven by transcript; no rendered state to photograph",
+        "raw_artifact": "::xpm-ac AC15::\npdf-text changed-dist/cv.pdf exit 0 chars 247\nchanged page has new headline: true new email: true | base page has new headline: false\nchanged PDF has new headline: true new email: true\n  7 passed (10.8s)",
+        "verdict_reason": "Changed headline and email appear in both the built page HTML and the PDF; base page lacks them.",
         "verdict": "pass",
-        "verdict_reason": "Rebuild with changed facts shows the new headline and email in both index.html and the PDF text.",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2",
+        "no_visual_reason": "Build-output and PDF text/handler-contract claim; no rendered state to photograph.",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "trace",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC15/trace.zip",
+            "bytes": 4463,
+            "sha256": "eb1cd7cdd8636c9824e7066a4d49b3bda347a1969e402411065b1fca14c5b890",
+            "status": "ok",
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "har",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC15/http.har",
+            "bytes": 153,
+            "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
+            "status": "ok",
+            "requests": 0,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           },
           {
             "kind": "video",
@@ -419,24 +456,23 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "",
+        "text": "routed elsewhere",
         "command": "n/a",
-        "raw_artifact": "skipped: claimed by web",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by web",
         "paths": [],
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "",
         "command": "",
         "paths": [],
-        "raw_artifact": "claimed by web",
-        "verdict": "skipped",
+        "raw_artifact": "",
         "verdict_reason": "claimed by web",
-        "no_visual_reason": "skipped",
-        "commit_sha": "55f0920e7f85674c127e486ef8eefcbfeb5ce9f2"
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "text": "Changing a fact in the content file changes both the page and the PDF. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC3)"
     },
@@ -449,38 +485,33 @@
       "local": {
         "display_name": "Local tooling",
         "text": "Every pull request, docs-only ones included, runs the build and test pipeline. (FR-025 AC1)",
-        "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-13/ -- bash .xpm/state/evidence/PS-13/exercise-local.sh",
+        "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-local.sh",
         "paths": [
           ".github/workflows/ci.yml",
-          ".xpm/state/evidence/PS-13/exercise-local.sh"
+          "scripts/check-workflow-security.py",
+          "mise.toml"
         ],
-        "raw_artifact": "pull_request trigger: {\"types\" => [\"opened\", \"synchronize\", \"reopened\", \"edited\"]}\nno paths/paths-ignore filter on pull_request\nrepo if: nil\nweb if: nil\ndenylist if: nil\ndenylist-pdf if: nil\ndeploy if: \"github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\"\ninfra if: nil\nci-ok if: \"always()\"\npipeline jobs unconditional on PRs\nweb runs: [\"mise run web:install\", \"mise run web:e2e-install\", \"mise run web:lint\", \"mise run web:test\", \"mise run web:build\", \"mise run web:e2e\"]\nAC5 OK\nexit=0",
-        "no_visual_reason": "workflow-file contract check, no rendered state",
-        "verdict_reason": "pull_request has no paths filter, jobs unconditional, web job runs test and build",
+        "raw_artifact": "--- pull_request trigger block (no paths/paths-ignore/branches filter expected)\non:\n  pull_request:\n    # edited: the denylist reads the PR title, which a squash merge writes into main's history, so\n    # a title changed without a push must re-run every job. Skipping jobs on a body-only edit would\n    # report ci-ok as skipped, which GitHub counts as passing over an earlier red run.\n    types: [opened, synchronize, reopened, edited]\n  push:\n    branches: [main, 'xpm/land/**']\n\npermissions:\nOK: no paths filter on ci.yml triggers\nOK: pull_request trigger present\n--- jobs with an if: condition (deploy only expected)\n11:  push:\n25:  repo:\n55:  web:\n102:  denylist:\n122:  denylist-pdf:\n146:  deploy:\n150:    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n195:  infra:\n224:  ci-ok:\n226:    if: always()\n--- build/test steps\n49:        run: mise run repo:test\n77:      - run: mise run web:lint\n78:      - run: mise run web:test\n79:      - run: mise run web:build\n84:      - run: mise run web:e2e\n--- ci-ok needs\n151:    needs: [repo, web, denylist, denylist-pdf, infra]\n227:    needs: [repo, web, denylist, denylist-pdf, infra, deploy]\n--- workflow check\n[repo:workflows] $ scripts/check-workflow-security.py --require-deploy .github/\u2026\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n.github/workflows/github-config.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nrepo:workflows exit=0",
+        "no_visual_reason": "CI workflow file claim, no rendered state",
+        "verdict_reason": "pull_request trigger has no paths filter, build/test steps present, workflow check exit=0",
         "verdict": "pass",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "cast",
             "path": "media/local/AC5/terminal.cast",
-            "bytes": 849,
-            "sha256": "04f609e32faff50e04e59be94205dddbfb0a49de8ebc9ee99c4d76bfc78791ce",
+            "bytes": 2191,
+            "sha256": "4216ddd6864bb8df033c21d5a6d460b6e5cb6f5a83aa82fe2ac88177d286b7ef",
             "status": "ok",
-            "duration_s": 0.6,
-            "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+            "duration_s": 0.2,
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           }
         ],
         "crosscheck": "no-claims"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
-        "text": "Every pull request, docs-only ones included, runs the build and test pipeline. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC1)",
-        "command": "n/a",
-        "raw_artifact": "skipped",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by local",
-        "paths": [],
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+        "verdict": "not_run"
       },
       "text": "Every pull request, docs-only ones included, runs the build and test pipeline. (FR-025 AC1)"
     },
@@ -492,47 +523,46 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run. (FR-025 AC8)",
-        "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-13/ -- bash .xpm/state/evidence/PS-13/exercise-local.sh",
+        "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run, so a visitor holding the old HTML still loads every asset it references. (FR-025 AC8)",
+        "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-local.sh",
         "paths": [
-          ".github/workflows/ci.yml",
-          ".xpm/state/evidence/PS-13/exercise-local.sh"
+          ".github/workflows/ci.yml"
         ],
-        "raw_artifact": "Upload hashed assets :: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\nUpload HTML and the rest :: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\nPrune stale non-hashed files :: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\norder: assets, then HTML, then prune; no delete touches _astro\nAC12 OK\nexit=0",
-        "no_visual_reason": "workflow-file contract check, no rendered state",
-        "verdict_reason": "assets sync precedes HTML sync; only the prune uses --delete and it excludes _astro/*",
+        "raw_artifact": "--- deploy step order\n172:      - name: Upload hashed assets\n173:        run: aws s3 sync site/_astro \"s3://$SITE_BUCKET/_astro\" --cache-control \"public, max-age=31536000, immutable\"\n177:      - name: Upload HTML and the rest\n178:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --cache-control \"public, max-age=300\"\n184:      - name: Prune stale non-hashed files\n185:        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\n188:      - name: Invalidate the cache and wait for it\nhashed=173 html=178 prune=185\nOK: hashed assets uploaded before HTML\n--- every --delete sync excludes _astro\n        run: aws s3 sync site \"s3://$SITE_BUCKET\" --exclude \"_astro/*\" --delete --cache-control \"public, max-age=300\"\nOK: delete sync excludes _astro/*\n--- hashed sync has no --delete\nOK: no --delete on _astro sync",
+        "no_visual_reason": "CI workflow file claim, no rendered state",
+        "verdict_reason": "hashed sync (line 173) precedes HTML sync (178); the only --delete sync excludes _astro/*",
         "verdict": "pass",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49",
         "media": [
           {
             "kind": "cast",
             "path": "media/local/AC12/terminal.cast",
-            "bytes": 800,
-            "sha256": "683f73bc9d3a4c24acf8bb418adfa88b8167f60d16b318c75f674613dfdbed3d",
+            "bytes": 1288,
+            "sha256": "89d75bc7783fb22f5527f29117b048e95e312a16f570cdcbac7e2f27d729728b",
             "status": "ok",
             "duration_s": 0.0,
-            "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+            "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
           }
         ],
         "crosscheck": "no-claims"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
-        "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run, so a visitor holding the old HTML still loads every asset it references. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC8)",
-        "command": "n/a",
-        "raw_artifact": "skipped",
-        "verdict": "skipped",
-        "verdict_reason": "claimed by local",
-        "paths": [],
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+        "verdict": "not_run"
       },
-      "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run. (FR-025 AC8)"
+      "text": "A deploy uploads the new hashed assets before the HTML and keeps the previous release's hashed assets in the same run, so a visitor holding the old HTML still loads every asset it references. (FR-025 AC8)"
     },
     {
       "id": "AC8",
       "web": {
         "display_name": "Web",
-        "verdict": "not_run"
+        "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC4)",
+        "command": "",
+        "paths": [],
+        "raw_artifact": "claimed by infra",
+        "verdict_reason": "claimed by infra",
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "local": {
         "display_name": "Local tooling",
@@ -546,29 +576,33 @@
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
-        "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings.",
-        "command": "bash .xpm/state/evidence/PS-13/exercise-infra.sh > exercise-infra.out 2>&1",
-        "raw_artifact": "+ grep -n -E 'id-token|role-to-assume|configure-aws-credentials' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n152:      id-token: write\n159:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1\n161:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ echo 'oidc-wiring EXIT=0'\noidc-wiring EXIT=0\n+ grep -n -i -E 'AWS_ACCESS_KEY|AWS_SECRET|aws-access-key|aws-secret|secrets\\.AWS' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml\n+ echo 'long-lived-key-in-workflows EXIT=1 (1 = none found)'\nlong-lived-key-in-workflows EXIT=1 (1 = none found)\n+ grep -n -E 'AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AKIA[0-9A-Z]{16}' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/bootstrap/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod/main.tf\n+ echo 'long-lived-key-in-infra EXIT=1 (1 = none found)'\nlong-lived-key-in-infra EXIT=1 (1 = none found)\n+ gh secret list --repo jakubigla/personal-site\nDENYLIST\t2026-11-28T14:36:56Z\n+ echo 'gh secret list EXIT=0'\ngh secret list EXIT=0\n+ gh variable list --repo jakubigla/personal-site\nCI_FALLBACK\tubuntu-latest\t2026-11-27T15:22:06Z\nCI_RUNNER\t[\"self-hosted\",\"site-mac\"]\t2026-11-27T09:54:27Z\nDEPLOY_ROLE_ARN\tarn:aws:iam::334810780224:role/site-deploy\t2026-11-28T16:40:17Z\nDISTRIBUTION_ID\tE2BCC7PFGGSEUW\t2026-11-28T16:40:15Z\nSITE_BUCKET\tjacops-pl-site\t2026-11-28T16:40:14Z\n+ echo 'gh variable list EXIT=0'\ngh variable list EXIT=0\n+ grep -n -E 'AssumeRoleWithWebIdentity|token.actions|:aud|:sub|subject =' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n28:  issuer = \"token.actions.githubusercontent.com\"\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n51:      Action    = \"sts:AssumeRoleWithWebIdentity\"\n54:          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n55:          \"${local.issuer}:sub\" = local.subject\n+ echo 'trust EXIT=0'\ntrust EXIT=0\n+ terraform fmt -check -recursive /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra\n+ echo 'fmt EXIT=0'\nfmt EXIT=0\n+ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod init -backend=false -input=false\n+ echo 'init EXIT=0'\ninit EXIT=0\n+ terraform -chdir=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod validate\n\u001b[32m\u001b[1mSuccess!\u001b[0m The configuration is valid.\n\u001b[0m\n+ echo 'validate EXIT=0'\nvalidate EXIT=0\n+ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/check.sh --require-budget --require-deploy-role /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/environments/prod\npolicies pass\n+ echo 'check prod EXIT=0'\ncheck prod EXIT=0\n",
-        "verdict": "pass",
+        "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC4)",
+        "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
         "paths": [
-          "infra/modules/deploy-role/main.tf",
           ".github/workflows/ci.yml",
           ".github/workflows/github-config.yml",
-          "infra/policies/",
-          "infra/environments/prod/",
-          ".xpm/state/evidence/PS-13/exercise-infra.sh"
+          "infra/modules/deploy-role/main.tf",
+          "scripts/check-workflow-security.py",
+          "infra/policies/checks/deploy_role_trust.py"
         ],
-        "verdict_reason": "Workflow assumes role via id-token/role-to-assume, no AWS key strings in workflows/infra, gh secret list shows only DENYLIST, policy check passes.",
-        "no_visual_reason": "static config check, no rendered state",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+        "raw_artifact": "=== AC8 ===\n+ grep -n 'id-token\\|role-to-assume\\|aws-actions' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n158:      id-token: write\n165:      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1\n167:          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n+ grep -n -i 'AWS_ACCESS_KEY\\|AWS_SECRET\\|aws-access-key\\|aws-secret' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/github-config.yml\n+ echo 'KEYGREP_EXIT=1 (1 = none found)'\nKEYGREP_EXIT=1 (1 = none found)\n+ grep -rn -i 'AWS_ACCESS_KEY\\|AWS_SECRET_ACCESS\\|AKIA' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/docs\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/scripts/deploy-sync.test.sh:34:export AWS_ENDPOINT_URL=\"http://127.0.0.1:$port\" AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=eu-central-1\n+ echo 'KEYGREP_REPO_EXIT=0 (1 = none found)'\nKEYGREP_REPO_EXIT=0 (1 = none found)\n+ grep -n 'issuer\\|subject\\|:aud\\|:sub\\|AssumeRoleWithWebIdentity' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n28:  issuer = \"token.actions.githubusercontent.com\"\n29:  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n37:  url = \"https://${local.issuer}\"\n40:# The subject claim of a push to main is exactly this string. A pull request's is\n51:      Action    = \"sts:AssumeRoleWithWebIdentity\"\n54:          \"${local.issuer}:aud\" = \"sts.amazonaws.com\"\n55:          \"${local.issuer}:sub\" = local.subject\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ bash infra/policies/check.sh --require-budget --require-deploy-role infra/environments/prod\npolicies pass\n+ echo CHECK_PROD_EXIT=0\nCHECK_PROD_EXIT=0\n+ cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13\n+ python3 -I -c 'print(1)'\n+ uv run --script --quiet scripts/check-workflow-security.py --require-deploy .github/workflows/ci.yml mise.toml\n.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\n+ echo WFSEC_CI_EXIT=0\nWFSEC_CI_EXIT=0",
+        "verdict_reason": "Only OIDC (id-token, role-to-assume) in ci.yml; no AWS key in workflows/infra/docs (only dummy mock creds in a local test); check.sh and workflow-security exit 0.",
+        "verdict": "pass",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
-      "text": "routed elsewhere"
+      "text": "The deploy authenticates to AWS through GitHub OIDC; no long-lived key exists in the repo or its CI settings. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC4)"
     },
     {
       "id": "AC21",
       "web": {
         "display_name": "Web",
-        "verdict": "not_run"
+        "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing.",
+        "command": "",
+        "paths": [],
+        "raw_artifact": "claimed by infra",
+        "verdict_reason": "claimed by infra",
+        "verdict": "skipped",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
       "local": {
         "display_name": "Local tooling",
@@ -583,20 +617,20 @@
       "infra": {
         "display_name": "Infrastructure (static checks)",
         "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing.",
-        "command": "bash .xpm/state/evidence/PS-13/exercise-infra.sh > exercise-infra.out 2>&1",
-        "raw_artifact": "+ sed -n 143,146p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.github/workflows/ci.yml\n    # first: a failed denylist or secret scan must never reach the public site.\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ROLE_ARN != ''\n    needs: [repo, web, denylist, denylist-pdf, infra]\n    # Always a fresh GitHub-hosted machine, never the self-hosted runner: the build jobs run\n+ grep -n 'subject =' /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n31:  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n+ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/policies/test.sh\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   deploy-wildcard-action rejected by CKV_PS_011\nok   deploy-wildcard-resource rejected by CKV_PS_011\nok   deploy-wildcard-s3-objects rejected by CKV_PS_011\nok   deploy-wildcard-s3-bucket rejected by CKV_PS_011\nok   deploy-delete-unprotected rejected by CKV_PS_011\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo 'policies test EXIT=0'\npolicies test EXIT=0",
-        "verdict": "pass",
+        "command": "bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.sh > /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/.xpm/state/evidence/PS-13/exercise-infra.out 2>&1",
         "paths": [
           "infra/modules/deploy-role/main.tf",
-          ".github/workflows/ci.yml",
-          "infra/policies/",
-          ".xpm/state/evidence/PS-13/exercise-infra.sh"
+          "infra/policies/checks/deploy_role_trust.py",
+          "infra/policies/tests/",
+          "infra/policies/test.sh",
+          ".github/workflows/ci.yml"
         ],
-        "verdict_reason": "Trust subject is exact main ref, deploy job gated on push to refs/heads/main, and trust-pull-request/other-branch/other-repo/wildcard fixtures are all rejected by CKV_PS_010.",
-        "no_visual_reason": "static config check, no rendered state",
-        "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+        "raw_artifact": "+ echo '=== AC21 ==='\n=== AC21 ===\n+ sed -n 28,60p /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-13/infra/modules/deploy-role/main.tf\n  issuer = \"token.actions.githubusercontent.com\"\n  # Written out, not passed in: the module then states the one subject it trusts, so the policy\n  # check proves it on the module alone, and trusting another repository is a change to this line.\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\n}\n\n# GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads\n# it: it never creates, imports or changes it.\ndata \"aws_iam_openid_connect_provider\" \"github\" {\n  url = \"https://${local.issuer}\"\n}\n\n# The subject claim of a push to main is exactly this string. A pull request's is\n# repo:<owner>/<name>:pull_request, a fork's names the fork, another branch's names its ref, so an\n# exact match on it rejects them all; StringLike or a wildcard would not.\nresource \"aws_iam_role\" \"deploy\" {\n  name                 = var.role_name\n  max_session_duration = 3600\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [{\n      Effect    = \"Allow\"\n      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }\n...\n=== AC21 ===\n  issuer = \"token.actions.githubusercontent.com\"\n  subject = \"repo:jakubigla/personal-site:ref:refs/heads/main\"\nok   budget-wrong rejected by CKV_PS_009\nok   trust-pull-request rejected by CKV_PS_010\nok   trust-other-branch rejected by CKV_PS_010\nok   trust-other-repo rejected by CKV_PS_010\nok   trust-wildcard rejected by CKV_PS_010\nok   trust-no-subject rejected by CKV_PS_010\nok   trust-wrong-aud rejected by CKV_PS_010\nok   trust-no-aud rejected by CKV_PS_010\nok   budget-missing rejected by CKV_PS_009 presence\nok   deploy-role-unrendered rejected by CKV_PS_010/011 presence\npolicies pass\npolicies pass\n+ echo POLICY_TEST_EXIT=0\nPOLICY_TEST_EXIT=0\nok   ci.yml passes\nok   github-config.yml passes\nWFSEC_TEST_EXIT=0",
+        "verdict_reason": "Trust policy StringEquals sub = main ref only; trust-pull-request/other-branch/other-repo/wildcard fixtures rejected, real root passes, deploy job gated to push on main.",
+        "verdict": "pass",
+        "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
       },
-      "text": "routed elsewhere"
+      "text": "Negative: a deploy started from a pull request or any branch other than main cannot assume the deploy role and publishes nothing."
     },
     {
       "id": "AC6",
@@ -794,8 +828,8 @@
       "passed": 7,
       "failed": 0,
       "pending": 0,
-      "skipped": 0,
-      "total": 7
+      "skipped": 2,
+      "total": 9
     },
     "local": {
       "passed": 2,
@@ -808,8 +842,8 @@
       "passed": 2,
       "failed": 0,
       "pending": 0,
-      "skipped": 9,
-      "total": 11
+      "skipped": 7,
+      "total": 9
     }
   },
   "spec_path": ".xpm/evidence/PS-13/acs.md",

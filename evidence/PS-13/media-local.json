@@ -9,22 +9,22 @@
    {
     "kind": "cast",
     "path": "media/local/AC5/terminal.cast",
-    "bytes": 849,
-    "sha256": "04f609e32faff50e04e59be94205dddbfb0a49de8ebc9ee99c4d76bfc78791ce",
+    "bytes": 2191,
+    "sha256": "4216ddd6864bb8df033c21d5a6d460b6e5cb6f5a83aa82fe2ac88177d286b7ef",
     "status": "ok",
-    "duration_s": 0.6,
-    "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+    "duration_s": 0.2,
+    "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
    }
   ],
   "AC12": [
    {
     "kind": "cast",
     "path": "media/local/AC12/terminal.cast",
-    "bytes": 800,
-    "sha256": "683f73bc9d3a4c24acf8bb418adfa88b8167f60d16b318c75f674613dfdbed3d",
+    "bytes": 1288,
+    "sha256": "89d75bc7783fb22f5527f29117b048e95e312a16f570cdcbac7e2f27d729728b",
     "status": "ok",
     "duration_s": 0.0,
-    "commit_sha": "e6e0922f94dd851953d26536208394dc754d89ff"
+    "commit_sha": "00e23e80fa865f7a02c3a98bd0ef22106481dd49"
    }
   ]
  },
