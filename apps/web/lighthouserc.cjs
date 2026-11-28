@@ -24,7 +24,7 @@ module.exports = {
         "categories:accessibility": ["error", { minScore: 0.95 }],
         "categories:best-practices": ["error", { minScore: 0.95 }],
         "categories:seo": ["error", { minScore: 0.95 }],
-        "largest-contentful-paint": ["error", { maxNumericValue: 2500 }],
+        "largest-contentful-paint": ["error", { maxNumericValue: 2499 }],
       },
     },
     upload: { target: "filesystem", outputDir: ".lighthouseci" },

@@ -45,4 +45,13 @@ new_repo
 printf '%s\n' "$em" >odd.txt
 git add . && "$check" odd.txt >/dev/null 2>&1; expect "a file named on the command line is scanned" 1 $?
 
+new_repo
+"$check" no-such-file.txt >/dev/null 2>&1; expect "an unreadable input fails, never passes" 2 $?
+
+new_repo
+printf '%s\n' "$em" >"with space.txt"
+out="$("$check" "with space.txt" 2>&1)"; code=$?
+expect "a path with a space is scanned" 1 "$code"
+case "$out" in *"with space.txt:1"*) echo "ok   the spaced path is named whole" ;; *) echo "FAIL spaced path split: $out"; fails=$((fails + 1)) ;; esac
+
 [ "$fails" = 0 ] || { echo "$fails failed"; exit 1; }

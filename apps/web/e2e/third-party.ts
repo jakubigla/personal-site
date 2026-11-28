@@ -24,7 +24,27 @@ function collectReferences(): string[] {
   const doc = document.baseURI;
 
   for (const el of document.querySelectorAll("[src]")) add(el.getAttribute("src"), doc);
-  for (const el of document.querySelectorAll("link[href]")) add(el.getAttribute("href"), doc);
+  // Only a link relation that makes the browser fetch or contact something is a runtime resource.
+  // canonical, alternate, author, me and the like are metadata: no request, so no reference.
+  const fetching = new Set([
+    "stylesheet",
+    "preload",
+    "modulepreload",
+    "icon",
+    "apple-touch-icon",
+    "manifest",
+    "prefetch",
+    "preconnect",
+    "dns-prefetch",
+  ]);
+  for (const el of document.querySelectorAll("link[href]")) {
+    const rels = (el.getAttribute("rel") ?? "").toLowerCase().split(/\s+/);
+    if (rels.some((rel) => fetching.has(rel))) add(el.getAttribute("href"), doc);
+  }
+  // A ping attribute makes the browser post a beacon to that URL when the link is followed.
+  for (const el of document.querySelectorAll("a[ping], area[ping]")) {
+    for (const url of (el.getAttribute("ping") ?? "").split(/\s+/)) add(url, doc);
+  }
   for (const el of document.querySelectorAll("[poster]")) add(el.getAttribute("poster"), doc);
   for (const el of document.querySelectorAll("object[data]")) add(el.getAttribute("data"), doc);
   for (const el of document.querySelectorAll("[srcset]")) {
@@ -63,6 +83,23 @@ function collectReferences(): string[] {
   return [...new Set(refs)];
 }
 
+// Runs in the page. Scrolls to the bottom in viewport steps, pausing so lazy content and scroll
+// handlers get to run, then returns to the top. NFR-016 is about loading and scrolling the page.
+async function scrollThrough(): Promise<void> {
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 150));
+  let y = 0;
+  for (let i = 0; i < 200; i++) {
+    const height = document.documentElement.scrollHeight;
+    if (y >= height - window.innerHeight) break;
+    y = Math.min(y + window.innerHeight, height);
+    window.scrollTo(0, y);
+    await pause();
+  }
+  window.scrollTo(0, document.documentElement.scrollHeight);
+  await pause();
+  window.scrollTo(0, 0);
+}
+
 // Everything that would make the page depend on, or tell, a third party: a request to another
 // origin, an element that names one (a preconnect makes no request but still reaches out), and any
 // cookie, whether set by a header or by script. JavaScript stays on so a script that phones home
@@ -86,6 +123,7 @@ export async function thirdPartyViolations(browser: Browser, pageUrl: string): P
       );
     });
     await page.goto(pageUrl, { waitUntil: "networkidle" });
+    await page.evaluate(scrollThrough);
     // networkidle only means half a second of quiet: a script that waits longer before it calls
     // out would slip past, so the request listener stays on for a further settle period.
     await page.waitForTimeout(SETTLE_MS);

@@ -50,6 +50,24 @@ test.describe("a page that breaks the rule fails the check", () => {
         res.end(`<video poster="${otherUrl}/p.png" preload="none"></video>`);
       } else if (req.url === "/late-request") {
         res.end(`<script>setTimeout(() => fetch("${otherUrl}/late"), 1200)</script>`);
+      } else if (req.url === "/scroll-cookie") {
+        // Tall page; the script acts only once the visitor has scrolled down.
+        res.end(
+          `<div style="height:6000px">tall</div><script>
+            addEventListener("scroll", () => {
+              if (scrollY > 500) {
+                document.cookie = "visitor=1; path=/";
+                fetch("${otherUrl}/scrolled");
+              }
+            }, { once: true });
+          </script>`,
+        );
+      } else if (req.url === "/canonical") {
+        res.end(`<link rel="canonical" href="https://jacops.pl/"><p>hi</p>`);
+      } else if (req.url === "/foreign-stylesheet") {
+        res.end(`<link rel="stylesheet" href="${otherUrl}/s.css">`);
+      } else if (req.url === "/ping") {
+        res.end(`<a href="/" ping="${otherUrl}/beacon">go</a>`);
       } else res.end("<p>clean</p>");
     });
     siteUrl = await listen(site);
@@ -107,5 +125,25 @@ test.describe("a page that breaks the rule fails the check", () => {
   test("a request a script makes after the network goes quiet fails", async ({ browser }) => {
     const found = await thirdPartyViolations(browser, `${siteUrl}/late-request`);
     expect(found.join("\n")).toContain(`request to ${otherUrl}/late`);
+  });
+
+  test("a script that acts only on scroll fails", async ({ browser }) => {
+    const found = await thirdPartyViolations(browser, `${siteUrl}/scroll-cookie`);
+    expect(found).toContain("cookie visitor");
+    expect(found.join("\n")).toContain(`request to ${otherUrl}/scrolled`);
+  });
+
+  test("a canonical link to another origin is metadata, not a resource", async ({ browser }) => {
+    expect(await thirdPartyViolations(browser, `${siteUrl}/canonical`)).toEqual([]);
+  });
+
+  test("a stylesheet link to another origin still fails", async ({ browser }) => {
+    const found = await thirdPartyViolations(browser, `${siteUrl}/foreign-stylesheet`);
+    expect(found.join("\n")).toContain(`reference to ${otherUrl}/s.css`);
+  });
+
+  test("a ping beacon to another origin fails", async ({ browser }) => {
+    const found = await thirdPartyViolations(browser, `${siteUrl}/ping`);
+    expect(found.join("\n")).toContain(`reference to ${otherUrl}/beacon`);
   });
 });

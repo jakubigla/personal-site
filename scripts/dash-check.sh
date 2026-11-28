@@ -26,10 +26,16 @@ fi
 
 [ "${#files[@]}" -gt 0 ] || exit 0
 
-# -I skips binary files; -H and -n always locate the file and line.
-hits="$(LC_ALL=C grep -HInF -e "$em" -e "$en" -- "${files[@]}" 2>/dev/null | cut -d: -f1,2)"
-if [ -n "$hits" ]; then
+# -I skips binary files; -H and -n always locate the file and line. grep exits 0 on a match, 1 on
+# none and 2 when it could not read its input: the last must fail the check, never pass it.
+out="$(LC_ALL=C grep -HInF -e "$em" -e "$en" -- "${files[@]}")"
+status=$?
+if [ "$status" -ge 2 ]; then
+  echo "dash-check: grep could not read its input (exit $status)" >&2
+  exit 2
+fi
+if [ "$status" -eq 0 ]; then
   echo "em or en dash found (use a plain hyphen):"
-  printf '  %s\n' $hits
+  printf '%s\n' "$out" | cut -d: -f1,2 | sed 's/^/  /'
   exit 1
 fi

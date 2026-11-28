@@ -16,6 +16,6 @@ describe("Lighthouse CI config", () => {
     for (const category of ["performance", "accessibility", "best-practices", "seo"]) {
       expect(assertions[`categories:${category}`]).toEqual(["error", { minScore: 0.95 }]);
     }
-    expect(assertions["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 2500 }]);
+    expect(assertions["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 2499 }]);
   });
 });
