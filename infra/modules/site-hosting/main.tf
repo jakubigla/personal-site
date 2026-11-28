@@ -180,7 +180,7 @@ resource "aws_cloudfront_response_headers_policy" "security" {
   }
 }
 
-# Viewer-request function: www redirects to the apex; retired CV PDF paths redirect to /cv.pdf; directory paths resolve to
+# Viewer-request function: www redirects to the apex, path and query kept; retired CV PDF paths redirect to /cv.pdf; directory paths resolve to
 # their index.html because the S3 REST origin does not.
 resource "aws_cloudfront_function" "router" {
   name    = "${var.bucket_name}-router"
@@ -188,6 +188,19 @@ resource "aws_cloudfront_function" "router" {
   publish = true
   code    = <<-JS
     var legacyCvPaths = ${jsonencode(var.legacy_cv_paths)};
+    // CloudFront hands the query apart from the uri, so a redirect that keeps it writes it back:
+    // each value as given, "?a=1&b=2", a repeated key once per value, an empty value as a bare key.
+    function query(qs) {
+      var parts = [];
+      for (var key in qs) {
+        var entry = qs[key];
+        var values = entry.multiValue ? entry.multiValue : [entry];
+        for (var i = 0; i < values.length; i++) {
+          parts.push(values[i].value === "" ? key : key + "=" + values[i].value);
+        }
+      }
+      return parts.length ? "?" + parts.join("&") : "";
+    }
     function handler(event) {
       var request = event.request;
       var host = request.headers.host.value;
@@ -206,7 +219,7 @@ resource "aws_cloudfront_function" "router" {
         return {
           statusCode: 301,
           statusDescription: "Moved Permanently",
-          headers: { location: { value: "https://${var.domain}" + uri } }
+          headers: { location: { value: "https://${var.domain}" + uri + query(request.querystring) } }
         };
       }
       if (request.uri.endsWith("/")) {

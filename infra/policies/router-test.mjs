@@ -27,7 +27,8 @@ const code = heredoc[1].replace(/\$\{([^}]+)\}/g, (_, expr) => {
 });
 const handler = new Function(`${code}\nreturn handler;`)();
 
-const request = (host, uri) => handler({ request: { uri, headers: { host: { value: host } } } });
+// CloudFront always sends a querystring object, empty when the request has no query.
+const request = (host, uri, querystring = {}) => handler({ request: { uri, querystring, headers: { host: { value: host } } } });
 let failed = 0;
 const check = (name, ok) => {
   console.log(`${ok ? "ok  " : "FAIL"} ${name}`);
@@ -52,5 +53,21 @@ check("the two known 2020 paths are listed", ["/files/jakub_igla_cv.pdf", "/file
 for (const path of legacyPaths) check(`www plus ${path} is one 301 straight to /cv.pdf`, moved(request("www.jacops.pl", path)));
 check("www plus an unlisted PDF is one 301 straight to /cv.pdf", moved(request("www.jacops.pl", "/old/cv.pdf")));
 check("www keeps a non-PDF path", request("www.jacops.pl", "/about").headers.location.value === "https://jacops.pl/about");
+const location = (r) => r.statusCode === 301 && r.headers.location.value;
+check(
+  "www keeps the query string",
+  location(request("www.jacops.pl", "/about", { utm_source: { value: "x" } })) === "https://jacops.pl/about?utm_source=x",
+);
+check(
+  "www keeps every parameter: a repeated key once per value, an empty value as a bare key, each value as given",
+  location(
+    request("www.jacops.pl", "/", {
+      q: { value: "a%20b" },
+      tag: { value: "one", multiValue: [{ value: "one" }, { value: "two" }] },
+      flag: { value: "" },
+    }),
+  ) === "https://jacops.pl/?q=a%20b&tag=one&tag=two&flag",
+);
+check("www with no query adds no ?", location(request("www.jacops.pl", "/about", {})) === "https://jacops.pl/about");
 
 process.exit(failed ? 1 : 0);
