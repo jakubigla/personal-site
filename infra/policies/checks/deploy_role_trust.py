@@ -8,7 +8,7 @@ from _conf import first
 
 # The one subject a deploy may present: this repository's main branch. Pinned here so a change
 # of repository is a reviewed change to the policy, not only to the role.
-SUBJECT = "repo:jakubigla/personal-site:ref:refs/heads/main"
+SUBJECT = "repo:jakubigla@204480/personal-site@1474254794:ref:refs/heads/main"
 ISSUER = "token.actions.githubusercontent.com"
 
 

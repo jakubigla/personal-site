@@ -28,7 +28,7 @@ locals {
   issuer = "token.actions.githubusercontent.com"
   # Written out, not passed in: the module then states the one subject it trusts, so the policy
   # check proves it on the module alone, and trusting another repository is a change to this line.
-  subject = "repo:jakubigla/personal-site:ref:refs/heads/main"
+  subject = "repo:jakubigla@204480/personal-site@1474254794:ref:refs/heads/main"
 }
 
 # GitHub's OIDC provider already exists in the account, owned elsewhere. This module only reads
@@ -37,9 +37,11 @@ data "aws_iam_openid_connect_provider" "github" {
   url = "https://${local.issuer}"
 }
 
-# The subject claim of a push to main is exactly this string. A pull request's is
-# repo:<owner>/<name>:pull_request, a fork's names the fork, another branch's names its ref, so an
-# exact match on it rejects them all; StringLike or a wildcard would not.
+# The subject claim of a push to main is exactly this string. The repository issues immutable
+# subjects (owner and repository ids after the names: a re-created or renamed repository gets a
+# new id, so it is never trusted by accident). A pull request's ends :pull_request, a fork's names
+# the fork, another branch's names its ref, so an exact match on it rejects them all; StringLike
+# or a wildcard would not.
 resource "aws_iam_role" "deploy" {
   name                 = var.role_name
   max_session_duration = 3600
