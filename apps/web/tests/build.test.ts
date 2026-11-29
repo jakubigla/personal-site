@@ -145,17 +145,30 @@ describe("static build", () => {
     });
 
     it("takes the card field labels and the offer item labels from the content file", () => {
+      const relabel: [string, string, string][] = [
+        ["problem", "Problem.", "Label One."],
+        ["built", "Built.", "Label Two."],
+        ["outcome", "Outcome.", "Label Three."],
+        ["for", "For.", "Label Four."],
+        ["get", "You get.", "Label Five."],
+      ];
       const changed = build(
         "field-labels",
-        committed
-          .replace(/^( {4}problem:) Problem\.$/m, "$1 Challenge.")
-          .replace(/^( {4}get:) You get\.$/m, "$1 Result."),
+        relabel.reduce(
+          (text, [key, from, to]) =>
+            text.replace(
+              new RegExp(`^( {4}${key}:) ${from.replace(".", "\\.")}$`, "m"),
+              `$1 ${to}`,
+            ),
+          committed,
+        ),
       );
       expect(changed.run.status).toBe(0);
-      expect(changed.html).toMatch(/Challenge\.<\/strong> \S/);
-      expect(changed.html).not.toContain("Problem.");
-      expect(changed.html).toMatch(/Result\.<\/strong> \S/);
-      expect(changed.html).not.toContain("You get.");
+      for (const [, from, to] of relabel) {
+        expect(changed.html).toContain(`${to}</strong> `);
+        expect(changed.html).not.toContain(`>${from}</strong>`);
+        expect(base.html).toContain(`>${from}</strong> `);
+      }
     });
 
     it("is removed while its flag is off", () => {
