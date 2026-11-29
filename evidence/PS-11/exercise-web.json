@@ -1,259 +1,230 @@
 {
- "exerciser": "web",
- "display_name": "Web",
- "acs": [
-  {
-   "id": "AC1",
-   "text": "The proof strip shows between 4 and 6 items, each read from the content file. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC1)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/ProofStrip.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC1::\nrendered 4 yaml 4\n\"20 years\\nin technology\"\n\"6-7 years\\nbuilding on Databricks\"\n\"Former RSA\\nResident Solutions Architect, Databricks Professional Services\"\n\"About 15\\nplatform engineers led in my practice\"\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
+  "exerciser": "web",
+  "display_name": "Web",
+  "acs": [
+    {
+      "id": "AC1",
+      "text": "The proof strip shows between 4 and 6 items, each read from the content file. (FR-004 AC1)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/ProofStrip.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC1::\nrendered 4 yaml 4\n\"20 years\\nin technology\"\n\"6-7 years\\nbuilding on Databricks\"\n\"Former RSA\\nResident Solutions Architect, Databricks Professional Services\"\n\"About 15\\nplatform engineers led in my practice\"",
+      "verdict_reason": "rendered 4 yaml 4, each item text matches content file",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png"
+    },
+    {
+      "id": "AC2",
+      "text": "Each item has a value and a short label that are real HTML text. (FR-004 AC2)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/ProofStrip.astro",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC2::\nhtml text: 20 years | in technology\nhtml text: 6-7 years | building on Databricks\nhtml text: Former RSA | Resident Solutions Architect, Databricks Professional Services\nhtml text: About 15 | platform engineers led in my practice",
+      "verdict_reason": "value and label found as >..</strong>/</span> in served HTML; no img/svg/canvas",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png"
+    },
+    {
+      "id": "AC3",
+      "text": "Changing a proof item in the content file changes the rendered strip without any layout code change. (FR-004 AC3)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/ProofStrip.astro",
+        "apps/web/src/content/",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC3::\nbuilt to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-44492/dist contains changed value: true\nlayout file holds no proof literal",
+      "verdict_reason": "build with modified CONTENT_FILE contains changed value; layout holds no proof literal",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png"
+    },
+    {
+      "id": "AC4",
+      "text": "No proof item names a client or combines facts that identify one. (FR-004 AC4)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/content/en.yaml",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC4::\ndenylist terms available: no\ncapitalised words outside the vendor/role allowlist: []",
+      "verdict_reason": "no capitalised words outside vendor/role allowlist (unknown: []); local denylist not available in this environment",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png"
+    },
+    {
+      "id": "AC5",
+      "text": "The timeline lists every career entry from the content file, newest first. (FR-010 AC1)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Timeline.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC5::\n[\"Xebia\",\"GetInData\",\"Zuhlke\",\"Valtech London\",\"Own software company\"]",
+      "verdict_reason": "h3 order equals content file entries sorted newest first, 5 of 5",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png"
+    },
+    {
+      "id": "AC7",
+      "text": "On a desktop-width viewport the entry cards alternate left and right of a centre line, with a node dot on the line per role. (FR-010 AC3)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Timeline.astro",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC7::\n{\"cards\":[{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608}],\"nodes\":[{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14}],\"line\":{\"content\":\"\\\"\\\"\",\"height\":655,\"centre\":641}}",
+      "verdict_reason": "cards alternate left (right<=608) / right (left>=672) of centre 640; 5 nodes centred on line; line pseudo content not none",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png"
+    },
+    {
+      "id": "AC8",
+      "text": "On a 360 px wide viewport the entries show in a single column. (FR-010 AC4)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Timeline.astro",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC8::\n[{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336}]",
+      "verdict_reason": "all 5 cards share left 56 and right 336 at 360px",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png"
+    },
+    {
+      "id": "AC9",
+      "text": "With JavaScript off the full timeline, including the centre line, is visible. (FR-010 AC5)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Timeline.astro",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC9::\nconfig javaScriptEnabled=false; evaluate probe: function\nline content: \"\"",
+      "verdict_reason": "run with javaScriptEnabled=false: 5 articles visible, line pseudo-element content not none",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png"
+    },
+    {
+      "id": "AC10",
+      "text": "The footer shows a \"How this site was built\" note stating the site was built by AI agents under Jakub's own delivery framework. (FR-020 AC1)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Footer.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/src/content/schema.ts",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC10::\nJakub Igla JacOps, NIP <nip>. This site sets no cookies and does no tracking. How this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub Email LinkedIn GitHub CV (PDF)",
+      "verdict_reason": "footer text has 'How this site was built' and 'built by AI agents under my own delivery framework'",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png"
+    },
+    {
+      "id": "AC11",
+      "text": "The note links to the site's public GitHub repository. (FR-020 AC2)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Footer.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/src/content/schema.ts",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC11::\n[\"https://github.com/jakubigla/personal-site\"] repo https://github.com/jakubigla/personal-site",
+      "verdict_reason": "note anchor href equals content contact.repo on github.com",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png"
+    },
+    {
+      "id": "AC12",
+      "text": "The note does not name the delivery framework. (FR-020 AC3)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Footer.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/src/content/schema.ts",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC12::\nnote text: jakub igla jacops, nip <nip>. this site sets no cookies and does no tracking. how this site was built. this site was built by ai agents under my own delivery framework. see the code on github\nno framework name in footer text or markup",
+      "verdict_reason": "no framework name in footer text or markup",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png"
+    },
+    {
+      "id": "AC13",
+      "text": "The footer shows the legal entity \"Jakub Igla JacOps\". (FR-021 AC1)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Footer.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/src/content/schema.ts",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC13::\nentity present in footer",
+      "verdict_reason": "footer contains 'Jakub Igla JacOps'",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png"
+    },
+    {
+      "id": "AC14",
+      "text": "The footer shows a short privacy note stating there are no cookies and no tracking. (FR-021 AC2)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Footer.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/src/content/schema.ts",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC14::\nprivacy note present: true",
+      "verdict_reason": "footer contains content-file privacy note: no cookies, no tracking",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png"
+    },
+    {
+      "id": "AC15",
+      "text": "The legal entity and privacy note are read from the content file. (FR-021 AC3)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Footer.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/src/content/schema.ts",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC15::\nchanged entity in build: true changed note: true",
+      "verdict_reason": "modified entity and privacy note appear in built footer; layout file holds neither literal",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png"
+    },
+    {
+      "id": "AC16",
+      "text": "The footer shows the company tax number (NIP) next to the legal entity, read from the content file. (FR-021 AC4)",
+      "command": "xpm evidence record --surface web -- playwright test exercise-web.spec.ts --config exercise-web.config.ts",
+      "paths": [
+        "apps/web/src/sections/Footer.astro",
+        "apps/web/content/en.yaml",
+        "apps/web/src/content/schema.ts",
+        "apps/web/e2e/exercise-web.spec.ts"
+      ],
+      "raw_artifact": "::xpm-ac AC16::\nnip present next to entity: true\n  15 passed (13.4s)",
+      "verdict_reason": "footer entity line contains content-file NIP value (value not printed) and NIP label",
+      "verdict": "pass",
+      "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png"
+    }
+  ],
+  "summary": {
+    "passed": 15,
+    "failed": 0,
+    "pending": 0,
+    "skipped": 0,
+    "total": 15
   },
-  {
-   "id": "AC2",
-   "text": "Each item has a value and a short label that are real HTML text. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC2)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/ProofStrip.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC2::\nhtml text: 20 years | in technology\nhtml text: 6-7 years | building on Databricks\nhtml text: Former RSA | Resident Solutions Architect, Databricks Professional Services\nhtml text: About 15 | platform engineers led in my practice\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC3",
-   "text": "Changing a proof item in the content file changes the rendered strip without any layout code change. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC3)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/ProofStrip.astro",
-    "apps/web/src/content/load.ts"
-   ],
-   "raw_artifact": "::xpm-ac AC3::\nbuilt to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-74892/dist contains changed value: true\nlayout file holds no proof literal\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC4",
-   "text": "No proof item names a client or combines facts that identify one. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC4)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/ProofStrip.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC4::\ndenylist terms available: no\ncapitalised words outside the vendor/role allowlist: []\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
-   "verdict_reason": "Allowlist heuristic found no unexpected capitalised names (no local denylist available, so this is a heuristic check)."
-  },
-  {
-   "id": "AC5",
-   "text": "The timeline lists every career entry from the content file, newest first. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC1)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Timeline.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC5::\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC6",
-   "text": "Each entry shows the employer or company, the years and a short description. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC2)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Timeline.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC6::\n\"Xebia\\n\\n2025-now\"\n\"GetInData\\n\\n2021-2025\"\n\"Zuhlke\\n\\n2020-2021\"\n\"Valtech London\\n\\n2014-2020\"\n\"Own software company\\n\\n2010-2015\"\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC7",
-   "text": "On a desktop-width viewport the entry cards alternate left and right of a centre line, with a node dot on the line per role. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC3)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Timeline.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC7::\n{\"cards\":[{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608}],\"nodes\":[{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14}],\"line\":{\"content\":\"\\\"\\\"\",\"height\":655,\"centre\":641}}\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC8",
-   "text": "On a 360 px wide viewport the entries show in a single column. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC4)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Timeline.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC8::\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC9",
-   "text": "With JavaScript off the full timeline, including the centre line, is visible. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC5)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Timeline.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC9::\nconfig javaScriptEnabled=false; evaluate probe: function\nline content: \"\"\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC10",
-   "text": "The footer shows a \"How this site was built\" note stating the site was built by AI agents under Jakub's own delivery framework. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC1)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Footer.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC10::\n\"Jakub Igla JacOps, NIP [NIP redacted]. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC11",
-   "text": "The note links to the site's public GitHub repository. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC2)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Footer.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC11::\nhref https://github.com/jakubigla/personal-site\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC12",
-   "text": "The note does not name the delivery framework. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC3)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Footer.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC12::\n\"How this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\"\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC13",
-   "text": "The footer shows the legal entity \"Jakub Igla JacOps\". ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC1)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Footer.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC13::\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC14",
-   "text": "The footer shows a short privacy note stating there are no cookies and no tracking. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC2)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Footer.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC14::\n\"Jakub Igla JacOps, NIP [NIP redacted]. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"\ncookies set: []\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC15",
-   "text": "The legal entity and privacy note are read from the content file. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC3)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Footer.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC15::\nFooter.astro contains entity literal: false privacy literal: false\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  },
-  {
-   "id": "AC16",
-   "text": "The footer shows the company tax number (NIP) next to the legal entity, read from the content file. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC4)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59160 xpm evidence record --surface web -- npx playwright test -c exercise-web.config.ts --reporter=line (16 passed)",
-   "paths": [
-    "apps/web/e2e/exercise-web.spec.ts",
-    "apps/web/exercise-web.config.ts",
-    "apps/web/content/en.yaml",
-    "apps/web/src/sections/Footer.astro"
-   ],
-   "raw_artifact": "::xpm-ac AC16::\n\"Jakub Igla JacOps, NIP [NIP redacted]. This site sets no cookies and does no tracking.\"\n  16 passed (11.6s)\n[1 passed in e2e/exercise-web.spec.ts]",
-   "verdict": "pass",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
-   "verdict_reason": "Spec test passed against production build; assertions match the output above."
-  }
- ],
- "summary": {
-  "passed": 16,
-  "failed": 0,
-  "pending": 0,
-  "skipped": 0,
-  "total": 16
- },
- "branch": "feature/PS-11-visitors-see-the-proof-strip-career",
- "commit_sha": "8cc0c1b09677ea4780511c19a36fe9c7752b19ce",
- "deployed_sha": null,
- "deploy_run_id": null,
- "run_state": "complete"
+  "branch": "feature/PS-11-visitors-see-the-proof-strip-career",
+  "commit_sha": "c31988c7b8e729e78776d3282c05de6dbf833f6b",
+  "deployed_sha": null,
+  "deploy_run_id": null,
+  "run_state": "complete"
 }

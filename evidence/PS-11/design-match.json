@@ -2,13 +2,13 @@
   "key": "PS-11",
   "judge_model": "sonnet",
   "screens_sha256": "9c01f1aa72b170f4136d4af46a8d55df77e17ebec57b368fdbd42526ba617e59",
-  "round": 1,
-  "next": "done",
+  "round": 2,
+  "next": "ask-po",
   "summary": {
     "match": 0,
-    "minor": 0,
-    "mismatch": 0,
-    "unverified": 3
+    "minor": 1,
+    "mismatch": 2,
+    "unverified": 0
   },
   "screens": [
     {
@@ -19,11 +19,24 @@
         "AC3",
         "AC4"
       ],
-      "verdict": "unverified",
-      "differences": [],
-      "built": {},
-      "side_by_side": null,
-      "reason": "no built screenshot for AC1, AC2, AC3, AC4"
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The \"At a glance\" heading in the mockup is missing from the built UI.",
+        "desktop: The mockup has one continuous full-width rule above the items and another below them. The built UI has a separate short rule above each item, with gaps between them, and no rule below.",
+        "desktop: The values in the built UI use a different, smaller serif at a heavier weight than the larger, lighter serif in the mockup. The labels use a different sans font.",
+        "desktop: The third item's label wraps onto two lines in the built UI. This is a copy-length effect, not a layout change.",
+        "desktop: The built UI is cropped tightly to the strip, with no page padding or margins. The mockup has a large left margin and generous vertical spacing around the strip.",
+        "mobile: Layout: the mockup shows the four items in a 2x2 grid, but the build stacks them in a single column.",
+        "mobile: Missing element: the build has no 'At a glance' heading, which the mockup shows at the top.",
+        "mobile: Dividers: the mockup has one rule under the heading and one below the grid. The build has a rule above each item, including between items.",
+        "mobile: Typography: the mockup's values use a larger, lighter serif. The build's values are smaller and bolder.",
+        "mobile: Width and spacing: the build is narrower and its padding differs. Its text is flush against the left edge, whereas the mockup has a left margin of about 20px."
+      ],
+      "built": {
+        "desktop": "design-shots/proof-strip@desktop.png",
+        "mobile": "design-shots/proof-strip@mobile.png"
+      },
+      "side_by_side": "design/proof-strip@side-by-side.png"
     },
     {
       "name": "timeline",
@@ -34,11 +47,24 @@
         "AC8",
         "AC9"
       ],
-      "verdict": "unverified",
-      "differences": [],
-      "built": {},
-      "side_by_side": null,
-      "reason": "no built screenshot for AC5, AC6, AC7, AC8, AC9"
+      "verdict": "minor",
+      "differences": [
+        "desktop: The built page has no side margins. The heading and cards sit flush against the left and right edges, while the mockup has about 120px of padding on each side.",
+        "desktop: Employer names are set in a serif font in the build. The mockup uses a bold sans-serif.",
+        "desktop: Year ranges are written without spaces around the dash in the build ('2025-now'). The mockup has spaces ('2025 - now').",
+        "desktop: The built cards are slightly shorter, and the heading sits closer to the first card, so the vertical spacing is tighter than in the mockup.",
+        "desktop: The built timeline dots are not centred on the card's vertical middle. They sit a little off compared with the mockup.",
+        "mobile: The built page has no left margin. The heading, the vertical line and the dots sit flush against the left edge, while the mockup has about 20px of padding.",
+        "mobile: Employer names are in a serif face at regular weight. The mockup uses a bold sans-serif.",
+        "mobile: The year text is in a different typeface and a little smaller. The range separator is tighter: '2025-now' in the build against '2025 - now' in the mockup.",
+        "mobile: Cards are slightly taller with more vertical space between them, and the card title is larger.",
+        "mobile: The heading 'Experience' is a little smaller in the build, and its top spacing differs."
+      ],
+      "built": {
+        "desktop": "design-shots/timeline@desktop.png",
+        "mobile": "design-shots/timeline@mobile.png"
+      },
+      "side_by_side": "design/timeline@side-by-side.png"
     },
     {
       "name": "footer",
@@ -51,12 +77,28 @@
         "AC15",
         "AC16"
       ],
-      "verdict": "unverified",
-      "differences": [],
-      "built": {},
-      "side_by_side": null,
-      "reason": "no built screenshot for AC10, AC11, AC12, AC13, AC14, AC15, AC16"
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built footer has an extra group of links on the right (Email, LinkedIn, GitHub, CV (PDF)). The mockup has none.",
+        "desktop: The mockup stacks three separate lines: legal entity and NIP, the how-built note, and the no-cookies note. The build merges the legal entity, NIP and no-cookies sentence into one line, with the how-built note on a second line, so there are two lines instead of three.",
+        "desktop: Copy differs. The mockup says 'No cookies and no tracking.' The build says 'This site sets no cookies and does no tracking.'",
+        "desktop: Copy differs. The mockup says 'How this site was built: by AI agents under my own delivery framework. Source on GitHub'. The build says 'How this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub'. The link text also differs.",
+        "desktop: Emphasis differs. In the mockup the legal entity name is bold and the 'How this site was built' note is plain. In the build the legal entity is plain and the 'How this site was built.' label is bold.",
+        "desktop: Layout differs. The mockup footer is inset within a bordered container with a top rule, and its text is indented. The build's text starts at the left edge and spans the full width.",
+        "mobile: The built footer has an extra row of links (Email, LinkedIn, GitHub, CV (PDF)) that the mockup does not show.",
+        "mobile: The block order is different. The mockup shows the legal entity, then the how-built note, then the no-cookies note. The build shows legal entity and no-cookies together, then the how-built note.",
+        "mobile: The no-cookies note is merged into the legal entity paragraph in the build. The mockup shows it as a separate last line.",
+        "mobile: The legal entity line looks different. The mockup has a bold entity name followed by ' - NIP'. The build has plain text 'Jakub Igla JacOps, NIP \u2026' with no bold name.",
+        "mobile: The how-built copy is different. The mockup says 'How this site was built: by AI agents under my own delivery framework. Source on GitHub'. The build says 'How this site was built.' in bold, then 'This site was built by AI agents under my own delivery framework. See the code on GitHub'.",
+        "mobile: The no-cookies copy is different. The mockup says 'No cookies and no tracking.' The build says 'This site sets no cookies and does no tracking.'",
+        "mobile: The build uses a different typeface from the mockup, and its image is smaller with a different aspect ratio."
+      ],
+      "built": {
+        "desktop": "design-shots/footer@desktop.png",
+        "mobile": "design-shots/footer@mobile.png"
+      },
+      "side_by_side": "design/footer@side-by-side.png"
     }
   ],
-  "at": "2026-11-29T17:47:11Z"
+  "at": "2026-11-29T18:41:46Z"
 }
