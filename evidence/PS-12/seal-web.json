@@ -1,80 +1,111 @@
 {
  "version": 1,
  "surface": "web",
- "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
- "sealed_at": "2026-11-29T18:56:26Z",
+ "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+ "sealed_at": "2026-11-29T19:37:11Z",
  "files": [
   {
    "path": "media/web/AC2/video.webm",
    "kind": "video",
    "ac": "AC2",
-   "sha256": "d1ced3183cebdf5fb40d1133667930f8d84879730755e817d8c8c40756b53bba",
-   "bytes": 73246,
+   "sha256": "b2bb777e2b87ee470b32593a67caa04d3b1190fc8b4cb9cbf1b5926d16cc543e",
+   "bytes": 91037,
    "recorder": "playwright 1.65.1",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z",
-   "duration_s": 0.7
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z",
+   "duration_s": 0.8
   },
   {
    "path": "media/web/AC2/trace.zip",
    "kind": "trace",
    "ac": "AC2",
-   "sha256": "054eca9eba5c6777fc03356391941c2e734e108059c21391e72b2fd63bb74586",
-   "bytes": 282035,
+   "sha256": "26fe002568a179f0c0a7d0e8d636a1f64fe22cc1022a69889dc3ce7d237650bc",
+   "bytes": 299479,
    "recorder": "playwright 1.65.1",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z"
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
   },
   {
    "path": "media/web/AC2/http.har",
    "kind": "har",
    "ac": "AC2",
-   "sha256": "af453d3cfd525a6d1cf024c2158530e49c3b65b324bf79da3dcafe84f668f6c8",
-   "bytes": 15983,
+   "sha256": "0152aa739e677f1b54f8170eeabca2395247471f0849fb442d0fba9a4352a319",
+   "bytes": 15978,
    "recorder": "mitmproxy==11.0.2",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z"
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
+  },
+  {
+   "path": "media/web/AC6/video.webm",
+   "kind": "video",
+   "ac": "AC6",
+   "sha256": "ef43b0b018c8040cafa893acefcc3a87e032aafc6f386742bd86a2e7c8f6cd24",
+   "bytes": 81537,
+   "recorder": "playwright 1.65.1",
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z",
+   "duration_s": 0.5
+  },
+  {
+   "path": "media/web/AC6/trace.zip",
+   "kind": "trace",
+   "ac": "AC6",
+   "sha256": "d3d30c77e228a0ee0d143a043ca5bc25dea105ae8d07e836742c7c7231f75928",
+   "bytes": 290712,
+   "recorder": "playwright 1.65.1",
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
+  },
+  {
+   "path": "media/web/AC6/http.har",
+   "kind": "har",
+   "ac": "AC6",
+   "sha256": "2e90276f49e0664c144075c53243a6ef066ec85265b5426afb4490edb5bd5aad",
+   "bytes": 15982,
+   "recorder": "mitmproxy==11.0.2",
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
   },
   {
    "path": "media/web/AC9/video.webm",
    "kind": "video",
    "ac": "AC9",
-   "sha256": "29dd00447b887d9beb1fd0838e7993e921bfd27a1e3e4a072fc91a1565a25e08",
-   "bytes": 47543,
+   "sha256": "de726c4e89250a7ef1c5f20c348c265a8828c8d01961327ef828d8c9f15ede4b",
+   "bytes": 81537,
    "recorder": "playwright 1.65.1",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z",
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z",
    "duration_s": 0.5
   },
   {
    "path": "media/web/AC9/trace.zip",
    "kind": "trace",
    "ac": "AC9",
-   "sha256": "c055a9ea531bacfb6642d8c1ff1159296c9217ccae175a6a269453a8723097d6",
-   "bytes": 160546,
+   "sha256": "91c7be28b888cb75f95c781898209f65e17f067bfb7c4e53bb4c12095f94053b",
+   "bytes": 230840,
    "recorder": "playwright 1.65.1",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z"
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
   },
   {
    "path": "media/web/AC9/http.har",
    "kind": "har",
    "ac": "AC9",
-   "sha256": "d3ca2c6cffe5175c2c281863ac960028bb336dbc9741b4776f7e62d06c85e1f9",
-   "bytes": 14021,
+   "sha256": "d93f5070d9d4882ae576651731852ebe8e08f64461642b7afd85dcd22b1aab50",
+   "bytes": 14014,
    "recorder": "mitmproxy==11.0.2",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z"
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
   },
   {
    "path": "media/web/AC10/trace.zip",
    "kind": "trace",
    "ac": "AC10",
-   "sha256": "274fa9352f669a4653f17954bd83bbb228db51dcb72adae529a78eff3947fca8",
-   "bytes": 2613,
+   "sha256": "7755e45f89c3fda7886b7a017d742afc4fb354e0f21278ee25c0e22a406f0b3a",
+   "bytes": 2750,
    "recorder": "playwright 1.65.1",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z"
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
   },
   {
    "path": "media/web/AC10/http.har",
@@ -83,18 +114,18 @@
    "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
    "bytes": 153,
    "recorder": "mitmproxy==11.0.2",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z"
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
   },
   {
    "path": "media/web/_surface/http.har",
    "kind": "har",
    "ac": null,
-   "sha256": "dd68dcc3f606de511c90234ca5c14c4119939efc05879883c0eab56ea5bffd7e",
-   "bytes": 4166,
+   "sha256": "e90bd19fffc9ce70b7e138d7e1880677d735a12a7be09a3ef330f1de82c465ba",
+   "bytes": 4165,
    "recorder": "mitmproxy==11.0.2",
-   "head": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
-   "sealed_at": "2026-11-29T18:56:26Z"
+   "head": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
+   "sealed_at": "2026-11-29T19:37:11Z"
   }
  ],
  "not_recorded": []

@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-12",
   "branch": "feature/PS-12-shared-links-show-a-preview-card-and",
-  "local_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+  "local_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
   "nonprd_sha": null,
-  "captured": "2026-11-29T18:56:58Z",
+  "captured": "2026-11-29T19:37:54Z",
   "exercisers_dispatched": [
     "web"
   ],
@@ -60,44 +60,44 @@
       "web": {
         "display_name": "Web",
         "text": "The Open Graph image is served from the site's own origin at 1200 x 627 pixels (FR-024 AC5) and its URL in og:image is absolute. (EN-008 AC2)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=58649 xpm evidence record --surface web --evidence-dir <evidence_dir> -- mise exec -- npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-12 PORT=50719 xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-12 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/pages/",
+          "apps/web/src/print/og-image.ts",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/content/en.yaml"
+        ],
         "raw_artifact": "::xpm-ac AC2::\nog:image https://jacops.pl/og.png site origin https://jacops.pl\nHTTP/ status 200 image/png\n{\"w\":1200,\"h\":627,\"sig\":\"PNG\",\"size\":59244}",
         "verdict": "pass",
-        "verdict_reason": "og:image is absolute on the canonical origin, served 200 image/png at 1200x627.",
-        "paths": [
-          "apps/web/src/head/",
-          "apps/web/src/pages/og.astro",
-          "apps/web/src/print/og-image.ts",
-          "apps/web/e2e/exercise-web.spec.ts"
-        ],
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-12/.xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
-        "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+        "verdict_reason": "og:image https://jacops.pl/og.png absolute, same origin as canonical, HTTP 200 image/png, 1200x627 PNG",
+        "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
+        "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
-            "bytes": 73246,
-            "sha256": "d1ced3183cebdf5fb40d1133667930f8d84879730755e817d8c8c40756b53bba",
+            "bytes": 91037,
+            "sha256": "b2bb777e2b87ee470b32593a67caa04d3b1190fc8b4cb9cbf1b5926d16cc543e",
             "status": "ok",
-            "duration_s": 0.7,
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "duration_s": 0.8,
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 282035,
-            "sha256": "054eca9eba5c6777fc03356391941c2e734e108059c21391e72b2fd63bb74586",
+            "bytes": 299479,
+            "sha256": "26fe002568a179f0c0a7d0e8d636a1f64fe22cc1022a69889dc3ce7d237650bc",
             "status": "ok",
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 15983,
-            "sha256": "af453d3cfd525a6d1cf024c2158530e49c3b65b324bf79da3dcafe84f668f6c8",
+            "bytes": 15978,
+            "sha256": "0152aa739e677f1b54f8170eeabca2395247471f0849fb442d0fba9a4352a319",
             "status": "ok",
             "requests": 6,
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           }
         ],
         "crosscheck": "no-claims"
@@ -252,34 +252,45 @@
       "id": "AC6",
       "web": {
         "display_name": "Web",
-        "text": "The page has Open Graph title, description, url and image tags, and the image URL is absolute and returns the image. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC2)",
-        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "text": "The page has Open Graph title, description, url and image tags, and the image URL is absolute and returns the image. (FR-024 AC2)",
+        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-12 PORT=50719 xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-12 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/head/",
+          "apps/web/src/pages/",
           "apps/web/src/print/og-image.ts",
           "apps/web/e2e/exercise-web.spec.ts",
-          "apps/web/playwright.exercise.config.ts"
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC6::\n\n{\"title\":\"Jakub Igla - Principal Data Platform Architect\",\"description\":\"I design data platforms on Databricks and lead the teams that run them.\",\"url\":\"https://jacops.pl/\",\"image\":\"https://jacops.pl/og.png\"}\n\nHTTP/ status 200 image/png",
-        "verdict_reason": "og tags present, absolute https image returns 200 image/png",
+        "raw_artifact": "::xpm-ac AC6::\n{\"t\":\"Jakub Igla - Principal Data Platform Architect\",\"d\":\"I design data platforms on Databricks and lead the teams that run them.\",\"u\":\"https://jacops.pl/\",\"i\":\"https://jacops.pl/og.png\"}\nHTTP/ status 200 image/png",
         "verdict": "pass",
+        "verdict_reason": "og:title/description/url/image present, image absolute and HTTP 200 image/png",
         "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
-        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
         "media": [
           {
             "kind": "video",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC6/video.webm",
+            "bytes": 81537,
+            "sha256": "ef43b0b018c8040cafa893acefcc3a87e032aafc6f386742bd86a2e7c8f6cd24",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "trace",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC6/trace.zip",
+            "bytes": 290712,
+            "sha256": "d3d30c77e228a0ee0d143a043ca5bc25dea105ae8d07e836742c7c7231f75928",
+            "status": "ok",
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "har",
-            "status": "unavailable",
-            "reason": "file missing"
+            "path": "media/web/AC6/http.har",
+            "bytes": 15982,
+            "sha256": "2e90276f49e0664c144075c53243a6ef066ec85265b5426afb4490edb5bd5aad",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           }
         ],
         "crosscheck": "no-claims"
@@ -292,7 +303,7 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "The page has Open Graph title, description, url and image tags, and the image URL is absolute and returns the image. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC2)"
+      "text": "The page has Open Graph title, description, url and image tags, and the image URL is absolute and returns the image. (FR-024 AC2)"
     },
     {
       "id": "AC7",
@@ -344,44 +355,44 @@
       "web": {
         "display_name": "Web",
         "text": "The Open Graph image is 1200 x 627 px, PNG or JPEG, under 5 MB, and the page declares og:image:width 1200 and og:image:height 627. (FR-024 AC5)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=58649 xpm evidence record --surface web --evidence-dir <evidence_dir> -- mise exec -- npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
-        "raw_artifact": "::xpm-ac AC9::\n{\"w\":1200,\"h\":627,\"sig\":\"PNG\",\"size\":59244}  (og:image:width \"1200\" and og:image:height \"627\" asserted equal; size < 5 MiB)",
-        "verdict": "pass",
-        "verdict_reason": "PNG signature, 1200x627, 59244 bytes, and width/height meta equal 1200/627.",
+        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-12 PORT=50719 xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-12 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/head/",
-          "apps/web/src/pages/og.astro",
+          "apps/web/src/pages/",
           "apps/web/src/print/og-image.ts",
-          "apps/web/e2e/exercise-web.spec.ts"
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/content/en.yaml"
         ],
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-12/.xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
-        "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+        "raw_artifact": "::xpm-ac AC9::\n{\"w\":1200,\"h\":627,\"sig\":\"PNG\",\"size\":59244}",
+        "verdict": "pass",
+        "verdict_reason": "og:image:width 1200 and height 627 declared, PNG signature, 1200x627, 59244 bytes < 5MB",
+        "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
+        "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC9/video.webm",
-            "bytes": 47543,
-            "sha256": "29dd00447b887d9beb1fd0838e7993e921bfd27a1e3e4a072fc91a1565a25e08",
+            "bytes": 81537,
+            "sha256": "de726c4e89250a7ef1c5f20c348c265a8828c8d01961327ef828d8c9f15ede4b",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "trace",
             "path": "media/web/AC9/trace.zip",
-            "bytes": 160546,
-            "sha256": "c055a9ea531bacfb6642d8c1ff1159296c9217ccae175a6a269453a8723097d6",
+            "bytes": 230840,
+            "sha256": "91c7be28b888cb75f95c781898209f65e17f067bfb7c4e53bb4c12095f94053b",
             "status": "ok",
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "har",
             "path": "media/web/AC9/http.har",
-            "bytes": 14021,
-            "sha256": "d3ca2c6cffe5175c2c281863ac960028bb336dbc9741b4776f7e62d06c85e1f9",
+            "bytes": 14014,
+            "sha256": "d93f5070d9d4882ae576651731852ebe8e08f64461642b7afd85dcd22b1aab50",
             "status": "ok",
             "requests": 5,
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           }
         ],
         "crosscheck": "no-claims"
@@ -401,26 +412,26 @@
       "web": {
         "display_name": "Web",
         "text": "The build generates the Open Graph image from the content file (name and headline), and no hand-made preview image is committed. (FR-024 AC6)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=58649 xpm evidence record --surface web --evidence-dir <evidence_dir> -- mise exec -- npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-12 PORT=50719 xpm evidence record --surface web --evidence-dir .xpm/state/evidence/PS-12 -- node_modules/.bin/playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/pages/",
+          "apps/web/src/print/og-image.ts",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/content/en.yaml"
+        ],
         "raw_artifact": "::xpm-ac AC10::\ncommitted raster images under apps/web: []\nog.astro renders hero.name, hero.role, hero.value_statement: true true true\nog-image.ts screenshots page to og.png: true",
         "verdict": "pass",
-        "verdict_reason": "No committed raster files, og.astro reads name/role/value statement from content, build hook screenshots it.",
-        "paths": [
-          "apps/web/src/pages/og.astro",
-          "apps/web/src/print/og-image.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/e2e/exercise-web.spec.ts"
-        ],
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-12/.xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
-        "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+        "verdict_reason": "no committed raster images under apps/web; og.astro reads hero fields and astro:build:done screenshots to og.png",
+        "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
+        "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC10/trace.zip",
-            "bytes": 2613,
-            "sha256": "274fa9352f669a4653f17954bd83bbb228db51dcb72adae529a78eff3947fca8",
+            "bytes": 2750,
+            "sha256": "7755e45f89c3fda7886b7a017d742afc4fb354e0f21278ee25c0e22a406f0b3a",
             "status": "ok",
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "har",
@@ -429,7 +440,7 @@
             "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
             "status": "ok",
             "requests": 0,
-            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+            "commit_sha": "af989ec8fd604d2f964c2219614aa9f3aa152f87"
           },
           {
             "kind": "video",
