@@ -13,12 +13,12 @@ const { hero, champion, portrait } = Astro.props;
 ---
 
 <header id="hero">
-  <p class="identity"><span>{hero.name}</span></p>
   <div class="stage">
     <div class="copy">
-      <h1>{hero.headline}</h1>
-      <p class="lede">{hero.value_statement}</p>
       <ChampionStatus champion={champion} />
+      <h1>{hero.name}</h1>
+      <p class="headline">{hero.headline}</p>
+      <p class="lede">{hero.value_statement}</p>
       <p class="actions">
         <a class="button primary" href={hero.primary_link.href}>{hero.primary_link.label}</a>
         <a class="button secondary" href={hero.secondary_link.href} rel="noopener"
@@ -39,22 +39,6 @@ const { hero, champion, portrait } = Astro.props;
     display: flex;
     flex-direction: column;
   }
-  .identity {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-  .identity span:first-child {
-    font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    color: var(--text);
-  }
-  .identity span {
-    min-width: 0;
-  }
   .stage {
     flex: 1;
     display: grid;
@@ -74,6 +58,15 @@ const { hero, champion, portrait } = Astro.props;
   h1 {
     font-size: clamp(var(--text-2xl), 5.5vw, var(--text-hero));
     max-width: 22ch;
+  }
+  .headline {
+    max-width: 28ch;
+    margin: 0 0 var(--space-5);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
   }
   .lede {
     margin: 0 0 var(--space-6);
@@ -105,9 +98,6 @@ const { hero, champion, portrait } = Astro.props;
     background: transparent;
   }
   @media (max-width: 40rem) {
-    .identity {
-      flex-direction: column;
-    }
     .actions {
       flex-direction: column;
     }

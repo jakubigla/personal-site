@@ -2,12 +2,15 @@
 # A section renders only while its flag below is true.
 sections:
   hero: true
+  selected_work: true
+  how_i_can_help: true
+  credentials: true
   how_i_deliver: false # reserved slot, switched on by a later change
   motion_demo: true # shows the scroll engine; switch off once real acts use it
   footer: true
 
 # Order of the main-column sections; the footer always comes last.
-section_order: [hero, how_i_deliver, motion_demo]
+section_order: [hero, selected_work, how_i_can_help, credentials, how_i_deliver, motion_demo]
 
 # Champion status always shows as text. To add the official badge, put the credential file under
 # public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
@@ -36,6 +39,89 @@ hero:
   tertiary_link:
     label: GitHub
     to: github
+
+# Work is anonymized: every label is one of the default labels the schema lists, and no card may
+# name a client, a country or region finer than "European", or an internal codename.
+selected_work:
+  title: Selected work
+  cards:
+    - label: Large European retailer
+      years: 2022-2026
+      problem: Data access to govern across several countries.
+      built: Unity Catalog rollout plus self-service access management.
+      outcome: Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform.
+      tech: [Databricks, Unity Catalog, Terraform]
+    - label: Same retailer, streaming
+      years: 2023-2025
+      problem: Streaming workloads spread across Kafka clusters.
+      built: A streaming paved road.
+      outcome: About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters.
+      tech: [Kafka, Databricks]
+    - label: European energy utility
+      years: "2026"
+      problem: An enterprise lakehouse that needed review and a target architecture.
+      built: Lakehouse review and a data product framework, as Resident Solutions Architect via Databricks Professional Services.
+      outcome: Target architecture recorded in 25 ADRs.
+      tech: [Databricks, Lakehouse]
+    - label: Greenfield data mesh (two clients)
+      years: 2025-2026
+      problem: Starting from zero.
+      built: A governed data mesh.
+      outcome: Zero to a governed mesh in 13 months; new domains onboard self-service.
+      tech: [Data mesh, Databricks]
+    - label: Logistics company
+      years: 2022-2023
+      problem: A platform that needed an audit.
+      built: "Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code."
+      outcome: Access as code before Unity Catalog existed.
+      tech: [Databricks, Terraform]
+    - label: Engineering firm
+      years: "2026"
+      problem: A Microsoft-only environment.
+      built: A secure-by-default lakehouse as code.
+      outcome: Secure by default, delivered as code.
+      tech: [Databricks, Azure, Terraform]
+
+# Soft offer: no rates, no "for hire" banner, no availability date.
+how_i_can_help:
+  title: How I can help
+  items:
+    - title: Platform audit and target architecture
+      for: Teams on Databricks that need a view of Unity Catalog and governance.
+      get: An audit and a target architecture.
+    - title: Architect-lead for a platform or data mesh program
+      for: A platform or data mesh program.
+      get: An architect who also leads the team.
+    - title: Pre-sales and RFP support
+      for: Consultancies.
+      get: Solution architecture, estimates and the proposal.
+    - title: Advisory
+      for: Teams working on access management, data products or AI-assisted delivery.
+      get: Advice on those three areas.
+  # Names no client and states no figure.
+  result_line: RFP response that won a multi-million contract
+
+# Add `url:` (an https verification or event page) to an item that has a public one; it then
+# renders as a link.
+credentials:
+  certifications:
+    title: Certifications
+    items:
+      - name: Databricks Data Engineer Associate
+      - name: Databricks Data Engineer Professional
+      - name: CKA
+      - name: Terraform Associate
+      - name: Azure Solutions Architect Expert
+      - name: Azure Security Engineer
+      - name: Azure Administrator
+      - name: AWS Solutions Architect Associate
+  speaking:
+    title: Speaking
+    sessions:
+      - event: SQLDay Lite 2026
+        place: Gdansk
+        date: 25 Sep 2026
+        talk: SQL Server to Databricks Migration - A Practical Guide Using GenAI
 
 how_i_deliver:
   title: How I deliver

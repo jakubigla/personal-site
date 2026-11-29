@@ -1,0 +1,120 @@
+---
+import type { Content } from "../content/schema";
+
+interface Props {
+  section: Content["selected_work"];
+}
+const { section } = Astro.props;
+---
+
+<section class="section" id="work">
+  <h2>{section.title}</h2>
+  <div class="cards">
+    {
+      section.cards.map((card) => (
+        <article class="card">
+          <header>
+            <span class="tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <ellipse cx="12" cy="5.5" rx="7" ry="2.5" />
+                <path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13" />
+                <path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" />
+              </svg>
+            </span>
+            <div>
+              <h3>{card.label}</h3>
+              <p class="years">{card.years}</p>
+            </div>
+          </header>
+          <p>
+            <strong>Problem.</strong>{" "}
+            {card.problem}
+          </p>
+          <p>
+            <strong>Built.</strong>{" "}
+            {card.built}
+          </p>
+          <p>
+            <strong>Outcome.</strong>{" "}
+            {card.outcome}
+          </p>
+          <ul class="pills">
+            {card.tech.map((name) => <li>{name}</li>)}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-5);
+    /* Translucent so the constellation shows through; the hairline keeps the edge readable. */
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    font-size: var(--text-sm);
+  }
+  .card header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.25;
+  }
+  .years {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .card p {
+    margin: 0 0 var(--space-3);
+    color: var(--muted);
+  }
+  .card strong {
+    color: var(--text);
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: auto 0 0;
+    padding: var(--space-3) 0 0;
+    list-style: none;
+  }
+  .pills li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    color: var(--text);
+  }
+</style>

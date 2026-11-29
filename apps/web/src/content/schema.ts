@@ -19,7 +19,25 @@ const link = z
   });
 
 // Main-column sections the page can order; the footer always closes the page.
-export const MAIN_SECTIONS = ["hero", "how_i_deliver", "motion_demo"] as const;
+export const MAIN_SECTIONS = [
+  "hero",
+  "selected_work",
+  "how_i_can_help",
+  "credentials",
+  "how_i_deliver",
+  "motion_demo",
+] as const;
+
+// The only names a work card may carry: the repository is public, so a real client name must not
+// be expressible in the content file at all, not merely caught later by the denylist.
+export const WORK_LABELS = [
+  "Large European retailer",
+  "Same retailer, streaming",
+  "European energy utility",
+  "Greenfield data mesh (two clients)",
+  "Logistics company",
+  "Engineering firm",
+] as const;
 
 // A file the content names lives under public/: a site path, never a protocol-relative URL
 // (that would ship a third-party image) and never a `..` climb out of public/.
@@ -38,6 +56,31 @@ const badge = z.strictObject({
     message: "must be a credentials.databricks.com URL",
   }),
   alt: text,
+});
+
+const workCard = z.strictObject({
+  label: z.enum(WORK_LABELS),
+  years: text,
+  problem: text,
+  built: text,
+  outcome: text,
+  tech: z.array(text).min(1),
+});
+
+const offerItem = z.strictObject({
+  title: text,
+  for: text,
+  get: text,
+});
+
+// A public verification or event page; only items that have one carry it, and it renders as a link.
+const certification = z.strictObject({ name: text, url: url.optional() });
+const session = z.strictObject({
+  event: text,
+  place: text,
+  date: text,
+  talk: text,
+  url: url.optional(),
 });
 
 const contentFileSchema = z.strictObject({
@@ -59,6 +102,9 @@ const contentFileSchema = z.strictObject({
   }),
   sections: z.strictObject({
     hero: z.boolean(),
+    selected_work: z.boolean(),
+    how_i_can_help: z.boolean(),
+    credentials: z.boolean(),
     how_i_deliver: z.boolean(),
     motion_demo: z.boolean(),
     footer: z.boolean(),
@@ -75,6 +121,19 @@ const contentFileSchema = z.strictObject({
     primary_link: link,
     secondary_link: link,
     tertiary_link: link,
+  }),
+  selected_work: z.strictObject({
+    title: text,
+    cards: z.array(workCard).min(4).max(6),
+  }),
+  how_i_can_help: z.strictObject({
+    title: text,
+    items: z.array(offerItem).length(4),
+    result_line: text,
+  }),
+  credentials: z.strictObject({
+    certifications: z.strictObject({ title: text, items: z.array(certification).min(1) }),
+    speaking: z.strictObject({ title: text, sessions: z.array(session).min(1) }),
   }),
   how_i_deliver: z.strictObject({
     title: text,

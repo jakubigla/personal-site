@@ -4,6 +4,9 @@ import { MAIN_SECTIONS } from "../content/schema";
 import { buildSeo } from "../head/seo";
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
+import SelectedWork from "../sections/SelectedWork.astro";
+import HowICanHelp from "../sections/HowICanHelp.astro";
+import Credentials from "../sections/Credentials.astro";
 import HowIDeliver from "../sections/HowIDeliver.astro";
 import MotionDemo from "../sections/MotionDemo.astro";
 import Footer from "../sections/Footer.astro";
@@ -19,6 +22,9 @@ const renderers = {
     Component: Hero,
     props: { hero: content.hero, champion: content.champion, portrait: content.portrait },
   },
+  selected_work: { Component: SelectedWork, props: { section: content.selected_work } },
+  how_i_can_help: { Component: HowICanHelp, props: { section: content.how_i_can_help } },
+  credentials: { Component: Credentials, props: { section: content.credentials } },
   how_i_deliver: { Component: HowIDeliver, props: { section: content.how_i_deliver } },
   motion_demo: { Component: MotionDemo, props: { section: content.motion_demo } },
 } satisfies Record<(typeof MAIN_SECTIONS)[number], unknown>;

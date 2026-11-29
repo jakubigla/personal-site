@@ -36,6 +36,17 @@ git add . && out="$(DENYLIST="$term" "$check" 2>&1)"; code=$?
 expect "a denied term in a file name fails" 1 "$code"
 case "$out" in *"$term"*) echo "FAIL the term leaked through a file name"; fails=$((fails + 1)) ;; *) echo "ok   a file name holding a term is not echoed" ;; esac
 
+# A work card's outcome line and the pre-sales result line sit in the content file: either holding a
+# denied term fails the check without printing it.
+for field in "outcome" "result_line"; do
+  new_repo
+  mkdir -p apps/web/content
+  printf 'selected_work:\n  cards:\n    - label: Engineering firm\n      %s: Delivered for %s last year\n' "$field" "$term" >apps/web/content/en.yaml
+  git add . && out="$(DENYLIST="$term" "$check" 2>&1)"; code=$?
+  expect "a denied term in a content $field fails" 1 "$code"
+  case "$out" in *"$term"*) echo "FAIL the term leaked from a content $field"; fails=$((fails + 1)) ;; *) echo "ok   a content $field's term is never printed" ;; esac
+done
+
 new_repo
 git add . && DENYLIST="$term" "$check" >/dev/null 2>&1; expect "a clean tree passes" 0 $?
 

@@ -3,9 +3,14 @@ import { expect, test } from "@playwright/test";
 // The config disables JavaScript for every spec: the page must be complete without it.
 test("the page reads top to bottom with JavaScript off", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Jakub Igla" })).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 1, name: /Principal Data Platform Architect/ }),
+    page.getByText("Principal Data Platform Architect. Databricks Partner Champion."),
   ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Selected work" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "How I can help" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Certifications" })).toBeVisible();
+  await expect(page.getByText("RFP response that won a multi-million contract")).toBeVisible();
   // The hero repeats the LinkedIn link (design: secondary action), so scope to the footer.
   await expect(page.locator("#contact").getByRole("link", { name: "LinkedIn" })).toBeVisible();
   await expect(page.locator("#contact").getByRole("link", { name: "GitHub" })).toBeVisible();

@@ -79,14 +79,138 @@ describe("static build", () => {
       committed.replace(/^( {2}role:).*$/m, '$1 "A brand new headline"'),
     );
     expect(changed.run.status).toBe(0);
-    // Inside the hero h1: the role also sits in <title>, so a loose match would survive the h1 going.
+    // Inside the hero's headline element: the role also sits in <title>, so a loose match would
+    // survive the headline going.
     expect(changed.html).toMatch(
-      /<h1[^>]*>A brand new headline\. Databricks Partner Champion\.<\/h1>/,
+      /<p class="headline"[^>]*>A brand new headline\. Databricks Partner Champion\.<\/p>/,
     );
     expect(base.html).not.toContain("A brand new headline");
     expect(base.html).toMatch(
-      /<h1[^>]*>Principal Data Platform Architect\. Databricks Partner Champion\.<\/h1>/,
+      /<p class="headline"[^>]*>Principal Data Platform Architect\. Databricks Partner Champion\.<\/p>/,
     );
+  });
+
+  it("makes the person's name the one main heading, and keeps the brand name out of the hero", () => {
+    expect(base.html.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(base.html).toMatch(/<h1[^>]*>Jakub Igla<\/h1>/);
+    const hero = /<header id="hero"[\s\S]*?<\/header>/.exec(base.html)?.[0] ?? "";
+    expect(hero).not.toContain("JacOps");
+  });
+
+  it("has the hero call to action as real text in the HTML, linking to a contact fact", () => {
+    const hero = /<header id="hero"[\s\S]*?<\/header>/.exec(base.html)?.[0] ?? "";
+    expect(hero).toMatch(
+      /<a class="button primary" href="mailto:jakub\.igla@gmail\.com"[^>]*>\s*jakub\.igla@gmail\.com\s*<\/a>/,
+    );
+    expect(hero).toContain("I design data platforms on Databricks");
+  });
+
+  describe("selected work", () => {
+    const work = () => /<section[^>]*id="work"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+
+    it("shows one article per card from the content file, each with every field", () => {
+      const cards = work().match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(cards).toHaveLength(6);
+      for (const card of cards) {
+        expect(card).toMatch(/class="tile"[^>]*aria-hidden="true"[^>]*><svg/);
+        expect(card).toMatch(/Problem\.<\/strong> \S/);
+        expect(card).toMatch(/Built\.<\/strong> \S/);
+        expect(card).toMatch(/Outcome\.<\/strong> \S/);
+        expect(card).toMatch(/\b20\d\d(-20\d\d)?\b/);
+        expect(card.match(/<li[^>]*>/g)?.length).toBeGreaterThan(0);
+      }
+      expect(cards[0]).toContain("Large European retailer");
+      expect(cards[0]).toContain("Unity Catalog");
+    });
+
+    it("reads a card's text from the content file", () => {
+      const changed = build(
+        "card-text",
+        committed.replace("A streaming paved road.", "A distinct streaming road."),
+      );
+      expect(changed.html).toContain("A distinct streaming road.");
+      expect(base.html).not.toContain("A distinct streaming road.");
+    });
+
+    it("fails the build on a card label that is not a default anonymized label", () => {
+      const bad = build(
+        "card-label",
+        committed.replace("label: Logistics company", "label: Some Named Client"),
+      );
+      expect(bad.run.status).not.toBe(0);
+      expect(bad.output).toMatch(/selected_work\.cards\.4\.label/);
+    });
+
+    it("is removed while its flag is off", () => {
+      const off = build(
+        "work-off",
+        committed.replace(/selected_work: true/, "selected_work: false"),
+      );
+      expect(off.run.status).toBe(0);
+      expect(off.html).not.toContain('id="work"');
+    });
+  });
+
+  describe("how I can help", () => {
+    const help = () => /<section[^>]*id="help"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+
+    it("shows the four offer items, each saying who it is for and what they get", () => {
+      const items = help().match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(items).toHaveLength(4);
+      for (const item of items) {
+        expect(item).toContain("For.");
+        expect(item).toContain("You get.");
+      }
+    });
+
+    it("shows the result line from the content file and no rates, banner or date", () => {
+      expect(help()).toContain("RFP response that won a multi-million contract");
+      expect(help()).not.toMatch(/for hire|available|rate|\$|€|£|per day|per hour/i);
+      const changed = build(
+        "result-line",
+        committed.replace(
+          "RFP response that won a multi-million contract",
+          "A different result line",
+        ),
+      );
+      expect(changed.html).toContain("A different result line");
+      expect(changed.html).not.toContain("RFP response that won");
+    });
+  });
+
+  describe("certifications and speaking", () => {
+    const credentials = () =>
+      /<section[^>]*id="credentials"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+
+    it("lists the eight certifications and only the SQLDay Lite session", () => {
+      const html = credentials();
+      const certs = /<ul class="certifications"[\s\S]*?<\/ul>/.exec(html)?.[0] ?? "";
+      expect(certs.match(/<li[\s>]/g)).toHaveLength(8);
+      expect(certs).toContain("AWS Solutions Architect Associate");
+      const sessions = html.match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(sessions).toHaveLength(1);
+      expect(sessions[0]).toContain("SQLDay Lite 2026");
+      expect(sessions[0]).toContain("Gdansk");
+      expect(sessions[0]).toContain("25 Sep 2026");
+      expect(sessions[0]).toContain(
+        "SQL Server to Databricks Migration - A Practical Guide Using GenAI",
+      );
+    });
+
+    it("renders an item that has a public URL as a link and the rest as plain text", () => {
+      expect(credentials()).not.toContain("<a ");
+      const linked = build(
+        "cert-url",
+        committed
+          .replace(/^( {6}- name: CKA)$/m, "$1\n        url: https://example.org/verify/cka")
+          .replace(/^( {8}talk: SQL.*)$/m, "$1\n        url: https://example.org/events/sqlday"),
+      );
+      expect(linked.run.status).toBe(0);
+      expect(linked.html).toMatch(
+        /<a[^>]*href="https:\/\/example\.org\/verify\/cka"[^>]*>\s*CKA\s*<\/a>/,
+      );
+      expect(linked.html).toMatch(/<a[^>]*href="https:\/\/example\.org\/events\/sqlday"/);
+    });
   });
 
   it("omits How I deliver while its flag is off and shows it when on", () => {
@@ -276,7 +400,10 @@ describe("static build", () => {
     const on = committed.replace(/how_i_deliver: false/, "how_i_deliver: true");
     const swapped = build(
       "order",
-      on.replace(/^section_order:.*$/m, "section_order: [how_i_deliver, hero, motion_demo]"),
+      on.replace(
+        /^section_order:.*$/m,
+        "section_order: [how_i_deliver, hero, selected_work, how_i_can_help, credentials, motion_demo]",
+      ),
     );
     expect(swapped.run.status).toBe(0);
     expect(swapped.html.indexOf('id="how-i-deliver"')).toBeLessThan(
