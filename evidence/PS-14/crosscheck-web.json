@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "surface": "web",
+ "acs": {
+  "AC1": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 404,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "95431a79c8d1ec63694290fa7f8eb2b7936fc1a9"
+  },
+  "AC2": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 404,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "95431a79c8d1ec63694290fa7f8eb2b7936fc1a9"
+  },
+  "AC3": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 404,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "95431a79c8d1ec63694290fa7f8eb2b7936fc1a9"
+  }
+ }
+}

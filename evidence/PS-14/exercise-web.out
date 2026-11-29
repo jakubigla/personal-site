@@ -1,0 +1,89 @@
+
+Running 3 tests using 1 worker
+
+[1/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:30:1 › AC1: unknown path returns 404
+../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:30:1 › AC1: unknown path returns 404
+
+> web@0.0.0 build
+> astro build
+
+
+21:31:45 [vite] Re-optimizing dependencies because vite config has changed
+
+21:31:45 [types] Generated 65ms
+
+21:31:45 [build] output: "static"
+21:31:45 [build] mode: "static"
+21:31:45 [build] directory: /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/apps/web/dist/
+21:31:45 [build] Collecting build info...
+
+21:31:45 [build] ✓ Completed in 74ms.
+
+21:31:46 [build] Building static entrypoints...
+
+21:31:46 [vite] ✓ built in 196ms
+
+21:31:46 [vite] ✓ built in 13ms
+
+21:31:46 [build] Rearranging server assets...
+
+
+ generating static routes
+
+21:31:46   ├─ /404.html
+
+ (+19ms)
+
+21:31:46   ├─ /cv/index.html
+
+ (+6ms)
+
+21:31:46   ├─ /og/index.html
+
+ (+3ms)
+
+21:31:46   ├─ /index.html
+
+ (+4ms)
+
+21:31:46 ✓ Completed in 41ms.
+
+
+21:31:46 [build] ✓ Completed in 273ms.
+
+21:31:48 [build] 4 page(s) built in 2.36s
+
+21:31:48 [build] Complete!
+
+
+> web@0.0.0 preview
+> astro preview --port 64082 --strictPort --ignore-lock --host 127.0.0.1
+
+
+{"message":"Starting a new preview server alongside the one already running at http://127.0.0.1:60483 (pid 11484).\nThis instance is not tracked by `astro preview stop`, `astro preview status`, or `astro preview logs`.","label":"SKIP_FORMAT","level":"info"}
+
+{"message":" astro  v7.4.13 ready in 14 ms\n┃ Local    http://127.0.0.1:64082/","label":"SKIP_FORMAT","level":"info"}
+
+::xpm-ac AC1::
+
+HTTP/1.1 404 /no-such-page-here
+
+[2/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 › AC2: 404 body is the custom styled page
+../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 › AC2: 404 body is the custom styled page
+::xpm-ac AC2::
+
+HTTP/1.1 404 /no-such-page-here
+
+{"bg":"rgb(246, 242, 234)","font":"\"Fraunces Variable\", Georgia, serif"}
+
+[3/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 › AC3: 404 page links back to main page
+../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 › AC3: 404 page links back to main page
+::xpm-ac AC3::
+
+HTTP/1.1 404 /no-such-page-here
+
+href=/
+
+landed http://127.0.0.1:64082/
+
+  3 passed (7.9s)

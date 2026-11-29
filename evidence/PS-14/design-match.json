@@ -1,0 +1,67 @@
+{
+  "key": "PS-14",
+  "judge_model": "sonnet",
+  "screens_sha256": "91bc79715d6985135d7312cf010bd5a23dcbe33808a59662d22b0ac7686a1416",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 1,
+    "mismatch": 1,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "not-found-dark",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The mockup is dark theme (near-black background, coral 404 and button, light heading). The build is light theme (cream background, dark red 404 and button, dark heading, white button text).",
+        "desktop: The build has faint decorative dots on the background that the mockup does not have.",
+        "desktop: The 404 glyph is a thin-stroke, high-contrast display style in the mockup and a heavier one in the build. This is a small difference, and the vertical positions of the content differ by a few pixels.",
+        "mobile: The built UI uses a light theme (cream background, dark text) and the mockup uses a dark theme (near-black background, light text). The dark theme from the system setting is not applied.",
+        "mobile: The 404 mark and the button are dark rust red in the build. In the mockup they are light coral/orange.",
+        "mobile: The button label is white in the build. In the mockup it is dark.",
+        "mobile: The build shows faint speckle dots in the background that are not in the mockup.",
+        "mobile: The heading, 404 mark and button sit a few pixels lower in the build, and the heading is slightly smaller. The 404 glyph style is slightly different."
+      ],
+      "built": {
+        "desktop": "design-shots/not-found-dark@desktop.png",
+        "mobile": "design-shots/not-found-dark@mobile.png"
+      },
+      "side_by_side": "design/not-found-dark@side-by-side.png"
+    },
+    {
+      "name": "not-found-light",
+      "acs": [
+        "AC2",
+        "AC3"
+      ],
+      "verdict": "minor",
+      "differences": [
+        "desktop: The built page has faint scattered dots in the background. The mockup background is plain.",
+        "desktop: The 404 numerals use a different font style. The mockup has thin hairline serifs and the build has heavier, sturdier strokes. The build's 404 is slightly narrower and sits about 8px lower.",
+        "desktop: The 'Page not found' heading is slightly smaller in the build and sits a few pixels higher.",
+        "desktop: The button is slightly shorter and wider in the build (about 49px by 216px, against 48px by 215px in the mockup). It sits about 5px higher, and its label is a little larger.",
+        "mobile: The built page has faint scattered dots in the background that the mockup does not have.",
+        "mobile: The '404' numerals are slightly bolder and heavier in the build than the thin-stroke numerals in the mockup.",
+        "mobile: The 'Page not found' heading is slightly smaller in the build, so it is narrower (ends at about x=278 versus about x=298).",
+        "mobile: The 404, heading and button sit a few pixels lower in the build, and the button is about 1px wider."
+      ],
+      "built": {
+        "desktop": "design-shots/not-found-light@desktop.png",
+        "mobile": "design-shots/not-found-light@mobile.png"
+      },
+      "side_by_side": "design/not-found-light@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-29T20:17:27Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-29T20:24:32Z"
+  }
+}

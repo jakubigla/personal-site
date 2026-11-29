@@ -1,0 +1,60 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "Requesting an unknown path returns HTTP status 404. (FR-028 AC1)",
+   "command": "mise -C apps/web exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=64082 xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/pages/404.astro",
+    "apps/web/src/layouts/Base.astro",
+    ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC1::\nHTTP/1.1 404 /no-such-page-here\n[2/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 \u203a AC2: 404 body is the custom styled page\n../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 \u203a AC2: 404 body is the custom styled page",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
+   "verdict_reason": "HTTP/1.1 404 for /no-such-page-here and test asserted 404",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC2",
+   "text": "The 404 response body is the custom page, styled like the site. (FR-028 AC2)",
+   "command": "mise -C apps/web exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=64082 xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/pages/404.astro",
+    "apps/web/src/layouts/Base.astro",
+    ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC2::\nHTTP/1.1 404 /no-such-page-here\n{\"bg\":\"rgb(246, 242, 234)\",\"font\":\"\\\"Fraunces Variable\\\", Georgia, serif\"}\n[3/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 \u203a AC3: 404 page links back to main page\n../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 \u203a AC3: 404 page links back to main page",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
+   "verdict_reason": "404 status, h1 'Page not found' visible, body bg rgb(246,242,234) and Fraunces font asserted",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC3",
+   "text": "The 404 page has a link back to the main page. (FR-028 AC3)",
+   "command": "mise -C apps/web exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=64082 xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/pages/404.astro",
+    "apps/web/src/layouts/Base.astro",
+    ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC3::\nHTTP/1.1 404 /no-such-page-here\nhref=/\nlanded http://127.0.0.1:64082/\n  3 passed (7.9s)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
+   "verdict_reason": "link 'Back to the main page' href=/ clicked, landed on http://127.0.0.1:64082/",
+   "verdict": "pass"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 3
+ },
+ "branch": "feature/PS-14-unknown-paths-show-a-styled-404-page",
+ "commit_sha": "95431a79c8d1ec63694290fa7f8eb2b7936fc1a9",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}
