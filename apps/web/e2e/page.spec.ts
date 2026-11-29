@@ -22,3 +22,17 @@ test("the CV link downloads a PDF", async ({ page, request }) => {
   expect(response.headers()["content-type"]).toContain("application/pdf");
   expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });
+
+test("every motion act renders in its final state with JavaScript off", async ({ page }) => {
+  await page.goto("/");
+  const acts = page.locator("[data-act]");
+  expect(await acts.count()).toBeGreaterThan(0);
+  for (const act of await acts.all()) {
+    await expect(act).toBeVisible();
+    expect(await act.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    expect(await act.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+  }
+  await expect(
+    page.getByRole("heading", { name: "One scroll position, one calm statement." }),
+  ).toBeVisible();
+});

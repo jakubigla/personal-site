@@ -3,6 +3,7 @@ import { loadContent } from "../content/load";
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
 import HowIDeliver from "../sections/HowIDeliver.astro";
+import MotionDemo from "../sections/MotionDemo.astro";
 import Footer from "../sections/Footer.astro";
 
 const content = loadContent();
@@ -13,6 +14,7 @@ const { sections } = content;
   <main>
     {sections.hero && <Hero hero={content.hero} />}
     {sections.how_i_deliver && <HowIDeliver section={content.how_i_deliver} />}
+    {sections.motion_demo && <MotionDemo section={content.motion_demo} />}
   </main>
   {sections.footer && <Footer footer={content.footer} />}
 </Base>
