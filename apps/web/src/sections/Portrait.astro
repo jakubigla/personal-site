@@ -20,8 +20,14 @@ const initials = name
     <img class="portrait" src={portrait.path} alt={portrait.alt} width="240" height="240" />
   ) : (
     <svg class="portrait" viewBox="0 0 240 240" role="img" aria-label={portrait.alt}>
-      <rect width="240" height="240" rx="120" fill="var(--surface)" />
-      <circle cx="120" cy="120" r="112" fill="none" stroke="var(--accent)" stroke-width="2" />
+      <rect width="240" height="240" rx="24" fill="var(--surface)" />
+      <rect x="1" y="1" width="238" height="238" rx="23" fill="none" stroke="var(--border)" />
+      <path
+        d="M36 60 L120 120 L204 44 M120 120 L196 180 M120 120 L52 196"
+        fill="none"
+        stroke="var(--accent)"
+        stroke-opacity="0.35"
+      />
       <text
         x="120"
         y="120"
@@ -38,9 +44,11 @@ const initials = name
 <style>
   .portrait {
     display: block;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 1;
+    justify-self: end;
+    border-radius: var(--radius-lg);
     object-fit: cover;
   }
 </style>

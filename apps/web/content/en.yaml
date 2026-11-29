@@ -30,11 +30,14 @@ hero:
   headline: Principal Data Platform Architect. Databricks Partner Champion.
   value_statement: I design data platforms on Databricks and lead the teams that run them.
   primary_link:
-    label: Get in touch
+    label: jakub.igla@gmail.com
     to: email
   secondary_link:
     label: LinkedIn
     to: linkedin
+  tertiary_link:
+    label: GitHub
+    to: github
 
 how_i_deliver:
   title: How I deliver

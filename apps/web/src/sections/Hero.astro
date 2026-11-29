@@ -15,16 +15,21 @@ const { hero, champion, portrait } = Astro.props;
 <header id="hero">
   <p class="identity"><span>{hero.name}</span><span>{hero.role}</span></p>
   <div class="stage">
+    <div class="copy">
+      <h1>{hero.headline}</h1>
+      <p class="lede">{hero.value_statement}</p>
+      <ChampionStatus champion={champion} />
+      <p class="actions">
+        <a class="button primary" href={hero.primary_link.href}>{hero.primary_link.label}</a>
+        <a class="button secondary" href={hero.secondary_link.href} rel="noopener"
+          >{hero.secondary_link.label}</a
+        >
+        <a class="button secondary" href={hero.tertiary_link.href} rel="noopener"
+          >{hero.tertiary_link.label}</a
+        >
+      </p>
+    </div>
     <Portrait portrait={portrait} name={hero.name} />
-    <h1>{hero.headline}</h1>
-    <p class="lede">{hero.value_statement}</p>
-    <p class="actions">
-      <a class="button primary" href={hero.primary_link.href}>{hero.primary_link.label}</a>
-      <a class="button secondary" href={hero.secondary_link.href} rel="noopener"
-        >{hero.secondary_link.label}</a
-      >
-    </p>
-    <ChampionStatus champion={champion} />
   </div>
 </header>
 
@@ -52,13 +57,19 @@ const { hero, champion, portrait } = Astro.props;
   }
   .stage {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-7);
+    align-items: center;
     padding: var(--space-7) 0;
   }
-  .stage :global(.portrait) {
-    margin-bottom: var(--space-5);
+  @media (max-width: 56rem) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stage :global(.portrait) {
+      order: -1;
+    }
   }
   h1 {
     font-size: clamp(var(--text-2xl), 5.5vw, var(--text-hero));

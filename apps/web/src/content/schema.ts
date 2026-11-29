@@ -59,6 +59,7 @@ const contentFileSchema = z.strictObject({
     value_statement: text,
     primary_link: link,
     secondary_link: link,
+    tertiary_link: link,
   }),
   how_i_deliver: z.strictObject({
     title: text,
@@ -88,6 +89,7 @@ export const contentSchema = contentFileSchema.transform((file) => {
       ...file.hero,
       primary_link: resolve(file.hero.primary_link),
       secondary_link: resolve(file.hero.secondary_link),
+      tertiary_link: resolve(file.hero.tertiary_link),
     },
     footer: { ...file.footer, links: file.footer.links.map(resolve) },
   };
