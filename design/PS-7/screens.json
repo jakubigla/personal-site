@@ -1,0 +1,23 @@
+{
+  "ticket": "PS-7",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/23QQoJ8fTDsVi7XoDcsYUK",
+  "screens": [
+    {
+      "name": "motion-demo",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6"
+      ],
+      "png": "motion-demo@desktop.png",
+      "sha256": "990231b6ad5f45e73d4ab430482e49863f93582fed41c5a07a8bd4ca0af441bd",
+      "mobile_png": "motion-demo@mobile.png",
+      "mobile_sha256": "fe5910757094f996a559a41b2cc63a7e7134e5d04e921dba4be152b24a2cc819",
+      "state": "Anonymous visitor on the skeleton page, scrolled to the demo section; full-motion variant, marker mid-track, all text visible"
+    }
+  ]
+}
