@@ -5,16 +5,16 @@ Running 19 tests using 1 worker
 ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:111:1 › AC1: champion status is text wherever it appears
 ::xpm-ac AC1::
 
-http://127.0.0.1:54213/ text occurrences of status: 1
+http://127.0.0.1:59458/ text occurrences of status: 2
 
-http://127.0.0.1:54213/ (badge variant) text occurrences of status: 1
+http://127.0.0.1:59458/ (badge variant) text occurrences of status: 2
 
 status span in HTML: true
 
-shoot contact@desktop exit=0 {"url": "http://127.0.0.1:54213/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png", "viewport": "desktop"}
+shoot contact@desktop exit=0 {"url": "http://127.0.0.1:59458/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png", "viewport": "desktop"}
 
 
-shoot contact@mobile exit=0 {"url": "http://127.0.0.1:54213/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@mobile.png", "viewport": "mobile"}
+shoot contact@mobile exit=0 {"url": "http://127.0.0.1:59458/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@mobile.png", "viewport": "mobile"}
 
 
 [2/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:130:1 › AC2: no badge configured -> no image at all
@@ -32,17 +32,17 @@ img count=0; <img in html=false; databricks logo refs=false
 img src=/test-badge.png fetch=200 href=https://credentials.databricks.com/public/test-verify-id
 
 negative: non-databricks verify_url build status=1
-18:39:38 [ERROR] ContentError: Content file is invalid:
+19:04:51 [ERROR] ContentError: Content file is invalid:
   - champion.badge.verify_url: must be a credentials.databricks.com URL
-18:39:38 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:
+19:04:51 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:
   - champion.badge.verify_url: must be a credentials.databricks.com URL
 Content file is invalid:
   - champion.badge.verify_url: must be a credentials.databricks.com URL
 
-shoot contact-with-badge@desktop exit=0 {"url": "http://127.0.0.1:54829/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png", "viewport": "desktop"}
+shoot contact-with-badge@desktop exit=0 {"url": "http://127.0.0.1:62104/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png", "viewport": "desktop"}
 
 
-shoot contact-with-badge@mobile exit=0 {"url": "http://127.0.0.1:54829/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@mobile.png", "viewport": "mobile"}
+shoot contact-with-badge@mobile exit=0 {"url": "http://127.0.0.1:62104/", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@mobile.png", "viewport": "mobile"}
 
 
 [4/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:161:1 › AC5: placeholder initials graphic
@@ -91,10 +91,11 @@ https://www.linkedin.com/in/jakubigla https://github.com/jacops
 ::xpm-ac AC11::
 
 requests:
-http://127.0.0.1:54213/
-http://127.0.0.1:54213/_astro/load.Bi-S-kEC.css
-http://127.0.0.1:54213/_astro/fraunces-latin-wght-normal.ukD16Tqj.woff2
-http://127.0.0.1:54213/_astro/manrope-latin-wght-normal.DHIcAJRg.woff2
+http://127.0.0.1:59458/
+http://127.0.0.1:59458/_astro/load.DiBVk6N4.css
+http://127.0.0.1:59458/_astro/index.DuToZJc5.css
+http://127.0.0.1:59458/_astro/fraunces-latin-wght-normal.ukD16Tqj.woff2
+http://127.0.0.1:59458/_astro/manrope-latin-wght-normal.DHIcAJRg.woff2
 
 form: 0
 
@@ -104,36 +105,36 @@ textarea: 0
 
 button[type=submit]: 0
 
-script: 0
-
 iframe: 0
 
-all hrefs: /_astro/load.Bi-S-kEC.css mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops /cv.pdf
+script tags: <script src="/_astro/gate.DVm3d-2A.js"> <script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D4tbYCdf.js">
 
-[11/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:254:1 › AC12: contact values come from the content file
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:254:1 › AC12: contact values come from the content file
+all hrefs: /_astro/load.DiBVk6N4.css /_astro/index.DuToZJc5.css mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops /cv.pdf
+
+[11/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:257:1 › AC12: contact values come from the content file
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:257:1 › AC12: contact values come from the content file
 ::xpm-ac AC12::
 
 mailto:changed.person@example.com https://github.com/changed-handle https://www.linkedin.com/in/jakubigla hero primary: mailto:changed.person@example.com
 
-[12/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:268:1 › AC13: plain mailto in served HTML, works with JS off
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:268:1 › AC13: plain mailto in served HTML, works with JS off
+[12/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:271:1 › AC13: plain mailto in served HTML, works with JS off
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:271:1 › AC13: plain mailto in served HTML, works with JS off
 ::xpm-ac AC13::
 
 plain mailto anchors: 2 <a class="button primary" href="mailto:jakub.igla@gmail.com" data-astro-cid-yig24ztu> <a href="mailto:jakub.igla@gmail.com" data-astro-cid-cy5omoue>
 
 javaScriptEnabled in this context (expected false): evaluate works = true
 
-[13/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:282:1 › AC14: copy, links and section order come from the content file
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:282:1 › AC14: copy, links and section order come from the content file
+[13/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:285:1 › AC14: copy, links and section order come from the content file
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:285:1 › AC14: copy, links and section order come from the content file
 ::xpm-ac AC14::
 
-main section order (content: [how_i_deliver, hero]): how-i-deliver,hero
+main section order (content: [how_i_deliver, hero, motion_demo]): how-i-deliver,hero,motion-demo
 
-default order: hero
+default order: hero,motion-demo
 
-[14/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:297:1 › AC15: section flags remove and show sections
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:297:1 › AC15: section flags remove and show sections
+[14/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:300:1 › AC15: section flags remove and show sections
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:300:1 › AC15: section flags remove and show sections
 ::xpm-ac AC15::
 
 flag off: #how-i-deliver count 0
@@ -142,8 +143,8 @@ flag on: #how-i-deliver count 1
 
 footer flag off build: status 0 footer elements 0 committed-build footer elements 1
 
-[15/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:311:1 › AC16: changing facts changes the build, no layout edit
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:311:1 › AC16: changing facts changes the build, no layout edit
+[15/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:314:1 › AC16: changing facts changes the build, no layout edit
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:314:1 › AC16: changing facts changes the build, no layout edit
 ::xpm-ac AC16::
 
 changed.person@example.com: changed=true committed-build-has=false
@@ -158,32 +159,32 @@ Delivery body supplied by content.: changed=true committed-build-has=false
 
 layout code changes while building variants (git status src/): ""
 
-[16/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:325:1 › AC17: schema mismatch fails the build naming the field
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:325:1 › AC17: schema mismatch fails the build naming the field
+[16/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:328:1 › AC17: schema mismatch fails the build naming the field
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:328:1 › AC17: schema mismatch fails the build naming the field
 ::xpm-ac AC17::
 
 bad email build status=1
-18:39:39 [ERROR] ContentError: Content file is invalid:
+19:04:52 [ERROR] ContentError: Content file is invalid:
   - contact.email: Invalid email address
-18:39:39 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:
+19:04:52 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:
   - contact.email: Invalid email address
 Content file is invalid:
   - contact.email: Invalid email address
 
-[17/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:333:1 › AC18: How I deliver flag exists and is off
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:333:1 › AC18: How I deliver flag exists and is off
+[17/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:336:1 › AC18: How I deliver flag exists and is off
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:336:1 › AC18: How I deliver flag exists and is off
 ::xpm-ac AC18::
 
-sections: {"hero":true,"how_i_deliver":false,"footer":true}
+sections: {"hero":true,"how_i_deliver":false,"motion_demo":true,"footer":true}
 
-[18/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:341:1 › AC19: flag off -> no section and no empty gap
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:341:1 › AC19: flag off -> no section and no empty gap
+[18/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:344:1 › AC19: flag off -> no section and no empty gap
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:344:1 › AC19: flag off -> no section and no empty gap
 ::xpm-ac AC19::
 
-main children: header#hero  empty/extra section wrappers: 0
+main children: header#hero,section#motion-demo  empty/extra section wrappers: 0
 
-[19/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:353:1 › AC20: layout slot renders the section when flag on with content
-../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:353:1 › AC20: layout slot renders the section when flag on with content
+[19/19] ../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:356:1 › AC20: layout slot renders the section when flag on with content
+../../.xpm/state/evidence/PS-10/exercise-web.spec.ts:356:1 › AC20: layout slot renders the section when flag on with content
 ::xpm-ac AC20::
 
 section text: How I deliver |  | Placeholder text until this section is written.

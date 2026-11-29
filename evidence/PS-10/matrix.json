@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-10",
   "branch": "feature/PS-10-contact-links-champion-status-and",
-  "local_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+  "local_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
   "nonprd_sha": null,
-  "captured": "2026-11-29T17:40:41Z",
+  "captured": "2026-11-29T18:07:59Z",
   "exercisers_dispatched": [
     "web",
     "local"
@@ -15,56 +15,56 @@
       "web": {
         "display_name": "Web",
         "text": "Champion status is rendered as text wherever it appears.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC1::\n\nhttp://127.0.0.1:54213/ text occurrences of status: 1\n\nhttp://127.0.0.1:54213/ (badge variant) text occurrences of status: 1\n\nstatus span in HTML: true\n\nshoot contact@desktop exit=0 {\"url\": \"http://127.0.0.1:54213/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png\", \"viewport\": \"desktop\"}\n\n\nshoot contact@mobile exit=0 {\"url\": \"http://127.0.0.1:54213/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@mobile.png\", \"viewport\": \"mobile\"}",
-        "verdict_reason": "status text found once per page in span, also in badge variant; span in HTML",
+        "raw_artifact": "::xpm-ac AC1::\nhttp://127.0.0.1:59458/ text occurrences of status: 2\nhttp://127.0.0.1:59458/ (badge variant) text occurrences of status: 2\nstatus span in HTML: true\nshoot contact@desktop exit=0 {\"url\": \"http://127.0.0.1:59458/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png\", \"viewport\": \"desktop\"}\nshoot contact@mobile exit=0 {\"url\": \"http://127.0.0.1:59458/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@mobile.png\", \"viewport\": \"mobile\"}",
+        "verdict_reason": "status span text 'Databricks Partner Champion' present in plain and badge builds (2 occurrences, span in HTML)",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC1/video.webm",
-            "bytes": 217793,
-            "sha256": "af25a30ab1226d8681d0a8f282ac7c059c4394319695c535a05052690a087e55",
+            "bytes": 220263,
+            "sha256": "50c6bd6ce4aa012c1396819eaf68dfa4e9e8639b3ddbaf8e2d21ce009c1d4a0b",
             "status": "ok",
-            "duration_s": 6.0,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 5.2,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC1/trace.zip",
-            "bytes": 585855,
-            "sha256": "cefd2f8fddefb8c696c442a00c39a2ae44c2028b7dbf4c8a68bc68a19f2a98e6",
+            "bytes": 595299,
+            "sha256": "26bcd964f4fdd5ccedf98e51d7278f678adb7b9cbc45948c0b1fee6b6e31ea9b",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC1/http.har",
-            "bytes": 21519,
-            "sha256": "bb1b070f0c5df4b4f1a9322f0809fc178541936736c8613b5d100a7cb6d36ad0",
+            "bytes": 26480,
+            "sha256": "f5e5c5cc809c606a9c8d25dd1f07abb3a8fd467065d73c9cf40bf07a1e68b976",
             "status": "ok",
-            "requests": 8,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 10,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "Champion status is rendered as text wherever it appears.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -77,56 +77,57 @@
       "web": {
         "display_name": "Web",
         "text": "When no badge file is configured in the content file, the page ships with no badge image and nothing broken in its place.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC2::\n\ncontent champion keys: status\n\nimg count=0; <img in html=false; databricks logo refs=false",
-        "verdict_reason": "img count=0, no <img in HTML, champion has only status key",
+        "raw_artifact": "::xpm-ac AC2::\ncontent champion keys: status\nimg count=0; <img in html=false; databricks logo refs=false",
+        "verdict_reason": "img count=0 and no <img in HTML with no badge configured",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC2@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
-            "bytes": 67344,
-            "sha256": "5885d1e4ebbe114ac2b580caa36e418084938dd527610bd85b18b732b1d19b71",
+            "bytes": 81693,
+            "sha256": "624e23227a90e2dc3617a3608dd3509f8b26329d3f962d3fd3769c5759f2924e",
             "status": "ok",
             "duration_s": 0.6,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 211069,
-            "sha256": "3aea4cd2a512a536b254be4b5196f34a77fa85a2e0f1d5a76b42a46b4ce5d618",
+            "bytes": 237441,
+            "sha256": "0dc49b1469966bbdb9fcbd21a94334dcc10f3dc0124c7a9f658d5c2c7c2874aa",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 13337,
-            "sha256": "589bd20116555e4e9b0299cd3afa8e7bf71652a3fe75de8516fada38405ff624",
+            "bytes": 15978,
+            "sha256": "5974bee6de9252a39f0763edc0c63110206b7eea005d1cec0e5b44c62567782b",
             "status": "ok",
-            "requests": 5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 6,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "When no badge file is configured in the content file, the page ships with no badge image and nothing broken in its place.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -139,34 +140,34 @@
       "web": {
         "display_name": "Web",
         "text": "When the official badge file and its verification URL are configured, the badge image renders and links to the verification page on credentials.databricks.com.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC3::\n\nimg src=/test-badge.png fetch=200 href=https://credentials.databricks.com/public/test-verify-id\n\nnegative: non-databricks verify_url build status=1\n18:39:38 [ERROR] ContentError: Content file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\n18:39:38 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\nContent file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\n\nshoot contact-with-badge@desktop exit=0 {\"url\": \"http://127.0.0.1:54829/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png\", \"viewport\": \"desktop\"}\n\n\nshoot contact-with-badge@mobile exit=0 {\"url\": \"http://127.0.0.1:54829/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@mobile.png\", \"viewport\": \"mobile\"}",
-        "verdict_reason": "badge img src 200 inside link to credentials.databricks.com; non-databricks URL fails build naming champion.badge.verify_url",
+        "raw_artifact": "::xpm-ac AC3::\nimg src=/test-badge.png fetch=200 href=https://credentials.databricks.com/public/test-verify-id\nnegative: non-databricks verify_url build status=1\n19:04:51 [ERROR] ContentError: Content file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\n19:04:51 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\nContent file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\nshoot contact-with-badge@desktop exit=0 {\"url\": \"http://127.0.0.1:62104/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png\", \"viewport\": \"desktop\"}\nshoot contact-with-badge@mobile exit=0 {\"url\": \"http://127.0.0.1:62104/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@mobile.png\", \"viewport\": \"mobile\"}",
+        "verdict_reason": "badge img src fetch=200 inside link to credentials.databricks.com; non-databricks verify_url build exits 1 naming champion.badge.verify_url",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC3/video.webm",
-            "bytes": 120561,
-            "sha256": "957daa557083f638925758a2574ae8eea3d0609b50e860e64712b17e275634f3",
+            "bytes": 147164,
+            "sha256": "bf1cbda6c9d2aab7c3f7d8145d126854c8304e395a8050fdf6cebbdadd6793f7",
             "status": "ok",
-            "duration_s": 4.1,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 4.3,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC3/trace.zip",
-            "bytes": 332972,
-            "sha256": "a4bfed24d414cf3947e221a49adcb0620612bd69ba66e081cd5b9ec43e9a27ae",
+            "bytes": 370268,
+            "sha256": "f6983f881f827d2cae8ddf4956c8bd570adacf39927354d29c33095fceaff342",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
@@ -175,20 +176,20 @@
             "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
             "status": "ok",
             "requests": 0,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "When the official badge file and its verification URL are configured, the badge image renders and links to the verification page on credentials.databricks.com.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -201,37 +202,36 @@
       "web": {
         "display_name": "Web",
         "text": "The repo contains no Databricks logo or badge other than the official credential file.",
-        "command": "n/a",
+        "command": "skipped",
         "paths": [],
         "raw_artifact": "claimed by local",
         "verdict_reason": "claimed by local",
         "verdict": "skipped",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "local": {
         "display_name": "Local tooling",
         "text": "The repo contains no Databricks logo or badge other than the official credential file.",
-        "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+        "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/exercise-local.sh",
         "paths": [
           "apps/web/tests/repo-assets.test.ts",
           "apps/web/content/en.yaml",
-          "apps/web/public/",
-          ".xpm/state/evidence/PS-10/exercise-local.sh"
+          "apps/web/public/"
         ],
-        "raw_artifact": "== tracked image files matching databricks|champion|badge (outside docs/.xpm)\n(end list)\n== configured badge in content\n11:# Champion status always shows as text. To add the official badge, put the credential file under\n12:# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com\n13-# URL>, alt: <description>, width: <px>, height: <px> }.\n14:champion:\n15:  status: Databricks Partner Champion\n16-\n17-# Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.\n18-portrait: {}\n19-\n== vitest repo-assets\n\n RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/apps/web\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  18:38:06\n   Duration  263ms (import 65%, tests 18%, transform 15%, worker 2%)\n\nEXIT=0",
+        "raw_artifact": "--- tracked image files matching databricks|champion|badge|credential|logo\ngrep exit=1 (1 = none found)\n--- configured badge in content\n12:# Champion status always shows as text. To add the official badge, put the credential file under\n13:# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com\n14-# URL>, alt: <description>, width: <px>, height: <px> }.\n15-champion:\n16-  status: Databricks Partner Champion\n17-\n--- vitest repo-assets\n\n RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/apps/web\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  18:57:52\n   Duration  276ms (tests 55%, import 37%, transform 5%, worker 2%)\n\nvitest exit=0\n",
+        "verdict_reason": "git ls-files finds no databricks/champion/badge/credential/logo image (grep exit 1) and repo-assets vitest passed 1/1; no badge configured.",
         "verdict": "pass",
-        "no_visual_reason": "filesystem claim, no rendered state",
-        "verdict_reason": "No tracked image matches databricks|champion|badge, no badge configured, repo-assets vitest 1/1 passed.",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "repository filesystem claim, no rendered state",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "cast",
             "path": "media/local/AC4/terminal.cast",
-            "bytes": 1348,
-            "sha256": "b091bf12b70901edc9e3741d5a8fcf42b4666dbfa78e1783a8162df5b66365c4",
+            "bytes": 1162,
+            "sha256": "a83ede7bde60b8c70abb4a30e22d22583f321ab5801f2b40f0e714659f2cfbd8",
             "status": "ok",
-            "duration_s": 0.8,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 0.6,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
@@ -247,56 +247,57 @@
       "web": {
         "display_name": "Web",
         "text": "At launch the portrait slot shows an on-brand placeholder graphic such as initials or an abstract avatar.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC5::\n\nplaceholder svg text: JI\n\nsvg markup: <rect width=\"240\" height=\"240\" rx=\"24\" fill=\"var(--surface)\" data-astro-cid-unvnjesa=\"\"></rect><rect x=\"1\" y=\"1\" width=\"238\" height=\"238\" rx=\"23\" fill=\"none\" stroke=\"var(--border)\" data-astro-cid-unvnjesa=\"\"></rect><path d=\"M36 60 L120 120 L204 44 M120 120 L196 180 M120 120 L52 196\" fill=\"none\" stroke=\"var(--accent)\" stroke-opacity=\"0.35\" data-astro-cid-unvnjesa=\"\"></path><text x=\"120\" y=\"120\" tex",
-        "verdict_reason": "svg.portrait with JI initials text visible",
+        "raw_artifact": "::xpm-ac AC5::\nplaceholder svg text: JI\nsvg markup: <rect width=\"240\" height=\"240\" rx=\"24\" fill=\"var(--surface)\" data-astro-cid-unvnjesa=\"\"></rect><rect x=\"1\" y=\"1\" width=\"238\" height=\"238\" rx=\"23\" fill=\"none\" stroke=\"var(--border)\" data-astro-cid-unvnjesa=\"\"></rect><path d=\"M36 60 L120 120 L204 44 M120 120 L196 180 M120 120 L52 196\" fill=\"none\" stroke=\"var(--accent)\" stroke-opacity=\"0.35\" data-astro-cid-unvnjesa=\"\"></path><text x=\"120\" y=\"120\" tex",
+        "verdict_reason": "svg.portrait visible with initials text JI",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC5@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC5/video.webm",
-            "bytes": 67344,
-            "sha256": "f2071f4c3e9c182b7b2554494ba4f9990455e89795f498a36a6b82c403d15f4d",
+            "bytes": 81537,
+            "sha256": "ad5b3fbcf9a13a35d63363f05d82c1ecd5eefe11b234a3d4f0e5dedf25f7d17c",
             "status": "ok",
-            "duration_s": 0.5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 0.6,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC5/trace.zip",
-            "bytes": 209180,
-            "sha256": "f6e89e13677560606c148067a641d549e0300457dda023baf29fa296643c45dc",
+            "bytes": 235387,
+            "sha256": "e6e8320f2be61a7701a7df7745b59d038e88b3fa2d1d65fae2e37ba9af89548c",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC5/http.har",
-            "bytes": 11378,
-            "sha256": "247a6bf75ac00af486eed1fd57eb0e257dbb9381a9e222c2aa4d5cca6e43851c",
+            "bytes": 14016,
+            "sha256": "28196adf3ea100ba92150458e134b5dd836038770e3db36e8420eddbddb7fd58",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "At launch the portrait slot shows an on-brand placeholder graphic such as initials or an abstract avatar.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -309,56 +310,57 @@
       "web": {
         "display_name": "Web",
         "text": "The placeholder is not a photograph and not a generated face.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC6::\n\nsvg child elements: rect,rect,path,text\n\nsvg is vector shapes + initials text only; no raster image, no face element (no circle/ellipse)",
-        "verdict_reason": "svg children rect,rect,path,text only; no image/circle/ellipse",
+        "raw_artifact": "::xpm-ac AC6::\nsvg child elements: rect,rect,path,text\nsvg is vector shapes + initials text only; no raster image, no face element (no circle/ellipse)",
+        "verdict_reason": "svg children are only path,rect,rect,text; no image, circle or ellipse, no img.portrait",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC6@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC6/video.webm",
-            "bytes": 67344,
-            "sha256": "25e0cd249f8cec7c268b32a829df326befc54c81e02f104cfaf4ee13615a4b31",
+            "bytes": 81537,
+            "sha256": "ea50cea28a49b104e9197eee1cd61864cfd8916c33e46d24ac462f317cf908c3",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC6/trace.zip",
-            "bytes": 208789,
-            "sha256": "2defede920277f1550ff72c821acedb4013fade08b47167c38720eded577b7ca",
+            "bytes": 235017,
+            "sha256": "a523a486cd19afcbcd6c64e15b40720793fb1e8a8df00b3bb00420ac5ea8a3c5",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC6/http.har",
-            "bytes": 11377,
-            "sha256": "f163ee6f419fb41d7f166673cd1e54045065a77ddff40e6d027a1c0286723633",
+            "bytes": 14011,
+            "sha256": "50452dfeb2c1cb93b293f90336eb0671198fa217fdddb4496477f9e5d7ab0cca",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The placeholder is not a photograph and not a generated face.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -371,56 +373,56 @@
       "web": {
         "display_name": "Web",
         "text": "Changing the single portrait path in the content file replaces the placeholder with the given image, with no layout code change.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC7::\n\nsrc= /test-portrait.png  svg.portrait count= 0",
-        "verdict_reason": "portrait path yields img.portrait with that src and no svg; default restores svg",
+        "raw_artifact": "::xpm-ac AC7::\nsrc= /test-portrait.png  svg.portrait count= 0",
+        "verdict_reason": "with portrait.path set, img.portrait src=/test-portrait.png and svg.portrait count 0; default restores placeholder",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC7/video.webm",
-            "bytes": 70087,
-            "sha256": "20e4bfb14aee6bff5a16c55ee049f4320a88a6c8e446311f97f08c3f2248adc6",
+            "bytes": 74129,
+            "sha256": "2fc0bd1c8d15328693d567c92762ccffebd5019d9ff198cc53725b1265e2d402",
             "status": "ok",
-            "duration_s": 1.0,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 0.8,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC7/trace.zip",
-            "bytes": 345899,
-            "sha256": "bbf18617733b9117c86ad47deffdd8339e1cbfdde1938753c604d835f45360d2",
+            "bytes": 335512,
+            "sha256": "6941b9b8950943f11772058287c079e87dd1c56138a137408ce5f61fb906a1ab",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC7/http.har",
-            "bytes": 11381,
-            "sha256": "e2a990352882620f6ec9caf6d674908db9f9150de1e81460fc3d90bf9d904bcd",
+            "bytes": 14018,
+            "sha256": "2f9feb9238f0d47d311850e28c625587417a6a5724bddcc9a6d370a560df7511",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "Changing the single portrait path in the content file replaces the placeholder with the given image, with no layout code change.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -433,56 +435,57 @@
       "web": {
         "display_name": "Web",
         "text": "The portrait image has meaningful alternative text.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC8::\n\nplaceholder aria-label=Initials of Jakub Igla\nimage alt=Portrait of Jakub Igla",
-        "verdict_reason": "img alt 'Portrait of Jakub Igla', placeholder role=img aria-label 'Initials of Jakub Igla'",
+        "raw_artifact": "::xpm-ac AC8::\nplaceholder aria-label=Initials of Jakub Igla\nimage alt=Portrait of Jakub Igla",
+        "verdict_reason": "placeholder aria-label 'Initials of Jakub Igla', image alt 'Portrait of Jakub Igla'",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC8@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC8/video.webm",
-            "bytes": 67314,
-            "sha256": "25bc8e8645af756e91e1e4a3a95c5394bb4b70d3bda0971825e3123050b8f188",
+            "bytes": 95632,
+            "sha256": "aa77c7faadcf6b6a44ad38ca2727a5154b5df6f5664ab0c3ade777caad2423c8",
             "status": "ok",
             "duration_s": 0.9,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC8/trace.zip",
-            "bytes": 309166,
-            "sha256": "754d686329e17fe53f872a3f04f94b3bd19799e8f845c0b71d883914ea8c2a3e",
+            "bytes": 391774,
+            "sha256": "646defdd9c6e2175ae3581da3977b1e59620fd0c28a301501f7da3c37d47682a",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC8/http.har",
-            "bytes": 11379,
-            "sha256": "39add89117160cae668f597a3ec772625c7bfcba318a18eb23c4f22411506c58",
+            "bytes": 14016,
+            "sha256": "6fb6b429695b6bda32f65c3fd3079e53675afa7a51f95133fabeb9f7d03c482f",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The portrait image has meaningful alternative text.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -495,56 +498,57 @@
       "web": {
         "display_name": "Web",
         "text": "The contact section shows a mailto link to jakub.igla@gmail.com.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC9::\n\nhref= mailto:jakub.igla@gmail.com",
-        "verdict_reason": "href mailto:jakub.igla@gmail.com in contact",
+        "raw_artifact": "::xpm-ac AC9::\nhref= mailto:jakub.igla@gmail.com",
+        "verdict_reason": "footer Email link href mailto:jakub.igla@gmail.com",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC9@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC9/video.webm",
-            "bytes": 67344,
-            "sha256": "6e7ecf6d1118a9fc379c2f091d509583adf12bc907a3ad6fdfa78834c993923d",
+            "bytes": 81537,
+            "sha256": "8945abe984edf918e87248c745017d54d328e5daff1447b20b155ca5fc424806",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC9/trace.zip",
-            "bytes": 208620,
-            "sha256": "c6a128c3f6ac88e577479ada854f432f5b589422c7dce053e4f95118137ff270",
+            "bytes": 234833,
+            "sha256": "4f44272013edb34a8408c599b555f789e08fb1b2041aa9ca13fd508ea4a29aba",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC9/http.har",
-            "bytes": 11384,
-            "sha256": "b79b8692d43eb8798c08a368eda3ff30a9086049c41d71e9472c7a09ab2b59d6",
+            "bytes": 14015,
+            "sha256": "369b9b24e0c62d955a72dacb07bf8bcded2e8d0231e33f9b6027e5dcaf2cd432",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The contact section shows a mailto link to jakub.igla@gmail.com.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -557,56 +561,57 @@
       "web": {
         "display_name": "Web",
         "text": "The contact section links to https://www.linkedin.com/in/jakubigla and https://github.com/jacops.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC10::\n\nhttps://www.linkedin.com/in/jakubigla https://github.com/jacops",
-        "verdict_reason": "LinkedIn and GitHub hrefs match",
+        "raw_artifact": "::xpm-ac AC10::\nhttps://www.linkedin.com/in/jakubigla https://github.com/jacops",
+        "verdict_reason": "LinkedIn and GitHub hrefs match required URLs",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC10@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC10/video.webm",
-            "bytes": 67344,
-            "sha256": "e6337d44c233a545163468a1b02123b33a669f7734c9d563103008abbbe8fc3b",
+            "bytes": 81537,
+            "sha256": "624969fddcbb1bca29cd32d4eabe4d613256a8ac9a9f3245c19a6593c8d6a6d7",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC10/trace.zip",
-            "bytes": 208438,
-            "sha256": "b3cadadb60ed726cf56d250ef6736fa0628f8eb388a8d0c65313f07d67a3f024",
+            "bytes": 234682,
+            "sha256": "616726aa5f9a75586aec652b4954169ce5ba84e4f31d79bd369f058c28e90505",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC10/http.har",
-            "bytes": 11382,
-            "sha256": "1f758872cc415e92f48a83a69841bb5bdbdbfce84836baa535c99db3e69663b1",
+            "bytes": 14015,
+            "sha256": "413cd1c3c639be0c059bae2fee181b3ef3d059e3e4bda3daebcef8eb0de730e1",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The contact section links to https://www.linkedin.com/in/jakubigla and https://github.com/jacops.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -619,56 +624,57 @@
       "web": {
         "display_name": "Web",
         "text": "The page has no contact form, no scheduling link and makes no request to a backend.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC11::\n\nrequests:\nhttp://127.0.0.1:54213/\nhttp://127.0.0.1:54213/_astro/load.Bi-S-kEC.css\nhttp://127.0.0.1:54213/_astro/fraunces-latin-wght-normal.ukD16Tqj.woff2\nhttp://127.0.0.1:54213/_astro/manrope-latin-wght-normal.DHIcAJRg.woff2\n\nform: 0\n\ninput: 0\n\ntextarea: 0\n\nbutton[type=submit]: 0\n\nscript: 0\n\niframe: 0\n\nall hrefs: /_astro/load.Bi-S-kEC.css mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops /cv.pdf",
-        "verdict_reason": "all requests same-origin, zero form/input/script/iframe, no scheduling hrefs",
+        "raw_artifact": "::xpm-ac AC11::\nrequests:\nhttp://127.0.0.1:59458/\nhttp://127.0.0.1:59458/_astro/load.DiBVk6N4.css\nhttp://127.0.0.1:59458/_astro/index.DuToZJc5.css\nhttp://127.0.0.1:59458/_astro/fraunces-latin-wght-normal.ukD16Tqj.woff2\nhttp://127.0.0.1:59458/_astro/manrope-latin-wght-normal.DHIcAJRg.woff2\nform: 0\ninput: 0\ntextarea: 0\nbutton[type=submit]: 0\niframe: 0\nscript tags: <script src=\"/_astro/gate.DVm3d-2A.js\"> <script type=\"module\" src=\"/_astro/Base.astro_astro_type_script_index_0_lang.D4tbYCdf.js\">\nall hrefs: /_astro/load.DiBVk6N4.css /_astro/index.DuToZJc5.css mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops /cv.pdf",
+        "verdict_reason": "all requests same-origin, no form/input/textarea/iframe, only same-origin script src, no scheduling links",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC11@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC11/video.webm",
-            "bytes": 67344,
-            "sha256": "4b60b66616983a81875f60ec07f8abd3f32cd3ac42a13d6404bca6d2b1da55cb",
+            "bytes": 47543,
+            "sha256": "926a2552b73153ba551227f7665f728196bb39b4305a524f067cfdc358b1a938",
             "status": "ok",
             "duration_s": 0.7,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC11/trace.zip",
-            "bytes": 211693,
-            "sha256": "db713bada4d9c407fe1c87b2d4f82d329aa18a240133106cb250b7b160d0c7b0",
+            "bytes": 167693,
+            "sha256": "e5ae7b071bf435a0f5f05973bc3a1b0075481a58634a8a961664fc19794b3464",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC11/http.har",
-            "bytes": 13348,
-            "sha256": "9addd33747f4beaeb85d3b1f03ade480946146f8deaaaefe2afd3af9622bc3d9",
+            "bytes": 15983,
+            "sha256": "6c9f876fcf5bf37f865eb1fb2c4ef7f99367eaac99c9ec6ae5048970efe2da9a",
             "status": "ok",
-            "requests": 5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 6,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The page has no contact form, no scheduling link and makes no request to a backend.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -681,34 +687,34 @@
       "web": {
         "display_name": "Web",
         "text": "The contact values are read from the content file.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC12::\n\nmailto:changed.person@example.com https://github.com/changed-handle https://www.linkedin.com/in/jakubigla hero primary: mailto:changed.person@example.com",
-        "verdict_reason": "changed contact values appear in hrefs",
+        "raw_artifact": "::xpm-ac AC12::\nmailto:changed.person@example.com https://github.com/changed-handle https://www.linkedin.com/in/jakubigla hero primary: mailto:changed.person@example.com",
+        "verdict_reason": "changed contact values in content file change mailto, GitHub and hero primary hrefs",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC12/video.webm",
-            "bytes": 65206,
-            "sha256": "e1614456ed1de35ef513fe492119f58959b3eea801bd6a23a9dfed0635d3cde2",
+            "bytes": 44554,
+            "sha256": "75b7530b871aa282708f3b64e6702ba1b451eadd471ba8551eaac1c6b2d2fa6c",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC12/trace.zip",
-            "bytes": 276362,
-            "sha256": "535a14b109f311c6d6ce57a86affd26682b688aef38c0a5f2fb35dca42f3aac4",
+            "bytes": 231877,
+            "sha256": "fbb2fd95938258a49cdb744a55968197d6c033017860a450c92043fabdc7e00b",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
@@ -717,20 +723,20 @@
             "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
             "status": "ok",
             "requests": 0,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The contact values are read from the content file.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -743,56 +749,57 @@
       "web": {
         "display_name": "Web",
         "text": "The email address appears unobfuscated in the served HTML as a plain mailto link, and the link works with JavaScript off.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC13::\n\nplain mailto anchors: 2 <a class=\"button primary\" href=\"mailto:jakub.igla@gmail.com\" data-astro-cid-yig24ztu> <a href=\"mailto:jakub.igla@gmail.com\" data-astro-cid-cy5omoue>\n\njavaScriptEnabled in this context (expected false): evaluate works = true",
-        "verdict_reason": "plain mailto anchors in served HTML, no scripts, no obfuscation",
+        "raw_artifact": "::xpm-ac AC13::\nplain mailto anchors: 2 <a class=\"button primary\" href=\"mailto:jakub.igla@gmail.com\" data-astro-cid-yig24ztu> <a href=\"mailto:jakub.igla@gmail.com\" data-astro-cid-cy5omoue>\njavaScriptEnabled in this context (expected false): evaluate works = true",
+        "verdict_reason": "plain mailto anchors in served HTML, no obfuscation, no inline script, link present with JS disabled",
         "verdict": "pass",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC13@desktop.png",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC13/video.webm",
-            "bytes": 67344,
-            "sha256": "4c467ac948d18f70461103d70f98e414960aecf2204a4493b7b7e135cc806395",
+            "bytes": 81537,
+            "sha256": "e5903d507c2468d66da240605a09108ebf18e050609977ad7e23318ad939206b",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC13/trace.zip",
-            "bytes": 211094,
-            "sha256": "79219d0555a4b2747777464fadc05723e24e5178bc40bafb92f4c5cc2df631bb",
+            "bytes": 237299,
+            "sha256": "a1fc6d6525b5508d3929a26e03df3e15840187944f08e1fc2156c8f5f7f0a256",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC13/http.har",
-            "bytes": 13345,
-            "sha256": "540c17b672afe030845aa445bf0fea00f754f54efcb6e66209f5e02d2fa1e3c8",
+            "bytes": 15973,
+            "sha256": "328c7a918a8aa9d12ba63486c8d633633af7da9d0bedda8999d9c0ba10a9c318",
             "status": "ok",
-            "requests": 5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 6,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The email address appears unobfuscated in the served HTML as a plain mailto link, and the link works with JavaScript off.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -805,56 +812,56 @@
       "web": {
         "display_name": "Web",
         "text": "All visible copy, numbers, links and section order come from the single content file.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC14::\n\nmain section order (content: [how_i_deliver, hero]): how-i-deliver,hero\n\ndefault order: hero",
-        "verdict_reason": "changed copy and section order rendered from content file",
+        "raw_artifact": "::xpm-ac AC14::\nmain section order (content: [how_i_deliver, hero, motion_demo]): how-i-deliver,hero,motion-demo\ndefault order: hero,motion-demo",
+        "verdict_reason": "changed headline, entity, body and section order from content file appear in the page",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC14/video.webm",
-            "bytes": 91856,
-            "sha256": "3858b855e36c6e39ff1fb0facd1c85800b5d7ab4133f5a08a790551db16460a0",
+            "bytes": 130433,
+            "sha256": "7a2840c289644d92bc2bea7f8882dc9b2bf0e26ebea38e533c0ed8ff0aa08692",
             "status": "ok",
-            "duration_s": 0.8,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 0.9,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC14/trace.zip",
-            "bytes": 336306,
-            "sha256": "d84b36c1683622c003e7f0263a889226a6a7779a5da90cab41d8480a5fb5ca3a",
+            "bytes": 430507,
+            "sha256": "2ac820b6cb24ef8edf1a470b1239724274278dc84e9d77407e3fc8889056ce0b",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC14/http.har",
-            "bytes": 11385,
-            "sha256": "c3be4dd9eb3e01718abdef1458e813c2a61bc36d1d31237541d0badf380d0ac8",
+            "bytes": 14011,
+            "sha256": "6d310fbaab1f8d6ab4bcef32a3ceef99c6c41e152747ceb57fb2d6d8a42311c7",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "All visible copy, numbers, links and section order come from the single content file.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -867,56 +874,56 @@
       "web": {
         "display_name": "Web",
         "text": "Setting a section's flag to off removes that section from the built page; setting it on shows it.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC15::\n\nflag off: #how-i-deliver count 0\n\nflag on: #how-i-deliver count 1\n\nfooter flag off build: status 0 footer elements 0 committed-build footer elements 1",
-        "verdict_reason": "flag off 0 sections, on 1; footer flag off removes footer; negative and positive shown",
+        "raw_artifact": "::xpm-ac AC15::\nflag off: #how-i-deliver count 0\nflag on: #how-i-deliver count 1\nfooter flag off build: status 0 footer elements 0 committed-build footer elements 1",
+        "verdict_reason": "flag off: #how-i-deliver 0; flag on: 1; footer flag off removes footer (negative and positive shown)",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC15/video.webm",
-            "bytes": 93264,
-            "sha256": "30448589230f33c41706cb0b35a50c4f1264dfa69ec50811fafc0471ca16b4b6",
+            "bytes": 92840,
+            "sha256": "4fc1aa854e51b35380268305101c5e861580dcd8a34adbaee8ff091c90110ba7",
             "status": "ok",
-            "duration_s": 0.9,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 0.8,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC15/trace.zip",
-            "bytes": 337199,
-            "sha256": "87633377bac54aa626ac3836e81cdd85cdf00a40a83bb6c867cca4554a36540a",
+            "bytes": 393957,
+            "sha256": "2ebb0b261494dfe77eb901590c3b94602e91f29cf7c15f57578e232f3539f7d3",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC15/http.har",
-            "bytes": 11383,
-            "sha256": "b1602e2943f47f42c275e0a6db57436f70c6654dbf0d4ef6c75ec2b2090c9c4f",
+            "bytes": 14022,
+            "sha256": "358bcefe9cd470644e1c9da56b7165efad8f0b6f2d254c824a31f7b524e580da",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "Setting a section's flag to off removes that section from the built page; setting it on shows it.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -929,34 +936,34 @@
       "web": {
         "display_name": "Web",
         "text": "Changing any fact in the content file changes the built page without editing layout code.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC16::\n\nchanged.person@example.com: changed=true committed-build-has=false\n\ngithub.com/changed-handle: changed=true committed-build-has=false\n\nChanged headline from the content file: changed=true committed-build-has=false\n\nChanged Entity Ltd: changed=true committed-build-has=false\n\nDelivery body supplied by content.: changed=true committed-build-has=false\n\nlayout code changes while building variants (git status src/): \"\"",
-        "verdict_reason": "five changed facts appear in variant build, not baseline; no src changes",
+        "raw_artifact": "::xpm-ac AC16::\nchanged.person@example.com: changed=true committed-build-has=false\ngithub.com/changed-handle: changed=true committed-build-has=false\nChanged headline from the content file: changed=true committed-build-has=false\nChanged Entity Ltd: changed=true committed-build-has=false\nDelivery body supplied by content.: changed=true committed-build-has=false\nlayout code changes while building variants (git status src/): \"\"",
+        "verdict_reason": "each changed fact appears in the changed build and not in the committed build, src/ unchanged",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC16/trace.zip",
-            "bytes": 12537,
-            "sha256": "777264f1ec9b47397436278031a185e0cc8adb0f2f35b886e5698c8824000a4f",
+            "bytes": 12323,
+            "sha256": "d0dcddf0df1b0ed2b1fbd5728dc52d24ec6f82d580c733840a8f9fc60d585ac5",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC16/http.har",
-            "bytes": 11922,
-            "sha256": "da9c6211011b5855d1fc403f16f3d543aaf01751278cefe698ec17d20b2f3b76",
+            "bytes": 11926,
+            "sha256": "4d4f0548087c9eba865075ff1301c33fe1873e1142b3074058abd825c80a7c5f",
             "status": "ok",
             "requests": 6,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "video",
@@ -968,13 +975,13 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "Changing any fact in the content file changes the built page without editing layout code.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -987,25 +994,25 @@
       "web": {
         "display_name": "Web",
         "text": "A content file that does not match its schema fails the build with a message naming the bad field.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC17::\n\nbad email build status=1\n18:39:39 [ERROR] ContentError: Content file is invalid:\n  - contact.email: Invalid email address\n18:39:39 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:\n  - contact.email: Invalid email address\nContent file is invalid:\n  - contact.email: Invalid email address",
-        "verdict_reason": "build exits 1 with contact.email named",
+        "raw_artifact": "::xpm-ac AC17::\nbad email build status=1\n19:04:52 [ERROR] ContentError: Content file is invalid:\n  - contact.email: Invalid email address\n19:04:52 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:\n  - contact.email: Invalid email address\nContent file is invalid:\n  - contact.email: Invalid email address",
+        "verdict_reason": "bad email build exits 1 with 'contact.email: Invalid email address' and emits no index.html",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC17/trace.zip",
-            "bytes": 6841,
-            "sha256": "1e72de7cc210f8cbf3f841d20c25c6e8f21608a8286c4fdd4de9834f085327ef",
+            "bytes": 6923,
+            "sha256": "6b3dc1b91d4a59af6d4d509f94f8157694304d0bd19552f3b9e8b1807fb16db9",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
@@ -1014,7 +1021,7 @@
             "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
             "status": "ok",
             "requests": 0,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "video",
@@ -1026,13 +1033,13 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "A content file that does not match its schema fails the build with a message naming the bad field.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -1045,25 +1052,25 @@
       "web": {
         "display_name": "Web",
         "text": "The content file has a \"How I deliver\" section flag, set to off at launch.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC18::\n\nsections: {\"hero\":true,\"how_i_deliver\":false,\"footer\":true}",
-        "verdict_reason": "sections.how_i_deliver is false",
+        "raw_artifact": "::xpm-ac AC18::\nsections: {\"hero\":true,\"how_i_deliver\":false,\"motion_demo\":true,\"footer\":true}",
+        "verdict_reason": "sections.how_i_deliver is false in the content file",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC18/trace.zip",
-            "bytes": 6719,
-            "sha256": "d6f30945255d9af9383fec5bdac1289bfd221be06ebafff374f5894ff19b791f",
+            "bytes": 6815,
+            "sha256": "1c7804102e882871564e6ef0c8be9a7a47903802667006ac1871673581214bda",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
@@ -1072,7 +1079,7 @@
             "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
             "status": "ok",
             "requests": 0,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "video",
@@ -1084,13 +1091,13 @@
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The content file has a \"How I deliver\" section flag, set to off at launch.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -1103,56 +1110,56 @@
       "web": {
         "display_name": "Web",
         "text": "With the flag off, the built page shows no \"How I deliver\" section and no empty gap.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC19::\n\nmain children: header#hero  empty/extra section wrappers: 0",
-        "verdict_reason": "main has only header#hero, 0 empty wrappers",
+        "raw_artifact": "::xpm-ac AC19::\nmain children: header#hero,section#motion-demo  empty/extra section wrappers: 0",
+        "verdict_reason": "main children are hero and motion-demo only, no How I deliver and no empty wrappers",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC19/video.webm",
-            "bytes": 46468,
-            "sha256": "63a516fda511a2400bd3f1e3b6afbdc3e4eb28ae41553ec0e4454aca2f16cd40",
+            "bytes": 81762,
+            "sha256": "b8c3eb4aca8ed653dc19118f8a8e4d302e3768443fe71d7b0f4c5477220db706",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC19/trace.zip",
-            "bytes": 189734,
-            "sha256": "b5419cabdb44a396dac38cd4bce4f2dc6ecc40cc5c8cfedf48a476b62e42d847",
+            "bytes": 273011,
+            "sha256": "ba54824ebc865ce69b291e1cd3b09fc01438df6711e069f5d6df17dbbfab28ff",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
             "path": "media/web/AC19/http.har",
-            "bytes": 11372,
-            "sha256": "4109b9d5ac5d0a8995ddf42829364bcade0e46fbf5f1554f514b69bbca1148a3",
+            "bytes": 14025,
+            "sha256": "5126146a76e3af42339c26d9168a7cd73f914417e7e318df07703756d38cb5d2",
             "status": "ok",
-            "requests": 4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "requests": 5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "With the flag off, the built page shows no \"How I deliver\" section and no empty gap.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",
@@ -1165,34 +1172,34 @@
       "web": {
         "display_name": "Web",
         "text": "The layout has a slot that renders the section when the flag is on and content is supplied.",
-        "command": "XPM_EVIDENCE_DIR=<evidence> PORT=54213 xpm evidence record --surface web --evidence-dir <evidence> -- mise -C apps/web exec -- node_modules/.bin/playwright test exercise-web.spec.ts --config exercise-web.playwright.config.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=59458 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.playwright.config.ts --reporter=line",
         "paths": [
           "apps/web/src/",
           "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC20::\n\nsection text: How I deliver |  | Placeholder text until this section is written.\n\n  19 passed (34.0s)",
-        "verdict_reason": "section renders heading and body when flag on",
+        "raw_artifact": "::xpm-ac AC20::\nsection text: How I deliver |  | Placeholder text until this section is written.",
+        "verdict_reason": "flag on renders h2 How I deliver with supplied body text",
         "verdict": "pass",
-        "no_visual_reason": "build/content-file or served-HTML contract, no rendered state to photograph",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+        "no_visual_reason": "asserted by DOM/HTML/build output in the spec; no separate rendered state to photograph",
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC20/video.webm",
-            "bytes": 35710,
-            "sha256": "99eb0086949f5cdb2163231854b8f71e33eeee6f5aebf3ff351b1c535a6c0670",
+            "bytes": 87146,
+            "sha256": "b244902eb290b330d1194590dd73ea1e5885f50a6caf60fe299a339e6f5d6af0",
             "status": "ok",
-            "duration_s": 0.4,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "duration_s": 0.5,
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "trace",
             "path": "media/web/AC20/trace.zip",
-            "bytes": 217366,
-            "sha256": "677c6d0f43f5d1effa03dba326b13864e289fc4f0d4c1ce4fdc69e8d132cb28a",
+            "bytes": 346970,
+            "sha256": "94d3b3633122226fe89ff3ebc90eb86b63705fe82c45b2ef2a11fa87e3f45b33",
             "status": "ok",
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           },
           {
             "kind": "har",
@@ -1201,20 +1208,20 @@
             "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
             "status": "ok",
             "requests": 0,
-            "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+            "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
           }
         ],
         "crosscheck": "no-claims"
       },
       "local": {
         "display_name": "Local tooling",
-        "text": "claimed by web",
+        "text": "The layout has a slot that renders the section when the flag is on and content is supplied.",
         "command": "n/a",
         "paths": [],
-        "raw_artifact": "skipped",
+        "raw_artifact": "claimed by web",
         "verdict": "skipped",
         "verdict_reason": "claimed by web",
-        "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364"
+        "commit_sha": "87aa6fd79ca92e303da8bc29d270bb3ee83b5866"
       },
       "infra": {
         "display_name": "Infrastructure (static checks)",

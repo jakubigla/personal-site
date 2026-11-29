@@ -1,24 +1,21 @@
 ::xpm-ac AC4::
-== tracked image files matching databricks|champion|badge (outside docs/.xpm)
-(end list)
-== configured badge in content
-11:# Champion status always shows as text. To add the official badge, put the credential file under
-12:# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
-13-# URL>, alt: <description>, width: <px>, height: <px> }.
-14:champion:
-15:  status: Databricks Partner Champion
-16-
-17-# Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.
-18-portrait: {}
-19-
-== vitest repo-assets
+--- tracked image files matching databricks|champion|badge|credential|logo
+grep exit=1 (1 = none found)
+--- configured badge in content
+12:# Champion status always shows as text. To add the official badge, put the credential file under
+13:# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
+14-# URL>, alt: <description>, width: <px>, height: <px> }.
+15-champion:
+16-  status: Databricks Partner Champion
+17-
+--- vitest repo-assets
 
  RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/apps/web
 
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  18:38:06
-   Duration  263ms (import 65%, tests 18%, transform 15%, worker 2%)
+   Start at  18:57:52
+   Duration  276ms (tests 55%, import 37%, transform 5%, worker 2%)
 
-EXIT=0
+vitest exit=0
