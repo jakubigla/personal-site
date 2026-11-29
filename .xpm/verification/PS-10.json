@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "PS-10",
+  "ticket": "PS-10",
+  "title": "PS-10 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/50/files",
+  "feature_label": "Contact section, Champion status and portrait - PR #50 diff (not deployed)",
+  "frs": [],
+  "pr": 50,
+  "steps": [
+    {
+      "label": "Open the built page and scroll to the contact section."
+    },
+    {
+      "label": "Check the email is a plain mailto link and that LinkedIn and GitHub links open the right profiles."
+    },
+    {
+      "label": "Check Champion status reads as text and no broken badge image appears."
+    },
+    {
+      "label": "Check the portrait slot shows an initials placeholder with alternative text."
+    },
+    {
+      "label": "Change a fact or section flag in the content file, rebuild, and see the page change."
+    }
+  ],
+  "generated_at": "2026-11-29T17:14:49Z"
+}
