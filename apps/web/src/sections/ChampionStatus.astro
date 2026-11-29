@@ -1,0 +1,39 @@
+---
+import type { Content } from "../content/schema";
+
+interface Props {
+  champion: Content["champion"];
+}
+const { champion } = Astro.props;
+const { badge } = champion;
+---
+
+<p class="champion">
+  <span>{champion.status}</span>
+  {
+    badge && (
+      <a href={badge.verify_url} rel="noopener">
+        <img src={badge.file} alt={badge.alt} width={badge.width} height={badge.height} />
+      </a>
+    )
+  }
+</p>
+
+<style>
+  .champion {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-6);
+    padding: var(--space-4) 0;
+    border-block: 1px solid var(--border);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    color: var(--text);
+  }
+  img {
+    display: block;
+    height: 64px;
+    width: auto;
+  }
+</style>
