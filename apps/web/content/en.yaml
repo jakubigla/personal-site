@@ -60,32 +60,41 @@ proof:
   # The strip's name for screen readers; it has no visible heading.
   label: At a glance
 
-# Work is anonymized: every label is one of the default labels the schema lists, and no card may
-# name a client, a country or region finer than "European", or an internal codename.
+# Work is anonymized: every card label must be one of allowed_labels below, and no card may name
+# a client, a country or region finer than "European", or an internal codename. A cleared client
+# name is added to allowed_labels by Jakub only, one client at a time.
 selected_work:
   title: Selected work
+  allowed_labels:
+    - Large European retailer
+    - Same retailer, streaming
+    - European energy utility
+    - Greenfield data mesh (two clients)
+    - Logistics company
+    - Engineering firm
   # The lead-in word before each card field.
   labels:
     problem: Problem.
     built: Built.
     outcome: Outcome.
+  # `tech` names only tools the source states for that work; leave it out when it states none.
   cards:
     - label: Large European retailer
       years: 2022-2026
       problem: Data access to govern across several countries.
       built: Unity Catalog rollout plus self-service access management.
       outcome: Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform.
-      tech: [Databricks, Unity Catalog, Terraform]
+      tech: [Unity Catalog, Terraform]
     - label: Same retailer, streaming
       years: 2023-2025
       problem: Streaming workloads spread across Kafka clusters.
       built: A streaming paved road.
       outcome: About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters.
-      tech: [Kafka, Databricks]
+      tech: [Kafka]
     - label: European energy utility
       years: "2026"
       problem: An enterprise lakehouse that needed review and a target architecture.
-      built: Lakehouse review and a data product framework, as Resident Solutions Architect via Databricks Professional Services.
+      built: Lakehouse review and a data product framework.
       outcome: Target architecture recorded in 25 ADRs.
       tech: [Databricks, Lakehouse]
     - label: Greenfield data mesh (two clients)
@@ -93,19 +102,18 @@ selected_work:
       problem: Starting from zero.
       built: A governed data mesh.
       outcome: Zero to a governed mesh in 13 months; new domains onboard self-service.
-      tech: [Data mesh, Databricks]
+      tech: [Data mesh]
     - label: Logistics company
       years: 2022-2023
       problem: A platform that needed an audit.
       built: "Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code."
       outcome: Access as code before Unity Catalog existed.
-      tech: [Databricks, Terraform]
     - label: Engineering firm
       years: "2026"
       problem: A Microsoft-only environment.
       built: A secure-by-default lakehouse as code.
       outcome: Secure by default, delivered as code.
-      tech: [Databricks, Azure, Terraform]
+      tech: [Azure, Lakehouse]
 
 # Soft offer: no rates, no "for hire" banner, no availability date.
 how_i_can_help:

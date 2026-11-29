@@ -25,6 +25,24 @@ test("the page reads top to bottom with JavaScript off", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "How I deliver" })).toHaveCount(0);
 });
 
+test.describe("on a 360x800 phone", () => {
+  test.use({ viewport: { width: 360, height: 800 } });
+
+  test("the name, headline, champion status and primary call to action fit the first screen", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const hero = page.locator("#hero");
+    for (const selector of ["h1", ".headline", ".champion", ".button.primary"]) {
+      // Measured at the top of the page, before any scroll: the bottom edge in viewport pixels.
+      const bottom = await hero
+        .locator(selector)
+        .evaluate((el) => el.getBoundingClientRect().bottom);
+      expect(bottom, selector).toBeLessThanOrEqual(800);
+    }
+  });
+});
+
 test("the CV link downloads a PDF", async ({ page, request }) => {
   await page.goto("/");
   const link = page.locator("#contact").getByRole("link", { name: "CV (PDF)" });

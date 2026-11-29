@@ -12,6 +12,7 @@ const {
   champion,
   proof,
   selected_work,
+  how_i_can_help,
   how_i_deliver,
   timeline,
   credentials,
@@ -67,9 +68,17 @@ const {
                 <p>
                   <strong>{selected_work.labels.outcome}</strong> {card.outcome}
                 </p>
-                <p>{card.tech.join(", ")}</p>
+                {card.tech && <p>{card.tech.join(", ")}</p>}
               </article>
             ))}
+          </section>
+        )
+      }
+      {
+        sections.how_i_can_help && (
+          <section>
+            <h2>{how_i_can_help.title}</h2>
+            <p>{how_i_can_help.result_line}</p>
           </section>
         )
       }

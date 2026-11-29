@@ -38,9 +38,13 @@ const { section } = Astro.props;
             <strong>{section.labels.outcome}</strong>{" "}
             {card.outcome}
           </p>
-          <ul class="pills">
-            {card.tech.map((name) => <li>{name}</li>)}
-          </ul>
+          {card.tech && (
+            <ul class="pills">
+              {card.tech.map((name) => (
+                <li>{name}</li>
+              ))}
+            </ul>
+          )}
         </article>
       ))
     }

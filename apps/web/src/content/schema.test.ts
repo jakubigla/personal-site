@@ -193,8 +193,15 @@ describe("content file", () => {
       for (const field of [card.label, card.years, card.problem, card.built, card.outcome]) {
         expect(field.length).toBeGreaterThan(0);
       }
-      expect(card.tech.length).toBeGreaterThan(0);
     }
+  });
+
+  it("allows a card to name no tech, but never an empty tech list", () => {
+    const parsed = parse(valid) as { selected_work: { cards: { tech?: string[] }[] } };
+    delete parsed.selected_work.cards[0].tech;
+    expect(parseContent(stringify(parsed)).selected_work.cards[0].tech).toBeUndefined();
+    parsed.selected_work.cards[0].tech = [];
+    expect(() => parseContent(stringify(parsed))).toThrow(/selected_work\.cards\.0\.tech/);
   });
 
   it("rejects fewer than four or more than six work cards", () => {
@@ -212,12 +219,29 @@ describe("content file", () => {
     expect(parseContent(withCards(4)).selected_work.cards).toHaveLength(4);
   });
 
-  it("accepts only the default anonymized labels on a work card", () => {
-    const broken = valid.replace(
-      /^( {4}- label:) Large European retailer$/m,
-      "$1 Some Named Client",
-    );
-    expect(() => parseContent(broken)).toThrow(/selected_work\.cards\.0\.label/);
+  describe("work card labels", () => {
+    type Work = { selected_work: { allowed_labels: string[]; cards: { label: string }[] } };
+    const parsed = () => parse(valid) as Work;
+
+    it("accepts only a label listed in the content file's allowed labels", () => {
+      const file = parsed();
+      file.selected_work.cards[0].label = "Some Named Client";
+      expect(() => parseContent(stringify(file))).toThrow(/selected_work\.cards\.0\.label/);
+    });
+
+    it("takes a new label once the content file allows it, with no script change", () => {
+      const file = parsed();
+      file.selected_work.allowed_labels.push("A Cleared Label");
+      file.selected_work.cards[0].label = "A Cleared Label";
+      expect(parseContent(stringify(file)).selected_work.cards[0].label).toBe("A Cleared Label");
+    });
+
+    it("keeps the label text out of the schema: it lives in the content file alone", () => {
+      const schema = readFileSync(new URL("./schema.ts", import.meta.url), "utf8");
+      const { allowed_labels } = parseContent(valid).selected_work;
+      expect(allowed_labels.length).toBeGreaterThan(0);
+      for (const label of allowed_labels) expect(schema).not.toContain(label);
+    });
   });
 
   it("lists exactly the four offer items, each saying who it is for and what they get", () => {

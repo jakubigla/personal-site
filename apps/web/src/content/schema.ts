@@ -30,17 +30,6 @@ export const MAIN_SECTIONS = [
   "motion_demo",
 ] as const;
 
-// The only names a work card may carry: the repository is public, so a real client name must not
-// be expressible in the content file at all, not merely caught later by the denylist.
-export const WORK_LABELS = [
-  "Large European retailer",
-  "Same retailer, streaming",
-  "European energy utility",
-  "Greenfield data mesh (two clients)",
-  "Logistics company",
-  "Engineering firm",
-] as const;
-
 // A file the content names lives under public/: a site path, never a protocol-relative URL
 // (that would ship a third-party image) and never a `..` climb out of public/.
 const sitePath = (example: string) =>
@@ -61,12 +50,13 @@ const badge = z.strictObject({
 });
 
 const workCard = z.strictObject({
-  label: z.enum(WORK_LABELS),
+  label: text,
   years: text,
   problem: text,
   built: text,
   outcome: text,
-  tech: z.array(text).min(1),
+  // Optional: a card lists only tools its source states, and some state none.
+  tech: z.array(text).min(1).optional(),
 });
 
 const offerItem = z.strictObject({
@@ -144,11 +134,27 @@ const contentFileSchema = z.strictObject({
       .min(4)
       .max(6),
   }),
-  selected_work: z.strictObject({
-    title: text,
-    labels: z.strictObject({ problem: text, built: text, outcome: text }),
-    cards: z.array(workCard).min(4).max(6),
-  }),
+  // A card may carry only a label the content file allows: the repository is public, so a real
+  // client name must be added there on purpose, never typed straight onto a card. The label text
+  // lives in the content file alone, so no script file repeats it.
+  selected_work: z
+    .strictObject({
+      title: text,
+      allowed_labels: z.array(text).min(1),
+      labels: z.strictObject({ problem: text, built: text, outcome: text }),
+      cards: z.array(workCard).min(4).max(6),
+    })
+    .superRefine((work, ctx) => {
+      work.cards.forEach((card, i) => {
+        if (!work.allowed_labels.includes(card.label)) {
+          ctx.addIssue({
+            code: "custom",
+            message: "is not one of selected_work.allowed_labels",
+            path: ["cards", i, "label"],
+          });
+        }
+      });
+    }),
   how_i_can_help: z.strictObject({
     title: text,
     labels: z.strictObject({ for: text, get: text }),

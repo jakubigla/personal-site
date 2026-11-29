@@ -16,8 +16,24 @@ import { budgetViolations, scriptWeight } from "./script-weight";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
-// The tax number is read from the committed content, never typed here.
-const nip = parseContent(committed).footer.nip;
+// Facts are read from the committed content, never typed here: the tax number, the contact
+// email, the work cards and the offer items.
+const facts = parseContent(committed);
+const nip = facts.footer.nip;
+
+// A content value as it appears in the HTML: escaped text.
+const asHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+// The same, ready to sit inside a RegExp.
+const inHtml = (value: string) => asHtml(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// A field's lead-in label followed by its value in the same paragraph, so an empty value fails.
+const field = (label: string, value: string) =>
+  new RegExp(`<strong[^>]*>${inHtml(label)}</strong>\\s+${inHtml(value)}\\s*</p>`);
 // The CSP is script-src 'self', so only a script loaded from a file may ship.
 // A JSON-LD block is data the browser never runs, so the CSP does not govern it.
 const inlineScript = /<script(?![^>]* src=)(?![^>]* type="application\/ld\+json")/i;
@@ -102,28 +118,33 @@ describe("static build", () => {
 
   it("has the hero call to action as real text in the HTML, linking to a contact fact", () => {
     const hero = /<header id="hero"[\s\S]*?<\/header>/.exec(base.html)?.[0] ?? "";
+    const email = inHtml(facts.contact.email);
     expect(hero).toMatch(
-      /<a class="button primary" href="mailto:jakub\.igla@gmail\.com"[^>]*>\s*jakub\.igla@gmail\.com\s*<\/a>/,
+      new RegExp(`<a class="button primary" href="mailto:${email}"[^>]*>\\s*${email}\\s*</a>`),
     );
-    expect(hero).toContain("I design data platforms on Databricks");
+    expect(hero).toMatch(new RegExp(`>\\s*${inHtml(facts.hero.value_statement)}\\s*<`));
   });
 
   describe("selected work", () => {
     const work = () => /<section[^>]*id="work"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
 
     it("shows one article per card from the content file, each with every field", () => {
-      const cards = work().match(/<article[\s\S]*?<\/article>/g) ?? [];
-      expect(cards).toHaveLength(6);
-      for (const card of cards) {
-        expect(card).toMatch(/class="tile"[^>]*aria-hidden="true"[^>]*><svg/);
-        expect(card).toMatch(/Problem\.<\/strong> \S/);
-        expect(card).toMatch(/Built\.<\/strong> \S/);
-        expect(card).toMatch(/Outcome\.<\/strong> \S/);
-        expect(card).toMatch(/\b20\d\d(-20\d\d)?\b/);
-        expect(card.match(/<li[^>]*>/g)?.length).toBeGreaterThan(0);
-      }
-      expect(cards[0]).toContain("Large European retailer");
-      expect(cards[0]).toContain("Unity Catalog");
+      const { labels, cards } = facts.selected_work;
+      const articles = work().match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(articles).toHaveLength(cards.length);
+      cards.forEach((card, i) => {
+        const article = articles[i];
+        expect(article).toMatch(/class="tile"[^>]*aria-hidden="true"[^>]*><svg/);
+        expect(article).toMatch(new RegExp(`<h3[^>]*>${inHtml(card.label)}</h3>`));
+        expect(article).toMatch(new RegExp(`class="years"[^>]*>${inHtml(card.years)}</p>`));
+        expect(article).toMatch(field(labels.problem, card.problem));
+        expect(article).toMatch(field(labels.built, card.built));
+        expect(article).toMatch(field(labels.outcome, card.outcome));
+        // Pills only for the tools the content names; a card naming none has no pill list.
+        const pills = /<ul class="pills"[\s\S]*?<\/ul>/.exec(article)?.[0] ?? "";
+        const names = [...pills.matchAll(/<li[^>]*>([^<]*)<\/li>/g)].map((m) => m[1]);
+        expect(names).toEqual((card.tech ?? []).map(asHtml));
+      });
     });
 
     it("reads a card's text from the content file", () => {
@@ -135,10 +156,11 @@ describe("static build", () => {
       expect(base.html).not.toContain("A distinct streaming road.");
     });
 
-    it("fails the build on a card label that is not a default anonymized label", () => {
+    it("fails the build on a card label that is not in the content file's allowed labels", () => {
+      const { label } = facts.selected_work.cards[4];
       const bad = build(
         "card-label",
-        committed.replace("label: Logistics company", "label: Some Named Client"),
+        committed.replace(`- label: ${label}\n`, "- label: Some Named Client\n"),
       );
       expect(bad.run.status).not.toBe(0);
       expect(bad.output).toMatch(/selected_work\.cards\.4\.label/);
@@ -185,17 +207,19 @@ describe("static build", () => {
     const help = () => /<section[^>]*id="help"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
 
     it("shows the four offer items, each saying who it is for and what they get", () => {
-      const items = help().match(/<article[\s\S]*?<\/article>/g) ?? [];
-      expect(items).toHaveLength(4);
-      for (const item of items) {
-        expect(item).toContain("For.");
-        expect(item).toContain("You get.");
-      }
+      const { labels, items } = facts.how_i_can_help;
+      const articles = help().match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(articles).toHaveLength(4);
+      items.forEach((item, i) => {
+        expect(articles[i]).toMatch(new RegExp(`<h3[^>]*>${inHtml(item.title)}</h3>`));
+        expect(articles[i]).toMatch(field(labels.for, item.for));
+        expect(articles[i]).toMatch(field(labels.get, item.get));
+      });
     });
 
     it("shows the result line from the content file and no rates, banner or date", () => {
       expect(help()).toContain("RFP response that won a multi-million contract");
-      expect(help()).not.toMatch(/for hire|available|rate|\$|€|£|per day|per hour/i);
+      expect(help()).not.toMatch(/for hire|\bavailab|\brates?\b|\$|€|£|per day|per hour/i);
       const changed = build(
         "result-line",
         committed.replace(

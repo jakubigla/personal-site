@@ -48,12 +48,12 @@ const { hero, champion, portrait } = Astro.props;
     padding: var(--space-8) 0;
     min-height: 80vh;
   }
+  /* Narrow screens stack the portrait after the copy, as the mobile mockup does, so the name,
+     headline and primary call to action sit on the first screen. */
   @media (max-width: 56rem) {
     .stage {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .stage :global(.portrait) {
-      order: -1;
+      padding: var(--space-7) 0;
     }
   }
   h1 {

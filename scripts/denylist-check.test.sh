@@ -53,7 +53,11 @@ case "$out" in *"$term"*) echo "FAIL the term leaked through a file name"; fails
 for field in "outcome" "result_line"; do
   new_repo
   mkdir -p apps/web/content
-  printf 'selected_work:\n  cards:\n    - label: Engineering firm\n      %s: Delivered for %s last year\n' "$field" "$term" >apps/web/content/en.yaml
+  if [ "$field" = outcome ]; then
+    printf 'selected_work:\n  cards:\n    - label: Engineering firm\n      outcome: Delivered for %s last year\n' "$term" >apps/web/content/en.yaml
+  else
+    printf 'how_i_can_help:\n  result_line: Delivered for %s last year\n' "$term" >apps/web/content/en.yaml
+  fi
   git add . && out="$(DENYLIST="$term" "$check" 2>&1)"; code=$?
   expect "a denied term in a content $field fails" 1 "$code"
   case "$out" in *"$term"*) echo "FAIL the term leaked from a content $field"; fails=$((fails + 1)) ;; *) echo "ok   a content $field's term is never printed" ;; esac
