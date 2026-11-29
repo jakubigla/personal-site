@@ -1,19 +1,19 @@
 {
  "version": 1,
  "surface": "local",
- "head": "3a98536ddf688f37ec7a8de4c9175519867827b1",
- "sealed_at": "2026-11-29T21:41:37Z",
+ "head": "550a9bed96781386bf140a5abafac8f0cad5309c",
+ "sealed_at": "2026-11-29T22:21:51Z",
  "files": [
   {
    "path": "media/local/AC20/terminal.cast",
    "kind": "cast",
    "ac": "AC20",
-   "sha256": "0199cb1b2245bf9c32f0fbf29cd55156fc1d7f396660fb6888128373ecb05c31",
-   "bytes": 772,
+   "sha256": "ef00c40a25b7d880213e827128f6c6f67828ff08f2ccfb723e5b257b22c3e691",
+   "bytes": 956,
    "recorder": "asciinema==2.4.0",
-   "head": "3a98536ddf688f37ec7a8de4c9175519867827b1",
-   "sealed_at": "2026-11-29T21:41:37Z",
-   "duration_s": 0.4
+   "head": "550a9bed96781386bf140a5abafac8f0cad5309c",
+   "sealed_at": "2026-11-29T22:21:51Z",
+   "duration_s": 0.6
   }
  ],
  "not_recorded": []

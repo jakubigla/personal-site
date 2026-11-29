@@ -5,168 +5,188 @@
   {
    "id": "AC20",
    "text": "Negative: a work card or result line in the content file that holds a term from the client-name denylist fails CI without printing the term.",
-   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/exercise-local.sh",
+   "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-15 -- bash exercise-local.sh",
    "paths": [
     "scripts/denylist-check.sh",
-    "scripts/denylist-check.test.sh",
-    "apps/web/content/en.yaml"
+    "apps/web/content/en.yaml",
+    "mise.toml",
+    ".github/workflows/ci.yml"
    ],
-   "raw_artifact": "::xpm-ac AC20::\n== real content file copy, real script, placeholder term ==\n--- clean: exit=0\ndenylist-check: clean (1 files)\nterm not printed\n--- card_outcome: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n--- result_line: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n",
-   "no_visual_reason": "CLI exit codes and output, no rendered state",
-   "verdict_reason": "clean copy exits 0; card outcome and result_line holding the placeholder term each exit 1, naming the file, term not printed",
-   "verdict": "pass"
+   "raw_artifact": "::xpm-ac AC20::\n== real content file copy, real script, placeholder term ==\n--- clean: planted-term lines in file: 0\n--- clean: exit=0\ndenylist-check: clean (1 files)\nterm not printed\n--- card_outcome: planted-term lines in file: 1\n--- card_outcome: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n--- result_line: planted-term lines in file: 1\n--- result_line: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n",
+   "verdict": "pass",
+   "no_visual_reason": "tooling exit codes and output, no rendered state",
+   "verdict_reason": "Clean copy exits 0; card outcome and result_line variants each exit 1 with 'term never printed' and no planted term in output."
   },
   {
    "id": "AC1",
-   "text": "routed to web",
+   "text": "The hero shows the name \"Jakub Igla\" as the main heading. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC1)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC2",
-   "text": "routed to web",
+   "text": "The hero shows the headline \"Principal Data Platform Architect. Databricks Partner Champion.\" as read from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC2)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC3",
-   "text": "routed to web",
+   "text": "The hero shows a one-line value statement taken from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC3)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC4",
-   "text": "routed to web",
+   "text": "The hero carries a primary call to action that takes the visitor to the contact links ([FR-015](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-015.md)). ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC4)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC5",
-   "text": "routed to web",
+   "text": "The hero name, headline and call to action are real HTML text present in the first paint, not drawn only on a canvas. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC5)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC6",
-   "text": "routed to web",
+   "text": "The brand on the hero is the person; \"JacOps\" does not appear in the hero final state. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC6)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC7",
-   "text": "routed to web",
+   "text": "The section shows between 4 and 6 cards, each read from the content file. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC1)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC8",
-   "text": "routed to web",
+   "text": "Each card shows its anonymized label, years, problem, what was built, outcome numbers and a row of tech pills. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC2)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC9",
-   "text": "routed to web",
+   "text": "Every card label is one of the default anonymized labels (for example \"Large European retailer\"); no card shows a real client name. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC3)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC10",
-   "text": "routed to web",
+   "text": "No card states a country or region finer than \"European\", a sector finer than one word, counts of subsidiaries or business units, or internal codenames. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC4)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC11",
-   "text": "routed to web",
+   "text": "Each card has a small icon tile top left and a translucent glass surface with a hairline border. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC5)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC12",
-   "text": "routed to web",
+   "text": "The section shows exactly the four offer items from the content file. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC1)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC13",
-   "text": "routed to web",
+   "text": "Each item states who it is for and what they get. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC2)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC14",
-   "text": "routed to web",
+   "text": "The section shows no rates, no \"for hire\" banner and no availability date. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC3)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC15",
-   "text": "routed to web",
+   "text": "The page shows the line \"RFP response that won a multi-million contract\" read from the content file. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC1)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC16",
-   "text": "routed to web",
+   "text": "The line names no client and states no contract figure. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC2)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC17",
-   "text": "routed to web",
+   "text": "The section lists the eight certifications from the content file: Databricks Data Engineer Associate, Databricks Data Engineer Professional, CKA, Terraform Associate, Azure Solutions Architect Expert, Azure Security Engineer, Azure Administrator and AWS Solutions Architect Associate. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC1)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC18",
-   "text": "routed to web",
+   "text": "An item with a public verification or event URL in the content file renders as a link to it. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC2)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC19",
-   "text": "routed to web",
+   "text": "Speaking shows SQLDay Lite 2026 (Gdansk, 25 Sep 2026), \"SQL Server to Databricks Migration - A Practical Guide Using GenAI\", and no other session. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC3)",
    "command": "n/a",
-   "raw_artifact": "skipped",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "paths": [],
+   "raw_artifact": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   }
  ],
  "summary": {
@@ -177,7 +197,7 @@
   "total": 20
  },
  "branch": "feature/PS-15-visitors-see-the-hero-selected-work",
- "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+ "commit_sha": "550a9bed96781386bf140a5abafac8f0cad5309c",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"
