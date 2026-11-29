@@ -32,8 +32,13 @@ const { hero } = Astro.props;
     flex-wrap: wrap;
     justify-content: space-between;
     margin: 0;
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     color: var(--muted);
+  }
+  .identity span:first-child {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    color: var(--text);
   }
   .identity span {
     min-width: 0;
@@ -46,12 +51,13 @@ const { hero } = Astro.props;
     padding: var(--space-7) 0;
   }
   h1 {
-    font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+    font-size: clamp(var(--text-2xl), 5.5vw, var(--text-hero));
     max-width: 22ch;
   }
   .lede {
     margin: 0 0 var(--space-6);
-    font-size: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
     color: var(--muted);
   }
   .actions {
@@ -65,7 +71,7 @@ const { hero } = Astro.props;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: var(--text-base);
     text-decoration: none;
     color: var(--text);
   }
@@ -75,7 +81,7 @@ const { hero } = Astro.props;
     color: var(--on-accent);
   }
   .secondary {
-    background: var(--surface);
+    background: transparent;
   }
   @media (max-width: 40rem) {
     .identity {

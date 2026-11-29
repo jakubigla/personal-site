@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "PS-4",
+  "ticket": "PS-4",
+  "title": "PS-4 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/34/files",
+  "feature_label": "Design tokens on the skeleton page - PR #34 diff (not deployed)",
+  "frs": [],
+  "pr": 34,
+  "steps": [
+    {
+      "label": "Open docs/design/direction.md and read the owner's approval and the four linked mockups."
+    },
+    {
+      "label": "Start the site with npm run dev in apps/web and open the home page."
+    },
+    {
+      "label": "Switch the operating system between light and dark and check the page colours follow."
+    },
+    {
+      "label": "Open apps/web/src/design/tokens.css and check the easing and duration tokens are named and between 150 and 900 ms."
+    }
+  ],
+  "generated_at": "2026-11-29T12:26:37Z"
+}
