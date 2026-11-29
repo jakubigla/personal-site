@@ -40,6 +40,8 @@ proof:
       label: Resident Solutions Architect, Databricks Professional Services
     - value: About 15
       label: platform engineers led in my practice
+  # The strip's name for screen readers; it has no visible heading.
+  label: At a glance
 
 how_i_deliver:
   title: How I deliver
@@ -48,6 +50,7 @@ how_i_deliver:
 # Newest first on the page whatever the order here; a role without `end` is current.
 timeline:
   title: Experience
+  current_label: now
   entries:
     - employer: Xebia
       start: 2025
@@ -72,6 +75,7 @@ timeline:
 footer:
   entity: Jakub Igla JacOps
   nip: "8411682287"
+  nip_label: NIP
   privacy_note: This site sets no cookies and does no tracking.
   built_note:
     title: How this site was built

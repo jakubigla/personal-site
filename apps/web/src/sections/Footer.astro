@@ -5,14 +5,15 @@ interface Props {
   footer: Content["footer"];
 }
 const { footer } = Astro.props;
+// The build drops the whitespace between source lines, so the built note's spaces are explicit.
 ---
 
 <footer id="contact">
   <div class="note">
-    <p>{footer.entity}, NIP {footer.nip}. {footer.privacy_note}</p>
+    <p>{footer.entity}, {footer.nip_label} {footer.nip}. {footer.privacy_note}</p>
     <p>
-      <strong>{footer.built_note.title}.</strong>
-      {footer.built_note.text}
+      <strong>{footer.built_note.title}.</strong>{" "}
+      {footer.built_note.text}{" "}
       <a href={footer.built_note.href} rel="noopener">{footer.built_note.link_label}</a>
     </p>
   </div>

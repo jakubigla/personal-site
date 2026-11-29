@@ -7,7 +7,7 @@ interface Props {
 const { proof } = Astro.props;
 ---
 
-<section class="section" id="proof" aria-label="At a glance">
+<section class="section" id="proof" aria-label={proof.label}>
   <ul>
     {
       proof.items.map((item) => (

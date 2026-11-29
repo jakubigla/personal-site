@@ -68,6 +68,22 @@ describe("CV PDF", () => {
     expect(baseText).toContain("jakub.igla@gmail.com");
   });
 
+  it("lists the career entries and the proof facts from the content file", async () => {
+    expect(baseText).toContain("Experience");
+    expect(baseText).toContain("Xebia");
+    expect(baseText).toContain("2021-2025");
+    expect(baseText).toContain("Founded and ran a software company.");
+    expect(baseText).toContain("20 years");
+    const changed = build(
+      "timeline-changed",
+      committed.replace(/^( {4}- employer:) Xebia$/m, "$1 Some Other Employer"),
+    );
+    expect(changed.run.status).toBe(0);
+    const text = await pdfText(changed.pdf);
+    expect(text).toContain("Some Other Employer");
+    expect(text).not.toContain("Xebia");
+  });
+
   it("changes a fact in the PDF when the same fact changes in the content file", async () => {
     const changed = build(
       "changed",

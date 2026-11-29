@@ -176,6 +176,30 @@ describe("static build", () => {
     );
   });
 
+  it("keeps the spaces between the built note's title, text and link", () => {
+    const footer = /<footer[\s\S]*<\/footer>/.exec(base.html)?.[0] ?? "";
+    const text = footer.replace(/<[^>]+>/g, "");
+    expect(text).toContain("How this site was built. This site was built");
+    expect(text).toContain("delivery framework. See the code on GitHub");
+  });
+
+  it("takes the tax number's label, the proof strip's name and the current role's word from the content file", () => {
+    const changed = build(
+      "labels",
+      committed
+        .replace(/^( {2}nip_label:).*$/m, "$1 Tax ID")
+        .replace(/^( {2}label:) At a glance$/m, "$1 In short")
+        .replace(/^( {2}current_label:).*$/m, "$1 present"),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toMatch(/Jakub Igla JacOps[^<]*Tax ID[^<]*8411682287/);
+    expect(changed.html).toMatch(
+      /<section[^>]*id="proof"[^>]*aria-label="In short"|<section[^>]*aria-label="In short"[^>]*id="proof"/,
+    );
+    expect(changed.html).toContain("2025-present");
+    expect(changed.html).not.toContain("NIP");
+  });
+
   it("does not name the delivery framework in the built note", () => {
     expect(base.html.toLowerCase()).not.toContain("xpm");
   });

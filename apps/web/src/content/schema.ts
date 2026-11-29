@@ -35,6 +35,8 @@ const contentFileSchema = z.strictObject({
     secondary_link: link,
   }),
   proof: z.strictObject({
+    // The strip's accessible name: it has no visible heading.
+    label: text,
     // A strip reads as proof only at a glance: fewer than 4 looks thin, more than 6 stops being scannable.
     items: z
       .array(z.strictObject({ value: text, label: text }))
@@ -47,6 +49,8 @@ const contentFileSchema = z.strictObject({
   }),
   timeline: z.strictObject({
     title: text,
+    // Ends the year range of the current role, e.g. "2025-now".
+    current_label: text,
     entries: z
       .array(
         z
@@ -67,6 +71,8 @@ const contentFileSchema = z.strictObject({
     entity: text,
     // The company tax number, shown beside the entity; ten digits.
     nip: z.string().regex(/^\d{10}$/),
+    // The name the tax number is shown under, e.g. "NIP".
+    nip_label: text,
     privacy_note: text,
     built_note: z.strictObject({ title: text, text, link_label: text }),
     links: z.array(link).min(1),
@@ -88,7 +94,7 @@ export const contentSchema = contentFileSchema.transform((file) => {
     ...file.timeline,
     // Sorted here so the order never depends on how the file happens to list the roles.
     entries: file.timeline.entries
-      .map((entry) => ({ ...entry, years: `${entry.start}-${entry.end ?? "now"}` }))
+      .map((entry) => ({ ...entry, years: `${entry.start}-${entry.end ?? file.timeline.current_label}` }))
       .sort((a, b) => b.start - a.start || (b.end ?? Infinity) - (a.end ?? Infinity)),
   };
   return {

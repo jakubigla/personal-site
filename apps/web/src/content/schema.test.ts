@@ -87,8 +87,15 @@ describe("content file", () => {
     });
 
     it("rejects an entry that ends before it starts", () => {
-      const broken = valid.replace(/^( {6}start: )\d+$/m, (_, key) => `${key}3000`);
-      expect(() => parseContent(broken)).toThrow(/timeline\.entries/);
+      // Inside the year bounds, so only the end-after-start rule can reject it.
+      const broken = valid.replace(/^( {6}end: )2025$/m, "$12019");
+      expect(broken).not.toBe(valid);
+      expect(() => parseContent(broken)).toThrow(/timeline\.entries\.1: end is before start/);
+    });
+
+    it("ends the current role's years with the label from the content file", () => {
+      const relabelled = valid.replace(/^( {2}current_label:).*$/m, "$1 present");
+      expect(parseContent(relabelled).timeline.entries[0].years).toMatch(/^\d{4}-present$/);
     });
   });
   describe("footer", () => {
