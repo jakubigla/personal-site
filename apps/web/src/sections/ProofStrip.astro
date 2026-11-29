@@ -7,7 +7,7 @@ interface Props {
 const { proof } = Astro.props;
 ---
 
-<section class="section" id="proof" aria-label={proof.label} data-proof>
+<section class="section" id="proof" aria-label={proof.label} data-proof data-act>
   <ul>
     {
       proof.items.map((item) => (
@@ -55,6 +55,8 @@ const { proof } = Astro.props;
     font-weight: 400;
     line-height: 1.1;
     color: var(--accent);
+    /* Equal-width digits, so the count does not shift the line each frame. */
+    font-variant-numeric: tabular-nums;
   }
   /* The final value main.ts keeps for assistive tech while the visible copy counts up. */
   .value :global([data-count-final]) {
@@ -110,21 +112,26 @@ const { proof } = Astro.props;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* Held at the start until the strip is seen; only the engine's full variant sets data-motion. */
-    :global(html[data-motion="full"]) :global([data-proof]:not([data-proof-run])) .bar {
+    /* Held at the start until the strip is counted; only the engine's full variant sets data-motion,
+       and the engine marks an act final when the page loads at or past it (a #hash). */
+    :global(html[data-motion="full"])
+      :global([data-proof]:not([data-proof-run], [data-act-state="final"])) .bar {
       transform: scaleX(0);
     }
-    :global(html[data-motion="full"]) :global([data-proof]:not([data-proof-run])) .panel {
+    :global(html[data-motion="full"])
+      :global([data-proof]:not([data-proof-run], [data-act-state="final"])) .panel {
       opacity: 0;
     }
-    :global(html[data-motion="full"]) :global([data-proof][data-proof-run]) .bar {
-      animation: bar-grow 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    :global(html[data-motion="full"])
+      :global([data-proof][data-proof-run]:not([data-act-state="final"])) .bar {
+      animation: bar-grow var(--duration-stage) var(--ease-standard) both;
     }
-    /* Each panel appears in turn, then both settle together once the third is in. */
-    :global(html[data-motion="full"]) :global([data-proof][data-proof-run]) .panel {
+    /* Each panel appears in turn, then both settle together once the bar has grown. */
+    :global(html[data-motion="full"])
+      :global([data-proof][data-proof-run]:not([data-act-state="final"])) .panel {
       animation:
-        panel-in 400ms ease-out calc(var(--n) * 400ms) both,
-        panel-settle 500ms ease-in-out 1500ms forwards;
+        panel-in var(--duration-slow) var(--ease-standard) calc(var(--n) * var(--duration-fast)) both,
+        panel-settle var(--duration-slow) var(--ease-stage) var(--duration-stage) forwards;
     }
   }
 

@@ -146,6 +146,29 @@ test.describe("with script on", () => {
     await expect(page.locator("#proof .breakout .value")).toHaveText("About 15");
   });
 
+  for (const hash of ["#proof", "#timeline"]) {
+    test(`loading /${hash} shows the strip in its final state, as the engine settles every act`, async ({
+      page,
+    }) => {
+      await page.goto(`/${hash}`);
+      await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+      await expect(page.locator("#proof")).toHaveAttribute("data-act-state", "final");
+      await expect(page.locator("#proof li:first-child .value")).toHaveText("20 years");
+      await expect(page.locator("#proof li:first-child .value [aria-hidden]")).toHaveCount(0);
+      // Nothing is left waiting at its start: the bar is full length, the panels are in.
+      expect(
+        await page
+          .locator("#proof .breakout .bar")
+          .evaluate((el) => getComputedStyle(el).transform),
+      ).toBe("none");
+      expect(
+        await page
+          .locator("#proof .breakout .panel")
+          .evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity)),
+      ).toEqual(["1", "1"]);
+    });
+  }
+
   test("reduced motion keeps every final value and the settled figure", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
