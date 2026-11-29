@@ -83,6 +83,18 @@ describe("CV PDF", () => {
     expect(text).not.toContain("Xebia");
   });
 
+  it("lists a role's description in the PDF when the content file gives one", async () => {
+    const withDescription = build(
+      "timeline-description",
+      committed.replace(
+        /^( {4}- employer: Xebia\n {6}start: \d+)$/m,
+        "$1\n      description: A fixture line about the role.",
+      ),
+    );
+    expect(withDescription.run.status).toBe(0);
+    expect(await pdfText(withDescription.pdf)).toContain("A fixture line about the role.");
+  });
+
   it("changes a fact in the PDF when the same fact changes in the content file", async () => {
     const changed = build(
       "changed",

@@ -93,9 +93,18 @@ describe("content file", () => {
       expect(() => parseContent(broken)).toThrow(/timeline\.entries\.1: end is before start/);
     });
 
-    it("takes a role without a description", () => {
-      const entries = parseContent(valid).timeline.entries;
-      expect(entries.every((e) => e.description === undefined)).toBe(true);
+    it("parses a role with and without a description", () => {
+      const withDescription = valid.replace(
+        /^( {4}- employer: Xebia\n {6}start: \d+)$/m,
+        "$1\n      description: A fixture line about the role.",
+      );
+      expect(withDescription).not.toBe(valid);
+      const entries = parseContent(withDescription).timeline.entries;
+      expect(entries.find((e) => e.employer === "Xebia")?.description).toBe(
+        "A fixture line about the role.",
+      );
+      expect(entries.some((e) => e.description === undefined)).toBe(true);
+      expect(() => parseContent(valid)).not.toThrow();
     });
 
     it("ends the current role's years with the label from the content file", () => {

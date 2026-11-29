@@ -163,8 +163,21 @@ describe("static build", () => {
     expect(at).toEqual([...at].sort((a, b) => a - b));
     expect(section).toContain("2025-now");
     expect(section).toContain("2021-2025");
-    // No role carries a description in the committed content, so none is rendered.
-    expect(section).not.toContain('class="description"');
+  });
+
+  it("renders a role's description under its entry when the content file gives one", () => {
+    const withDescription = build(
+      "timeline-description",
+      committed.replace(
+        /^( {4}- employer: Xebia\n {6}start: \d+)$/m,
+        "$1\n      description: A fixture line about the role.",
+      ),
+    );
+    expect(withDescription.run.status).toBe(0);
+    const section =
+      /<section[^>]*id="timeline"[\s\S]*?<\/section>/.exec(withDescription.html)?.[0] ?? "";
+    const entry = /<article[\s\S]*?Xebia[\s\S]*?<\/article>/.exec(section)?.[0] ?? "";
+    expect(entry).toMatch(/class="description[^"]*"[^>]*>\s*A fixture line about the role\.\s*</);
   });
 
   it("puts a node dot on the centre line for each role", () => {
