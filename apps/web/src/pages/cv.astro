@@ -6,7 +6,7 @@ import { loadContent } from "../content/load";
 import { CV_PDF_PATH } from "../content/schema";
 
 // The print source of cv.pdf: the build renders this page to PDF, then drops it from the output.
-const { sections, hero, champion, how_i_deliver, footer } = loadContent();
+const { sections, hero, champion, proof, how_i_deliver, timeline, footer } = loadContent();
 ---
 
 <html lang="en">
@@ -27,10 +27,38 @@ const { sections, hero, champion, how_i_deliver, footer } = loadContent();
         )
       }
       {
+        sections.proof_strip && (
+          <section aria-label={proof.label}>
+            <ul class="proof">
+              {proof.items.map((item) => (
+                <li>
+                  <strong>{item.value}</strong> {item.label}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      {
         sections.how_i_deliver && (
           <section>
             <h2>{how_i_deliver.title}</h2>
             <p>{how_i_deliver.body}</p>
+          </section>
+        )
+      }
+      {
+        sections.timeline && (
+          <section>
+            <h2>{timeline.title}</h2>
+            {timeline.entries.map((entry) => (
+              <article>
+                <h3>
+                  {entry.employer}, {entry.years}
+                </h3>
+                {entry.description && <p>{entry.description}</p>}
+              </article>
+            ))}
           </section>
         )
       }
@@ -73,9 +101,17 @@ const { sections, hero, champion, how_i_deliver, footer } = loadContent();
     margin: 0;
     font-weight: 600;
   }
-  footer ul {
+  footer ul,
+  .proof {
     padding: 0;
     list-style: none;
+  }
+  h3 {
+    margin: var(--space-3) 0 0;
+    font-size: 11pt;
+  }
+  article p {
+    margin: 0;
   }
   @page {
     size: A4;

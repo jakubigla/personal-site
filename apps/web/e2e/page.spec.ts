@@ -13,8 +13,15 @@ test("the page reads top to bottom with JavaScript off", async ({ page }) => {
   await expect(page.getByText("RFP response that won a multi-million contract")).toBeVisible();
   // The hero repeats the LinkedIn link (design: secondary action), so scope to the footer.
   await expect(page.locator("#contact").getByRole("link", { name: "LinkedIn" })).toBeVisible();
-  await expect(page.locator("#contact").getByRole("link", { name: "GitHub" })).toBeVisible();
+  await expect(
+    page.locator("#contact").getByRole("link", { name: "GitHub", exact: true }),
+  ).toBeVisible();
   await expect(page.getByText("This site sets no cookies")).toBeVisible();
+  await expect(page.getByText("How this site was built")).toBeVisible();
+  await expect(page.getByRole("link", { name: "See the code on GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/jakubigla/personal-site",
+  );
   await expect(page.getByRole("heading", { name: "How I deliver" })).toHaveCount(0);
 });
 

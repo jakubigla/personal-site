@@ -11,10 +11,13 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseContent } from "../src/content/load";
 import { budgetViolations, scriptWeight } from "./script-weight";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
+// The tax number is read from the committed content, never typed here.
+const nip = parseContent(committed).footer.nip;
 // The CSP is script-src 'self', so only a script loaded from a file may ship.
 // A JSON-LD block is data the browser never runs, so the CSP does not govern it.
 const inlineScript = /<script(?![^>]* src=)(?![^>]* type="application\/ld\+json")/i;
@@ -280,6 +283,152 @@ describe("static build", () => {
     expect(relabelled.html).toMatch(/href="\/cv\.pdf"[^>]*>\s*Download my CV/);
   });
 
+  it("renders each proof item as text from the content file, 4 to 6 of them", () => {
+    const strip = /<section[^>]*id="proof"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+    const items = strip.match(/<li[\s>]/g) ?? [];
+    expect(items.length).toBeGreaterThanOrEqual(4);
+    expect(items.length).toBeLessThanOrEqual(6);
+    expect(strip).toMatch(
+      /<li[^>]*>\s*<[^>]+>\s*20 years\s*<\/[^>]+>\s*<[^>]+>\s*in technology\s*</,
+    );
+  });
+
+  it("changes the proof strip from the content file alone", () => {
+    const changed = build(
+      "proof-changed",
+      committed.replace(/^( {4}- value:) 20 years$/m, "$1 21 years"),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toContain("21 years");
+    expect(base.html).not.toContain("21 years");
+  });
+
+  it("omits the proof strip and the timeline while their flags are off", () => {
+    const off = build(
+      "proof-timeline-off",
+      committed
+        .replace(/proof_strip: true/, "proof_strip: false")
+        .replace(/timeline: true/, "timeline: false"),
+    );
+    expect(off.run.status).toBe(0);
+    expect(off.html).not.toContain('id="proof"');
+    expect(off.html).not.toContain('id="timeline"');
+  });
+
+  it("lists every career entry newest first with employer and years", () => {
+    const section = /<section[^>]*id="timeline"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+    const employers = ["Xebia", "GetInData", "Zuhlke", "Valtech London", "Own software company"];
+    const at = employers.map((name) => section.indexOf(name));
+    expect(at.every((i) => i >= 0)).toBe(true);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    expect(section).toContain("2025-now");
+    expect(section).toContain("2021-2025");
+  });
+
+  it("renders a role's description under its entry when the content file gives one", () => {
+    const withDescription = build(
+      "timeline-description",
+      committed.replace(
+        /^( {4}- employer: Xebia\n {6}start: \d+)$/m,
+        "$1\n      description: A fixture line about the role.",
+      ),
+    );
+    expect(withDescription.run.status).toBe(0);
+    const section =
+      /<section[^>]*id="timeline"[\s\S]*?<\/section>/.exec(withDescription.html)?.[0] ?? "";
+    const entry = /<article[\s\S]*?Xebia[\s\S]*?<\/article>/.exec(section)?.[0] ?? "";
+    expect(entry).toMatch(/class="description[^"]*"[^>]*>\s*A fixture line about the role\.\s*</);
+  });
+
+  it("puts a node dot on the centre line for each role", () => {
+    const section = /<section[^>]*id="timeline"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+    expect(section.match(/<li[\s>]/g)).toHaveLength(5);
+    expect(section.match(/class="[^"]*\bnode\b/g)).toHaveLength(5);
+  });
+
+  it("states in the footer how the site was built and links to the public repository", () => {
+    const footer = /<footer[\s\S]*<\/footer>/.exec(base.html)?.[0] ?? "";
+    expect(footer).toContain("How this site was built");
+    expect(footer).toMatch(/built by AI agents under my own delivery framework/);
+    expect(footer).toMatch(
+      /<a href="https:\/\/github\.com\/jakubigla\/personal-site"[^>]*>[^<]*<\/a>/,
+    );
+  });
+
+  it("keeps the spaces between the built note's title, text and link", () => {
+    const footer = /<footer[\s\S]*<\/footer>/.exec(base.html)?.[0] ?? "";
+    const text = footer.replace(/<[^>]+>/g, "");
+    expect(text).toContain("How this site was built. This site was built");
+    expect(text).toContain("delivery framework. See the code on GitHub");
+  });
+
+  it("takes the tax number's label, the proof strip's name and the current role's word from the content file", () => {
+    const changed = build(
+      "labels",
+      committed
+        .replace(/^( {2}nip_label:).*$/m, "$1 Tax ID")
+        .replace(/^( {2}label:) At a glance$/m, "$1 In short")
+        .replace(/^( {2}current_label:).*$/m, "$1 present"),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toMatch(new RegExp(`Jakub Igla JacOps[^<]*Tax ID[^<]*${nip}`));
+    expect(changed.html).toMatch(
+      /<section[^>]*id="proof"[^>]*aria-label="In short"|<section[^>]*aria-label="In short"[^>]*id="proof"/,
+    );
+    expect(changed.html).toContain("2025-present");
+    expect(changed.html).not.toContain("NIP");
+  });
+
+  it("does not name the delivery framework in the built note", () => {
+    expect(base.html.toLowerCase()).not.toContain("xpm");
+  });
+
+  it("takes the repository link of the built note from the content file", () => {
+    const moved = build(
+      "repo-moved",
+      committed.replace(/^( {2}repo:).*$/m, "$1 https://github.com/someone/else"),
+    );
+    expect(moved.run.status).toBe(0);
+    expect(moved.html).toContain('href="https://github.com/someone/else"');
+    expect(moved.html).not.toContain("jakubigla/personal-site");
+  });
+
+  it("reads the legal entity and the privacy note from the content file", () => {
+    expect(base.html).toMatch(/<footer[\s\S]*Jakub Igla JacOps/);
+    expect(base.html).toMatch(/<footer[\s\S]*no cookies and does no tracking/);
+    const changed = build(
+      "footer-text",
+      committed
+        .replace(/^( {2}entity:).*$/m, "$1 Some Other Entity")
+        .replace(/^( {2}privacy_note:).*$/m, "$1 A different privacy note."),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toContain("Some Other Entity");
+    expect(changed.html).toContain("A different privacy note.");
+    expect(changed.html).not.toContain("Jakub Igla JacOps");
+  });
+
+  it("shows the tax number next to the legal entity, read from the content file", () => {
+    expect(base.html).toMatch(new RegExp(`Jakub Igla JacOps[^<]*NIP[^<]*${nip}`));
+    // An all-zero number satisfies the checksum, so it stands in for "a different valid number".
+    const changed = build("nip", committed.replace(/^( {2}nip:).*$/m, '$1 "0000000000"'));
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*0000000000/);
+    expect(changed.html).not.toContain(nip);
+  });
+
+  it("fails the build when the tax number is missing, malformed or fails its checksum", () => {
+    const missing = build("nip-missing", committed.replace(/^ {2}nip:.*\n/m, ""));
+    expect(missing.run.status).not.toBe(0);
+    expect(missing.output).toMatch(/footer\.nip/);
+    const malformed = build("nip-bad", committed.replace(/^( {2}nip:).*$/m, '$1 "12345"'));
+    expect(malformed.run.status).not.toBe(0);
+    const typo = `${nip.slice(0, 9)}${(Number(nip[9]) + 1) % 10}`;
+    const wrongSum = build("nip-typo", committed.replace(/^( {2}nip:).*$/m, `$1 "${typo}"`));
+    expect(wrongSum.run.status).not.toBe(0);
+    expect(wrongSum.output).toMatch(/checksum/);
+  });
+
   it("is readable without JavaScript: the text is in the HTML and no inline script ships", () => {
     expect(base.html).toContain("<h1");
     expect(base.html).not.toMatch(inlineScript);
@@ -402,7 +551,7 @@ describe("static build", () => {
       "order",
       on.replace(
         /^section_order:.*$/m,
-        "section_order: [how_i_deliver, hero, selected_work, how_i_can_help, credentials, motion_demo]",
+        "section_order: [how_i_deliver, hero, proof_strip, selected_work, how_i_can_help, timeline, credentials, motion_demo]",
       ),
     );
     expect(swapped.run.status).toBe(0);

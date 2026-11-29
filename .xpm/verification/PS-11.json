@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "PS-11",
+  "ticket": "PS-11",
+  "title": "PS-11 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/51/files",
+  "feature_label": "Proof strip, timeline and footer - PR #51 diff (not deployed)",
+  "frs": [
+    "FR-004",
+    "FR-010",
+    "FR-020",
+    "FR-021"
+  ],
+  "pr": 51,
+  "steps": [
+    {
+      "label": "Open the page and scroll to the proof strip: it shows four to six values, each with a short label."
+    },
+    {
+      "label": "Scroll to the career timeline: every role appears newest first with its employer and years (the short descriptions are deferred to PS-59), cards alternating around a centre line."
+    },
+    {
+      "label": "Narrow the window to 360 px wide: the timeline entries stack in a single column."
+    },
+    {
+      "label": "Turn JavaScript off and reload: the full timeline and its centre line are still visible."
+    },
+    {
+      "label": "Read the footer: it shows the how-this-site-was-built note with a link to the GitHub repository, the legal entity with its NIP, and the no cookies and no tracking note."
+    },
+    {
+      "label": "Change one proof value in apps/web/content/en.yaml and rebuild: the strip shows the new value with no layout change."
+    }
+  ],
+  "generated_at": "2026-11-29T18:42:37Z"
+}

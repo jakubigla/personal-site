@@ -4,6 +4,8 @@ import { MAIN_SECTIONS } from "../content/schema";
 import { buildSeo } from "../head/seo";
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
+import ProofStrip from "../sections/ProofStrip.astro";
+import Timeline from "../sections/Timeline.astro";
 import SelectedWork from "../sections/SelectedWork.astro";
 import HowICanHelp from "../sections/HowICanHelp.astro";
 import Credentials from "../sections/Credentials.astro";
@@ -22,10 +24,12 @@ const renderers = {
     Component: Hero,
     props: { hero: content.hero, champion: content.champion, portrait: content.portrait },
   },
+  proof_strip: { Component: ProofStrip, props: { proof: content.proof } },
   selected_work: { Component: SelectedWork, props: { section: content.selected_work } },
   how_i_can_help: { Component: HowICanHelp, props: { section: content.how_i_can_help } },
   credentials: { Component: Credentials, props: { section: content.credentials } },
   how_i_deliver: { Component: HowIDeliver, props: { section: content.how_i_deliver } },
+  timeline: { Component: Timeline, props: { section: content.timeline } },
   motion_demo: { Component: MotionDemo, props: { section: content.motion_demo } },
 } satisfies Record<(typeof MAIN_SECTIONS)[number], unknown>;
 
