@@ -1,0 +1,53 @@
+
+Running 5 tests using 1 worker
+
+[1/5] ../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:19:3 › script on › AC1: the bar grows past the card edge on entering the viewport
+../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:19:3 › script on › AC1: the bar grows past the card edge on entering the viewport
+::xpm-ac AC1::
+
+before scroll bar transform: matrix(0, 0, 0, 1, 0, 0)
+
+bar right minus card right (px): 1.9013671875
+
+[2/5] ../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:36:3 › script on › AC2: second then third panel stack, then settle
+../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:36:3 › script on › AC2: second then third panel stack, then settle
+::xpm-ac AC2::
+
+panel timings: [{"n":2,"enterAt":800,"enterEnd":1200.0000000000002,"settleAt":1500},{"n":1,"enterAt":400,"enterEnd":800,"settleAt":1500}]
+
+settled panel x offsets: [8,4]
+
+[3/5] ../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:62:3 › script on › AC3: other numbers count up from zero exactly once per page view
+../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:62:3 › script on › AC3: other numbers count up from zero exactly once per page view
+::xpm-ac AC3::
+
+aria snapshot before count: "- listitem:\n  - strong: 20 years\n  - text: in technology"
+
+observed values: ["0 years","0 years","1 years","2 years","3 years","3 years","4 years","5 years","5 years","6 years","7 years","7 years","8 years","8 years","9 years","10 years","10 years","11 years","11 years","12 years","12 years","12 years","13 years","13 years","14 years","14 years","14 years","15 years","15 years","15 years","16 years","16 years","16 years","16 years","17 years","17 years","17 years","17 years","17 years","18 years","18 years","18 years","18 years","18 years","18 years","18 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","19 years","20 years"]
+
+counted items final: ["20 years","6-7 years","Former RSA"]
+
+[4/5] ../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:95:1 › AC4: the breakout figure is chosen in the content file, not layout code
+../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:95:1 › AC4: the breakout figure is chosen in the content file, not layout code
+::xpm-ac AC4::
+
+content file entry: - value: About 15
+      label: platform engineers led in my practice
+      # The one scale figure drawn as a bar that outgrows its card; the others count up.
+      breakout: true
+
+layout hardcodes a figure: false | layout reads item.breakout: true
+
+rendered breakout figure: ["About 15"] count: 1
+
+[5/5] ../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:116:1 › AC5: every number's final value is in the HTML before any animation
+../../.xpm/state/evidence/PS-16/exercise-web.spec.ts:116:1 › AC5: every number's final value is in the HTML before any animation
+::xpm-ac AC5::
+
+HTTP/ status: 200
+
+proof values from content: ["20 years","6-7 years","Former RSA","About 15"]
+
+script-off strip text: "20 years\nin technology\n6-7 years\nbuilding on Databricks\nFormer RSA\nResident Solutions Architect, Databricks Professional Services\nAbout 15\nplatform engineers led in my practice"
+
+  5 passed (14.7s)

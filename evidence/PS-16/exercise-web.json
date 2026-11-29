@@ -1,0 +1,89 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "When the proof strip enters the viewport, the chosen figure's line or bar grows past the edge of its card. (FR-005 AC1)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/proof/",
+    "apps/web/src/sections/ProofStrip.astro",
+    ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "before scroll bar transform: matrix(0, 0, 0, 1, 0, 0)\n\nbar right minus card right (px): 1.9013671875",
+   "verdict": "pass",
+   "verdict_reason": "bar transform starts at scale 0 then bar right edge exceeds card right by 1.9px",
+   "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run"
+  },
+  {
+   "id": "AC2",
+   "text": "The card stacks a second and then a third panel to hold the growing figure, then the stack settles. (FR-005 AC2)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/proof/",
+    "apps/web/src/sections/ProofStrip.astro",
+    ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "panel timings: [{\"n\":2,\"enterAt\":800,\"enterEnd\":1200.0000000000002,\"settleAt\":1500},{\"n\":1,\"enterAt\":400,\"enterEnd\":800,\"settleAt\":1500}]\n\nsettled panel x offsets: [8,4]",
+   "verdict": "pass",
+   "verdict_reason": "panel enter delays 400 then 800, settle at 1500 >= third enterEnd, settled offsets 8,4",
+   "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run"
+  },
+  {
+   "id": "AC3",
+   "text": "Every other numeric item counts up from zero to its final value exactly once per page view. (FR-005 AC3)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/proof/",
+    "apps/web/src/sections/ProofStrip.astro",
+    ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "aria snapshot before count: \"- listitem:\\n  - strong: 20 years\\n  - text: in technology\"\n\nobserved values: [\"0 years\",\"0 years\",\"1 years\",\"2 years\",\"3 years\",\"3 years\",\"4 years\",\"5 years\",\"5 years\",\"6 years\",\"7 years\",\"7 years\",\"8 years\",\"8 years\",\"9 years\",\"10 years\",\"10 years\",\"11 years\",\"11 years\",\"12 years\",\"12 years\",\"12 years\",\"13 years\",\"13 years\",\"14 years\",\"14 years\",\"14 years\",\"15 years\",\"15 years\",\"15 years\",\"16 years\",\"16 years\",\"16 years\",\"16 years\",\"17 years\",\"17 years\",\"17 years\",\"17 years\",\"17 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"20 years\"]\n\ncounted items final: [\"20 years\",\"6-7 years\",\"Former RSA\"]",
+   "verdict": "pass",
+   "verdict_reason": "observed counts rise monotonically from 0 to a single 20 years while aria snapshot keeps 20 years",
+   "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run"
+  },
+  {
+   "id": "AC4",
+   "text": "Which figure breaks out is set in the content file, not in layout code. (FR-005 AC4)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro",
+    "apps/web/src/content/schema.ts",
+    ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "content file entry: - value: About 15\n      label: platform engineers led in my practice\n      # The one scale figure drawn as a bar that outgrows its card; the others count up.\n      breakout: true\n\nlayout hardcodes a figure: false | layout reads item.breakout: true\n\nrendered breakout figure: [\"About 15\"] count: 1",
+   "verdict": "pass",
+   "verdict_reason": "breakout: true sits on About 15 in en.yaml, layout hardcodes no figure and renders exactly one breakout",
+   "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run"
+  },
+  {
+   "id": "AC5",
+   "text": "The final value of every number is present in the HTML before any animation runs. (FR-005 AC5)",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro",
+    ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "HTTP/ status: 200\n\nproof values from content: [\"20 years\",\"6-7 years\",\"Former RSA\",\"About 15\"]\n\nscript-off strip text: \"20 years\\nin technology\\n6-7 years\\nbuilding on Databricks\\nFormer RSA\\nResident Solutions Architect, Databricks Professional Services\\nAbout 15\\nplatform engineers led in my practice\"\n\n  5 passed (14.7s)",
+   "verdict": "pass",
+   "verdict_reason": "HTTP/ 200 and every proof value is present in the served HTML and script-off text",
+   "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run"
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 5
+ },
+ "branch": "feature/PS-16-a-proof-figure-grows-out-of-its-card",
+ "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

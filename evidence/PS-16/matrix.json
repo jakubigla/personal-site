@@ -1,0 +1,305 @@
+{
+  "ticket_key": "PS-16",
+  "branch": "feature/PS-16-a-proof-figure-grows-out-of-its-card",
+  "local_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+  "nonprd_sha": null,
+  "captured": "2026-11-29T21:29:14Z",
+  "exercisers_dispatched": [
+    "web"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "When the proof strip enters the viewport, the chosen figure's line or bar grows past the edge of its card. (FR-005 AC1)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/proof/",
+          "apps/web/src/sections/ProofStrip.astro",
+          ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "before scroll bar transform: matrix(0, 0, 0, 1, 0, 0)\n\nbar right minus card right (px): 1.9013671875",
+        "verdict": "pass",
+        "verdict_reason": "bar transform starts at scale 0 then bar right edge exceeds card right by 1.9px",
+        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
+        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC1/video.webm",
+            "bytes": 155435,
+            "sha256": "8e29dbf3e7cea21badf843a4658047d809f147816ac2e678d1fc5f8c4d00ad12",
+            "status": "ok",
+            "duration_s": 1.9,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC1/trace.zip",
+            "bytes": 2880571,
+            "sha256": "89a98be356cc699ebb573b3e92974cc62c6aac6cb6dc9b72444e50d891648ac2",
+            "status": "ok",
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC1/http.har",
+            "bytes": 21206,
+            "sha256": "4b7b4836226f8a67f8f6e0591728a533c47f57888f055a70f29f169bc3d53ec9",
+            "status": "ok",
+            "requests": 7,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "When the proof strip enters the viewport, the chosen figure's line or bar grows past the edge of its card. (FR-005 AC1)"
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "text": "The card stacks a second and then a third panel to hold the growing figure, then the stack settles. (FR-005 AC2)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/proof/",
+          "apps/web/src/sections/ProofStrip.astro",
+          ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "panel timings: [{\"n\":2,\"enterAt\":800,\"enterEnd\":1200.0000000000002,\"settleAt\":1500},{\"n\":1,\"enterAt\":400,\"enterEnd\":800,\"settleAt\":1500}]\n\nsettled panel x offsets: [8,4]",
+        "verdict": "pass",
+        "verdict_reason": "panel enter delays 400 then 800, settle at 1500 >= third enterEnd, settled offsets 8,4",
+        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
+        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC2/video.webm",
+            "bytes": 204180,
+            "sha256": "4fcd8435d9be6cd4b9b42d99e79d4d0e62fa14bbc4165f8415ddcfcba373243f",
+            "status": "ok",
+            "duration_s": 3.6,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC2/trace.zip",
+            "bytes": 3812799,
+            "sha256": "520f50cec1591e75969487e67bd35b602be7407cabb4b3f6b893d1ed797129c8",
+            "status": "ok",
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC2/http.har",
+            "bytes": 21215,
+            "sha256": "0d1018714f9f0f8cfbfb94639c3f19fbd7b1a3d01df26adbb292c13cb55470f7",
+            "status": "ok",
+            "requests": 7,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The card stacks a second and then a third panel to hold the growing figure, then the stack settles. (FR-005 AC2)"
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "text": "Every other numeric item counts up from zero to its final value exactly once per page view. (FR-005 AC3)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/proof/",
+          "apps/web/src/sections/ProofStrip.astro",
+          ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "aria snapshot before count: \"- listitem:\\n  - strong: 20 years\\n  - text: in technology\"\n\nobserved values: [\"0 years\",\"0 years\",\"1 years\",\"2 years\",\"3 years\",\"3 years\",\"4 years\",\"5 years\",\"5 years\",\"6 years\",\"7 years\",\"7 years\",\"8 years\",\"8 years\",\"9 years\",\"10 years\",\"10 years\",\"11 years\",\"11 years\",\"12 years\",\"12 years\",\"12 years\",\"13 years\",\"13 years\",\"14 years\",\"14 years\",\"14 years\",\"15 years\",\"15 years\",\"15 years\",\"16 years\",\"16 years\",\"16 years\",\"16 years\",\"17 years\",\"17 years\",\"17 years\",\"17 years\",\"17 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"20 years\"]\n\ncounted items final: [\"20 years\",\"6-7 years\",\"Former RSA\"]",
+        "verdict": "pass",
+        "verdict_reason": "observed counts rise monotonically from 0 to a single 20 years while aria snapshot keeps 20 years",
+        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
+        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC3/video.webm",
+            "bytes": 241322,
+            "sha256": "686a10dafe54b2a19ca3cefb2a69909bd0e1fbc4d53708aa53659f98e133b5b0",
+            "status": "ok",
+            "duration_s": 2.3,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC3/trace.zip",
+            "bytes": 2865902,
+            "sha256": "f14c828bca1d42c59c21ee5c8d55bba87f3a6d16075d68cfdef8ebeb9fd695f1",
+            "status": "ok",
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC3/http.har",
+            "bytes": 21211,
+            "sha256": "41f5aa74a879819983af481292e2691c7c22cbf6e5398738037372540328cc4d",
+            "status": "ok",
+            "requests": 7,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Every other numeric item counts up from zero to its final value exactly once per page view. (FR-005 AC3)"
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "text": "Which figure breaks out is set in the content file, not in layout code. (FR-005 AC4)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/src/content/schema.ts",
+          ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "content file entry: - value: About 15\n      label: platform engineers led in my practice\n      # The one scale figure drawn as a bar that outgrows its card; the others count up.\n      breakout: true\n\nlayout hardcodes a figure: false | layout reads item.breakout: true\n\nrendered breakout figure: [\"About 15\"] count: 1",
+        "verdict": "pass",
+        "verdict_reason": "breakout: true sits on About 15 in en.yaml, layout hardcodes no figure and renders exactly one breakout",
+        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
+        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC4/video.webm",
+            "bytes": 81299,
+            "sha256": "aa014ff8e6df2ca51e83ff0f16d6fa7034f18d33d98213739c1d6ea09edc035b",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC4/trace.zip",
+            "bytes": 236406,
+            "sha256": "e4115b7c08c7589973821127b7a987207ffdd01d2d7b4c4c416ecb322dba8b15",
+            "status": "ok",
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC4/http.har",
+            "bytes": 15984,
+            "sha256": "4ca29e2448bb6eaf0f3adaa5885798639d6bc872d78dd9545d9f6ee79e885632",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Which figure breaks out is set in the content file, not in layout code. (FR-005 AC4)"
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "text": "The final value of every number is present in the HTML before any animation runs. (FR-005 AC5)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/sections/ProofStrip.astro",
+          ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "HTTP/ status: 200\n\nproof values from content: [\"20 years\",\"6-7 years\",\"Former RSA\",\"About 15\"]\n\nscript-off strip text: \"20 years\\nin technology\\n6-7 years\\nbuilding on Databricks\\nFormer RSA\\nResident Solutions Architect, Databricks Professional Services\\nAbout 15\\nplatform engineers led in my practice\"\n\n  5 passed (14.7s)",
+        "verdict": "pass",
+        "verdict_reason": "HTTP/ 200 and every proof value is present in the served HTML and script-off text",
+        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
+        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC5/video.webm",
+            "bytes": 81299,
+            "sha256": "c759268d24b72e35492b63ada3d8ad6d48cd5e196ad9ada6cf1120768a28c2b2",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC5/trace.zip",
+            "bytes": 236347,
+            "sha256": "6f6b8f543d85d19b92bc69164a4ed83743bf0a592fa756425b56ee6c2ee47725",
+            "status": "ok",
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC5/http.har",
+            "bytes": 15978,
+            "sha256": "618cbe53ed91c1f547f19492bbb3611410091ebbe512814264d7f92b2913c87f",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The final value of every number is present in the HTML before any animation runs. (FR-005 AC5)"
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "total": 5
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-16/acs.md",
+  "evidence_id": "PS-16"
+}
