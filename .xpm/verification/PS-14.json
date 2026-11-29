@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "PS-14",
+  "ticket": "PS-14",
+  "title": "PS-14 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/63/files",
+  "feature_label": "Styled 404 page - PR #63 diff (not deployed)",
+  "frs": [
+    "FR-028"
+  ],
+  "pr": 63,
+  "steps": [
+    {
+      "label": "Build the site and serve the built output with a static server that answers unknown paths with 404.html and status 404"
+    },
+    {
+      "label": "Open a path that does not exist, for example /no-such-page, and check the response status is 404"
+    },
+    {
+      "label": "Check the page shows the 404 mark and \"Page not found\" in the site's own style, in both the dark and light system theme"
+    },
+    {
+      "label": "Click \"Back to the main page\" and check it opens the main page at /"
+    }
+  ],
+  "generated_at": "2026-11-29T20:35:55Z"
+}
