@@ -19,7 +19,7 @@ const initials = name
   portrait.path ? (
     <img class="portrait" src={portrait.path} alt={portrait.alt} width="240" height="240" />
   ) : (
-    <svg class="portrait" viewBox="0 0 240 240" role="img" aria-label={portrait.alt}>
+    <svg class="portrait" viewBox="0 0 240 240" role="img" aria-label={`Initials of ${name}`}>
       <rect width="240" height="240" rx="24" fill="var(--surface)" />
       <rect x="1" y="1" width="238" height="238" rx="23" fill="none" stroke="var(--border)" />
       <path

@@ -19,12 +19,21 @@ const link = z
   });
 
 // Main-column sections the page can order; the footer always closes the page.
-const MAIN_SECTIONS = ["hero", "how_i_deliver"] as const;
+export const MAIN_SECTIONS = ["hero", "how_i_deliver"] as const;
+
+// A file the content names lives under public/: a site path, never a protocol-relative URL
+// (that would ship a third-party image) and never a `..` climb out of public/.
+const sitePath = (example: string) =>
+  z
+    .string()
+    .regex(/^(?!\/\/)(?!.*(^|\/)\.\.(\/|$))\/[\w./-]+$/, `must be a site path such as ${example}`);
 
 // The badge is the official credential file only, so its link must go to Databricks' own
 // verification host rather than any URL the content happens to hold.
 const badge = z.strictObject({
-  file: z.string().regex(/^\/[\w./-]+$/, "must be a site path such as /champion.png"),
+  file: sitePath("/champion.png"),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
   verify_url: url.refine((value) => new URL(value).hostname === "credentials.databricks.com", {
     message: "must be a credentials.databricks.com URL",
   }),
@@ -46,11 +55,7 @@ const contentFileSchema = z.strictObject({
   }),
   // No path: the page shows an initials placeholder. A path swaps in the image, nothing else.
   portrait: z.strictObject({
-    path: z
-      .string()
-      .regex(/^\/[\w./-]+$/, "must be a site path such as /portrait.jpg")
-      .optional(),
-    alt: z.string().trim().min(10, "alt text must describe the image"),
+    path: sitePath("/portrait.jpg").optional(),
   }),
   sections: z.strictObject({
     hero: z.boolean(),
@@ -65,7 +70,6 @@ const contentFileSchema = z.strictObject({
   hero: z.strictObject({
     name: text,
     role: text,
-    headline: text,
     value_statement: text,
     primary_link: link,
     secondary_link: link,
@@ -95,6 +99,8 @@ export const contentSchema = contentFileSchema.transform((file) => {
   });
   return {
     ...file,
+    // Alt text is built from the name, so no fact (name, role) is written twice in the file.
+    portrait: { ...file.portrait, alt: `Portrait of ${file.hero.name}` },
     hero: {
       ...file.hero,
       primary_link: resolve(file.hero.primary_link),

@@ -10,13 +10,12 @@ section_order: [hero, how_i_deliver]
 
 # Champion status always shows as text. To add the official badge, put the credential file under
 # public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
-# URL>, alt: <description> }.
+# URL>, alt: <description>, width: <px>, height: <px> }.
 champion:
   status: Databricks Partner Champion
 
 # Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.
-portrait:
-  alt: Portrait of Jakub Igla, principal data platform architect
+portrait: {}
 
 # Each contact fact lives here once; links elsewhere name it with `to:`.
 contact:
@@ -27,7 +26,6 @@ contact:
 hero:
   name: Jakub Igla
   role: Principal Data Platform Architect
-  headline: Principal Data Platform Architect. Databricks Partner Champion.
   value_statement: I design data platforms on Databricks and lead the teams that run them.
   primary_link: # no label: the button shows contact.email
     to: email

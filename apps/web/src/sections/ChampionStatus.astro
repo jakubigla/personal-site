@@ -13,7 +13,7 @@ const { badge } = champion;
   {
     badge && (
       <a href={badge.verify_url} rel="noopener">
-        <img src={badge.file} alt={badge.alt} height="64" />
+        <img src={badge.file} alt={badge.alt} width={badge.width} height={badge.height} />
       </a>
     )
   }

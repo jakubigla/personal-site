@@ -24,7 +24,12 @@ function build(name: string, contentText: string) {
   const run = spawnSync("npx", ["astro", "build", "--outDir", outDir], {
     cwd: root,
     // The PDF has its own test file; these builds only read the page, so they skip the browser.
-    env: { ...process.env, CONTENT_FILE: contentFile, SKIP_CV_PDF: "1" },
+    env: {
+      ...process.env,
+      CONTENT_FILE: contentFile,
+      PUBLIC_DIR: join(work, "public"),
+      SKIP_CV_PDF: "1",
+    },
     encoding: "utf8",
   });
   const html = existsSync(join(outDir, "index.html"))
@@ -33,16 +38,22 @@ function build(name: string, contentText: string) {
   return { run, outDir, html, output: `${run.stdout}\n${run.stderr}` };
 }
 
-// Files the content may name must exist under public/, so the tests that name one add a stand-in.
-const standIns = ["test-badge.png", "test-portrait.jpg"].map((name) => join(root, "public", name));
+// The status line itself: a match inside the champion element, never the headline or other copy.
+const CHAMPION_TEXT = (status: string) =>
+  new RegExp(`<p class="champion"[^>]*>\\s*<span[^>]*>${status}</span>`);
+
+// Files the content may name must exist under public/. The build checks them in this temporary
+// directory (PUBLIC_DIR), so a test never writes into the real public/ that a build ships.
+const publicDir = join(work, "public");
 function addStandIns() {
-  mkdirSync(join(root, "public"), { recursive: true });
-  for (const file of standIns) writeFileSync(file, "stand-in");
+  mkdirSync(publicDir, { recursive: true });
+  for (const name of ["test-badge.png", "test-portrait.jpg"]) {
+    writeFileSync(join(publicDir, name), "stand-in");
+  }
 }
 
 afterAll(() => {
   rmSync(work, { recursive: true, force: true });
-  for (const file of standIns) rmSync(file, { force: true });
 });
 
 describe("static build", () => {
@@ -62,7 +73,7 @@ describe("static build", () => {
   it("renders the headline from the content file", () => {
     const changed = build(
       "headline",
-      committed.replace(/^( {2}headline:).*$/m, '$1 "A brand new headline"'),
+      committed.replace(/^( {2}role:).*$/m, '$1 "A brand new headline"'),
     );
     expect(changed.run.status).toBe(0);
     expect(changed.html).toContain("A brand new headline");
@@ -146,16 +157,16 @@ describe("static build", () => {
   });
 
   it("fails the build readably on an invalid content file", () => {
-    const bad = build("bad", committed.replace(/^ {2}headline:.*$/m, ""));
+    const bad = build("bad", committed.replace(/^ {2}role:.*$/m, ""));
     expect(bad.run.status).not.toBe(0);
-    expect(bad.output).toMatch(/hero\.headline/);
+    expect(bad.output).toMatch(/hero\.role/);
   });
 
   it("renders markup in content as escaped text, never as markup or script", () => {
     const hostile = build(
       "hostile",
       committed.replace(
-        /^( {2}headline:).*$/m,
+        /^( {2}role:).*$/m,
         `$1 "<script>alert(1)</script><img src=x onerror=alert(2)><b>bold</b>"`,
       ),
     );
@@ -167,7 +178,8 @@ describe("static build", () => {
   });
 
   it("shows champion status as text and ships no badge image when none is configured", () => {
-    expect(base.html).toMatch(/Databricks Partner Champion/);
+    expect(base.html).toMatch(CHAMPION_TEXT("Databricks Partner Champion"));
+    expect(base.html.match(/Databricks Partner Champion/g)).toHaveLength(1);
     expect(base.html).not.toMatch(/<img/i);
     expect(base.html).not.toContain("credentials.databricks.com");
   });
@@ -178,14 +190,24 @@ describe("static build", () => {
       "badge",
       committed.replace(
         /^champion:\n/m,
-        "champion:\n  badge:\n    file: /test-badge.png\n    verify_url: https://credentials.databricks.com/abc\n    alt: Databricks Champion credential\n",
+        "champion:\n  badge:\n    file: /test-badge.png\n    verify_url: https://credentials.databricks.com/abc\n    alt: Databricks Champion credential\n    width: 64\n    height: 64\n",
       ),
     );
     expect(on.run.status).toBe(0);
     expect(on.html).toMatch(
       /<a[^>]*href="https:\/\/credentials\.databricks\.com\/abc"[^>]*>\s*<img[^>]*src="\/test-badge\.png"[^>]*alt="Databricks Champion credential"/,
     );
-    expect(on.html).toContain("Databricks Partner Champion");
+    expect(on.html).toMatch(CHAMPION_TEXT("Databricks Partner Champion"));
+  });
+
+  it("takes the champion status text from the one champion.status string", () => {
+    const changed = build(
+      "champion-text",
+      committed.replace(/^( {2}status:).*$/m, "$1 Distinct Champion Status"),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toMatch(CHAMPION_TEXT("Distinct Champion Status"));
+    expect(changed.html).not.toContain("Databricks Partner Champion");
   });
 
   it("fails the build when the configured badge file is missing", () => {
@@ -193,7 +215,7 @@ describe("static build", () => {
       "badge-missing",
       committed.replace(
         /^champion:\n/m,
-        "champion:\n  badge:\n    file: /no-such-badge.png\n    verify_url: https://credentials.databricks.com/abc\n    alt: Databricks Champion credential\n",
+        "champion:\n  badge:\n    file: /no-such-badge.png\n    verify_url: https://credentials.databricks.com/abc\n    alt: Databricks Champion credential\n    width: 64\n    height: 64\n",
       ),
     );
     expect(missing.run.status).not.toBe(0);
@@ -203,7 +225,7 @@ describe("static build", () => {
   it("shows an initials placeholder, not an image, until a portrait path is set", () => {
     expect(base.html).not.toMatch(/<img/i);
     expect(base.html).toMatch(
-      /<svg[^>]*role="img"[^>]*aria-label="Portrait of Jakub Igla[^"]*"[\s\S]*>JI</,
+      /<svg[^>]*role="img"[^>]*aria-label="Initials of Jakub Igla"[\s\S]*>JI</,
     );
   });
 
@@ -211,19 +233,21 @@ describe("static build", () => {
     addStandIns();
     const set = build(
       "portrait",
-      committed.replace(/^portrait:\n/m, "portrait:\n  path: /test-portrait.jpg\n"),
+      committed.replace(/^portrait: \{\}$/m, "portrait:\n  path: /test-portrait.jpg"),
     );
     expect(set.run.status).toBe(0);
     expect(set.html).toMatch(
-      /<img[^>]*src="\/test-portrait\.jpg"[^>]*alt="Portrait of Jakub Igla[^"]*"/,
+      /<img[^>]*src="\/test-portrait\.jpg"[^>]*alt="Portrait of Jakub Igla"/,
     );
     expect(set.html).not.toMatch(/role="img"/);
   });
 
   it("links email, LinkedIn and GitHub as plain links with no form, scheduler or backend call", () => {
-    expect(base.html).toContain('href="mailto:jakub.igla@gmail.com"');
-    expect(base.html).toContain('href="https://www.linkedin.com/in/jakubigla"');
-    expect(base.html).toContain('href="https://github.com/jacops"');
+    // The contact section is the footer; the hero buttons hold the same hrefs, so look only here.
+    const footer = /<footer[^>]*id="contact"[\s\S]*<\/footer>/.exec(base.html)?.[0] ?? "";
+    expect(footer).toContain('href="mailto:jakub.igla@gmail.com"');
+    expect(footer).toContain('href="https://www.linkedin.com/in/jakubigla"');
+    expect(footer).toContain('href="https://github.com/jacops"');
     expect(base.html).not.toMatch(
       /<form|<input|<textarea|calendly|cal\.com|fetch\(|XMLHttpRequest/i,
     );

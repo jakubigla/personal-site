@@ -1,5 +1,6 @@
 ---
 import { loadContent } from "../content/load";
+import type { MAIN_SECTIONS } from "../content/schema";
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
 import HowIDeliver from "../sections/HowIDeliver.astro";
@@ -7,6 +8,17 @@ import Footer from "../sections/Footer.astro";
 
 const content = loadContent();
 const { sections, section_order } = content;
+
+// One explicit row per section name: a section added to MAIN_SECTIONS without a row here is a type
+// error, so it can never fall back to rendering as another section. An id the content file names
+// that is not in MAIN_SECTIONS already fails the schema, and so the build.
+const renderers = {
+  hero: {
+    Component: Hero,
+    props: { hero: content.hero, champion: content.champion, portrait: content.portrait },
+  },
+  how_i_deliver: { Component: HowIDeliver, props: { section: content.how_i_deliver } },
+} satisfies Record<(typeof MAIN_SECTIONS)[number], unknown>;
 ---
 
 <Base title={`${content.hero.name} - ${content.hero.role}`} description={content.hero.value_statement}>
@@ -14,13 +26,8 @@ const { sections, section_order } = content;
     {
       section_order
         .filter((name) => sections[name])
-        .map((name) =>
-          name === "hero" ? (
-            <Hero hero={content.hero} champion={content.champion} portrait={content.portrait} />
-          ) : (
-            <HowIDeliver section={content.how_i_deliver} />
-          ),
-        )
+        .map((name) => renderers[name])
+        .map(({ Component, props }) => <Component {...props} />)
     }
   </main>
   {sections.footer && <Footer footer={content.footer} />}

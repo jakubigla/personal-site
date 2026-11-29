@@ -13,10 +13,10 @@ const { hero, champion, portrait } = Astro.props;
 ---
 
 <header id="hero">
-  <p class="identity"><span>{hero.name}</span><span>{hero.role}</span></p>
+  <p class="identity"><span>{hero.name}</span></p>
   <div class="stage">
     <div class="copy">
-      <h1>{hero.headline}</h1>
+      <h1>{hero.role}</h1>
       <p class="lede">{hero.value_statement}</p>
       <ChampionStatus champion={champion} />
       <p class="actions">

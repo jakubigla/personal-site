@@ -34,13 +34,12 @@ export function loadContent(): Content {
   const path = process.env.CONTENT_FILE ?? join(process.cwd(), "content/en.yaml");
   const content = parseContent(readFileSync(path, "utf8"));
   // A named image that is not in public/ would ship as a broken image, so it fails the build.
+  const publicDir = process.env.PUBLIC_DIR ?? join(process.cwd(), "public");
   const files = [
     ["champion.badge.file", content.champion.badge?.file],
     ["portrait.path", content.portrait.path],
   ] as const;
-  const missing = files.filter(
-    ([, file]) => file && !existsSync(join(process.cwd(), "public", file)),
-  );
+  const missing = files.filter(([, file]) => file && !existsSync(join(publicDir, file)));
   if (missing.length) {
     const lines = missing.map(([field, file]) => `  - ${field}: no file public${file}`);
     throw new ContentError(`Content file names a missing file:\n${lines.join("\n")}`);
