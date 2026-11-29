@@ -94,7 +94,10 @@ export const contentSchema = contentFileSchema.transform((file) => {
     ...file.timeline,
     // Sorted here so the order never depends on how the file happens to list the roles.
     entries: file.timeline.entries
-      .map((entry) => ({ ...entry, years: `${entry.start}-${entry.end ?? file.timeline.current_label}` }))
+      .map((entry) => ({
+        ...entry,
+        years: `${entry.start}-${entry.end ?? file.timeline.current_label}`,
+      }))
       .sort((a, b) => b.start - a.start || (b.end ?? Infinity) - (a.end ?? Infinity)),
   };
   return {
