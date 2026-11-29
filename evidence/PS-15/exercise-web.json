@@ -3,290 +3,30 @@
  "display_name": "Web",
  "acs": [
   {
-   "id": "AC1",
-   "text": "The hero shows the name \"Jakub Igla\" as the main heading. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC1)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Hero.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "HTTP/ status 200\nh1 count 1 text Jakub Igla\n360x800 primary CTA: jakub.igla@gmail.com {\"x\":24,\"y\":448,\"width\":312,\"height\":58}\n360x800 CTA bottom 506 <= 800 without scrolling\nshoot hero@desktop: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png\", \"viewport\": \"desktop\"}\nshoot hero@mobile: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@mobile.png\", \"viewport\": \"mobile\"}",
-   "verdict": "pass",
-   "verdict_reason": "h1 count 1, text Jakub Igla; CTA within 360x800 first screen",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png"
-  },
-  {
-   "id": "AC2",
-   "text": "The hero shows the headline \"Principal Data Platform Architect. Databricks Partner Champion.\" as read from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC2)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Hero.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "headline: Principal Data Platform Architect. Databricks Partner Champion.",
-   "verdict": "pass",
-   "verdict_reason": "headline line equals expected text and content file holds role and status",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png"
-  },
-  {
-   "id": "AC3",
-   "text": "The hero shows a one-line value statement taken from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC3)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Hero.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "lede: I design data platforms on Databricks and lead the teams that run them.",
-   "verdict": "pass",
-   "verdict_reason": "lede printed and matches value_statement in content file",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png"
-  },
-  {
-   "id": "AC4",
-   "text": "The hero carries a primary call to action that takes the visitor to the contact links ([FR-015](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-015.md)). ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC4)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Hero.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "primary: jakub.igla@gmail.com mailto:jakub.igla@gmail.com\nsecondary: LinkedIn https://www.linkedin.com/in/jakubigla | GitHub https://github.com/jacops",
-   "verdict": "pass",
-   "verdict_reason": "primary CTA is mailto contact link, plus LinkedIn and GitHub secondary links",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png"
-  },
-  {
-   "id": "AC5",
-   "text": "The hero name, headline and call to action are real HTML text present in the first paint, not drawn only on a canvas. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC5)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Hero.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "HTTP/ status 200\n<header id=\"hero\" data-astro-cid-yig24ztu><div class=\"stage\" data-astro-cid-yig24ztu><div class=\"copy\" data-astro-cid-yig24ztu><p class=\"champion\" data-astro-cid-y6tqhfk3><span data-astro-cid-y6tqhfk3>Databricks Partner Champion</span></p><h1 data-astro-cid-yig24ztu>Jakub Igla</h1><p class=\"headline\" data-astro-cid-yig24ztu>Principal Data Platform Architect. Databricks Partner Champion.</p><p class=\"lede\" data-astro-cid-yig24ztu>I design data platforms on Databricks and lead the teams that run them.</p><p class=\"actions\" data-astro-cid-yig24ztu><a class=\"button primary\" href=\"mailto:jakub.igla",
-   "verdict": "pass",
-   "verdict_reason": "served HTML hero slice contains h1, headline and email as text",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png"
-  },
-  {
-   "id": "AC6",
-   "text": "The brand on the hero is the person; \"JacOps\" does not appear in the hero final state. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC6)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Hero.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "hero text: \"DATABRICKS PARTNER CHAMPION\\n\\nJakub Igla\\n\\nPrincipal Data Platform Architect. Databricks Partner Champion.\\n\\nI design data platforms on Databricks and lead the teams that run them.\\n\\njakub.igla@gmail.com\\nLinkedIn\\nGitHub\\n\\nJI\"\nhero hrefs: mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops",
-   "verdict": "pass",
-   "verdict_reason": "hero text has no JacOps; negative control shows footer does name it",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png"
-  },
-  {
-   "id": "AC7",
-   "text": "The section shows between 4 and 6 cards, each read from the content file. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC1)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/SelectedWork.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "cards on page: 6 label entries in content file (cards+nothing else): 10\nLarge European retailer\nSame retailer, streaming\nEuropean energy utility\nGreenfield data mesh (two clients)\nLogistics company\nEngineering firm\nshoot selected-work@desktop: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png\", \"viewport\": \"desktop\"}\nshoot selected-work@mobile: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@mobile.png\", \"viewport\": \"mobile\"}",
-   "verdict": "pass",
-   "verdict_reason": "6 cards on page, each label present in content file",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png"
-  },
-  {
-   "id": "AC8",
-   "text": "Each card shows its anonymized label, years, problem, what was built, outcome numbers and a row of tech pills. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC2)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/SelectedWork.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "0 \"Large European retailer 2022-2026 Problem. Data access to govern across several countries. Built. Unity Catalog rollout plus self-service access management. Outcome. Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform. Unity Catalog Terraform\"\n0 pill count 2\n1 \"Same retailer, streaming 2023-2025 Problem. Streaming workloads spread across Kafka clusters. Built. A streaming paved road. Outcome. About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters. Kafka\"\n1 pill count 1\n2 \"European energy utility 2026 Problem. An enterprise lakehouse that needed review and a target architecture. Built. Lakehouse review and a data product framework. Outcome. Target architecture recorded in 25 ADRs. Databricks Lakehouse\"\n2 pill count 2\n3 \"Greenfield data mesh (two clients) 2025-2026 Problem. Starting from zero. Built. A governed data mesh. Outcome. Zero to a governed mesh in 13 months; new domains onboard self-service. Data mesh\"\n3 pill count 1\n4 \"Logistics company 2022-2023 Problem. A platform that needed an audit. Built. Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code. Outcome. Access as code before Unity Catalog existed. Hub-and-spoke Access as code\"\n4 pill count 2\n5 \"Engineering firm 2026 Problem. A Microsoft-only environment. Built. A secure-by-default lakehouse as code. Outcome. Secure by default, delivered as code. Azure Lakehouse\"\n5 pill count 2",
-   "verdict": "pass",
-   "verdict_reason": "each of 6 cards shows label, years, Problem/Built/Outcome and 1-2 tech pills",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png"
-  },
-  {
    "id": "AC9",
    "text": "Every card label is one of the default anonymized labels (for example \"Large European retailer\"); no card shows a real client name. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC3)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=49159 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/sections/SelectedWork.astro",
     "apps/web/content/en.yaml",
     "apps/web/src/content/schema.ts",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "Large European retailer | Same retailer, streaming | European energy utility | Greenfield data mesh (two clients) | Logistics company | Engineering firm\nallowed_labels in content file: Large European retailer | Same retailer, streaming | European energy utility | Greenfield data mesh (two clients) | Logistics company | Engineering firm\nschema enforces allowed_labels: true",
-   "verdict": "pass",
-   "verdict_reason": "all card labels in allowed_labels; schema enforces it; made-up name rejected",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png"
-  },
-  {
-   "id": "AC10",
-   "text": "No card states a country or region finer than \"European\", a sector finer than one word, counts of subsidiaries or business units, or internal codenames. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC4)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
     "apps/web/src/sections/SelectedWork.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
+    ".xpm/state/evidence/PS-15/exercise-web.spec.ts"
    ],
-   "raw_artifact": "\"Selected work\\nLarge European retailer\\n\\n2022-2026\\n\\nProblem. Data access to govern across several countries.\\n\\nBuilt. Unity Catalog rollout plus self-service access management.\\n\\nOutcome. Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform.\\n\\nUnity Catalog\\nTerraform\\nSame retailer, streaming\\n\\n2023-2025\\n\\nProblem. Streaming workloads spread across Kafka clusters.\\n\\nBuilt. A streaming paved road.\\n\\nOutcome. About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters.\\n\\nKafka\\nEuropean ene",
+   "raw_artifact": "::xpm-ac AC9::\nHTTP/ status 200\ncard count 6\nLarge European retailer | Same retailer, streaming | European energy utility | Greenfield data mesh (two clients) | Logistics company | Engineering firm\nallowed_labels in content file: Large European retailer | Same retailer, streaming | European energy utility | Greenfield data mesh (two clients) | Logistics company | Engineering firm\nschema enforces allowed_labels: true\nshoot selected-work@desktop: ok\nshoot selected-work@mobile: ok\n1 passed (12.7s)",
    "verdict": "pass",
-   "verdict_reason": "section text has no finer geography, unit counts; labels match the allowed shapes; negative control fires",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png"
-  },
-  {
-   "id": "AC11",
-   "text": "Each card has a small icon tile top left and a translucent glass surface with a hairline border. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC5)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/SelectedWork.astro",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "0 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":339,\"quadrant\":true}\n1 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.671875,\"cardH\":339,\"quadrant\":true}\n2 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":339,\"quadrant\":true}\n3 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":40,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":297,\"quadrant\":true}\n4 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.671875,\"cardH\":297,\"quadrant\":true}\n5 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":297,\"quadrant\":true}",
-   "verdict": "pass",
-   "verdict_reason": "every card has 1px solid border, translucent bg alpha 0.7, blur(12px), 40px tile at top left",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png"
-  },
-  {
-   "id": "AC12",
-   "text": "The section shows exactly the four offer items from the content file. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC1)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/HowICanHelp.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "Platform audit and target architecture\nArchitect-lead for a platform or data mesh program\nPre-sales and RFP support\nAdvisory\nshoot offer-result@desktop: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png\", \"viewport\": \"desktop\"}\nshoot offer-result@mobile: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@mobile.png\", \"viewport\": \"mobile\"}",
-   "verdict": "pass",
-   "verdict_reason": "exactly four offer titles listed",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png"
-  },
-  {
-   "id": "AC13",
-   "text": "Each item states who it is for and what they get. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC2)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/HowICanHelp.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "\"Platform audit and target architecture\\n\\nFor. Teams on Databricks that need a view of Unity Catalog and governance.\\n\\nYou get. An audit and a target architecture.\"\n\"Architect-lead for a platform or data mesh program\\n\\nFor. A platform or data mesh program.\\n\\nYou get. An architect who also leads the team.\"\n\"Pre-sales and RFP support\\n\\nFor. Consultancies.\\n\\nYou get. Solution architecture, estimates and the proposal.\"\n\"Advisory\\n\\nFor. Teams working on access management, data products or AI-assisted delivery.\\n\\nYou get. Advice on those three areas.\"",
-   "verdict": "pass",
-   "verdict_reason": "each item shows For. and You get. lines",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png"
-  },
-  {
-   "id": "AC14",
-   "text": "The section shows no rates, no \"for hire\" banner and no availability date. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC3)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/HowICanHelp.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "\"How I can help\\nPlatform audit and target architecture\\n\\nFor. Teams on Databricks that need a view of Unity Catalog and governance.\\n\\nYou get. An audit and a target architecture.\\n\\nArchitect-lead for a platform or data mesh program\\n\\nFor. A platform or data mesh program.\\n\\nYou get. An architect who also leads the team.\\n\\nPre-sales and RFP support\\n\\nFor. Consultancies.\\n\\nYou get. Solution architecture, estimates and the proposal.\\n\\nAdvisory\\n\\nFor. Teams working on access management, data products or AI-assisted delivery.\\n\\nYou get. Advice on those three areas.\\n\\nRFP response that w\nbody has no 'for hire'/'open to work'/'available for'",
-   "verdict": "pass",
-   "verdict_reason": "no rate, for-hire or availability patterns in section or body",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png"
-  },
-  {
-   "id": "AC15",
-   "text": "The page shows the line \"RFP response that won a multi-million contract\" read from the content file. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC1)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/HowICanHelp.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "result: RFP response that won a multi-million contract",
-   "verdict": "pass",
-   "verdict_reason": "result line text printed and equals content file value",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png"
-  },
-  {
-   "id": "AC16",
-   "text": "The line names no client and states no contract figure. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC2)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/HowICanHelp.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "result: RFP response that won a multi-million contract",
-   "verdict": "pass",
-   "verdict_reason": "result line has no digits, currency or client terms",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png"
-  },
-  {
-   "id": "AC17",
-   "text": "The section lists the eight certifications from the content file: Databricks Data Engineer Associate, Databricks Data Engineer Professional, CKA, Terraform Associate, Azure Solutions Architect Expert, Azure Security Engineer, Azure Administrator and AWS Solutions Architect Associate. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC1)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Credentials.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "Databricks Data Engineer Associate\nDatabricks Data Engineer Professional\nCKA\nTerraform Associate\nAzure Solutions Architect Expert\nAzure Security Engineer\nAzure Administrator\nAWS Solutions Architect Associate",
-   "verdict": "pass",
-   "verdict_reason": "eight certifications listed in order",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png"
-  },
-  {
-   "id": "AC18",
-   "text": "An item with a public verification or event URL in the content file renders as a link to it. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC2)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Credentials.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "items: 8 links in section: 0\nurl keys in content file: 0\nshoot certifications-speaking@desktop: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png\", \"viewport\": \"desktop\"}\nshoot certifications-speaking@mobile: {\"url\": \"http://127.0.0.1:59051/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@mobile.png\", \"viewport\": \"mobile\"}\n              {item.url ? (\n                <a href={item.url} rel=\"noopener\">\n              {session.url ? (\n                <a href={session.url} rel=\"noopener\">",
-   "verdict": "pass",
-   "verdict_reason": "content file holds no url so 0 links render; source renders a link when url set (positive case by source only, per design state)",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png"
-  },
-  {
-   "id": "AC19",
-   "text": "Speaking shows SQLDay Lite 2026 (Gdansk, 25 Sep 2026), \"SQL Server to Databricks Migration - A Practical Guide Using GenAI\", and no other session. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC3)",
-   "command": "cd /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/apps/web; XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 PORT=59051 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- npx playwright test --config playwright.exercise.config.ts --reporter=line",
-   "paths": [
-    "apps/web/src/sections/Credentials.astro",
-    "apps/web/content/en.yaml",
-    "apps/web/e2e/"
-   ],
-   "raw_artifact": "sessions: 1 \"SQLDay Lite 2026 Gdansk, 25 Sep 2026 SQL Server to Databricks Migration - A Practical Guide Using GenAI\"",
-   "verdict": "pass",
-   "verdict_reason": "1 session: SQLDay Lite 2026, Gdansk 25 Sep 2026, expected title",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png"
-  },
-  {
-   "id": "AC20",
-   "text": "Negative: a work card or result line in the content file that holds a term from the client-name denylist fails CI without printing the term.",
-   "command": "skipped",
-   "verdict": "skipped",
-   "verdict_reason": "claimed by local",
-   "paths": [],
-   "raw_artifact": "skipped"
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png",
+   "verdict_reason": "All 6 rendered card labels are in allowed_labels; a made-up client name (Acme Corp) is neither allowed nor rendered; schema enforces allowed_labels."
   }
  ],
  "summary": {
-  "passed": 19,
+  "passed": 1,
   "failed": 0,
   "pending": 0,
-  "skipped": 1,
-  "total": 20
+  "skipped": 0,
+  "total": 1
  },
  "branch": "feature/PS-15-visitors-see-the-hero-selected-work",
- "commit_sha": "550a9bed96781386bf140a5abafac8f0cad5309c",
+ "commit_sha": "e187d676e7ebc646a71184e295966f7795e1e427",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"
