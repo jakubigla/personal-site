@@ -11,75 +11,75 @@
    {
     "kind": "trace",
     "path": "media/web/AC1/trace.zip",
-    "bytes": 5279,
-    "sha256": "7bbd49d2b64af9bd8dcd5545401586ca564e87a5bf163287124836a140e4eba7",
+    "bytes": 5285,
+    "sha256": "45aa09717075eddfb79f98929524fa387bf951310f5227349bad7d71386007f6",
     "status": "ok",
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    },
    {
     "kind": "har",
     "path": "media/web/AC1/http.har",
-    "bytes": 1888,
-    "sha256": "15b75b62d065dfd0e20b3f128fd02a636121615cd771db985c4ea640e7c4c19e",
+    "bytes": 1885,
+    "sha256": "dd42dbc2ee3ce649759d9a7cae7c52c59608ccf0bb1d68b5c205d5e02873ef7b",
     "status": "ok",
     "requests": 1,
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    }
   ],
   "AC2": [
    {
     "kind": "video",
     "path": "media/web/AC2/video.webm",
-    "bytes": 28157,
-    "sha256": "d4908f582e8ec32e678134fc323bba7e45c7355a41974a42e5c3d06d314dc633",
+    "bytes": 28352,
+    "sha256": "1d2ba4751cee96502c6a499574eae981b44341d0ad674f8fba3eef88b9bde131",
     "status": "ok",
-    "duration_s": 0.6,
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "duration_s": 0.5,
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    },
    {
     "kind": "trace",
     "path": "media/web/AC2/trace.zip",
-    "bytes": 125740,
-    "sha256": "0173393465d83854e77dddf882e9e62a80bbda2a9966bf1c80933d85616b976b",
+    "bytes": 138448,
+    "sha256": "8533c58bef28735fa60c6b435ec08f504d4b066f1940726787ca9a450c00ceeb",
     "status": "ok",
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    },
    {
     "kind": "har",
     "path": "media/web/AC2/http.har",
-    "bytes": 16318,
-    "sha256": "3af4427835effb0f5d4cd0704b0bb7d83ee95ce4ad8f3b918d1cf79154257d7e",
+    "bytes": 16304,
+    "sha256": "8632e60b5c6f59c91edb89b59c75a85d0442da5e4c3761b61fd778b4f62d7f4d",
     "status": "ok",
     "requests": 6,
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    }
   ],
   "AC3": [
    {
     "kind": "video",
     "path": "media/web/AC3/video.webm",
-    "bytes": 132618,
-    "sha256": "f3a982331c8b02f27b6c23cf2e357a9d57ad353c41b6e504a81d0416328f10b3",
+    "bytes": 81200,
+    "sha256": "61b4ee3c884a6d7e03176345ec849284cb6a87895f65945f0737b68fd4068f03",
     "status": "ok",
-    "duration_s": 1.2,
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "duration_s": 0.9,
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    },
    {
     "kind": "trace",
     "path": "media/web/AC3/trace.zip",
-    "bytes": 306738,
-    "sha256": "768ca787e1a07862e2bf3f15299b64ebc3ecdb408d277f40eb5d5a91a2315bf0",
+    "bytes": 211758,
+    "sha256": "97716163484c71c74e3e97b411044951cd060ba4fa6fa7eb7f6a1e6c937a854b",
     "status": "ok",
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    },
    {
     "kind": "har",
     "path": "media/web/AC3/http.har",
-    "bytes": 31820,
-    "sha256": "604c1bd592bd5354cc11cf49532b81ab2d3bbd1f50254274b49118715932fbb7",
+    "bytes": 31839,
+    "sha256": "be369ae36102bcaac4ea9ec1b16b8b99680a342294dbb34e77bd55a9b4192bb1",
     "status": "ok",
     "requests": 12,
-    "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+    "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
    }
   ]
  },
@@ -87,12 +87,12 @@
   {
    "kind": "har",
    "path": "media/web/_surface/http.har",
-   "bytes": 4164,
-   "sha256": "2af7d5e413741d61929aa740ec9e37dd75621c262ed2c629fa49c25948a5f34a",
+   "bytes": 4165,
+   "sha256": "27088c9eaacd85f2e16e94063cdb963250202f6e63128851933c4a263756a8dd",
    "status": "ok",
    "requests": 2,
    "ac": null,
-   "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+   "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
   }
  ],
  "unavailable": {},

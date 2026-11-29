@@ -4,45 +4,48 @@
  "acs": [
   {
    "id": "AC1",
-   "text": "Requesting an unknown path returns HTTP status 404. (FR-028 AC1)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=53301 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "text": "Requesting an unknown path returns HTTP status 404. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC1)",
+   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=56818 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    ".xpm/state/evidence/PS-14/exercise-web.spec.ts",
     "apps/web/src/pages/404.astro",
-    "apps/web/src/"
+    "apps/web/src/",
+    "apps/web/e2e/not-found.spec.ts",
+    ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC1::\nHTTP/1.1 404 /no-such-page-here",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
-   "verdict_reason": "Output shows HTTP/1.1 404 for /no-such-page-here and the test passed.",
-   "verdict": "pass"
+   "raw_artifact": "::xpm-ac AC1::\n\nHTTP/1.1 404 /no-such-page-here\n\n[2/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 \u203a AC2: 404 body is the custom styled page\n../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 \u203a AC2: 404 body is the custom styled page",
+   "verdict": "pass",
+   "verdict_reason": "HTTP/1.1 404 for /no-such-page-here",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png"
   },
   {
    "id": "AC2",
-   "text": "The 404 response body is the custom page, styled like the site. (FR-028 AC2)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=53301 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "text": "The 404 response body is the custom page, styled like the site. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC2)",
+   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=56818 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    ".xpm/state/evidence/PS-14/exercise-web.spec.ts",
     "apps/web/src/pages/404.astro",
-    "apps/web/src/"
+    "apps/web/src/",
+    "apps/web/e2e/not-found.spec.ts",
+    ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC2::\nHTTP/1.1 404 /no-such-page-here\n{\"bg\":\"rgb(246, 242, 234)\",\"font\":\"\\\"Fraunces Variable\\\", Georgia, serif\"}",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
-   "verdict_reason": "404 status, heading 'Page not found' visible, body bg rgb(246,242,234) and Fraunces heading font; test passed.",
-   "verdict": "pass"
+   "raw_artifact": "::xpm-ac AC2::\n\nHTTP/1.1 404 /no-such-page-here\n\n{\"bg\":\"rgb(246, 242, 234)\",\"font\":\"\\\"Fraunces Variable\\\", Georgia, serif\"}\n\n[3/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 \u203a AC3: 404 page links back to main page\n../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 \u203a AC3: 404 page links back to main page",
+   "verdict": "pass",
+   "verdict_reason": "404 status, heading 'Page not found' visible, body bg rgb(246,242,234) and Fraunces heading font",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png"
   },
   {
    "id": "AC3",
-   "text": "The 404 page has a link back to the main page. (FR-028 AC3)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=53301 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "text": "The 404 page has a link back to the main page. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC3)",
+   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=56818 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    ".xpm/state/evidence/PS-14/exercise-web.spec.ts",
     "apps/web/src/pages/404.astro",
-    "apps/web/src/"
+    "apps/web/src/",
+    "apps/web/e2e/not-found.spec.ts",
+    ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC3::\nHTTP/1.1 404 /no-such-page-here\nhref=/\nlanded http://127.0.0.1:53301/\n  3 passed (9.0s)",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
-   "verdict_reason": "Link 'Back to the main page' has href=/ and clicking landed on http://127.0.0.1:53301/; test passed.",
-   "verdict": "pass"
+   "raw_artifact": "::xpm-ac AC3::\n\nHTTP/1.1 404 /no-such-page-here\n\nhref=/\n\nlanded http://127.0.0.1:56818/",
+   "verdict": "pass",
+   "verdict_reason": "link 'Back to the main page' href=/ and click landed on /",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png"
   }
  ],
  "summary": {
@@ -53,7 +56,7 @@
   "total": 3
  },
  "branch": "feature/PS-14-unknown-paths-show-a-styled-404-page",
- "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d",
+ "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

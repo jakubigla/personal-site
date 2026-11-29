@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-14",
   "branch": "feature/PS-14-unknown-paths-show-a-styled-404-page",
-  "local_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d",
+  "local_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad",
   "nonprd_sha": null,
-  "captured": "2026-11-29T20:56:20Z",
+  "captured": "2026-11-29T21:11:10Z",
   "exercisers_dispatched": [
     "web"
   ],
@@ -13,35 +13,36 @@
       "id": "AC1",
       "web": {
         "display_name": "Web",
-        "text": "Requesting an unknown path returns HTTP status 404. (FR-028 AC1)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=53301 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "text": "Requesting an unknown path returns HTTP status 404. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC1)",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=56818 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          ".xpm/state/evidence/PS-14/exercise-web.spec.ts",
           "apps/web/src/pages/404.astro",
-          "apps/web/src/"
+          "apps/web/src/",
+          "apps/web/e2e/not-found.spec.ts",
+          ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC1::\nHTTP/1.1 404 /no-such-page-here",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
-        "verdict_reason": "Output shows HTTP/1.1 404 for /no-such-page-here and the test passed.",
+        "raw_artifact": "::xpm-ac AC1::\n\nHTTP/1.1 404 /no-such-page-here\n\n[2/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 \u203a AC2: 404 body is the custom styled page\n../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:37:1 \u203a AC2: 404 body is the custom styled page",
         "verdict": "pass",
-        "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d",
+        "verdict_reason": "HTTP/1.1 404 for /no-such-page-here",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
+        "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC1/trace.zip",
-            "bytes": 5279,
-            "sha256": "7bbd49d2b64af9bd8dcd5545401586ca564e87a5bf163287124836a140e4eba7",
+            "bytes": 5285,
+            "sha256": "45aa09717075eddfb79f98929524fa387bf951310f5227349bad7d71386007f6",
             "status": "ok",
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           },
           {
             "kind": "har",
             "path": "media/web/AC1/http.har",
-            "bytes": 1888,
-            "sha256": "15b75b62d065dfd0e20b3f128fd02a636121615cd771db985c4ea640e7c4c19e",
+            "bytes": 1885,
+            "sha256": "dd42dbc2ee3ce649759d9a7cae7c52c59608ccf0bb1d68b5c205d5e02873ef7b",
             "status": "ok",
             "requests": 1,
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           },
           {
             "kind": "video",
@@ -59,50 +60,51 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "Requesting an unknown path returns HTTP status 404. (FR-028 AC1)"
+      "text": "Requesting an unknown path returns HTTP status 404. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC1)"
     },
     {
       "id": "AC2",
       "web": {
         "display_name": "Web",
-        "text": "The 404 response body is the custom page, styled like the site. (FR-028 AC2)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=53301 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "text": "The 404 response body is the custom page, styled like the site. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC2)",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=56818 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          ".xpm/state/evidence/PS-14/exercise-web.spec.ts",
           "apps/web/src/pages/404.astro",
-          "apps/web/src/"
+          "apps/web/src/",
+          "apps/web/e2e/not-found.spec.ts",
+          ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC2::\nHTTP/1.1 404 /no-such-page-here\n{\"bg\":\"rgb(246, 242, 234)\",\"font\":\"\\\"Fraunces Variable\\\", Georgia, serif\"}",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
-        "verdict_reason": "404 status, heading 'Page not found' visible, body bg rgb(246,242,234) and Fraunces heading font; test passed.",
+        "raw_artifact": "::xpm-ac AC2::\n\nHTTP/1.1 404 /no-such-page-here\n\n{\"bg\":\"rgb(246, 242, 234)\",\"font\":\"\\\"Fraunces Variable\\\", Georgia, serif\"}\n\n[3/3] ../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 \u203a AC3: 404 page links back to main page\n../../.xpm/state/evidence/PS-14/exercise-web.spec.ts:54:1 \u203a AC3: 404 page links back to main page",
         "verdict": "pass",
-        "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d",
+        "verdict_reason": "404 status, heading 'Page not found' visible, body bg rgb(246,242,234) and Fraunces heading font",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
+        "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
-            "bytes": 28157,
-            "sha256": "d4908f582e8ec32e678134fc323bba7e45c7355a41974a42e5c3d06d314dc633",
+            "bytes": 28352,
+            "sha256": "1d2ba4751cee96502c6a499574eae981b44341d0ad674f8fba3eef88b9bde131",
             "status": "ok",
-            "duration_s": 0.6,
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "duration_s": 0.5,
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 125740,
-            "sha256": "0173393465d83854e77dddf882e9e62a80bbda2a9966bf1c80933d85616b976b",
+            "bytes": 138448,
+            "sha256": "8533c58bef28735fa60c6b435ec08f504d4b066f1940726787ca9a450c00ceeb",
             "status": "ok",
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 16318,
-            "sha256": "3af4427835effb0f5d4cd0704b0bb7d83ee95ce4ad8f3b918d1cf79154257d7e",
+            "bytes": 16304,
+            "sha256": "8632e60b5c6f59c91edb89b59c75a85d0442da5e4c3761b61fd778b4f62d7f4d",
             "status": "ok",
             "requests": 6,
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           }
         ],
         "crosscheck": "match"
@@ -115,50 +117,51 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "The 404 response body is the custom page, styled like the site. (FR-028 AC2)"
+      "text": "The 404 response body is the custom page, styled like the site. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC2)"
     },
     {
       "id": "AC3",
       "web": {
         "display_name": "Web",
-        "text": "The 404 page has a link back to the main page. (FR-028 AC3)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=53301 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "text": "The 404 page has a link back to the main page. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC3)",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=56818 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          ".xpm/state/evidence/PS-14/exercise-web.spec.ts",
           "apps/web/src/pages/404.astro",
-          "apps/web/src/"
+          "apps/web/src/",
+          "apps/web/e2e/not-found.spec.ts",
+          ".xpm/state/evidence/PS-14/exercise-web.spec.ts"
         ],
-        "raw_artifact": "::xpm-ac AC3::\nHTTP/1.1 404 /no-such-page-here\nhref=/\nlanded http://127.0.0.1:53301/\n  3 passed (9.0s)",
-        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
-        "verdict_reason": "Link 'Back to the main page' has href=/ and clicking landed on http://127.0.0.1:53301/; test passed.",
+        "raw_artifact": "::xpm-ac AC3::\n\nHTTP/1.1 404 /no-such-page-here\n\nhref=/\n\nlanded http://127.0.0.1:56818/",
         "verdict": "pass",
-        "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d",
+        "verdict_reason": "link 'Back to the main page' href=/ and click landed on /",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/.xpm/state/evidence/PS-14/design-shots/not-found-dark@desktop.png",
+        "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC3/video.webm",
-            "bytes": 132618,
-            "sha256": "f3a982331c8b02f27b6c23cf2e357a9d57ad353c41b6e504a81d0416328f10b3",
+            "bytes": 81200,
+            "sha256": "61b4ee3c884a6d7e03176345ec849284cb6a87895f65945f0737b68fd4068f03",
             "status": "ok",
-            "duration_s": 1.2,
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "duration_s": 0.9,
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           },
           {
             "kind": "trace",
             "path": "media/web/AC3/trace.zip",
-            "bytes": 306738,
-            "sha256": "768ca787e1a07862e2bf3f15299b64ebc3ecdb408d277f40eb5d5a91a2315bf0",
+            "bytes": 211758,
+            "sha256": "97716163484c71c74e3e97b411044951cd060ba4fa6fa7eb7f6a1e6c937a854b",
             "status": "ok",
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           },
           {
             "kind": "har",
             "path": "media/web/AC3/http.har",
-            "bytes": 31820,
-            "sha256": "604c1bd592bd5354cc11cf49532b81ab2d3bbd1f50254274b49118715932fbb7",
+            "bytes": 31839,
+            "sha256": "be369ae36102bcaac4ea9ec1b16b8b99680a342294dbb34e77bd55a9b4192bb1",
             "status": "ok",
             "requests": 12,
-            "commit_sha": "7646896d6f73776d72cc1d71963bfe0bde09330d"
+            "commit_sha": "df0b0dfb8adde8061b73c4ff463aeae11dad8cad"
           }
         ],
         "crosscheck": "match"
@@ -171,7 +174,7 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "The 404 page has a link back to the main page. (FR-028 AC3)"
+      "text": "The 404 page has a link back to the main page. ([FR-028](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-028.md) AC3)"
     }
   ],
   "summary": {

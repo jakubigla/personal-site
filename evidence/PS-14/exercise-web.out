@@ -8,57 +8,57 @@ Running 3 tests using 1 worker
 > astro build
 
 
-21:55:41 [types] Generated 50ms
+22:09:52 [types] Generated 31ms
 
-21:55:41 [build] output: "static"
-21:55:41 [build] mode: "static"
-21:55:41 [build] directory: /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/apps/web/dist/
-21:55:41 [build] Collecting build info...
-21:55:41 [build] ✓ Completed in 74ms.
+22:09:52 [build] output: "static"
+22:09:52 [build] mode: "static"
+22:09:52 [build] directory: /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-14/apps/web/dist/
+22:09:52 [build] Collecting build info...
+22:09:52 [build] ✓ Completed in 47ms.
 
-21:55:41 [build] Building static entrypoints...
+22:09:52 [build] Building static entrypoints...
 
-21:55:41 [vite] ✓ built in 398ms
+22:09:53 [vite] ✓ built in 381ms
 
-21:55:41 [vite] ✓ built in 91ms
+22:09:53 [vite] ✓ built in 29ms
 
-21:55:41 [build] Rearranging server assets...
+22:09:53 [build] Rearranging server assets...
 
 
  generating static routes
 
-21:55:41   ├─ /404.html
+22:09:53   ├─ /404.html
 
- (+25ms)
+ (+20ms)
 
-21:55:41   ├─ /cv/index.html
+22:09:53   ├─ /cv/index.html
+
+ (+9ms)
+
+22:09:53   ├─ /og/index.html
+
+ (+7ms)
+
+22:09:53   ├─ /index.html
 
  (+6ms)
 
-21:55:41   ├─ /og/index.html
-
- (+11ms)
-
-21:55:41   ├─ /index.html
-
- (+6ms)
-
-21:55:41 ✓ Completed in 58ms.
+22:09:53 ✓ Completed in 50ms.
 
 
-21:55:41 [build] ✓ Completed in 600ms.
+22:09:53 [build] ✓ Completed in 496ms.
 
-21:55:43 [build] 4 page(s) built in 2.55s
-21:55:43 [build] Complete!
+22:09:54 [build] 4 page(s) built in 2.38s
+22:09:54 [build] Complete!
 
 
 > web@0.0.0 preview
-> astro preview --port 53301 --strictPort --ignore-lock --host 127.0.0.1
+> astro preview --port 56818 --strictPort --ignore-lock --host 127.0.0.1
 
 
 {"message":"Starting a new preview server alongside the one already running at http://127.0.0.1:60483 (pid 11484).\nThis instance is not tracked by `astro preview stop`, `astro preview status`, or `astro preview logs`.","label":"SKIP_FORMAT","level":"info"}
 
-{"message":" astro  v7.4.13 ready in 16 ms\n┃ Local    http://127.0.0.1:53301/","label":"SKIP_FORMAT","level":"info"}
+{"message":" astro  v7.4.13 ready in 9 ms\n┃ Local    http://127.0.0.1:56818/","label":"SKIP_FORMAT","level":"info"}
 
 ::xpm-ac AC1::
 
@@ -80,6 +80,6 @@ HTTP/1.1 404 /no-such-page-here
 
 href=/
 
-landed http://127.0.0.1:53301/
+landed http://127.0.0.1:56818/
 
-  3 passed (9.0s)
+  3 passed (7.1s)
