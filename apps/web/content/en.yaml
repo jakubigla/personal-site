@@ -108,6 +108,7 @@ selected_work:
       problem: A platform that needed an audit.
       built: "Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code."
       outcome: Access as code before Unity Catalog existed.
+      tech: [Hub-and-spoke, Access as code]
     - label: Engineering firm
       years: "2026"
       problem: A Microsoft-only environment.
