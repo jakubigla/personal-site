@@ -69,6 +69,33 @@ describe("CV PDF", () => {
     expect(baseText).toContain("jakub.igla@gmail.com");
   });
 
+  it("lists the career entries and the proof facts from the content file", async () => {
+    expect(baseText).toContain("Experience");
+    expect(baseText).toContain("Xebia");
+    expect(baseText).toContain("2021-2025");
+    expect(baseText).toContain("20 years");
+    const changed = build(
+      "timeline-changed",
+      committed.replace(/^( {4}- employer:) Xebia$/m, "$1 Some Other Employer"),
+    );
+    expect(changed.run.status).toBe(0);
+    const text = await pdfText(changed.pdf);
+    expect(text).toContain("Some Other Employer");
+    expect(text).not.toContain("Xebia");
+  });
+
+  it("lists a role's description in the PDF when the content file gives one", async () => {
+    const withDescription = build(
+      "timeline-description",
+      committed.replace(
+        /^( {4}- employer: Xebia\n {6}start: \d+)$/m,
+        "$1\n      description: A fixture line about the role.",
+      ),
+    );
+    expect(withDescription.run.status).toBe(0);
+    expect(await pdfText(withDescription.pdf)).toContain("A fixture line about the role.");
+  });
+
   it("prints the champion status as text from the content file", async () => {
     const changed = build(
       "champion",

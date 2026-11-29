@@ -30,6 +30,18 @@ new_repo
 printf 'We worked with %s\n' "$(printf '%s' "$term" | tr 'a-z' 'A-Z')" >content.yaml
 git add . && DENYLIST="$term" "$check" >/dev/null 2>&1; expect "matching ignores case" 1 $?
 
+# A proof item in the content file: its value or its label holding a term fails the check, unprinted.
+for field in value label; do
+  new_repo
+  mkdir -p apps/web/content
+  if [ "$field" = value ]; then v="$term"; l="in technology"; else v="20 years"; l="at $term"; fi
+  printf 'proof:\n  items:\n    - value: %s\n      label: %s\n' "$v" "$l" >apps/web/content/en.yaml
+  git add . && out="$(DENYLIST="$term" "$check" 2>&1)"; code=$?
+  expect "a proof item's $field holding a term fails" 1 "$code"
+  case "$out" in *"$term"*) echo "FAIL a proof item's term was printed"; fails=$((fails + 1)) ;; *) echo "ok   a proof item's $field term is never printed" ;; esac
+  case "$out" in *apps/web/content/en.yaml*) echo "ok   the content file is named" ;; *) echo "FAIL the content file is not named"; fails=$((fails + 1)) ;; esac
+done
+
 new_repo
 printf 'x\n' >"$term.txt"
 git add . && out="$(DENYLIST="$term" "$check" 2>&1)"; code=$?

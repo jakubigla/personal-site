@@ -2,12 +2,14 @@
 # A section renders only while its flag below is true.
 sections:
   hero: true
+  proof_strip: true
   how_i_deliver: false # reserved slot, switched on by a later change
+  timeline: true
   motion_demo: true # shows the scroll engine; switch off once real acts use it
   footer: true
 
 # Order of the main-column sections; the footer always comes last.
-section_order: [hero, how_i_deliver, motion_demo]
+section_order: [hero, proof_strip, how_i_deliver, timeline, motion_demo]
 
 # Champion status always shows as text. To add the official badge, put the credential file under
 # public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
@@ -23,6 +25,7 @@ contact:
   email: jakub.igla@gmail.com
   linkedin: https://www.linkedin.com/in/jakubigla
   github: https://github.com/jacops
+  repo: https://github.com/jakubigla/personal-site
 
 hero:
   name: Jakub Igla
@@ -37,10 +40,44 @@ hero:
     label: GitHub
     to: github
 
+# 4 to 6 items. Words and roles only: never a client, a sector finer than one word, or a count that
+# could identify one. The Champion credential lives once, in hero.headline, so no item repeats it.
+proof:
+  items:
+    - value: 20 years
+      label: in technology
+    - value: 6-7 years
+      label: building on Databricks
+    - value: Former RSA
+      label: Resident Solutions Architect, Databricks Professional Services
+    - value: About 15
+      label: platform engineers led in my practice
+  # The strip's name for screen readers; it has no visible heading.
+  label: At a glance
+
 how_i_deliver:
   title: How I deliver
   body: Placeholder text until this section is written.
 
+# Newest first on the page whatever the order here; a role without `end` is current.
+timeline:
+  title: Experience
+  current_label: now
+  entries:
+    - employer: Xebia
+      start: 2025
+    - employer: GetInData
+      start: 2021
+      end: 2025
+    - employer: Zuhlke
+      start: 2020
+      end: 2021
+    - employer: Valtech London
+      start: 2014
+      end: 2020
+    - employer: Own software company
+      start: 2010
+      end: 2015
 motion_demo:
   eyebrow: Motion engine demo
   title: One scroll position, one calm statement.
@@ -58,7 +95,13 @@ motion_demo:
 
 footer:
   entity: Jakub Igla JacOps
+  nip: "8411682287"
+  nip_label: NIP
   privacy_note: This site sets no cookies and does no tracking.
+  built_note:
+    title: How this site was built
+    text: This site was built by AI agents under my own delivery framework.
+    link_label: See the code on GitHub
   # Each link names a fact under `contact` above.
   links:
     - label: Email
