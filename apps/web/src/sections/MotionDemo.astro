@@ -8,10 +8,22 @@ const { section } = Astro.props;
 ---
 
 <section class="section demo" id="motion-demo">
+  <p class="eyebrow">{section.eyebrow}</p>
   <h2>{section.title}</h2>
-  <p>{section.body}</p>
+  <p class="lead">{section.body}</p>
+  <div class="track" data-act>
+    <div class="line"><span class="marker"></span></div>
+    <p class="labels"><span>{section.track.start}</span><span>{section.track.end}</span></p>
+  </div>
   <ol>
-    {section.steps.map((step) => <li class="step" data-act>{step}</li>)}
+    {
+      section.steps.map((step) => (
+        <li class="step" data-act>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))
+    }
   </ol>
 </section>
 
@@ -19,19 +31,61 @@ const { section } = Astro.props;
   .demo {
     min-height: 100vh;
   }
-  ol {
-    list-style: none;
-    margin: var(--space-7) 0 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-8);
+  .eyebrow {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
-  .step {
-    font-family: var(--font-heading);
-    font-size: var(--text-xl);
+  .track {
+    margin-top: var(--space-7);
     padding: var(--space-6);
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
+  }
+  .line {
+    position: relative;
+    height: 1px;
+    margin: var(--space-7) 0;
+    background: var(--border);
+  }
+  .marker {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--act-progress, 0.5) * 100%);
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+  }
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+  ol {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-5);
+  }
+  .step {
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .step h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-base);
+  }
+  .step p {
+    margin: 0;
+    font-size: var(--text-sm);
   }
 </style>

@@ -29,12 +29,19 @@ how_i_deliver:
   body: Placeholder text until this section is written.
 
 motion_demo:
-  title: One scroll, one timeline
-  body: Each step below settles into place as it enters the screen. With motion reduced or script off, everything simply rests in its final state.
+  eyebrow: Motion engine demo
+  title: One scroll position, one calm statement.
+  body: This section scrolls with the page. Its marker below moves with scroll progress and rests in its final place when motion is off.
+  track:
+    start: Progress 0%
+    end: Progress 100%
   steps:
-    - Scrolling stays at native speed.
-    - The page never depends on the animation to be readable.
-    - A hash link lands on a section already settled.
+    - title: Full motion
+      body: Marker follows scroll. Cards fade up as they enter.
+    - title: Reduced variant
+      body: Marker rests at the end. Reveals use opacity only.
+    - title: No JavaScript
+      body: Every line of text is visible in its final state.
 
 footer:
   entity: Jakub Igla JacOps

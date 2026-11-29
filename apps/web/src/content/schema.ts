@@ -36,9 +36,11 @@ const contentFileSchema = z.strictObject({
     body: text,
   }),
   motion_demo: z.strictObject({
+    eyebrow: text,
     title: text,
     body: text,
-    steps: z.array(text).min(1),
+    track: z.strictObject({ start: text, end: text }),
+    steps: z.array(z.strictObject({ title: text, body: text })).min(1),
   }),
   footer: z.strictObject({
     entity: text,
