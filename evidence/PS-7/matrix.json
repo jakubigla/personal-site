@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-7",
   "branch": "feature/PS-7-one-scroll-motion-engine-with-reduced",
-  "local_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+  "local_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
   "nonprd_sha": null,
-  "captured": "2026-11-29T17:11:48Z",
+  "captured": "2026-11-29T17:32:02Z",
   "exercisers_dispatched": [
     "web"
   ],
@@ -13,45 +13,44 @@
       "id": "AC1",
       "web": {
         "display_name": "Web",
-        "text": "A demo section on the skeleton page animates with scroll progress using the engine, in a browser with and without native scroll-driven animation support. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC1)",
-        "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+        "text": "A demo section on the skeleton page animates with scroll progress using the engine, in a browser with and without native scroll-driven animation support.",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/motion/",
-          "apps/web/src/sections/MotionDemo.astro",
-          "apps/web/src/pages/index.astro",
-          ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+          ".xpm/state/evidence/PS-7/exercise-web.config.ts"
         ],
-        "raw_artifact": "::xpm-ac AC1::\nnative=true acts=4 driver=native\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\nnative=false acts=4 driver=js\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\n{\"url\": \"http://localhost:62829/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png\", \"viewport\": \"desktop\"}\n{\"url\": \"http://localhost:62829/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@mobile.png\", \"viewport\": \"mobile\"}\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:63:3 \u203a js off \u203a AC3: JS disabled, final state and text visible",
+        "raw_artifact": "::xpm-ac AC1::\nnative=true acts=4 driver=native\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\nnative=false acts=4 driver=js\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\n{\"url\": \"http://localhost:52294/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png\", \"viewport\": \"desktop\"}\n{\"url\": \"http://localhost:52294/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@mobile.png\", \"viewport\": \"mobile\"}\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:63:3 \u203a js off \u203a AC3: JS disabled, final state and text visible",
         "verdict": "pass",
-        "verdict_reason": "Both native and js drivers: opacity 0 at top, 1 scrolled, marker share 0 to 1, back to 0.",
+        "verdict_reason": "Both driver=native and driver=js runs show opacity 0 at top, 1 scrolled, marker share 0 to 1 and back.",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png",
-        "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+        "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC1/video.webm",
-            "bytes": 323298,
-            "sha256": "6b39725eefd7e3da8f6d1c186b700c236d7cf40df1478bdded9a4a3edb596f0a",
+            "bytes": 285305,
+            "sha256": "c1de4e314014fee4b89134688a118bb5a6c437c184dc8b0d7398ad1f4f828582",
             "status": "ok",
-            "duration_s": 7.6,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "duration_s": 6.3,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "trace",
             "path": "media/web/AC1/trace.zip",
-            "bytes": 769340,
-            "sha256": "b8dccacfdb5950d64d3b470fbc0a9860caff2f1d9cbd30fa89d706819fcf7b74",
+            "bytes": 692173,
+            "sha256": "2b1c2d53abd86588f7024387215c740ad7f03c2108bcc301a73fa92dc97eea0c",
             "status": "ok",
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "har",
             "path": "media/web/AC1/http.har",
-            "bytes": 42713,
-            "sha256": "1f2928c98e27022b446c91f05ad77dc88102b6dac51fd48b3c24471e6dafe824",
+            "bytes": 48404,
+            "sha256": "0477e0507cae7bf1131834f3fadc186b575806d109bb47ae2189789d6a355797",
             "status": "ok",
-            "requests": 14,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "requests": 16,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           }
         ],
         "crosscheck": "no-claims"
@@ -64,51 +63,50 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "A demo section on the skeleton page animates with scroll progress using the engine, in a browser with and without native scroll-driven animation support. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC1)"
+      "text": "A demo section on the skeleton page animates with scroll progress using the engine, in a browser with and without native scroll-driven animation support."
     },
     {
       "id": "AC2",
       "web": {
         "display_name": "Web",
-        "text": "With prefers-reduced-motion set, the engine shows final states with opacity-only or no transitions. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC2)",
-        "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+        "text": "With prefers-reduced-motion set, the engine shows final states with opacity-only or no transitions.",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/motion/",
-          "apps/web/src/sections/MotionDemo.astro",
-          "apps/web/src/pages/index.astro",
-          ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+          ".xpm/state/evidence/PS-7/exercise-web.config.ts"
         ],
         "raw_artifact": "::xpm-ac AC2::\nact 0 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nact 1 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nact 2 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nact 3 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nmarker share 1\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:110:1 \u203a AC4: low cores, low memory, slow frames switch to reduced; capable stays full",
         "verdict": "pass",
-        "verdict_reason": "Under reduced emulation every act has opacity 1, transform none, animation none, 0s transition.",
+        "verdict_reason": "With reduced motion every act has opacity 1, transform none, animation none, 0s transition and marker at end.",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png",
-        "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+        "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
             "bytes": 46900,
-            "sha256": "f774cc4cc9df35d4b4f0a580bd24ef8f62a53ab35008fa2501206e27f690616f",
+            "sha256": "81d058c75229818a1cc70622bae7d165324e1fd079d8d3e2d54a7941ff01df3f",
             "status": "ok",
             "duration_s": 0.6,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 208529,
-            "sha256": "82cdf8356d8bb988f93c8b9f8fc0688c436ac4ea374d11b89fd72c9001148a62",
+            "bytes": 208729,
+            "sha256": "08e569b7b3d7eab8d6409d95912e1a67864e075b19f86175e6cea819ef83af29",
             "status": "ok",
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 18317,
-            "sha256": "08f573efe862edfbedeb82793a9e91d85fe97c9bfb9035f199473107c5da4d11",
+            "bytes": 21171,
+            "sha256": "a67f4aae8f13dedd7e96fd3f82e1be1d999ac94f7d1236b4d44a723142293377",
             "status": "ok",
-            "requests": 6,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "requests": 7,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           }
         ],
         "crosscheck": "no-claims"
@@ -121,51 +119,50 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "With prefers-reduced-motion set, the engine shows final states with opacity-only or no transitions. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC2)"
+      "text": "With prefers-reduced-motion set, the engine shows final states with opacity-only or no transitions."
     },
     {
       "id": "AC3",
       "web": {
         "display_name": "Web",
-        "text": "With JavaScript disabled, every section renders in its final state and all text is visible. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC3)",
-        "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+        "text": "With JavaScript disabled, every section renders in its final state and all text is visible.",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/motion/",
-          "apps/web/src/sections/MotionDemo.astro",
-          "apps/web/src/pages/index.astro",
-          ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+          ".xpm/state/evidence/PS-7/exercise-web.config.ts"
         ],
         "raw_artifact": "::xpm-ac AC3::\nact 0 opacity=1 text=\"Progress 0%\\nProgress 100%\"\nact 1 opacity=1 text=\"Full motion\\n\\nMarker follows scroll. Card\"\nact 2 opacity=1 text=\"Reduced variant\\n\\nMarker rests at the end\"\nact 3 opacity=1 text=\"No JavaScript\\n\\nEvery line of text is vis\"\nsections: 3\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:82:1 \u203a AC5: hash lands on section with act final",
         "verdict": "pass",
-        "verdict_reason": "JS off: all 4 acts opacity 1 and visible with text, no data-motion attribute.",
+        "verdict_reason": "With JS off all 4 acts have opacity 1 with their text rendered and no data-motion attribute.",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png",
-        "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+        "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC3/video.webm",
             "bytes": 85604,
-            "sha256": "4dfbda647e9281aaf79870b9e3063fad52ba5f2788ce86833cd06ce5dbc4138c",
+            "sha256": "2fca5f5a1add0f7d575aa1ab1e39f4a982c0229111aef2656423cabc2d2118e0",
             "status": "ok",
-            "duration_s": 0.7,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "duration_s": 0.9,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "trace",
             "path": "media/web/AC3/trace.zip",
-            "bytes": 287286,
-            "sha256": "c524fd023b74e2a0a48922f248d5291e3ff790869c21b93fac19a36a1ba8c558",
+            "bytes": 287444,
+            "sha256": "4cc44c464c3fcd985889bcd9641d6e59f10741e443e704f510d882dbaf5d5c7e",
             "status": "ok",
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "har",
             "path": "media/web/AC3/http.har",
-            "bytes": 13978,
-            "sha256": "d0829541d286064015d6598c353057ed20dde8bc0acc870ffa1ba6fed5deb8a7",
+            "bytes": 13989,
+            "sha256": "15517bc3fa98fa083c0c174323eb78235d7732e4274ba9968f99ebeadcb28b07",
             "status": "ok",
             "requests": 5,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           }
         ],
         "crosscheck": "no-claims"
@@ -178,42 +175,41 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "With JavaScript disabled, every section renders in its final state and all text is visible. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC3)"
+      "text": "With JavaScript disabled, every section renders in its final state and all text is visible."
     },
     {
       "id": "AC4",
       "web": {
         "display_name": "Web",
-        "text": "When low hardware concurrency or device memory is reported, or frame time exceeds budget for one second, the engine switches to the reduced variant. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC4)",
-        "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+        "text": "When low hardware concurrency or device memory is reported, or frame time exceeds budget for one second, the engine switches to the reduced variant.",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/motion/",
-          "apps/web/src/sections/MotionDemo.astro",
-          "apps/web/src/pages/index.astro",
-          ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+          ".xpm/state/evidence/PS-7/exercise-web.config.ts"
         ],
         "raw_artifact": "::xpm-ac AC4::\nnegative: no override -> data-motion=full\nhardwareConcurrency=2 -> reduced, last act opacity 1\ndeviceMemory=1 -> reduced\n60ms frames for >1s -> reduced\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:133:1 \u203a AC6: no callbacks while hidden; never prevents default scrolling",
         "verdict": "pass",
-        "verdict_reason": "cores=2, memory=1 and 60ms frames each give data-motion=reduced; unmodified browser stays full.",
+        "verdict_reason": "Low cores, low memory and 60ms frames each give reduced, while the unmodified browser stays full.",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png",
-        "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+        "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC4/trace.zip",
-            "bytes": 576525,
-            "sha256": "2e40452244f17746b11c003b73913a06f001b9b0c4386b72ac1e9fff32bac04f",
+            "bytes": 535206,
+            "sha256": "c4b474f1096022d16056da84d38387b7e60bd8a6d84f2c40fd923f6bad68b698",
             "status": "ok",
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "har",
             "path": "media/web/AC4/http.har",
-            "bytes": 72819,
-            "sha256": "560c1f127bf4cc3737929c13ac8d16f8eb4a9cdd876b6395f16db188b3dee464",
+            "bytes": 84231,
+            "sha256": "b6156133f1ccb84419379db7a1fc9ffd8a191bf673be74fe7190eedc1f1bffac",
             "status": "ok",
-            "requests": 24,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "requests": 28,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "video",
@@ -231,51 +227,50 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "When low hardware concurrency or device memory is reported, or frame time exceeds budget for one second, the engine switches to the reduced variant. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC4)"
+      "text": "When low hardware concurrency or device memory is reported, or frame time exceeds budget for one second, the engine switches to the reduced variant."
     },
     {
       "id": "AC5",
       "web": {
         "display_name": "Web",
-        "text": "Loading the page with a section hash such as #work scrolls to that section with its act in the final state. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC5)",
-        "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+        "text": "Loading the page with a section hash such as #work scrolls to that section with its act in the final state.",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/motion/",
-          "apps/web/src/sections/MotionDemo.astro",
-          "apps/web/src/pages/index.astro",
-          ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+          ".xpm/state/evidence/PS-7/exercise-web.config.ts"
         ],
         "raw_artifact": "::xpm-ac AC5::\nsection top -0.5\nlast act data-act-state=final opacity 1\nnote: no #work section exists on the skeleton page; #motion-demo used\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:96:1 \u203a AC2: reduced motion shows final states, no transitions",
         "verdict": "pass",
-        "verdict_reason": "Loading /#motion-demo puts section top at -0.5 with last act data-act-state=final, opacity 1 (no #work exists on skeleton).",
+        "verdict_reason": "Loading /#motion-demo puts the section at top ~0 with the last act data-act-state=final and opacity 1 (no #work on skeleton).",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png",
-        "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+        "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC5/video.webm",
-            "bytes": 110236,
-            "sha256": "46669b66d0cc3178fa54763aac00c56f6e3903ca1e1f526337b1c050e23f6554",
+            "bytes": 66397,
+            "sha256": "a8d368a8355591c60e61236abb63fe4d10ee0ab525ccd3b10b83a6c7f86b38bd",
             "status": "ok",
-            "duration_s": 0.7,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "duration_s": 0.6,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "trace",
             "path": "media/web/AC5/trace.zip",
-            "bytes": 358659,
-            "sha256": "8cc0a7e3d5c13e86f6d177fa3e1e2b261484b1aca2de18f5829e0519dba2e257",
+            "bytes": 245166,
+            "sha256": "763cfe14d6484eac226f289ea69ff202b828d14efea584ca5c4ff4319dad396f",
             "status": "ok",
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "har",
             "path": "media/web/AC5/http.har",
-            "bytes": 18320,
-            "sha256": "521c5c4faa2233f0d2d06631ad10dec91c736c8949aa1102012e35abc6da669d",
+            "bytes": 21170,
+            "sha256": "4e525754148b7f8d8c06d8098a9a7dc3f147a36264125ca24259cc96ee8d7d0a",
             "status": "ok",
-            "requests": 6,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "requests": 7,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           }
         ],
         "crosscheck": "no-claims"
@@ -288,42 +283,41 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "Loading the page with a section hash such as #work scrolls to that section with its act in the final state. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC5)"
+      "text": "Loading the page with a section hash such as #work scrolls to that section with its act in the final state."
     },
     {
       "id": "AC6",
       "web": {
         "display_name": "Web",
-        "text": "Animation callbacks stop while the tab is hidden, and the engine never prevents default scrolling. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC6)",
-        "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+        "text": "Animation callbacks stop while the tab is hidden, and the engine never prevents default scrolling.",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/motion/",
-          "apps/web/src/sections/MotionDemo.astro",
-          "apps/web/src/pages/index.astro",
-          ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+          ".xpm/state/evidence/PS-7/exercise-web.config.ts"
         ],
-        "raw_artifact": "::xpm-ac AC6::\nframes while visible 19\nhidden: before=20 after=20\nprevented [] scrollY 617\n  6 passed (18.1s)",
+        "raw_artifact": "::xpm-ac AC6::\nframes while visible 20\nhidden: before=20 after=20\nprevented [] scrollY 617\n  6 passed (18.3s)",
         "verdict": "pass",
-        "verdict_reason": "Frames 20 -> 20 while hidden; prevented list empty and scrollY 617 after wheel and PageDown.",
+        "verdict_reason": "Rendered frames stop at 20 while hidden, and no preventDefault on wheel/key events while scrollY reached 617.",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png",
-        "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+        "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC6/trace.zip",
-            "bytes": 793760,
-            "sha256": "9e13be7a7c9190cb4839e0df946bf7bf8361dc9cd171684ac25615036024b1d9",
+            "bytes": 887563,
+            "sha256": "6b1eb7bb6d647409ce1e63faae736a30ac226d18cc8cef4c65b25548c46c1d03",
             "status": "ok",
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "har",
             "path": "media/web/AC6/http.har",
-            "bytes": 36499,
-            "sha256": "bfe0f614f532121c89515fcd0d092b43062553b612afa27d6e01855b2b6a635d",
+            "bytes": 42189,
+            "sha256": "0aebaad3e1c9e852e429c364d09f3e581873534bdc98cab1fce884c639a320c5",
             "status": "ok",
-            "requests": 12,
-            "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381"
+            "requests": 14,
+            "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf"
           },
           {
             "kind": "video",
@@ -341,7 +335,7 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "Animation callbacks stop while the tab is hidden, and the engine never prevents default scrolling. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC6)"
+      "text": "Animation callbacks stop while the tab is hidden, and the engine never prevents default scrolling."
     }
   ],
   "summary": {

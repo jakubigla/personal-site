@@ -27,12 +27,12 @@ opacity back at top 0
 
 
 
-{"url": "http://localhost:62829/#motion-demo", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png", "viewport": "desktop"}
+{"url": "http://localhost:52294/#motion-demo", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png", "viewport": "desktop"}
 
 
 
 
-{"url": "http://localhost:62829/#motion-demo", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@mobile.png", "viewport": "mobile"}
+{"url": "http://localhost:52294/#motion-demo", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@mobile.png", "viewport": "mobile"}
 
 
 [2/6] ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:63:3 › js off › AC3: JS disabled, final state and text visible
@@ -89,10 +89,10 @@ deviceMemory=1 -> reduced
 ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:133:1 › AC6: no callbacks while hidden; never prevents default scrolling
 ::xpm-ac AC6::
 
-frames while visible 19
+frames while visible 20
 
 hidden: before=20 after=20
 
 prevented [] scrollY 617
 
-  6 passed (18.1s)
+  6 passed (18.3s)

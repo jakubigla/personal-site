@@ -4,92 +4,86 @@
  "acs": [
   {
    "id": "AC1",
-   "text": "A demo section on the skeleton page animates with scroll progress using the engine, in a browser with and without native scroll-driven animation support. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC1)",
-   "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "text": "A demo section on the skeleton page animates with scroll progress using the engine, in a browser with and without native scroll-driven animation support.",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/motion/",
-    "apps/web/src/sections/MotionDemo.astro",
-    "apps/web/src/pages/index.astro",
-    ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-7/exercise-web.config.ts"
    ],
-   "raw_artifact": "::xpm-ac AC1::\nnative=true acts=4 driver=native\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\nnative=false acts=4 driver=js\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\n{\"url\": \"http://localhost:62829/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png\", \"viewport\": \"desktop\"}\n{\"url\": \"http://localhost:62829/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@mobile.png\", \"viewport\": \"mobile\"}\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:63:3 \u203a js off \u203a AC3: JS disabled, final state and text visible",
+   "raw_artifact": "::xpm-ac AC1::\nnative=true acts=4 driver=native\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\nnative=false acts=4 driver=js\nopacity at top 0 marker share 0\nopacity scrolled 1\nmarker share at end 1\nopacity back at top 0\n{\"url\": \"http://localhost:52294/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png\", \"viewport\": \"desktop\"}\n{\"url\": \"http://localhost:52294/#motion-demo\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@mobile.png\", \"viewport\": \"mobile\"}\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:63:3 \u203a js off \u203a AC3: JS disabled, final state and text visible",
    "verdict": "pass",
-   "verdict_reason": "Both native and js drivers: opacity 0 at top, 1 scrolled, marker share 0 to 1, back to 0.",
+   "verdict_reason": "Both driver=native and driver=js runs show opacity 0 at top, 1 scrolled, marker share 0 to 1 and back.",
    "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png"
   },
   {
    "id": "AC2",
-   "text": "With prefers-reduced-motion set, the engine shows final states with opacity-only or no transitions. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC2)",
-   "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "text": "With prefers-reduced-motion set, the engine shows final states with opacity-only or no transitions.",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/motion/",
-    "apps/web/src/sections/MotionDemo.astro",
-    "apps/web/src/pages/index.astro",
-    ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-7/exercise-web.config.ts"
    ],
    "raw_artifact": "::xpm-ac AC2::\nact 0 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nact 1 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nact 2 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nact 3 {\"o\":\"1\",\"t\":\"none\",\"n\":\"none\",\"d\":\"0s\"}\nmarker share 1\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:110:1 \u203a AC4: low cores, low memory, slow frames switch to reduced; capable stays full",
    "verdict": "pass",
-   "verdict_reason": "Under reduced emulation every act has opacity 1, transform none, animation none, 0s transition.",
+   "verdict_reason": "With reduced motion every act has opacity 1, transform none, animation none, 0s transition and marker at end.",
    "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png"
   },
   {
    "id": "AC3",
-   "text": "With JavaScript disabled, every section renders in its final state and all text is visible. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC3)",
-   "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "text": "With JavaScript disabled, every section renders in its final state and all text is visible.",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/motion/",
-    "apps/web/src/sections/MotionDemo.astro",
-    "apps/web/src/pages/index.astro",
-    ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-7/exercise-web.config.ts"
    ],
    "raw_artifact": "::xpm-ac AC3::\nact 0 opacity=1 text=\"Progress 0%\\nProgress 100%\"\nact 1 opacity=1 text=\"Full motion\\n\\nMarker follows scroll. Card\"\nact 2 opacity=1 text=\"Reduced variant\\n\\nMarker rests at the end\"\nact 3 opacity=1 text=\"No JavaScript\\n\\nEvery line of text is vis\"\nsections: 3\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:82:1 \u203a AC5: hash lands on section with act final",
    "verdict": "pass",
-   "verdict_reason": "JS off: all 4 acts opacity 1 and visible with text, no data-motion attribute.",
+   "verdict_reason": "With JS off all 4 acts have opacity 1 with their text rendered and no data-motion attribute.",
    "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png"
   },
   {
    "id": "AC4",
-   "text": "When low hardware concurrency or device memory is reported, or frame time exceeds budget for one second, the engine switches to the reduced variant. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC4)",
-   "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "text": "When low hardware concurrency or device memory is reported, or frame time exceeds budget for one second, the engine switches to the reduced variant.",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/motion/",
-    "apps/web/src/sections/MotionDemo.astro",
-    "apps/web/src/pages/index.astro",
-    ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-7/exercise-web.config.ts"
    ],
    "raw_artifact": "::xpm-ac AC4::\nnegative: no override -> data-motion=full\nhardwareConcurrency=2 -> reduced, last act opacity 1\ndeviceMemory=1 -> reduced\n60ms frames for >1s -> reduced\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:133:1 \u203a AC6: no callbacks while hidden; never prevents default scrolling",
    "verdict": "pass",
-   "verdict_reason": "cores=2, memory=1 and 60ms frames each give data-motion=reduced; unmodified browser stays full.",
+   "verdict_reason": "Low cores, low memory and 60ms frames each give reduced, while the unmodified browser stays full.",
    "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png"
   },
   {
    "id": "AC5",
-   "text": "Loading the page with a section hash such as #work scrolls to that section with its act in the final state. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC5)",
-   "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "text": "Loading the page with a section hash such as #work scrolls to that section with its act in the final state.",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/motion/",
-    "apps/web/src/sections/MotionDemo.astro",
-    "apps/web/src/pages/index.astro",
-    ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-7/exercise-web.config.ts"
    ],
    "raw_artifact": "::xpm-ac AC5::\nsection top -0.5\nlast act data-act-state=final opacity 1\nnote: no #work section exists on the skeleton page; #motion-demo used\n../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:96:1 \u203a AC2: reduced motion shows final states, no transitions",
    "verdict": "pass",
-   "verdict_reason": "Loading /#motion-demo puts section top at -0.5 with last act data-act-state=final, opacity 1 (no #work exists on skeleton).",
+   "verdict_reason": "Loading /#motion-demo puts the section at top ~0 with the last act data-act-state=final and opacity 1 (no #work on skeleton).",
    "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png"
   },
   {
    "id": "AC6",
-   "text": "Animation callbacks stop while the tab is hidden, and the engine never prevents default scrolling. ([EN-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-006.md) AC6)",
-   "command": "cd apps/web && mise exec -- env XPM_EVIDENCE_DIR=<evidence_dir> PORT=62829 xpm evidence record --surface web --evidence-dir <evidence_dir> -- npx playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "text": "Animation callbacks stop while the tab is hidden, and the engine never prevents default scrolling.",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=52294 mise exec -- xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/motion/",
-    "apps/web/src/sections/MotionDemo.astro",
-    "apps/web/src/pages/index.astro",
-    ".xpm/state/evidence/PS-7/exercise-web.spec.ts"
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-7/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-7/exercise-web.config.ts"
    ],
-   "raw_artifact": "::xpm-ac AC6::\nframes while visible 19\nhidden: before=20 after=20\nprevented [] scrollY 617\n  6 passed (18.1s)",
+   "raw_artifact": "::xpm-ac AC6::\nframes while visible 20\nhidden: before=20 after=20\nprevented [] scrollY 617\n  6 passed (18.3s)",
    "verdict": "pass",
-   "verdict_reason": "Frames 20 -> 20 while hidden; prevented list empty and scrollY 617 after wheel and PageDown.",
+   "verdict_reason": "Rendered frames stop at 20 while hidden, and no preventDefault on wheel/key events while scrollY reached 617.",
    "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png"
   }
  ],
@@ -101,7 +95,7 @@
   "total": 6
  },
  "branch": "feature/PS-7-one-scroll-motion-engine-with-reduced",
- "commit_sha": "cb4e1c6ec8441a90222732783a863e6d46a22381",
+ "commit_sha": "c3042fa58e23dff537c5d70774f707484fbeb3bf",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"
