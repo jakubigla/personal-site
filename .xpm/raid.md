@@ -1,6 +1,6 @@
 # RAID Log
 
-Last updated: 2026-11-27
+Last updated: 2026-11-29
 
 ## Risks
 | ID | Date | Title | Likelihood | Impact | Mitigation | Owner | Status |
@@ -26,7 +26,7 @@ Last updated: 2026-11-27
 | A-007 | 2026-11-27 | With prefers-reduced-motion set, Act 1 is skipped, the graph is shown fully drawn and static, counters show final values and reveals become opacity-only or none | Automated test emulating reduced motion checks final states and no running animations | Jakub | open |
 | A-006 | 2026-11-27 | With JavaScript off, the page renders top to bottom as a styled CV showing the final state of every act, with all facts in plain HTML | Automated test loads the built page with JS disabled and asserts every section's content is present | Jakub | open |
 | A-005 | 2026-11-27 | Act 1 and Act 2 survive the design gate as the minimum signature sequence; Acts 3 to 6 may ship as plain reveals if the performance budget is tight | Design gate: motion prototype with JS size and frame rate on a mid-range phone, approved by Jakub | Jakub | open |
-| A-004 | 2026-11-27 | Footer carries only the legal entity 'Jakub Igla JacOps' and the privacy note at launch; no tax number (NIP) until Jakub decides | Jakub confirms whether NIP is added; a content-file field allows it without layout change | Jakub | open |
+| A-004 | 2026-11-27 | Footer carries the legal entity 'Jakub Igla JacOps', the NIP from footer.nip and the privacy note at launch (confirmed by the PO in elicitation Q8; FR-021 AC4) | Footer shows the entity plus the NIP read from the content file; the schema requires footer.nip and checks its checksum | Jakub | confirmed (PO, Q8) |
 | A-003 | 2026-11-27 | Portrait stays a generated on-brand placeholder (initials or abstract avatar) at launch; a real photo replaces it later by changing one path in the content file | Swap the content-file path in a test build and confirm layout is unchanged | Jakub | open |
 | A-002 | 2026-11-27 | The page ships with Champion status as text only and no badge image until the official credential file and its verification link are added to assets/ | Build passes and page renders with the badge field empty; badge appears once the file and link are set in the content file | Jakub | open |
 | A-001 | 2026-11-27 | Headline credential name 'Databricks Partner Champion' is correct as written; the content file holds it as one editable string | PO confirmed 'Databricks Partner Champion', as written (autopilot decisions batch Q17) | Jakub | confirmed (PO, Q17) |

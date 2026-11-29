@@ -3,10 +3,13 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseContent } from "../src/content/load";
 import { budgetViolations, scriptWeight } from "./script-weight";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
+// The tax number is read from the committed content, never typed here.
+const nip = parseContent(committed).footer.nip;
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
 
 function build(name: string, contentText: string) {
@@ -150,7 +153,7 @@ describe("static build", () => {
     expect(off.html).not.toContain('id="timeline"');
   });
 
-  it("lists every career entry newest first with employer, years and description", () => {
+  it("lists every career entry newest first with employer and years", () => {
     const section = /<section[^>]*id="timeline"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
     const employers = ["Xebia", "GetInData", "Zuhlke", "Valtech London", "Own software company"];
     const at = employers.map((name) => section.indexOf(name));
@@ -158,7 +161,8 @@ describe("static build", () => {
     expect(at).toEqual([...at].sort((a, b) => a - b));
     expect(section).toContain("2025-now");
     expect(section).toContain("2021-2025");
-    expect(section).toContain("Founded and ran a software company.");
+    // No role carries a description in the committed content, so none is rendered.
+    expect(section).not.toContain('class="description"');
   });
 
   it("puts a node dot on the centre line for each role", () => {
@@ -192,7 +196,7 @@ describe("static build", () => {
         .replace(/^( {2}current_label:).*$/m, "$1 present"),
     );
     expect(changed.run.status).toBe(0);
-    expect(changed.html).toMatch(/Jakub Igla JacOps[^<]*Tax ID[^<]*8411682287/);
+    expect(changed.html).toMatch(new RegExp(`Jakub Igla JacOps[^<]*Tax ID[^<]*${nip}`));
     expect(changed.html).toMatch(
       /<section[^>]*id="proof"[^>]*aria-label="In short"|<section[^>]*aria-label="In short"[^>]*id="proof"/,
     );
@@ -230,18 +234,24 @@ describe("static build", () => {
   });
 
   it("shows the tax number next to the legal entity, read from the content file", () => {
-    expect(base.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*8411682287/);
+    expect(base.html).toMatch(new RegExp(`Jakub Igla JacOps[^<]*NIP[^<]*${nip}`));
+    // An all-zero number satisfies the checksum, so it stands in for "a different valid number".
     const changed = build("nip", committed.replace(/^( {2}nip:).*$/m, '$1 "0000000000"'));
     expect(changed.run.status).toBe(0);
     expect(changed.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*0000000000/);
+    expect(changed.html).not.toContain(nip);
   });
 
-  it("fails the build when the tax number is missing or malformed", () => {
+  it("fails the build when the tax number is missing, malformed or fails its checksum", () => {
     const missing = build("nip-missing", committed.replace(/^ {2}nip:.*\n/m, ""));
     expect(missing.run.status).not.toBe(0);
     expect(missing.output).toMatch(/footer\.nip/);
     const malformed = build("nip-bad", committed.replace(/^( {2}nip:).*$/m, '$1 "12345"'));
     expect(malformed.run.status).not.toBe(0);
+    const typo = `${nip.slice(0, 9)}${(Number(nip[9]) + 1) % 10}`;
+    const wrongSum = build("nip-typo", committed.replace(/^( {2}nip:).*$/m, `$1 "${typo}"`));
+    expect(wrongSum.run.status).not.toBe(0);
+    expect(wrongSum.output).toMatch(/checksum/);
   });
 
   it("is readable without JavaScript: the text is in the HTML and no script ships", () => {

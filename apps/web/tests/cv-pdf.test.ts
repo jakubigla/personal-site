@@ -72,7 +72,6 @@ describe("CV PDF", () => {
     expect(baseText).toContain("Experience");
     expect(baseText).toContain("Xebia");
     expect(baseText).toContain("2021-2025");
-    expect(baseText).toContain("Founded and ran a software company.");
     expect(baseText).toContain("20 years");
     const changed = build(
       "timeline-changed",

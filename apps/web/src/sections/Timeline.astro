@@ -17,7 +17,7 @@ const { section } = Astro.props;
           <article>
             <h3>{entry.employer}</h3>
             <p class="years">{entry.years}</p>
-            <p class="description">{entry.description}</p>
+            {entry.description && <p class="description">{entry.description}</p>}
           </article>
         </li>
       ))

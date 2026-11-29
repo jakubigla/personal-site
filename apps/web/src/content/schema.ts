@@ -11,6 +11,13 @@ const link = z.strictObject({
   to: z.enum(["email", "linkedin", "github", "cv"]),
 });
 
+// The Polish NIP checksum: the first nine digits weighted 6,5,7,2,3,4,5,6,7, sum mod 11 is the tenth.
+const NIP_WEIGHTS = [6, 5, 7, 2, 3, 4, 5, 6, 7];
+function isValidNip(nip: string): boolean {
+  const sum = NIP_WEIGHTS.reduce((total, weight, i) => total + weight * Number(nip[i]), 0);
+  return sum % 11 === Number(nip[9]);
+}
+
 const contentFileSchema = z.strictObject({
   sections: z.strictObject({
     hero: z.boolean(),
@@ -59,7 +66,8 @@ const contentFileSchema = z.strictObject({
             start: z.number().int().min(1900).max(2100),
             // Absent means the role is current.
             end: z.number().int().min(1900).max(2100).optional(),
-            description: text,
+            // Optional: shown only when the PO supplies a sourced line for the role.
+            description: text.optional(),
           })
           .refine((entry) => entry.end === undefined || entry.end >= entry.start, {
             message: "end is before start",
@@ -70,7 +78,10 @@ const contentFileSchema = z.strictObject({
   footer: z.strictObject({
     entity: text,
     // The company tax number, shown beside the entity; ten digits.
-    nip: z.string().regex(/^\d{10}$/),
+    nip: z
+      .string()
+      .regex(/^\d{10}$/)
+      .refine(isValidNip, { message: "not a valid NIP (checksum fails)" }),
     // The name the tax number is shown under, e.g. "NIP".
     nip_label: text,
     privacy_note: text,

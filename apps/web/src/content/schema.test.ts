@@ -93,12 +93,23 @@ describe("content file", () => {
       expect(() => parseContent(broken)).toThrow(/timeline\.entries\.1: end is before start/);
     });
 
+    it("takes a role without a description", () => {
+      const entries = parseContent(valid).timeline.entries;
+      expect(entries.every((e) => e.description === undefined)).toBe(true);
+    });
+
     it("ends the current role's years with the label from the content file", () => {
       const relabelled = valid.replace(/^( {2}current_label:).*$/m, "$1 present");
       expect(parseContent(relabelled).timeline.entries[0].years).toMatch(/^\d{4}-present$/);
     });
   });
   describe("footer", () => {
+    it("rejects a tax number whose checksum fails", () => {
+      const nip = parseContent(valid).footer.nip;
+      const typo = `${nip.slice(0, 9)}${(Number(nip[9]) + 1) % 10}`;
+      expect(() => parseContent(valid.replace(nip, typo))).toThrow(/footer\.nip/);
+    });
+
     it("resolves the built note's link from the contact facts", () => {
       const note = parseContent(valid).footer.built_note;
       expect(note.href).toMatch(/^https:\/\/github\.com\//);

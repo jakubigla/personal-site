@@ -27,15 +27,13 @@ hero:
     to: linkedin
 
 # 4 to 6 items. Words and roles only: never a client, a sector finer than one word, or a count that
-# could identify one.
+# could identify one. The Champion credential lives once, in hero.headline, so no item repeats it.
 proof:
   items:
     - value: 20 years
       label: in technology
     - value: 6-7 years
       label: building on Databricks
-    - value: Champion
-      label: Databricks Partner Champion, 2026
     - value: Former RSA
       label: Resident Solutions Architect, Databricks Professional Services
     - value: About 15
@@ -54,23 +52,18 @@ timeline:
   entries:
     - employer: Xebia
       start: 2025
-      description: Principal Data Platform Architect for Databricks platforms and their governance.
     - employer: GetInData
       start: 2021
       end: 2025
-      description: Platform and data engineering consulting, from Terraform delivery to streaming platforms.
     - employer: Zuhlke
       start: 2020
       end: 2021
-      description: Engineering consulting on cloud platforms and delivery.
     - employer: Valtech London
       start: 2014
       end: 2020
-      description: Platform and DevOps engineering in a consultancy.
     - employer: Own software company
       start: 2010
       end: 2015
-      description: Founded and ran a software company.
 
 footer:
   entity: Jakub Igla JacOps
