@@ -1,0 +1,11 @@
+# Every bucket, not the site bucket.
+resource "aws_iam_role_policy" "deploy" {
+  name = "fixture-deploy"
+  role = "fixture-deploy"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      { Effect = "Allow", Action = "s3:ListBucket", Resource = "arn:aws:s3:::*" },
+    ]
+  })
+}

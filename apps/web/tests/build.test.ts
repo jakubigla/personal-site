@@ -3,15 +3,11 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { scriptWeight } from "./script-weight";
+import { budgetViolations, scriptWeight } from "./script-weight";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
-
-// The page JavaScript budget (ADR-0005): 50 KB gzipped in total, at most 1 KB render-blocking.
-const JS_BUDGET_BYTES = 50 * 1024;
-const BLOCKING_JS_BUDGET_BYTES = 1024;
 
 function build(name: string, contentText: string) {
   const contentFile = join(work, `${name}.yaml`);
@@ -19,7 +15,8 @@ function build(name: string, contentText: string) {
   writeFileSync(contentFile, contentText);
   const run = spawnSync("npx", ["astro", "build", "--outDir", outDir], {
     cwd: root,
-    env: { ...process.env, CONTENT_FILE: contentFile },
+    // The PDF has its own test file; these builds only read the page, so they skip the browser.
+    env: { ...process.env, CONTENT_FILE: contentFile, SKIP_CV_PDF: "1" },
     encoding: "utf8",
   });
   const html = existsSync(join(outDir, "index.html"))
@@ -112,15 +109,22 @@ describe("static build", () => {
     expect(moved.html).not.toContain("github.com/jacops");
   });
 
+  it("offers the CV PDF as a download link from the page footer", () => {
+    expect(base.html).toMatch(/<footer[\s\S]*href="\/cv\.pdf"[^>]*>\s*CV \(PDF\)/);
+    const relabelled = build(
+      "cv-label",
+      committed.replace(/^( {4}- label:) CV \(PDF\)$/m, "$1 Download my CV"),
+    );
+    expect(relabelled.html).toMatch(/href="\/cv\.pdf"[^>]*>\s*Download my CV/);
+  });
+
   it("is readable without JavaScript: the text is in the HTML and no script ships", () => {
     expect(base.html).toContain("<h1");
     expect(base.html).not.toMatch(/<script/i);
   });
 
   it("keeps page JavaScript inside its size budget", () => {
-    const weight = scriptWeight(base.outDir, base.html);
-    expect(weight.total).toBeLessThanOrEqual(JS_BUDGET_BYTES);
-    expect(weight.blocking).toBeLessThanOrEqual(BLOCKING_JS_BUDGET_BYTES);
+    expect(budgetViolations(scriptWeight(base.outDir, base.html))).toEqual([]);
   });
 
   it("fails the build readably on an invalid content file", () => {

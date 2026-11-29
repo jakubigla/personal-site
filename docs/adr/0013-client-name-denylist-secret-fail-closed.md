@@ -27,3 +27,4 @@ The PO chose this option in the autopilot decisions batch, Q14.
 - Good, because the repo is public from the first commit, and a leaked name could never be removed from history (NFR-015 AC5).
 - Good, because an optional gitignored local file feeds the same check in the pre-commit hook; no term is ever printed.
 - Bad, because Jakub must set the secret before the build starts, or every CI run fails.
+- Good, because in CI the secret reaches only jobs that install nothing (`denylist`, `denylist-pdf`), each on a fresh GitHub-hosted machine with only the checkout and download-artifact actions and the plain bash `scripts/denylist-check.sh`, so no package, tool or leftover of an earlier job can read it. The web job, which holds no secret, extracts the CV PDF's text for `denylist-pdf`. `repo:workflows` enforces the rule.

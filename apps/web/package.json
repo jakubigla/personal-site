@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "e2e": "playwright test",
+    "lighthouse": "lhci autorun",
     "format:check": "prettier --check ."
   },
   "dependencies": {
@@ -21,13 +22,16 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "eslint": "^10.15.0",
     "prettier": "^3.10.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
+    "unpdf": "^2.2.3",
     "vitest": "^5.1.2"
   }
 }

@@ -2,6 +2,11 @@
 node_modules/
 dist/
 .astro/
+# The CV PDF's extracted text, read by the denylist (mise run web:cv-text)
+cv-text/
+
+# Lighthouse CI reports
+.lighthouseci/
 
 # Playwright
 test-results/

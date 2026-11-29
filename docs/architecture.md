@@ -54,7 +54,7 @@ module imports a section. Scripts are progressive enhancement over complete HTML
   module calls.
 - `modules/site-hosting` - bucket, OAC, distribution, headers policy, CloudFront Function (404,
   www to apex), certificate, records in the existing zone.
-- `modules/deploy-role` - the GitHub OIDC provider and the site-deploy role.
+- `modules/deploy-role` - the site-deploy role; it reads the account's existing GitHub OIDC provider by URL (another stack owns it) and never creates it.
 - `modules/cost-guard` - the 2 USD budget and its email notifications.
 - `policies/` - Checkov custom policies (banned resources, logging off, budget present).
 
@@ -63,8 +63,10 @@ inputs. CI never holds credentials for these roots (ADR-0010).
 
 **.github** - one `ci.yml`: `web` (install from the lockfile with scripts off, lint, typecheck,
 unit, build, Playwright, Lighthouse, budgets; uploads the release artifact), `infra` (fmt,
-validate, tflint, Checkov), `repo` (pre-commit, secret scan, denylist, action pins, dash check),
-`deploy` (main only, needs `web`, the only job with `id-token: write`, no install, inert until
+validate, tflint, Checkov), `repo` (pre-commit, secret scan, action pins, dash check),
+`denylist` and `denylist-pdf` (the only jobs holding the denylist secret: a fresh GitHub-hosted
+machine, checkout and download-artifact only, no install; `denylist-pdf` reads the CV PDF text the
+`web` job extracts), `deploy` (main only, needs `web`, the only job with `id-token: write`, no install, inert until
 the deploy role variable is set), and `ci-ok`, the one required check.
 
 ## Domain model

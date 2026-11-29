@@ -17,7 +17,8 @@ class WwwRedirectsToApex(BaseResourceCheck):
         code = first(conf.get("code"))
         if not isinstance(code, str):
             return CheckResult.UNKNOWN
-        if "www." in code and "301" in code and "location" in code:
+        # Checkov leaves local.www unrendered when the code holds a function it cannot evaluate.
+        if ("www." in code or "local.www" in code) and "301" in code and "location" in code:
             return CheckResult.PASSED
         return CheckResult.FAILED
 
