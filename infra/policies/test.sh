@@ -71,6 +71,9 @@ else
   echo "FAIL deploy-role-unrendered refused for the wrong reason: $out"; status=1
 fi
 
+# The router function runs against sample requests: the www redirect and the legacy CV redirect.
+node "$here/policies/router-test.mjs" || status=1
+
 "$here/policies/check.sh" --require-budget --require-deploy-role "$here/environments/prod" || status=1
 "$here/policies/check.sh" "$here/bootstrap" || status=1
 exit "$status"

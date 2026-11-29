@@ -4,9 +4,11 @@ import { z } from "zod";
 const text = z.string().trim().min(1);
 const url = z.url({ protocol: /^https$/ });
 // A link names a contact fact rather than repeating it, so each fact is edited in one place.
+// "cv" is the build's own PDF, not a contact fact.
+export const CV_PDF_PATH = "/cv.pdf";
 const link = z.strictObject({
   label: text,
-  to: z.enum(["email", "linkedin", "github"]),
+  to: z.enum(["email", "linkedin", "github", "cv"]),
 });
 
 const contentFileSchema = z.strictObject({
@@ -43,7 +45,12 @@ const contentFileSchema = z.strictObject({
 export const contentSchema = contentFileSchema.transform((file) => {
   const resolve = ({ label, to }: z.infer<typeof link>) => ({
     label,
-    href: to === "email" ? `mailto:${file.contact.email}` : file.contact[to],
+    href:
+      to === "email"
+        ? `mailto:${file.contact.email}`
+        : to === "cv"
+          ? CV_PDF_PATH
+          : file.contact[to],
   });
   return {
     ...file,

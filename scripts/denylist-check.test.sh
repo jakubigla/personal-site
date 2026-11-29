@@ -120,4 +120,26 @@ git add . && out="$(DENYLIST="$term" "$check" 2>&1)"; code=$?
 expect "a term inside a binary file fails" 1 "$code"
 case "$out" in *"$term"*) echo "FAIL the term was printed from a binary"; fails=$((fails + 1)) ;; *) echo "ok   a binary's term is never printed" ;; esac
 
+# A PDF's text, one wrapped line per output line, can split a two-word name across a line break.
+new_repo
+printf 'Worked with zzq-alpha\nzzq-beta on the data platform\n' >cv.txt
+git add . && out="$(DENYLIST="zzq-alpha zzq-beta" "$check" cv.txt 2>&1)"; code=$?
+expect "a two-word term split by a line break fails" 1 "$code"
+case "$out" in *zzq-alpha*|*zzq-beta*) echo "FAIL the wrapped term was printed"; fails=$((fails + 1)) ;; *) echo "ok   a wrapped term is never printed" ;; esac
+printf 'Worked with zzq-alpha \t\r\n   zzq-beta\n' >cv.txt
+DENYLIST="zzq-alpha zzq-beta" "$check" cv.txt >/dev/null 2>&1; expect "any whitespace run between the words still matches" 1 $?
+printf 'Worked with zzq-alpha zzq-beta\n' >cv.txt
+DENYLIST="zzq-alpha   zzq-beta" "$check" cv.txt >/dev/null 2>&1; expect "a term with extra inner spaces still matches" 1 $?
+printf 'Worked with zzq-alpha\nand zzq-beta\n' >cv.txt
+DENYLIST="zzq-alpha zzq-beta" "$check" cv.txt >/dev/null 2>&1; expect "the two words apart in the text pass" 0 $?
+new_repo
+git add . && git commit -qm "start"
+base="$(git rev-parse HEAD)"
+printf 'more\n' >>clean.txt && git commit -qam "$(printf 'notes from zzq-alpha\nzzq-beta')"
+DENYLIST="zzq-alpha zzq-beta" DENYLIST_COMMITS="$base..HEAD" "$check" >/dev/null 2>&1; expect "a term wrapped in a commit message fails" 1 $?
+
+# A file named on the command line that is not there was never read: never clean.
+new_repo
+git add . && DENYLIST="$term" "$check" no-such-file.txt >/dev/null 2>&1; expect "a named file that does not exist fails closed" 2 $?
+
 [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
