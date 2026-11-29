@@ -207,10 +207,7 @@ describe("static build", () => {
 
   it("shows the tax number next to the legal entity, read from the content file", () => {
     expect(base.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*8411682287/);
-    const changed = build(
-      "nip",
-      committed.replace(/^( {2}nip:).*$/m, '$1 "0000000000"'),
-    );
+    const changed = build("nip", committed.replace(/^( {2}nip:).*$/m, '$1 "0000000000"'));
     expect(changed.run.status).toBe(0);
     expect(changed.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*0000000000/);
   });
