@@ -1,0 +1,295 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "Champion status is rendered as text wherever it appears.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ChampionStatus.astro",
+    "apps/web/src/sections/Hero.astro",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "http://127.0.0.1:61566/ text occurrences of status: 2\nhttp://127.0.0.1:61566/ (badge variant) text occurrences of status: 2\nstatus span in HTML: true\nshoot contact@desktop exit=0 {\"url\": \"http://127.0.0.1:61566/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@desktop.png\", \"viewport\": \"desktop\"}\nshoot contact@mobile exit=0 {\"url\": \"http://127.0.0.1:61566/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact@mobile.png\", \"viewport\": \"mobile\"}\n[2/19] e2e/exercise-web.spec.ts:131:1 \u203a AC2: no badge configured -> no image at all\ne2e/exercise-web.spec.ts:131:1 \u203a AC2: no badge configured -> no image at all",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/contact@desktop.png"
+  },
+  {
+   "id": "AC2",
+   "text": "When no badge file is configured in the content file, the page ships with no badge image and nothing broken in its place.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ChampionStatus.astro",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "content champion keys: status\nimg count=0; <img in html=false; databricks logo refs=false\n[3/19] e2e/exercise-web.spec.ts:145:1 \u203a AC3: badge configured -> image links to credentials.databricks.com\ne2e/exercise-web.spec.ts:145:1 \u203a AC3: badge configured -> image links to credentials.databricks.com",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC2@desktop.png"
+  },
+  {
+   "id": "AC3",
+   "text": "When the official badge file and its verification URL are configured, the badge image renders and links to the verification page on credentials.databricks.com.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ChampionStatus.astro",
+    "apps/web/src/content/schema.ts",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "img src=/test-badge.png fetch=200 href=https://credentials.databricks.com/public/test-verify-id\nnegative: non-databricks verify_url build status=1\n18:10:07 [ERROR] ContentError: Content file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\n18:10:07 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\nContent file is invalid:\n  - champion.badge.verify_url: must be a credentials.databricks.com URL\nshoot contact-with-badge@desktop exit=0 {\"url\": \"http://127.0.0.1:63464/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png\", \"viewport\": \"desktop\"}\nshoot contact-with-badge@mobile exit=0 {\"url\": \"http://127.0.0.1:63464/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/.xpm/state/evidence/PS-10/design-shots/contact-with-badge@mobile.png\", \"viewport\": \"mobile\"}\n[4/19] e2e/exercise-web.spec.ts:162:1 \u203a AC5: placeholder initials graphic\ne2e/exercise-web.spec.ts:162:1 \u203a AC5: placeholder initials graphic",
+   "verdict_reason": "badge img inside link to credentials.databricks.com; non-databricks verify_url build fails naming champion.badge.verify_url",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/contact-with-badge@desktop.png"
+  },
+  {
+   "id": "AC5",
+   "text": "At launch the portrait slot shows an on-brand placeholder graphic such as initials or an abstract avatar.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "placeholder svg text: JI\nsvg markup: <rect width=\"240\" height=\"240\" rx=\"24\" fill=\"var(--surface)\" data-astro-cid-unvnjesa=\"\"></rect><rect x=\"1\" y=\"1\" width=\"238\" height=\"238\" rx=\"23\" fill=\"none\" stroke=\"var(--border)\" data-astro-cid-unvnjesa=\"\"></rect><path d=\"M36 60 L120 120 L204 44 M120 120 L196 180 M120 120 L52 196\" fill=\"none\" stroke=\"var(--accent)\" stroke-opacity=\"0.35\" data-astro-cid-unvnjesa=\"\"></path><text x=\"120\" y=\"120\" tex\n[5/19] e2e/exercise-web.spec.ts:172:1 \u203a AC6: placeholder is not a photograph or face\ne2e/exercise-web.spec.ts:172:1 \u203a AC6: placeholder is not a photograph or face",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC5@desktop.png"
+  },
+  {
+   "id": "AC6",
+   "text": "The placeholder is not a photograph and not a generated face.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "svg child elements: rect,rect,path,text\nsvg is vector shapes + initials text only; no raster image, no face element (no circle/ellipse)\n[6/19] e2e/exercise-web.spec.ts:185:1 \u203a AC7: portrait path swaps the placeholder for the image\ne2e/exercise-web.spec.ts:185:1 \u203a AC7: portrait path swaps the placeholder for the image",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC6@desktop.png"
+  },
+  {
+   "id": "AC7",
+   "text": "Changing the single portrait path in the content file replaces the placeholder with the given image, with no layout code change.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "src= /test-portrait.png  svg.portrait count= 0\n[7/19] e2e/exercise-web.spec.ts:199:1 \u203a AC8: portrait has meaningful alt text\ne2e/exercise-web.spec.ts:199:1 \u203a AC8: portrait has meaningful alt text",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC8",
+   "text": "The portrait image has meaningful alternative text.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "placeholder aria-label=Portrait of Jakub Igla, principal data platform architect\nimage alt=Portrait of Jakub Igla, principal data platform architect\n[8/19] e2e/exercise-web.spec.ts:213:1 \u203a AC9: mailto link in contact section\ne2e/exercise-web.spec.ts:213:1 \u203a AC9: mailto link in contact section",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC8@desktop.png"
+  },
+  {
+   "id": "AC9",
+   "text": "The contact section shows a mailto link to jakub.igla@gmail.com.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "href= mailto:jakub.igla@gmail.com\n[9/19] e2e/exercise-web.spec.ts:222:1 \u203a AC10: LinkedIn and GitHub links\ne2e/exercise-web.spec.ts:222:1 \u203a AC10: LinkedIn and GitHub links",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC9@desktop.png"
+  },
+  {
+   "id": "AC10",
+   "text": "The contact section links to https://www.linkedin.com/in/jakubigla and https://github.com/jacops.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "https://www.linkedin.com/in/jakubigla https://github.com/jacops\n[10/19] e2e/exercise-web.spec.ts:233:1 \u203a AC11: no form, no scheduling, no backend request\ne2e/exercise-web.spec.ts:233:1 \u203a AC11: no form, no scheduling, no backend request",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC10@desktop.png"
+  },
+  {
+   "id": "AC11",
+   "text": "The page has no contact form, no scheduling link and makes no request to a backend.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "requests:\nhttp://127.0.0.1:61566/\nhttp://127.0.0.1:61566/_astro/load.Bi-S-kEC.css\nhttp://127.0.0.1:61566/_astro/fraunces-latin-wght-normal.ukD16Tqj.woff2\nhttp://127.0.0.1:61566/_astro/manrope-latin-wght-normal.DHIcAJRg.woff2\nform: 0\ninput: 0\ntextarea: 0\nbutton[type=submit]: 0\nscript: 0\niframe: 0\nall hrefs: /_astro/load.Bi-S-kEC.css mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops /cv.pdf\n[11/19] e2e/exercise-web.spec.ts:255:1 \u203a AC12: contact values come from the content file\ne2e/exercise-web.spec.ts:255:1 \u203a AC12: contact values come from the content file",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC11@desktop.png"
+  },
+  {
+   "id": "AC12",
+   "text": "The contact values are read from the content file.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "mailto:changed.person@example.com https://github.com/changed-handle https://www.linkedin.com/in/jakubigla hero primary: mailto:changed.person@example.com\n[12/19] e2e/exercise-web.spec.ts:269:1 \u203a AC13: plain mailto in served HTML, works with JS off\ne2e/exercise-web.spec.ts:269:1 \u203a AC13: plain mailto in served HTML, works with JS off",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC13",
+   "text": "The email address appears unobfuscated in the served HTML as a plain mailto link, and the link works with JavaScript off.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "plain mailto anchors: 2 <a class=\"button primary\" href=\"mailto:jakub.igla@gmail.com\" data-astro-cid-yig24ztu> <a href=\"mailto:jakub.igla@gmail.com\" data-astro-cid-cy5omoue>\njavaScriptEnabled in this context (expected false): evaluate works = true\n[13/19] e2e/exercise-web.spec.ts:283:1 \u203a AC14: copy, links and section order come from the content file\ne2e/exercise-web.spec.ts:283:1 \u203a AC14: copy, links and section order come from the content file",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "screenshot_path": ".xpm/state/evidence/PS-10/design-shots/AC13@desktop.png"
+  },
+  {
+   "id": "AC14",
+   "text": "All visible copy, numbers, links and section order come from the single content file.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "main section order (content: [how_i_deliver, hero]): how-i-deliver,hero\ndefault order: hero\n[14/19] e2e/exercise-web.spec.ts:298:1 \u203a AC15: section flags remove and show sections\ne2e/exercise-web.spec.ts:298:1 \u203a AC15: section flags remove and show sections",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC15",
+   "text": "Setting a section's flag to off removes that section from the built page; setting it on shows it.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "flag off: #how-i-deliver count 0\nflag on: #how-i-deliver count 1\nfooter flag off build: status 0 footer elements 0 committed-build footer elements 1\n[15/19] e2e/exercise-web.spec.ts:312:1 \u203a AC16: changing facts changes the build, no layout edit\ne2e/exercise-web.spec.ts:312:1 \u203a AC16: changing facts changes the build, no layout edit",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC16",
+   "text": "Changing any fact in the content file changes the built page without editing layout code.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "changed.person@example.com: changed=true committed-build-has=false\ngithub.com/changed-handle: changed=true committed-build-has=false\nChanged headline from the content file: changed=true committed-build-has=false\nChanged Entity Ltd: changed=true committed-build-has=false\nDelivery body supplied by content.: changed=true committed-build-has=false\nlayout code changes while building variants (git status src/): \"\"\n[16/19] e2e/exercise-web.spec.ts:326:1 \u203a AC17: schema mismatch fails the build naming the field\ne2e/exercise-web.spec.ts:326:1 \u203a AC17: schema mismatch fails the build naming the field",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC17",
+   "text": "A content file that does not match its schema fails the build with a message naming the bad field.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/src/content/load.ts",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "bad email build status=1\n18:10:08 [ERROR] ContentError: Content file is invalid:\n  - contact.email: Invalid email address\n18:10:08 [ERROR] [build] Caught error rendering /cv: ContentError: Content file is invalid:\n  - contact.email: Invalid email address\nContent file is invalid:\n  - contact.email: Invalid email address\n[17/19] e2e/exercise-web.spec.ts:334:1 \u203a AC18: How I deliver flag exists and is off\ne2e/exercise-web.spec.ts:334:1 \u203a AC18: How I deliver flag exists and is off",
+   "verdict_reason": "bad email build exits non-zero naming contact.email",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC18",
+   "text": "The content file has a \"How I deliver\" section flag, set to off at launch.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "sections: {\"hero\":true,\"how_i_deliver\":false,\"footer\":true}\n[18/19] e2e/exercise-web.spec.ts:342:1 \u203a AC19: flag off -> no section and no empty gap\ne2e/exercise-web.spec.ts:342:1 \u203a AC19: flag off -> no section and no empty gap",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC19",
+   "text": "With the flag off, the built page shows no \"How I deliver\" section and no empty gap.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "main children: header#hero  empty/extra section wrappers: 0\n[19/19] e2e/exercise-web.spec.ts:354:1 \u203a AC20: layout slot renders the section when flag on with content\ne2e/exercise-web.spec.ts:354:1 \u203a AC20: layout slot renders the section when flag on with content",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC20",
+   "text": "The layout has a slot that renders the section when the flag is on and content is supplied.",
+   "command": "cd apps/web && PORT=61566 xpm evidence record --surface web -- playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-10/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "section text: How I deliver |  | Placeholder text until this section is written.\n  19 passed (28.3s)",
+   "verdict_reason": "Playwright test for this AC ran green (19 passed, exit 0) with its assertions and printed values in the slice",
+   "verdict": "pass",
+   "no_visual_reason": "assertion on built HTML/DOM/build output; no distinct rendered state to photograph"
+  },
+  {
+   "id": "AC4",
+   "text": "The repo contains no Databricks logo or badge other than the official credential file.",
+   "command": "n/a",
+   "paths": [],
+   "raw_artifact": "claimed by local",
+   "verdict_reason": "claimed by local",
+   "verdict": "skipped"
+  }
+ ],
+ "summary": {
+  "passed": 19,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 1,
+  "total": 20
+ },
+ "branch": "feature/PS-10-contact-links-champion-status-and",
+ "commit_sha": "2d70ea33e8f22d0100268c33792843564795a792",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

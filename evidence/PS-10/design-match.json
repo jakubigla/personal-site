@@ -1,0 +1,96 @@
+{
+  "key": "PS-10",
+  "judge_model": "sonnet",
+  "screens_sha256": "1ecab1d9e16dddbac0d24bbe8b09ced2b0a35a6eac3dda53630ca34ec244a0c3",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 2,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "contact",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC5",
+        "AC6",
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11",
+        "AC13"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: Theme: the mockup is dark, but the build is light (cream background, dark text).",
+        "desktop: The mockup has a small 'CONTACT' eyebrow label. The build doesn't have it.",
+        "desktop: The build has a header that the mockup doesn't have: a name on the left and 'Principal Data Platform Architect' on the right.",
+        "desktop: The build has a footer that the mockup doesn't have: a cookie/tracking notice and Email, LinkedIn, GitHub and CV (PDF) links.",
+        "desktop: The headline copy is different. The mockup says 'Let's talk about your data platform.' The build says 'Principal Data Platform Architect. Databricks Partner Champion.' The headline is also larger in the build.",
+        "desktop: The subtitle copy is different, and it is set in a serif in the build. The mockup has a sans-serif sentence inviting recruiters and clients to get in touch.",
+        "desktop: The status row differs. The mockup shows 'Databricks Champion' with a description beside it ('Status shown as text; no badge image...'). The build shows only 'Databricks Partner Champion', with no description.",
+        "desktop: The avatar card differs. The mockup has a dark card with orange initials, small node-and-line decoration and a caption underneath ('Placeholder avatar \u00b7 swap by...'). The build has a larger light card with dark initials, a crossed-line decoration and no caption.",
+        "desktop: The accent colour differs: the buttons are coral/orange with dark text in the mockup, and rust-red with white text in the build.",
+        "desktop: The layout proportions differ. The build uses wider margins and a larger avatar card, and the card sits lower and further right relative to the text column.",
+        "mobile: The built UI uses a light theme (cream background, dark text). The mockup uses a dark theme.",
+        "mobile: The built page adds a header with the name and title at the top. The mockup has none.",
+        "mobile: The mockup has a 'CONTACT' eyebrow label above the heading. The build does not.",
+        "mobile: The avatar placement differs. The mockup puts it below the buttons, left-aligned, with a caption. The build puts it at the top, full width, with no caption.",
+        "mobile: The mockup's avatar caption ('Placeholder avatar \u00b7 swap by changing one path in the content file') is missing from the build.",
+        "mobile: The headings differ in content. The built heading is a profile statement, not a 'talk about your data platform' call to action. The sentence beneath it also differs.",
+        "mobile: The mockup's status row has a two-line 'Databricks Champion' label next to an explanatory note. The build has a single-line 'Databricks Partner Champion' with no note.",
+        "mobile: The contact buttons are laid out differently. The mockup wraps them inline (email and LinkedIn on one row, GitHub below). The build stacks them full width, one per row.",
+        "mobile: The build adds a footer with a cookie/tracking notice and text links (Email, LinkedIn, GitHub, CV (PDF)). The mockup has no footer.",
+        "mobile: The initials placeholder is styled differently. The build shows dark serif initials with a diagonal-cross graphic. The mockup shows orange initials over a network-line graphic. The accent colour also differs, from coral to rust red."
+      ],
+      "built": {
+        "desktop": "design-shots/contact@desktop.png",
+        "mobile": "design-shots/contact@mobile.png"
+      },
+      "side_by_side": "design/contact@side-by-side.png"
+    },
+    {
+      "name": "contact-with-badge",
+      "acs": [
+        "AC3"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built UI uses a light cream theme, but the mockup is dark.",
+        "desktop: The built UI adds a header with the name 'Jakub Igla' and the role 'Principal Data Platform Architect'. The mockup has neither.",
+        "desktop: The built UI has no 'CONTACT' eyebrow label.",
+        "desktop: The headline copy differs. The mockup says 'Let's talk about your data platform.' The build says 'Principal Data Platform Architect. Databricks Partner Champion.' The build's headline is also larger and spans four lines.",
+        "desktop: The subtitle copy differs. The build's subtitle is a different sentence, set in a serif face.",
+        "desktop: The badge row is laid out differently. The mockup has a small badge image on the left, the title 'Databricks Champion' beside it, and a description 'Badge links to the verification page on credentials.databricks.com.' on the right. The build has the title 'Databricks Partner Champion' on the left...",
+        "desktop: The badge image looks broken or is a plain colour block in the build, not the official badge image.",
+        "desktop: The portrait card is different. The mockup has a dark card with 'AB' initials, small node-and-line decoration and a caption 'Placeholder avatar \u00b7 swap by changing one path in the content file'. The build has a light card with 'JI' initials, two crossing lines and no caption. The build's card is a...",
+        "desktop: The build adds a footer with the line 'Jakub Igla JacOps. This site sets no cookies and does no tracking.' and links to Email, LinkedIn, GitHub and CV (PDF). The mockup has no footer.",
+        "desktop: The primary button colour is different (dark rust in the build, coral in the mockup). The page margins, content width and vertical spacing also differ.",
+        "mobile: Theme: the mockup is dark, but the build is light/cream.",
+        "mobile: Layout order: the mockup has the CONTACT eyebrow, heading, intro, badge row, buttons, then the avatar. The build has a name and title header and the avatar first, then the heading, intro, badge row and buttons.",
+        "mobile: The build adds a name and title header block (Jakub Igla / Principal Data Platform Architect) that the mockup does not have.",
+        "mobile: The mockup's 'CONTACT' eyebrow label is missing from the build.",
+        "mobile: The heading copy differs. The mockup reads 'Let's talk about your data platform.' and the build reads 'Principal Data Platform Architect. Databricks Partner Champion.'",
+        "mobile: The badge row differs. The mockup shows a dashed 'official badge file' placeholder box, the title and a caption about linking to credentials.databricks.com. The build shows the title with a solid purple square and no caption.",
+        "mobile: The mockup's buttons wrap inline: the email button is orange and LinkedIn and GitHub are dark outlined. The build stacks them as full-width buttons with a dark red-brown email button and light outlined LinkedIn and GitHub buttons.",
+        "mobile: The mockup's avatar caption ('Placeholder avatar \u00b7 swap by changing one path...') is missing from the build.",
+        "mobile: The build adds a footer with a cookie/tracking notice and Email, LinkedIn, GitHub and CV (PDF) links, none of which are in the mockup.",
+        "mobile: The avatar differs: the mockup has a dark card with 'AB' initials in orange at the bottom of the page, and the build has a cream card with 'JI' at the top."
+      ],
+      "built": {
+        "desktop": "design-shots/contact-with-badge@desktop.png",
+        "mobile": "design-shots/contact-with-badge@mobile.png"
+      },
+      "side_by_side": "design/contact-with-badge@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-29T13:49:52Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-29T16:54:21Z"
+  }
+}
