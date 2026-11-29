@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "PS-7",
+  "ticket": "PS-7",
+  "title": "PS-7 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/49/files",
+  "feature_label": "Scroll motion demo on the page - PR #49 diff (not deployed)",
+  "frs": [],
+  "pr": 49,
+  "steps": [
+    {
+      "label": "Open the page and scroll down to the section headed \"One scroll position, one calm statement.\" and watch the marker move along its track as you scroll."
+    },
+    {
+      "label": "Turn on the reduced-motion setting in your operating system and reload: the marker sits at the end of the track and nothing slides."
+    },
+    {
+      "label": "Turn off JavaScript in the browser and reload: every section shows all its text."
+    },
+    {
+      "label": "Open the page with #work added to the address: it scrolls to that section with its content fully shown."
+    },
+    {
+      "label": "Switch to another tab and back while scrolling: the page keeps scrolling normally and nothing jumps."
+    }
+  ],
+  "generated_at": "2026-11-29T17:13:08Z"
+}
