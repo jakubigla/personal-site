@@ -167,6 +167,53 @@ describe("static build", () => {
     expect(section.match(/class="[^"]*\bnode\b/g)).toHaveLength(5);
   });
 
+  it("states in the footer how the site was built and links to the public repository", () => {
+    const footer = /<footer[\s\S]*<\/footer>/.exec(base.html)?.[0] ?? "";
+    expect(footer).toContain("How this site was built");
+    expect(footer).toMatch(/built by AI agents under my own delivery framework/);
+    expect(footer).toMatch(
+      /<a href="https:\/\/github\.com\/jakubigla\/personal-site"[^>]*>[^<]*<\/a>/,
+    );
+  });
+
+  it("does not name the delivery framework in the built note", () => {
+    expect(base.html.toLowerCase()).not.toContain("xpm");
+  });
+
+  it("takes the repository link of the built note from the content file", () => {
+    const moved = build(
+      "repo-moved",
+      committed.replace(/^( {2}repo:).*$/m, "$1 https://github.com/someone/else"),
+    );
+    expect(moved.run.status).toBe(0);
+    expect(moved.html).toContain('href="https://github.com/someone/else"');
+    expect(moved.html).not.toContain("jakubigla/personal-site");
+  });
+
+  it("reads the legal entity and the privacy note from the content file", () => {
+    expect(base.html).toMatch(/<footer[\s\S]*Jakub Igla JacOps/);
+    expect(base.html).toMatch(/<footer[\s\S]*no cookies and does no tracking/);
+    const changed = build(
+      "footer-text",
+      committed
+        .replace(/^( {2}entity:).*$/m, "$1 Some Other Entity")
+        .replace(/^( {2}privacy_note:).*$/m, "$1 A different privacy note."),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toContain("Some Other Entity");
+    expect(changed.html).toContain("A different privacy note.");
+    expect(changed.html).not.toContain("Jakub Igla JacOps");
+  });
+
+  it("shows the tax number next to the legal entity, read from the content file", () => {
+    const withNip = build(
+      "nip",
+      committed.replace(/^( {2}entity:.*)$/m, '$1\n  nip: "0000000000"'),
+    );
+    expect(withNip.run.status).toBe(0);
+    expect(withNip.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*0000000000/);
+  });
+
   it("is readable without JavaScript: the text is in the HTML and no script ships", () => {
     expect(base.html).toContain("<h1");
     expect(base.html).not.toMatch(/<script/i);

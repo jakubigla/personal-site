@@ -91,6 +91,18 @@ describe("content file", () => {
       expect(() => parseContent(broken)).toThrow(/timeline\.entries/);
     });
   });
+  describe("footer", () => {
+    it("resolves the built note's link from the contact facts", () => {
+      const note = parseContent(valid).footer.built_note;
+      expect(note.href).toMatch(/^https:\/\/github\.com\//);
+      expect(note.text.length).toBeGreaterThan(0);
+    });
+
+    it("rejects a repository link that is not https", () => {
+      const broken = valid.replace(/^( {2}repo:).*$/m, "$1 http://github.com/x/y");
+      expect(() => parseContent(broken)).toThrow(/contact\.repo/);
+    });
+  });
 });
 
 function reverseEntries(source: string): string {

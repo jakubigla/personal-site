@@ -12,6 +12,7 @@ contact:
   email: jakub.igla@gmail.com
   linkedin: https://www.linkedin.com/in/jakubigla
   github: https://github.com/jacops
+  repo: https://github.com/jakubigla/personal-site
 
 hero:
   name: Jakub Igla
@@ -71,6 +72,10 @@ timeline:
 footer:
   entity: Jakub Igla JacOps
   privacy_note: This site sets no cookies and does no tracking.
+  built_note:
+    title: How this site was built
+    text: This site was built by AI agents under my own delivery framework.
+    link_label: See the code on GitHub
   # Each link names a fact under `contact` above.
   links:
     - label: Email

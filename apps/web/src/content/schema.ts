@@ -23,6 +23,8 @@ const contentFileSchema = z.strictObject({
     email: z.email(),
     linkedin: url,
     github: url,
+    // The public repository of this site, linked from the footer's built note.
+    repo: url,
   }),
   hero: z.strictObject({
     name: text,
@@ -63,7 +65,10 @@ const contentFileSchema = z.strictObject({
   }),
   footer: z.strictObject({
     entity: text,
+    // The company tax number; shown beside the entity while present.
+    nip: text.optional(),
     privacy_note: text,
+    built_note: z.strictObject({ title: text, text, link_label: text }),
     links: z.array(link).min(1),
   }),
 });
@@ -94,7 +99,11 @@ export const contentSchema = contentFileSchema.transform((file) => {
       primary_link: resolve(file.hero.primary_link),
       secondary_link: resolve(file.hero.secondary_link),
     },
-    footer: { ...file.footer, links: file.footer.links.map(resolve) },
+    footer: {
+      ...file.footer,
+      built_note: { ...file.footer.built_note, href: file.contact.repo },
+      links: file.footer.links.map(resolve),
+    },
   };
 });
 
