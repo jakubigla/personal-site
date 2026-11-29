@@ -1,0 +1,637 @@
+{
+  "ticket_key": "PS-12",
+  "branch": "feature/PS-12-shared-links-show-a-preview-card-and",
+  "local_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+  "nonprd_sha": null,
+  "captured": "2026-11-29T18:56:58Z",
+  "exercisers_dispatched": [
+    "web"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "The built HTML contains title, meta description, canonical URL, og:title, og:description, og:image, og:url and og:type tags whose values come from the content file. ([EN-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-008.md) AC1)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/content/en.yaml",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC1::\n\n{\n \"title\": \"Jakub Igla - Principal Data Platform Architect\",\n \"description\": \"I design data platforms on Databricks and lead the teams that run them.\",\n \"canonical\": \"https://jacops.pl/\",\n \"ogTitle\": \"Jakub Igla - Principal Data Platform Architect\",\n \"ogDesc\": \"I design data platforms on Databricks and lead the teams that run them.\",\n \"ogImage\": \"https://jacops.pl/og.png\",\n \"ogUrl\": \"https://jacops.pl/\",\n \"ogType\": \"website\"\n}",
+        "verdict_reason": "head tags equal content-derived title/description, canonical and og:* present",
+        "verdict": "pass",
+        "no_visual_reason": "head/metadata claim proven by parsing, no rendered state",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The built HTML contains title, meta description, canonical URL, og:title, og:description, og:image, og:url and og:type tags whose values come from the content file. ([EN-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-008.md) AC1)"
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "text": "The Open Graph image is served from the site's own origin at 1200 x 627 pixels (FR-024 AC5) and its URL in og:image is absolute. (EN-008 AC2)",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=58649 xpm evidence record --surface web --evidence-dir <evidence_dir> -- mise exec -- npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "raw_artifact": "::xpm-ac AC2::\nog:image https://jacops.pl/og.png site origin https://jacops.pl\nHTTP/ status 200 image/png\n{\"w\":1200,\"h\":627,\"sig\":\"PNG\",\"size\":59244}",
+        "verdict": "pass",
+        "verdict_reason": "og:image is absolute on the canonical origin, served 200 image/png at 1200x627.",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/src/pages/og.astro",
+          "apps/web/src/print/og-image.ts",
+          "apps/web/e2e/exercise-web.spec.ts"
+        ],
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-12/.xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
+        "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC2/video.webm",
+            "bytes": 73246,
+            "sha256": "d1ced3183cebdf5fb40d1133667930f8d84879730755e817d8c8c40756b53bba",
+            "status": "ok",
+            "duration_s": 0.7,
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC2/trace.zip",
+            "bytes": 282035,
+            "sha256": "054eca9eba5c6777fc03356391941c2e734e108059c21391e72b2fd63bb74586",
+            "status": "ok",
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC2/http.har",
+            "bytes": 15983,
+            "sha256": "af453d3cfd525a6d1cf024c2158530e49c3b65b324bf79da3dcafe84f668f6c8",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The Open Graph image is served from the site's own origin at 1200 x 627 pixels (FR-024 AC5) and its URL in og:image is absolute. (EN-008 AC2)"
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "text": "The page contains a JSON-LD Person block that parses as valid schema.org Person data. ([EN-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-008.md) AC3)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC3::\n\n{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Jakub Igla\",\"jobTitle\":\"Principal Data Platform Architect\",\"url\":\"https://jacops.pl/\",\"sameAs\":[\"https://www.linkedin.com/in/jakubigla\",\"https://github.com/jacops\"]}",
+        "verdict_reason": "JSON-LD parsed, @type Person, schema.org context",
+        "verdict": "pass",
+        "no_visual_reason": "head/metadata claim proven by parsing, no rendered state",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The page contains a JSON-LD Person block that parses as valid schema.org Person data. ([EN-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-008.md) AC3)"
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "text": "A link preview check (for example a card validator or a scripted parse of the built head) shows the expected title, description and image. ([EN-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-008.md) AC4)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC4::\n\nHTTP/ status 200\n\n{\n \"title\": \"Jakub Igla - Principal Data Platform Architect\",\n \"description\": \"I design data platforms on Databricks and lead the teams that run them.\",\n \"image\": \"https://jacops.pl/og.png\",\n \"card\": \"summary_large_image\"\n}",
+        "verdict_reason": "parsed head shows expected title, description, image URL; image served 200",
+        "verdict": "pass",
+        "no_visual_reason": "head/metadata claim proven by parsing, no rendered state",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A link preview check (for example a card validator or a scripted parse of the built head) shows the expected title, description and image. ([EN-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-008.md) AC4)"
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "text": "The page has a title and a meta description read from the content file. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC1)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/content/en.yaml",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC5::\n\n{\"t\":\"Jakub Igla - Principal Data Platform Architect\",\"d\":\"I design data platforms on Databricks and lead the teams that run them.\"}",
+        "verdict_reason": "title and description equal content values",
+        "verdict": "pass",
+        "no_visual_reason": "head/metadata claim proven by parsing, no rendered state",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The page has a title and a meta description read from the content file. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC1)"
+    },
+    {
+      "id": "AC6",
+      "web": {
+        "display_name": "Web",
+        "text": "The page has Open Graph title, description, url and image tags, and the image URL is absolute and returns the image. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC2)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/src/print/og-image.ts",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC6::\n\n{\"title\":\"Jakub Igla - Principal Data Platform Architect\",\"description\":\"I design data platforms on Databricks and lead the teams that run them.\",\"url\":\"https://jacops.pl/\",\"image\":\"https://jacops.pl/og.png\"}\n\nHTTP/ status 200 image/png",
+        "verdict_reason": "og tags present, absolute https image returns 200 image/png",
+        "verdict": "pass",
+        "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The page has Open Graph title, description, url and image tags, and the image URL is absolute and returns the image. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC2)"
+    },
+    {
+      "id": "AC7",
+      "web": {
+        "display_name": "Web",
+        "text": "The page has valid JSON-LD of type Person with name, job title and links to LinkedIn and GitHub. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC3)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC7::\n\n{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Jakub Igla\",\"jobTitle\":\"Principal Data Platform Architect\",\"url\":\"https://jacops.pl/\",\"sameAs\":[\"https://www.linkedin.com/in/jakubigla\",\"https://github.com/jacops\"]}",
+        "verdict_reason": "Person with name, jobTitle and linkedin/github sameAs",
+        "verdict": "pass",
+        "no_visual_reason": "head/metadata claim proven by parsing, no rendered state",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The page has valid JSON-LD of type Person with name, job title and links to LinkedIn and GitHub. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC3)"
+    },
+    {
+      "id": "AC9",
+      "web": {
+        "display_name": "Web",
+        "text": "The Open Graph image is 1200 x 627 px, PNG or JPEG, under 5 MB, and the page declares og:image:width 1200 and og:image:height 627. (FR-024 AC5)",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=58649 xpm evidence record --surface web --evidence-dir <evidence_dir> -- mise exec -- npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "raw_artifact": "::xpm-ac AC9::\n{\"w\":1200,\"h\":627,\"sig\":\"PNG\",\"size\":59244}  (og:image:width \"1200\" and og:image:height \"627\" asserted equal; size < 5 MiB)",
+        "verdict": "pass",
+        "verdict_reason": "PNG signature, 1200x627, 59244 bytes, and width/height meta equal 1200/627.",
+        "paths": [
+          "apps/web/src/head/",
+          "apps/web/src/pages/og.astro",
+          "apps/web/src/print/og-image.ts",
+          "apps/web/e2e/exercise-web.spec.ts"
+        ],
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-12/.xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
+        "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC9/video.webm",
+            "bytes": 47543,
+            "sha256": "29dd00447b887d9beb1fd0838e7993e921bfd27a1e3e4a072fc91a1565a25e08",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC9/trace.zip",
+            "bytes": 160546,
+            "sha256": "c055a9ea531bacfb6642d8c1ff1159296c9217ccae175a6a269453a8723097d6",
+            "status": "ok",
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC9/http.har",
+            "bytes": 14021,
+            "sha256": "d3ca2c6cffe5175c2c281863ac960028bb336dbc9741b4776f7e62d06c85e1f9",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The Open Graph image is 1200 x 627 px, PNG or JPEG, under 5 MB, and the page declares og:image:width 1200 and og:image:height 627. (FR-024 AC5)"
+    },
+    {
+      "id": "AC10",
+      "web": {
+        "display_name": "Web",
+        "text": "The build generates the Open Graph image from the content file (name and headline), and no hand-made preview image is committed. (FR-024 AC6)",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=58649 xpm evidence record --surface web --evidence-dir <evidence_dir> -- mise exec -- npx playwright test e2e/exercise-web.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "raw_artifact": "::xpm-ac AC10::\ncommitted raster images under apps/web: []\nog.astro renders hero.name, hero.role, hero.value_statement: true true true\nog-image.ts screenshots page to og.png: true",
+        "verdict": "pass",
+        "verdict_reason": "No committed raster files, og.astro reads name/role/value statement from content, build hook screenshots it.",
+        "paths": [
+          "apps/web/src/pages/og.astro",
+          "apps/web/src/print/og-image.ts",
+          "apps/web/content/en.yaml",
+          "apps/web/e2e/exercise-web.spec.ts"
+        ],
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-12/.xpm/state/evidence/PS-12/design-shots/og-card@desktop.png",
+        "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115",
+        "media": [
+          {
+            "kind": "trace",
+            "path": "media/web/AC10/trace.zip",
+            "bytes": 2613,
+            "sha256": "274fa9352f669a4653f17954bd83bbb228db51dcb72adae529a78eff3947fca8",
+            "status": "ok",
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC10/http.har",
+            "bytes": 153,
+            "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
+            "status": "ok",
+            "requests": 0,
+            "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+          },
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "no recording for this AC"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The build generates the Open Graph image from the content file (name and headline), and no hand-made preview image is committed. (FR-024 AC6)"
+    },
+    {
+      "id": "AC12",
+      "web": {
+        "display_name": "Web",
+        "text": "With the system set to dark, the page shows the dark (deep navy) theme. ([FR-027](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-027.md) AC1)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/design/tokens.css",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC12::\n\nbody background (dark): rgb(17, 16, 20)",
+        "verdict_reason": "body background rgb(17,16,20) with dark scheme",
+        "verdict": "pass",
+        "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/home-dark@desktop.png",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "With the system set to dark, the page shows the dark (deep navy) theme. ([FR-027](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-027.md) AC1)"
+    },
+    {
+      "id": "AC13",
+      "web": {
+        "display_name": "Web",
+        "text": "With the system set to light, the page shows the light theme with the graph in ink on paper. ([FR-027](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-027.md) AC2)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/design/tokens.css",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC13::\n\nbody (light): {\"bg\":\"rgb(246, 242, 234)\",\"text\":\"rgb(26, 23, 20)\"}",
+        "verdict_reason": "body paper rgb(246,242,234) and ink rgb(26,23,20) with light scheme",
+        "verdict": "pass",
+        "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/home-light@desktop.png",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "With the system set to light, the page shows the light theme with the graph in ink on paper. ([FR-027](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-027.md) AC2)"
+    },
+    {
+      "id": "AC14",
+      "web": {
+        "display_name": "Web",
+        "text": "Changing the system setting while the page is open switches the theme without a reload. ([FR-027](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-027.md) AC3)",
+        "command": "cd apps/web && PORT=57199 xpm evidence record --surface web -- npx playwright test --config playwright.exercise.config.ts",
+        "paths": [
+          "apps/web/src/design/tokens.css",
+          "apps/web/e2e/exercise-web.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC14::\n\ndark, light, dark: rgb(17, 16, 20) rgb(246, 242, 234) rgb(17, 16, 20)",
+        "verdict_reason": "bg switched dark-light-dark with html marker intact (no reload)",
+        "verdict": "pass",
+        "screenshot_path": ".xpm/state/evidence/PS-12/design-shots/home-dark@desktop.png",
+        "commit_sha": "353262acb1ed1b596cd317a67ee20121c7eb9766",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Changing the system setting while the page is open switches the theme without a reload. ([FR-027](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-027.md) AC3)"
+    },
+    {
+      "id": "AC8",
+      "web": {
+        "display_name": "Web",
+        "verdict": "po_signoff",
+        "commit_sha": null
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "po_signoff",
+        "commit_sha": null
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "po_signoff",
+        "commit_sha": null
+      },
+      "text": "[po-signoff] The LinkedIn Post Inspector shows a card with the title, description and image. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC4)"
+    },
+    {
+      "id": "AC11",
+      "web": {
+        "display_name": "Web",
+        "verdict": "post_merge",
+        "commit_sha": null
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "post_merge",
+        "commit_sha": null
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "post_merge",
+        "commit_sha": null
+      },
+      "text": "[post-merge] Changing the headline in the content file changes the Open Graph image after the next deploy. ([FR-024](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-024.md) AC7)"
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 12,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "total": 12
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-12/acs.md",
+  "evidence_id": "PS-12"
+}

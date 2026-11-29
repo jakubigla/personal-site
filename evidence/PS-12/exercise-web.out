@@ -1,0 +1,59 @@
+
+> web@0.0.0 build
+> astro build
+
+19:56:19 [types] Generated 27ms
+19:56:19 [build] output: "static"
+19:56:19 [build] mode: "static"
+19:56:19 [build] directory: /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-12/apps/web/dist/
+19:56:19 [build] Collecting build info...
+19:56:19 [build] ✓ Completed in 39ms.
+19:56:19 [build] Building static entrypoints...
+19:56:19 [vite] ✓ built in 310ms
+19:56:19 [vite] ✓ built in 33ms
+19:56:19 [build] Rearranging server assets...
+
+ generating static routes
+19:56:19   ├─ /cv/index.html (+20ms)
+19:56:19   ├─ /og/index.html (+6ms)
+19:56:19   ├─ /index.html (+7ms)
+19:56:19 ✓ Completed in 42ms.
+
+19:56:19 [build] ✓ Completed in 432ms.
+19:56:21 [build] 3 page(s) built in 2.44s
+19:56:21 [build] Complete!
+
+> web@0.0.0 preview
+> astro preview --port 58649 --strictPort --ignore-lock --host 127.0.0.1
+
+{"message":" astro  v7.4.13 ready in 9 ms\n┃ Local    http://127.0.0.1:58649/","label":"SKIP_FORMAT","level":"info"}
+
+Running 3 tests using 1 worker
+
+[1/3] e2e/exercise-web.spec.ts:22:1 › AC2: og image same origin, 1200x627, absolute
+e2e/exercise-web.spec.ts:22:1 › AC2: og image same origin, 1200x627, absolute
+::xpm-ac AC2::
+
+og:image https://jacops.pl/og.png site origin https://jacops.pl
+
+HTTP/ status 200 image/png
+
+{"w":1200,"h":627,"sig":"PNG","size":59244}
+
+[2/3] e2e/exercise-web.spec.ts:39:1 › AC9: og image PNG 1200x627 under 5MB, width/height declared
+e2e/exercise-web.spec.ts:39:1 › AC9: og image PNG 1200x627 under 5MB, width/height declared
+::xpm-ac AC9::
+
+{"w":1200,"h":627,"sig":"PNG","size":59244}
+
+[3/3] e2e/exercise-web.spec.ts:55:1 › AC10: image generated from content at build, none committed
+e2e/exercise-web.spec.ts:55:1 › AC10: image generated from content at build, none committed
+::xpm-ac AC10::
+
+committed raster images under apps/web: []
+
+og.astro renders hero.name, hero.role, hero.value_statement: true true true
+
+og-image.ts screenshots page to og.png: true
+
+  3 passed (7.6s)

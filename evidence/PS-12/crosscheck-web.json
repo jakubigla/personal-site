@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "surface": "web",
+ "acs": {
+  "AC10": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+  },
+  "AC2": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+  },
+  "AC9": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "7670bc05379ee49bd17bf237c505c1b5c0e94115"
+  }
+ }
+}

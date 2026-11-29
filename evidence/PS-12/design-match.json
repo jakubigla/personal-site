@@ -1,0 +1,111 @@
+{
+  "key": "PS-12",
+  "judge_model": "sonnet",
+  "screens_sha256": "d64e39d37e5e8c125bb842eaeb6d20433dafb1329ad6aa7cce637de86cb8685a",
+  "round": 3,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 3,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "og-card",
+      "acs": [
+        "AC2",
+        "AC6",
+        "AC9",
+        "AC10"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The mockup draws the dark theme (near-black background, light cream name, grey-beige role and statement, coral eyebrow). The build shows the light theme (cream background, dark text, rust-red eyebrow).",
+        "desktop: The network graphic is the same, but it is light grey on dark in the mockup and beige on cream in the build.",
+        "desktop: The build canvas is 1280x800, not the 1200x627 the mockup specifies. Vertical positions differ because of this and because the mockup is cropped: its eyebrow is cut off at the top and it has a white band at the bottom and right. The elements and copy are the same: eyebrow, name, role, statement a...",
+        "mobile: The mockup uses a dark theme (near-black background, light text). The build uses a light cream background with dark text.",
+        "mobile: The build shows an extra 'Databricks Partner Champion' line in orange-red at the top left. The mockup has no such line.",
+        "mobile: The canvas size and proportions differ. The mockup is 1200x627 with the dark card ending at about y=518 and white space below it. The build is a full 1200x844 cream canvas.",
+        "mobile: The vertical layout differs. In the mockup the name sits at about y=170, the role at about y=268 and the value statement at about y=432. In the build the name sits at about y=355, the role at about y=445 and the value statement at about y=561, so the text block is lower and the spacing between th...",
+        "mobile: The left margin differs: the text starts at about x=97 in the mockup and about x=72 in the build.",
+        "mobile: The network graphic is in a different position and has different colours. The mockup draws faint grey lines on dark, with the nodes shifted right and a node at the top left. The build draws beige lines on cream, with a slightly different node layout.",
+        "mobile: The text colours differ. The mockup has an off-white name, a grey-beige role and a grey-beige statement. The build has a near-black name and a dark grey-brown role and statement."
+      ],
+      "built": {
+        "desktop": "design-shots/og-card@desktop.png",
+        "mobile": "design-shots/og-card@mobile.png"
+      },
+      "side_by_side": "design/og-card@side-by-side.png"
+    },
+    {
+      "name": "home-dark",
+      "acs": [
+        "AC12",
+        "AC14"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built page uses a light cream theme. The mockup is dark, with a near-black background and light text.",
+        "desktop: The mockup headline is 'I design data platforms on Databricks and lead the teams that run them.' The build's headline is 'Principal Data Platform Architect. Databricks Partner Champion.' The original sentence appears only as a smaller subheading.",
+        "desktop: The mockup has an orange 'Databricks Partner Champion' eyebrow above the headline and a 'Jakub Igla \u00b7 Principal Data Platform Architect' line. The build has a 'Jakub Igla' header and a ruled 'Databricks Partner Champion' row instead.",
+        "desktop: The mockup's right side shows a line-and-node network graphic. The build shows a rounded 'JI' monogram tile with a crossed line.",
+        "desktop: The build adds a 'MOTION ENGINE DEMO' section ('One scroll position, one calm statement.' with body text) that is not in the mockup.",
+        "desktop: The build adds a footer with Email, LinkedIn, GitHub and CV (PDF) links and a 'Jakub Igla JacOps' credit. The mockup has only the single line 'This site sets no cookies and does no tracking.'",
+        "desktop: The primary button is coral-orange with dark text in the mockup. In the build it is dark rust-red with white text.",
+        "desktop: The build is a tall scrolling page. The mockup is a single 1280x800 viewport.",
+        "mobile: Theme: the build renders in a light cream theme, but the mockup is dark (near-black background, light text, coral accent).",
+        "mobile: The build adds a header with the 'Jakub Igla' wordmark at the top. The mockup has none.",
+        "mobile: The build adds a large 'JI' monogram image card with a crossed placeholder line. The mockup has none.",
+        "mobile: The headline copy differs. The mockup has an eyebrow 'Databricks Partner Champion', a subline 'Jakub Igla \u00b7 Principal Data Platform Architect', and the H1 'I design data platforms on Databricks and lead the teams that run them.' The build's H1 is 'Principal Data Platform Architect. Databricks Par...",
+        "mobile: The build adds a divider-bounded 'Databricks Partner Champion' band that the mockup lacks.",
+        "mobile: The build adds a 'Motion engine demo' section ('One scroll position, one calm statement.' plus body text) that the mockup lacks.",
+        "mobile: The build's footer differs. It has the text 'Jakub Igla JacOps. This site sets no cookies and does no tracking.' plus Email, LinkedIn, GitHub and CV (PDF) links. The mockup has only 'This site sets no cookies and does no tracking.'",
+        "mobile: The primary button is dark rust red with white text in the build, but coral/salmon with dark text in the mockup. The outline buttons are also styled for light mode.",
+        "mobile: The page is much longer and scrolls in the build. The mockup is a single viewport with the footer pinned to the bottom."
+      ],
+      "built": {
+        "desktop": "design-shots/home-dark@desktop.png",
+        "mobile": "design-shots/home-dark@mobile.png"
+      },
+      "side_by_side": "design/home-dark@side-by-side.png"
+    },
+    {
+      "name": "home-light",
+      "acs": [
+        "AC13",
+        "AC14"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The headline copy differs. The mockup reads 'I design data platforms on Databricks and lead the teams that run them.' The build reads 'Principal Data Platform Architect. Databricks Partner Champion.' The original sentence is demoted to a smaller subtitle.",
+        "desktop: The mockup has an eyebrow line 'Databricks Partner Champion' in red above the name and role line. The build has no eyebrow. It repeats 'Databricks Partner Champion' as a serif line between two divider rules.",
+        "desktop: The mockup has a 'Jakub Igla \u00b7 Principal Data Platform Architect' line. The build replaces it with a 'Jakub Igla' wordmark at the top.",
+        "desktop: The mockup's right side is a line-art network graph of nodes and edges. The build shows a rounded tile with a 'JI' monogram and a faint X.",
+        "desktop: The build has an extra 'Motion engine demo' section ('One scroll position, one calm statement.' plus a paragraph) that the mockup doesn't have.",
+        "desktop: The build has a full footer with a divider, 'Jakub Igla JacOps' text and Email, LinkedIn, GitHub and CV (PDF) links. The mockup has only the single line 'This site sets no cookies and does no tracking.'",
+        "desktop: The build is a long scrolling page with a large empty gap. The mockup is a single-viewport hero.",
+        "desktop: The build's headline is smaller and lighter than the mockup's large bold serif headline. The build's buttons are taller and positioned differently.",
+        "desktop: The mockup's email button shows the placeholder name@example.com. The build shows a real address, which is a data difference and is ignored.",
+        "mobile: The built page adds a header with the name 'Jakub Igla'. The mockup has none.",
+        "mobile: The built page adds a large 'JI' monogram or portrait card with a diagonal cross. The mockup has none.",
+        "mobile: The headline copy differs. The mockup has an eyebrow 'Databricks Partner Champion', a subtitle line 'Jakub Igla \u00b7 Principal Data Platform Architect', and the headline 'I design data platforms on Databricks and lead the teams that run them.' The build has the headline 'Principal Data Platform Arch...",
+        "mobile: The built page adds a 'Databricks Partner Champion' band between two horizontal rules. The mockup has none.",
+        "mobile: The built page adds a 'Motion engine demo' section ('One scroll position, one calm statement.' plus body text). The mockup has none.",
+        "mobile: The built footer differs. It has the text 'Jakub Igla JacOps. This site sets no cookies and does no tracking.' plus underlined links for Email, LinkedIn, GitHub and CV (PDF). The mockup has only 'This site sets no cookies and does no tracking.'",
+        "mobile: The built page is much taller (about 2324px against about 844px). The layout is different, with a long empty gap above the footer.",
+        "mobile: The three contact buttons (email, LinkedIn, GitHub) match in style and order. The email button shows the real address where the mockup has a placeholder, which is ignored."
+      ],
+      "built": {
+        "desktop": "design-shots/home-light@desktop.png",
+        "mobile": "design-shots/home-light@mobile.png"
+      },
+      "side_by_side": "design/home-light@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-29T18:57:48Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-29T19:06:48Z"
+  }
+}
