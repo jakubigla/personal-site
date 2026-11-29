@@ -1,0 +1,267 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "The proof strip shows between 4 and 6 items, each read from the content file. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC1)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC1::\nrendered 5 yaml 5\n\"20 years\\nin technology\"\n\"6-7 years\\nbuilding on Databricks\"\n\"Champion\\nDatabricks Partner Champion, 2026\"\n\"Former RSA\\nResident Solutions Architect, Databricks Professional Services\"\n\"About 15\\nplatform engineers led in my practice\"\ne2e/exercise-web.spec.ts:34:1 \u203a AC2: value and label are real HTML text",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "rendered 5 items equal to yaml 5 with value/label text",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC2",
+   "text": "Each item has a value and a short label that are real HTML text. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC2)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC2::\nhtml text: 20 years | in technology\nhtml text: 6-7 years | building on Databricks\nhtml text: Champion | Databricks Partner Champion, 2026\nhtml text: Former RSA | Resident Solutions Architect, Databricks Professional Services\nhtml text: About 15 | platform engineers led in my practice\ne2e/exercise-web.spec.ts:48:1 \u203a AC3: changing a proof item in the content file changes the rendered strip",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "value and label found as >text</strong>/</span> in served HTML, no img/svg",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC3",
+   "text": "Changing a proof item in the content file changes the rendered strip without any layout code change. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC3)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC3::\nbuilt to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-7215/dist contains changed value: true\nlayout file holds no proof literal\ne2e/exercise-web.spec.ts:74:1 \u203a AC4: no proof item names a client or identifying combination",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "build with altered content file contains ZZ-CHANGED-VALUE; layout holds no proof literal",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC4",
+   "text": "No proof item names a client or combines facts that identify one. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC4)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC4::\ndenylist terms available: no\ncapitalised words outside the vendor/role allowlist: []\ne2e/exercise-web.spec.ts:90:1 \u203a AC5: timeline lists every entry newest first",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "allowlist check returned [] unknown capitalised words; local denylist absent so denylist negative left to AC17",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC5",
+   "text": "The timeline lists every career entry from the content file, newest first. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC1)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Timeline.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC5::\n[\"Xebia\",\"GetInData\",\"Zuhlke\",\"Valtech London\",\"Own software company\"]\ne2e/exercise-web.spec.ts:99:1 \u203a AC6: each entry shows employer, years and description",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "h3 order Xebia..Own software company matches newest-first yaml",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC6",
+   "text": "Each entry shows the employer or company, the years and a short description. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC2)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Timeline.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC6::\n\"Xebia\\n\\n2025-now\\n\\nPrincipal Data Platform Architect for Databricks platforms and their governance.\"\n\"GetInData\\n\\n2021-2025\\n\\nPlatform and data engineering consulting, from Terraform delivery to streaming platforms.\"\n\"Zuhlke\\n\\n2020-2021\\n\\nEngineering consulting on cloud platforms and delivery.\"\n\"Valtech London\\n\\n2014-2020\\n\\nPlatform and DevOps engineering in a consultancy.\"\n\"Own software company\\n\\n2010-2015\\n\\nFounded and ran a software company.\"\ne2e/exercise-web.spec.ts:131:1 \u203a AC7: desktop cards alternate around a centre line with node dots",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "each entry shows employer, years, description matching yaml",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC7",
+   "text": "On a desktop-width viewport the entry cards alternate left and right of a centre line, with a node dot on the line per role. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC3)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Timeline.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC7::\n{\"cards\":[{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608}],\"nodes\":[{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14}],\"line\":{\"content\":\"\\\"\\\"\",\"height\":823,\"centre\":641}}\ne2e/exercise-web.spec.ts:145:1 \u203a AC8: 360px viewport shows one column",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "cards alternate left 96-608/right 672-1184 around centre 640-641, 5 nodes at centre",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC8",
+   "text": "On a 360 px wide viewport the entries show in a single column. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC4)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Timeline.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC8::\n[{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336}]\ne2e/exercise-web.spec.ts:154:1 \u203a AC9: with JavaScript off the full timeline and line are visible",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "all 5 cards share left 56 right 336 at 360px",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC9",
+   "text": "With JavaScript off the full timeline, including the centre line, is visible. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC5)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Timeline.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC9::\nconfig javaScriptEnabled=false; evaluate probe: function\nline content: \"\"\ne2e/exercise-web.spec.ts:170:1 \u203a AC10: built-by note in footer",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "JS disabled config: all 5 articles visible, line ::before content set",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC10",
+   "text": "The footer shows a \"How this site was built\" note stating the site was built by AI agents under Jakub's own delivery framework. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC1)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Footer.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC10::\n\"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"\ne2e/exercise-web.spec.ts:179:1 \u203a AC11: note links to the public GitHub repo",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "footer contains 'How this site was built' and 'built by AI agents under my own delivery framework'",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC11",
+   "text": "The note links to the site's public GitHub repository. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC2)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Footer.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC11::\nhref https://github.com/jakubigla/personal-site\ne2e/exercise-web.spec.ts:188:1 \u203a AC12: note does not name the delivery framework",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "href equals https://github.com/jakubigla/personal-site and content repo",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC12",
+   "text": "The note does not name the delivery framework. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC3)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Footer.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC12::\n\"How this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\"\ne2e/exercise-web.spec.ts:198:1 \u203a AC13: footer shows the legal entity",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "note text has no xpm/claude/anthropic/plugin",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC13",
+   "text": "The footer shows the legal entity \"Jakub Igla JacOps\". ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC1)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Footer.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC13::\ne2e/exercise-web.spec.ts:204:1 \u203a AC14: privacy note states no cookies and no tracking",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "footer contains Jakub Igla JacOps",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC14",
+   "text": "The footer shows a short privacy note stating there are no cookies and no tracking. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC2)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Footer.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC14::\n\"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"\ncookies set: []\ne2e/exercise-web.spec.ts:215:1 \u203a AC15: entity and privacy note come from the content file",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "footer says no cookies and no tracking; cookies []",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC15",
+   "text": "The legal entity and privacy note are read from the content file. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC3)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Footer.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC15::\nFooter.astro contains entity literal: false privacy literal: false\ne2e/exercise-web.spec.ts:227:1 \u203a AC16: footer shows the NIP next to the entity from the content file",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "footer renders yaml entity and privacy note; Footer.astro has neither literal",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC16",
+   "text": "The footer shows the company tax number (NIP) next to the legal entity, read from the content file. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC4)",
+   "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/e2e/exercise-web.spec.ts",
+    "apps/web/exercise-web.config.ts",
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/Footer.astro"
+   ],
+   "raw_artifact": "::xpm-ac AC16::\n\"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\"\n  16 passed (15.2s)",
+   "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
+   "verdict_reason": "footer p reads 'Jakub Igla JacOps, NIP 8411682287' from yaml",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC17",
+   "text": "Negative: a proof item in the content file that holds a term from the client-name denylist fails CI without printing the term.",
+   "command": "",
+   "paths": [],
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by local",
+   "verdict": "skipped"
+  }
+ ],
+ "summary": {
+  "passed": 16,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 1,
+  "total": 17
+ },
+ "branch": "feature/PS-11-visitors-see-the-proof-strip-career",
+ "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

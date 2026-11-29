@@ -1,0 +1,132 @@
+
+Running 16 tests using 1 worker
+
+[1/16] e2e/exercise-web.spec.ts:17:1 › AC1: proof strip shows 4-6 items from the content file
+e2e/exercise-web.spec.ts:17:1 › AC1: proof strip shows 4-6 items from the content file
+::xpm-ac AC1::
+
+rendered 5 yaml 5
+
+"20 years\nin technology"
+
+"6-7 years\nbuilding on Databricks"
+
+"Champion\nDatabricks Partner Champion, 2026"
+
+"Former RSA\nResident Solutions Architect, Databricks Professional Services"
+
+"About 15\nplatform engineers led in my practice"
+
+[2/16] e2e/exercise-web.spec.ts:34:1 › AC2: value and label are real HTML text
+e2e/exercise-web.spec.ts:34:1 › AC2: value and label are real HTML text
+::xpm-ac AC2::
+
+html text: 20 years | in technology
+
+html text: 6-7 years | building on Databricks
+
+html text: Champion | Databricks Partner Champion, 2026
+
+html text: Former RSA | Resident Solutions Architect, Databricks Professional Services
+
+html text: About 15 | platform engineers led in my practice
+
+[3/16] e2e/exercise-web.spec.ts:48:1 › AC3: changing a proof item in the content file changes the rendered strip
+e2e/exercise-web.spec.ts:48:1 › AC3: changing a proof item in the content file changes the rendered strip
+::xpm-ac AC3::
+
+built to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-7215/dist contains changed value: true
+
+layout file holds no proof literal
+
+[4/16] e2e/exercise-web.spec.ts:74:1 › AC4: no proof item names a client or identifying combination
+e2e/exercise-web.spec.ts:74:1 › AC4: no proof item names a client or identifying combination
+::xpm-ac AC4::
+
+denylist terms available: no
+
+capitalised words outside the vendor/role allowlist: []
+
+[5/16] e2e/exercise-web.spec.ts:90:1 › AC5: timeline lists every entry newest first
+e2e/exercise-web.spec.ts:90:1 › AC5: timeline lists every entry newest first
+::xpm-ac AC5::
+
+["Xebia","GetInData","Zuhlke","Valtech London","Own software company"]
+
+[6/16] e2e/exercise-web.spec.ts:99:1 › AC6: each entry shows employer, years and description
+e2e/exercise-web.spec.ts:99:1 › AC6: each entry shows employer, years and description
+::xpm-ac AC6::
+
+"Xebia\n\n2025-now\n\nPrincipal Data Platform Architect for Databricks platforms and their governance."
+
+"GetInData\n\n2021-2025\n\nPlatform and data engineering consulting, from Terraform delivery to streaming platforms."
+
+"Zuhlke\n\n2020-2021\n\nEngineering consulting on cloud platforms and delivery."
+
+"Valtech London\n\n2014-2020\n\nPlatform and DevOps engineering in a consultancy."
+
+"Own software company\n\n2010-2015\n\nFounded and ran a software company."
+
+[7/16] e2e/exercise-web.spec.ts:131:1 › AC7: desktop cards alternate around a centre line with node dots
+e2e/exercise-web.spec.ts:131:1 › AC7: desktop cards alternate around a centre line with node dots
+::xpm-ac AC7::
+
+{"cards":[{"left":96,"right":608},{"left":672,"right":1184},{"left":96,"right":608},{"left":672,"right":1184},{"left":96,"right":608}],"nodes":[{"centre":640,"w":14},{"centre":640,"w":14},{"centre":640,"w":14},{"centre":640,"w":14},{"centre":640,"w":14}],"line":{"content":"\"\"","height":823,"centre":641}}
+
+[8/16] e2e/exercise-web.spec.ts:145:1 › AC8: 360px viewport shows one column
+e2e/exercise-web.spec.ts:145:1 › AC8: 360px viewport shows one column
+::xpm-ac AC8::
+
+[{"left":56,"right":336},{"left":56,"right":336},{"left":56,"right":336},{"left":56,"right":336},{"left":56,"right":336}]
+
+[9/16] e2e/exercise-web.spec.ts:154:1 › AC9: with JavaScript off the full timeline and line are visible
+e2e/exercise-web.spec.ts:154:1 › AC9: with JavaScript off the full timeline and line are visible
+::xpm-ac AC9::
+
+config javaScriptEnabled=false; evaluate probe: function
+
+line content: ""
+
+[10/16] e2e/exercise-web.spec.ts:170:1 › AC10: built-by note in footer
+e2e/exercise-web.spec.ts:170:1 › AC10: built-by note in footer
+::xpm-ac AC10::
+
+"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\n\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\n\nEmail\nLinkedIn\nGitHub\nCV (PDF)"
+
+[11/16] e2e/exercise-web.spec.ts:179:1 › AC11: note links to the public GitHub repo
+e2e/exercise-web.spec.ts:179:1 › AC11: note links to the public GitHub repo
+::xpm-ac AC11::
+
+href https://github.com/jakubigla/personal-site
+
+[12/16] e2e/exercise-web.spec.ts:188:1 › AC12: note does not name the delivery framework
+e2e/exercise-web.spec.ts:188:1 › AC12: note does not name the delivery framework
+::xpm-ac AC12::
+
+"How this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub"
+
+[13/16] e2e/exercise-web.spec.ts:198:1 › AC13: footer shows the legal entity
+e2e/exercise-web.spec.ts:198:1 › AC13: footer shows the legal entity
+::xpm-ac AC13::
+
+[14/16] e2e/exercise-web.spec.ts:204:1 › AC14: privacy note states no cookies and no tracking
+e2e/exercise-web.spec.ts:204:1 › AC14: privacy note states no cookies and no tracking
+::xpm-ac AC14::
+
+"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\n\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\n\nEmail\nLinkedIn\nGitHub\nCV (PDF)"
+
+cookies set: []
+
+[15/16] e2e/exercise-web.spec.ts:215:1 › AC15: entity and privacy note come from the content file
+e2e/exercise-web.spec.ts:215:1 › AC15: entity and privacy note come from the content file
+::xpm-ac AC15::
+
+Footer.astro contains entity literal: false privacy literal: false
+
+[16/16] e2e/exercise-web.spec.ts:227:1 › AC16: footer shows the NIP next to the entity from the content file
+e2e/exercise-web.spec.ts:227:1 › AC16: footer shows the NIP next to the entity from the content file
+::xpm-ac AC16::
+
+"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking."
+
+  16 passed (15.2s)

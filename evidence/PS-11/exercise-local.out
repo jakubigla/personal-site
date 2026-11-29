@@ -1,0 +1,11 @@
+::xpm-ac AC17::
+case: term in proof item value -> exit 1
+denylist-check: denied term in apps/web/content/en.yaml
+denylist-check: failed; terms are never printed
+RESULT term not printed
+case: term in proof item label -> exit 1
+denylist-check: denied term in apps/web/content/en.yaml
+denylist-check: failed; terms are never printed
+RESULT term not printed
+case: clean proof item -> exit 0
+denylist-check: clean (1 files)

@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "surface": "local",
+ "head": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+ "sealed_at": "2026-11-29T17:25:38Z",
+ "files": [
+  {
+   "path": "media/local/AC17/terminal.cast",
+   "kind": "cast",
+   "ac": "AC17",
+   "sha256": "fa8a0cc75ff418e252ec460308449e1ead6f52bf17e84e69fd98be4d9bc2df78",
+   "bytes": 731,
+   "recorder": "asciinema==2.4.0",
+   "head": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+   "sealed_at": "2026-11-29T17:25:38Z",
+   "duration_s": 0.2
+  }
+ ],
+ "not_recorded": []
+}
