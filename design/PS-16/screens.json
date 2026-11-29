@@ -1,0 +1,22 @@
+{
+  "ticket": "PS-16",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/1DwcPWzojSWoStBd2cE26z",
+  "screens": [
+    {
+      "name": "proof-breakout",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC5"
+      ],
+      "png": "proof-breakout@desktop.png",
+      "sha256": "124db17d5d5fb394a09e978f88881bd4ac3d10fc0e5e78ffe9b240c2cc09bfc7",
+      "mobile_png": "proof-breakout@mobile.png",
+      "mobile_sha256": "9d952188e02c00a82d7850c9675497507fc76e6eb9f98dad7a5e09a31a1e596f",
+      "state": "Home page, proof strip in its final resting state (JavaScript off, reduced motion, or after the Act 3 sequence has played): the 'About 15 / platform engineers led in my practice' item is a filled card with two panels offset behind it and an accent bar under its label that runs past the card's right edge; the other items are open with their final values, in tabular digits. Dark theme.",
+      "reference": true
+    }
+  ]
+}

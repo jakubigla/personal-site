@@ -1,0 +1,20 @@
+{
+ "screens": [
+  {
+   "name": "proof-breakout",
+   "acs": [
+    "AC1",
+    "AC2",
+    "AC3",
+    "AC5"
+   ],
+   "state": "Home page, proof strip in its final resting state (JavaScript off, reduced motion, or after the Act 3 sequence has played): the 'About 15 / platform engineers led in my practice' item is a filled card with two panels offset behind it and an accent bar under its label that runs past the card's right edge; the other items are open with their final values, in tabular digits. Dark theme.",
+   "reference": true
+  }
+ ],
+ "notes": [
+  "Choreography (full motion only, driven by the one motion engine, every duration and curve a token): the strip fades in as an act; once about a third is in view the bar grows left to right over --duration-stage (900ms, --ease-standard) while the other numbers count up over the same --duration-stage; the second panel then the third lift in, staggered by --duration-fast (150ms) steps over --duration-slow (600ms), and the stack settles over --duration-slow (--ease-stage) once the bar has grown. Loading at #proof, or at a section below it, shows the resting state with no motion.",
+  "Decision for the PO: the bar carries no data. AC1 requires a line or bar that grows past the card edge, and nothing in the content gives 'About 15' a scale to measure it against, so the bar is the stage gesture of the Editorial Stage direction (the figure that outgrows its frame), not a chart. Say if you would rather it be dropped or become a rule under the label."
+ ],
+ "link": "https://claude.ai/artifact/1DwcPWzojSWoStBd2cE26z"
+}
