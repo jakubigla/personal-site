@@ -60,5 +60,22 @@ describe("content file", () => {
   it("requires the section order to list each section once", () => {
     const broken = valid.replace(/^section_order:.*$/m, "section_order: [hero, hero]");
     expect(() => parseContent(broken)).toThrow(/section_order/);
+    const repeated = valid.replace(
+      /^section_order:.*$/m,
+      "section_order: [hero, how_i_deliver, hero]",
+    );
+    expect(() => parseContent(repeated)).toThrow(/section_order/);
+  });
+
+  it("shows the contact email as the hero button text, so the address is written once", () => {
+    expect(parseContent(valid).hero.primary_link.label).toBe("jakub.igla@gmail.com");
+    const changed = valid.replace(/^( {2}email:).*$/m, "$1 someone@example.org");
+    const link = parseContent(changed).hero.primary_link;
+    expect(link).toEqual({ label: "someone@example.org", href: "mailto:someone@example.org" });
+  });
+
+  it("requires a label on a link that does not go to email", () => {
+    const broken = valid.replace(/^ {4}label: LinkedIn\n/m, "");
+    expect(() => parseContent(broken)).toThrow(/hero\.secondary_link\.label/);
   });
 });

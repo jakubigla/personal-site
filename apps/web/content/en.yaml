@@ -29,8 +29,7 @@ hero:
   role: Principal Data Platform Architect
   headline: Principal Data Platform Architect. Databricks Partner Champion.
   value_statement: I design data platforms on Databricks and lead the teams that run them.
-  primary_link:
-    label: jakub.igla@gmail.com
+  primary_link: # no label: the button shows contact.email
     to: email
   secondary_link:
     label: LinkedIn

@@ -6,10 +6,17 @@ const url = z.url({ protocol: /^https$/ });
 // A link names a contact fact rather than repeating it, so each fact is edited in one place.
 // "cv" is the build's own PDF, not a contact fact.
 export const CV_PDF_PATH = "/cv.pdf";
-const link = z.strictObject({
-  label: text,
-  to: z.enum(["email", "linkedin", "github", "cv"]),
-});
+// An email link may leave out its label to show the address itself, so the address is written
+// once; every other link names its own visible text.
+const link = z
+  .strictObject({
+    label: text.optional(),
+    to: z.enum(["email", "linkedin", "github", "cv"]),
+  })
+  .refine((value) => value.label !== undefined || value.to === "email", {
+    message: "needs a label unless it links to email",
+    path: ["label"],
+  });
 
 // Main-column sections the page can order; the footer always closes the page.
 const MAIN_SECTIONS = ["hero", "how_i_deliver"] as const;
@@ -27,9 +34,12 @@ const badge = z.strictObject({
 const contentFileSchema = z.strictObject({
   section_order: z
     .array(z.enum(MAIN_SECTIONS))
-    .refine((order) => new Set(order).size === MAIN_SECTIONS.length, {
-      message: `must list each of ${MAIN_SECTIONS.join(", ")} exactly once`,
-    }),
+    .refine(
+      (order) => order.length === MAIN_SECTIONS.length && new Set(order).size === order.length,
+      {
+        message: `must list each of ${MAIN_SECTIONS.join(", ")} exactly once`,
+      },
+    ),
   champion: z.strictObject({
     status: text,
     badge: badge.optional(),
@@ -75,7 +85,7 @@ const contentFileSchema = z.strictObject({
 // Layout code gets ready-to-render hrefs; resolving them here keeps the contact lookup in one spot.
 export const contentSchema = contentFileSchema.transform((file) => {
   const resolve = ({ label, to }: z.infer<typeof link>) => ({
-    label,
+    label: label ?? file.contact.email,
     href:
       to === "email"
         ? `mailto:${file.contact.email}`
