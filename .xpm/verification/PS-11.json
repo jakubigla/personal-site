@@ -18,7 +18,7 @@
       "label": "Open the page and scroll to the proof strip: it shows four to six values, each with a short label."
     },
     {
-      "label": "Scroll to the career timeline: every role appears newest first with employer, years and a short description, cards alternating around a centre line."
+      "label": "Scroll to the career timeline: every role appears newest first with its employer and years (the short descriptions are deferred to PS-59), cards alternating around a centre line."
     },
     {
       "label": "Narrow the window to 360 px wide: the timeline entries stack in a single column."
@@ -33,5 +33,5 @@
       "label": "Change one proof value in apps/web/content/en.yaml and rebuild: the strip shows the new value with no layout change."
     }
   ],
-  "generated_at": "2026-11-29T17:58:19Z"
+  "generated_at": "2026-11-29T18:42:37Z"
 }
