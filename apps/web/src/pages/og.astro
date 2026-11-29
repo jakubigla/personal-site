@@ -1,0 +1,57 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/manrope";
+import "../design/tokens.css";
+import { loadContent } from "../content/load";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "../head/seo";
+
+// The source of og.png: the build screenshots this page, then drops it from the output.
+const { hero } = loadContent();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{hero.name} - {hero.role}</title>
+  </head>
+  <body>
+    <main>
+      <p class="name">{hero.name}</p>
+      <h1>{hero.headline}</h1>
+    </main>
+  </body>
+</html>
+
+<style define:vars={{ width: `${OG_IMAGE_WIDTH}px`, height: `${OG_IMAGE_HEIGHT}px` }}>
+  body {
+    width: var(--width);
+    height: var(--height);
+    overflow: hidden;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-6);
+    height: 100%;
+    padding: 0 var(--space-8);
+    border-left: var(--space-3) solid var(--accent);
+  }
+  .name {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 72px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+</style>

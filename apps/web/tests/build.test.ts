@@ -16,7 +16,8 @@ import { budgetViolations, scriptWeight } from "./script-weight";
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
 // The CSP is script-src 'self', so only a script loaded from a file may ship.
-const inlineScript = /<script(?![^>]* src=)/i;
+// A JSON-LD block is data the browser never runs, so the CSP does not govern it.
+const inlineScript = /<script(?![^>]* src=)(?![^>]* type="application\/ld\+json")/i;
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
 
 function build(name: string, contentText: string) {

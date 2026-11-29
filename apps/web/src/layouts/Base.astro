@@ -5,18 +5,18 @@ import "@fontsource-variable/manrope";
 import "../design/tokens.css";
 import "../motion/motion.css";
 import gateUrl from "../motion/gate.js?url";
+import type { Seo } from "../head/seo";
 
 interface Props {
-  title: string;
-  description: string;
+  seo: Seo;
 }
-const { title, description } = Astro.props;
+const { seo } = Astro.props;
 ---
 
 <html lang="en">
   <head>
     <script is:inline src={gateUrl}></script>
-    <Head title={title} description={description} />
+    <Head seo={seo} />
   </head>
   <body>
     <div class="page">
