@@ -8,7 +8,7 @@
    "contradiction": null,
    "warnings": [],
    "source": "out",
-   "commit_sha": "61df7617e3ccc247df1dcf1fd3f766cac4c65d98"
+   "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
   },
   "AC2": {
    "result": "no-claims",
@@ -16,7 +16,7 @@
    "contradiction": null,
    "warnings": [],
    "source": "out",
-   "commit_sha": "61df7617e3ccc247df1dcf1fd3f766cac4c65d98"
+   "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
   },
   "AC3": {
    "result": "no-claims",
@@ -24,7 +24,7 @@
    "contradiction": null,
    "warnings": [],
    "source": "out",
-   "commit_sha": "61df7617e3ccc247df1dcf1fd3f766cac4c65d98"
+   "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
   },
   "AC4": {
    "result": "no-claims",
@@ -32,7 +32,7 @@
    "contradiction": null,
    "warnings": [],
    "source": "out",
-   "commit_sha": "61df7617e3ccc247df1dcf1fd3f766cac4c65d98"
+   "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
   },
   "AC5": {
    "result": "no-claims",
@@ -40,7 +40,7 @@
    "contradiction": null,
    "warnings": [],
    "source": "out",
-   "commit_sha": "61df7617e3ccc247df1dcf1fd3f766cac4c65d98"
+   "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
   },
   "AC6": {
    "result": "no-claims",
@@ -48,7 +48,7 @@
    "contradiction": null,
    "warnings": [],
    "source": "out",
-   "commit_sha": "61df7617e3ccc247df1dcf1fd3f766cac4c65d98"
+   "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
   }
  }
 }

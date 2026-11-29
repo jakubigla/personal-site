@@ -4,105 +4,91 @@
  "acs": [
   {
    "id": "AC1",
-   "text": "The graph renders behind the skeleton page from a data set of invented node and layer names, and none of the names is a real client, catalog, domain or team name. (EN-007 AC1)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=50956 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "text": "The graph renders behind the skeleton page from a data set of invented node and layer names, and none of the names is a real client, catalog, domain or team name. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC1)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/exercise-ps8.spec.ts",
     "apps/web/playwright.exercise.config.ts",
     "apps/web/src/graph/",
     "apps/web/src/pages/",
-    "apps/web/src/design/",
-    "apps/web/src/motion/"
+    "apps/web/src/styles/"
    ],
-   "raw_artifact": "::xpm-ac AC1::\nnames: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\",\"Principals\",\"Catalogs\",\"Datasets\"]\ndenylist-check: denylist-check: no denylist on this machine, skipped (CI still checks)\nHTTP status 200 http://127.0.0.1:50956/ <!DOCTYPE html><html lang=\"en\" data-act1=\"on\" data-motion=\"full\" data-driver=\"native\"><head><script src=\"/_astro/gate.DVm3d-2A.js\"></script><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Jakub Igla - Principal Data Platform Architect</title><meta name=\"description\" content=\"I design data platforms on Databricks and lead the teams that run them.\"><link rel=\"stylesheet\" href=\"/_astro/index.iWpyyPCC.css\"><link rel=\"stylesheet\" href=\"/_astro/load.DiBVk6N4.css\"></head><body><canvas class=\"constellation\" data-constellation=\"\" aria-hidden=\"true\" width\ncanvas style {\"position\":\"fixed\",\"z\":\"-1\"}\ninked pixels 460 headline visible: true\n[2/7] e2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\ne2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\n",
+   "raw_artifact": "[1/7] e2e/exercise-ps8.spec.ts:33:1 \u203a AC1: invented names, graph behind page\ne2e/exercise-ps8.spec.ts:33:1 \u203a AC1: invented names, graph behind page\n::xpm-ac AC1::\nnames: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\",\"Principals\",\"Catalogs\",\"Datasets\"]\ndenylist-check: denylist-check: no denylist on this machine, skipped (CI still checks)\nHTTP status 200 http://127.0.0.1:61218/ <!DOCTYPE html><html lang=\"en\" data-act1=\"on\" data-motion=\"full\" data-driver=\"native\"><head><script src=\"/_astro/gate.DVm3d-2A.js\"></script><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Jakub Igla - Principal Data Platform Architect</title><meta name=\"description\" content=\"I design data platforms on Databricks and lead the teams that run them.\"><link rel=\"stylesheet\" href=\"/_astro/index.iWpyyPCC.css\"><link rel=\"stylesheet\" href=\"/_astro/load.C3O_BviG.css\"></head><body><canvas class=\"constellation\" data-constellation=\"\" aria-hidden=\"true\" width\ncanvas style {\"position\":\"fixed\",\"z\":\"-1\"}\ninked pixels 457 headline visible: true\n",
    "verdict": "pass",
-   "no_visual_reason": "canvas/DOM contract measured by the playwright run; no single rendered state to photograph",
-   "verdict_reason": "names are all invented star words, canvas fixed at z -1 with 460 inked pixels, HTTP 200; denylist script skipped on this machine (CI still checks)"
+   "verdict_reason": "names are all star/collective words from invented set; canvas fixed z-index -1 with 457 inked pixels, HTTP 200 (denylist script skipped on this machine, no denylist present)",
+   "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png"
   },
   {
    "id": "AC2",
-   "text": "Driving the graph's progress from 0 to 1 moves it from the loose drifting state to the ordered, layered state with access paths drawn. (EN-007 AC2)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=50956 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "text": "Driving the graph's progress from 0 to 1 moves it from the loose drifting state to the ordered, layered state with access paths drawn. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC2)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/exercise-ps8.spec.ts",
     "apps/web/playwright.exercise.config.ts",
-    "apps/web/src/graph/",
-    "apps/web/src/pages/",
-    "apps/web/src/design/",
-    "apps/web/src/motion/"
+    "apps/web/src/graph/"
    ],
-   "raw_artifact": "::xpm-ac AC2::\np0 edges drawn [0,0,0,0,0,0,0,0,0,0,0]\np1 edges drawn [1,1,1,1,1,1,1,1,1,1,1]\np0 nodes [[\"Vega Circle\",0.33,0.64],[\"Altair Guild\",0.1,0.8],[\"Rigel Crew\",0.92,0.06],[\"Deneb Troupe\",0.9,0.38],[\"Lyra\",0.49,0.48],[\"Orion\",0.9,0.31],[\"Cygnus\",0.85,0.61],[\"Draco\",0.67,0.19],[\"Pavo\",0.28,0.84],[\"Hydra\",0.3,0.08],[\"Aquila\",0.16,0.34],[\"Fornax\",0.64,0.56]]\np1 nodes [[\"Vega Circle\",0.13,0.17],[\"Altair Guild\",0.38,0.17],[\"Rigel Crew\",0.63,0.17],[\"Deneb Troupe\",0.88,0.17],[\"Lyra\",0.17,0.5],[\"Orion\",0.5,0.5],[\"Cygnus\",0.83,0.5],[\"Draco\",0.1,0.83],[\"Pavo\",0.3,0.83],[\"Hydra\",0.5,0.83],[\"Aquila\",0.7,0.83],[\"Fornax\",0.9,0.83]]\ncanvas ink top 452 end 4212\n[3/7] e2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\ne2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\n",
+   "raw_artifact": "[2/7] e2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\ne2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\n::xpm-ac AC2::\np0 edges drawn [0,0,0,0,0,0,0,0,0,0,0]\np1 edges drawn [1,1,1,1,1,1,1,1,1,1,1]\np0 nodes [[\"Vega Circle\",0.33,0.64],[\"Altair Guild\",0.1,0.8],[\"Rigel Crew\",0.92,0.06],[\"Deneb Troupe\",0.9,0.38],[\"Lyra\",0.49,0.48],[\"Orion\",0.9,0.31],[\"Cygnus\",0.85,0.61],[\"Draco\",0.67,0.19],[\"Pavo\",0.28,0.84],[\"Hydra\",0.3,0.08],[\"Aquila\",0.16,0.34],[\"Fornax\",0.64,0.56]]\np1 nodes [[\"Vega Circle\",0.13,0.17],[\"Altair Guild\",0.38,0.17],[\"Rigel Crew\",0.63,0.17],[\"Deneb Troupe\",0.88,0.17],[\"Lyra\",0.17,0.5],[\"Orion\",0.5,0.5],[\"Cygnus\",0.83,0.5],[\"Draco\",0.1,0.83],[\"Pavo\",0.3,0.83],[\"Hydra\",0.5,0.83],[\"Aquila\",0.7,0.83],[\"Fornax\",0.9,0.83]]\ncanvas ink top 452 end 4212\n",
    "verdict": "pass",
-   "no_visual_reason": "canvas/DOM contract measured by the playwright run; no single rendered state to photograph",
-   "verdict_reason": "p0 edges drawn all 0 with scattered nodes, p1 all 11 edges drawn with 3 aligned rows; canvas ink grows 452 to 4212 on scroll"
+   "verdict_reason": "p0 edges drawn all 0 and scattered rows; p1 all 11 edges drawn=1 in 3 layer rows; canvas ink 452 -> 4212",
+   "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png"
   },
   {
    "id": "AC3",
-   "text": "With no scroll or pointer input the graph comes to rest within about 2 s and stops requesting animation frames. (EN-007 AC3)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=50956 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "text": "With no scroll or pointer input the graph comes to rest within about 2 s and stops requesting animation frames. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC3)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/exercise-ps8.spec.ts",
     "apps/web/playwright.exercise.config.ts",
-    "apps/web/src/graph/",
-    "apps/web/src/pages/",
-    "apps/web/src/design/",
-    "apps/web/src/motion/"
+    "apps/web/src/graph/"
    ],
-   "raw_artifact": "::xpm-ac AC3::\nrAF count at 2.6s 122 at 3.6s 122 canvas unchanged true\n[4/7] e2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\ne2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\n",
+   "raw_artifact": "[3/7] e2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\ne2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\n::xpm-ac AC3::\nrAF count at 2.6s 122 at 3.6s 122 canvas unchanged true\n",
    "verdict": "pass",
-   "no_visual_reason": "canvas/DOM contract measured by the playwright run; no single rendered state to photograph",
-   "verdict_reason": "rAF count 122 at 2.6s and 122 at 3.6s, canvas unchanged"
+   "verdict_reason": "rAF count 122 at 2.6s equals 122 at 3.6s and canvas unchanged",
+   "no_visual_reason": "behavioural claim (frame requests / pointer response) proven by the runner, no rendered state"
   },
   {
    "id": "AC4",
-   "text": "In the reduced variant the graph is drawn complete and static. (EN-007 AC4)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=50956 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "text": "In the reduced variant the graph is drawn complete and static. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC4)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/exercise-ps8.spec.ts",
     "apps/web/playwright.exercise.config.ts",
-    "apps/web/src/graph/",
-    "apps/web/src/pages/",
-    "apps/web/src/design/",
-    "apps/web/src/motion/"
+    "apps/web/src/graph/"
    ],
-   "raw_artifact": "::xpm-ac AC4::\nreduced ink 4212 rAF 0 -> 0 unchanged true\nreduced equals fully-ordered animated render true\n[5/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\n",
+   "raw_artifact": "[4/7] e2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\ne2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\n::xpm-ac AC4::\nreduced ink 4212 rAF 0 -> 0 unchanged true\nreduced equals fully-ordered animated render true\n",
    "verdict": "pass",
-   "no_visual_reason": "canvas/DOM contract measured by the playwright run; no single rendered state to photograph",
-   "verdict_reason": "reduced: rAF 0->0, canvas unchanged and equal to fully-ordered animated render"
+   "verdict_reason": "reduced: rAF 0->0, canvas unchanged, equals fully-ordered animated render",
+   "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png"
   },
   {
    "id": "AC5",
-   "text": "The graph is decorative to assistive technology (hidden from the accessibility tree), and text over it meets WCAG 2.2 AA contrast in both themes. (EN-007 AC5)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=50956 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "text": "The graph is decorative to assistive technology (hidden from the accessibility tree), and text over it meets WCAG 2.2 AA contrast in both themes. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC5)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/exercise-ps8.spec.ts",
     "apps/web/playwright.exercise.config.ts",
     "apps/web/src/graph/",
     "apps/web/src/pages/",
-    "apps/web/src/design/",
-    "apps/web/src/motion/"
+    "apps/web/src/styles/"
    ],
-   "raw_artifact": "::xpm-ac AC5::\nlight aria-hidden = true ; canvas in a11y tree: false\nlight axe violations [] color-contrast passes true\n[6/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\n::xpm-ac AC5::\ndark aria-hidden = true ; canvas in a11y tree: false\ndark axe violations [] color-contrast passes true\n[7/7] e2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\ne2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\n",
+   "raw_artifact": "[5/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\n::xpm-ac AC5::\nlight aria-hidden = true ; canvas in a11y tree: false\nlight axe violations [] color-contrast passes true\n[6/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\n::xpm-ac AC5::\ndark aria-hidden = true ; canvas in a11y tree: false\ndark axe violations [] color-contrast passes true\n",
    "verdict": "pass",
-   "no_visual_reason": "canvas/DOM contract measured by the playwright run; no single rendered state to photograph",
-   "verdict_reason": "aria-hidden true, canvas not in a11y tree, axe wcag2a/aa/22aa zero violations in light and dark"
+   "verdict_reason": "aria-hidden true, canvas absent from a11y tree, axe wcag22aa zero violations in light and dark",
+   "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png"
   },
   {
    "id": "AC6",
-   "text": "Pointer parallax is applied on a fine pointer and not on touch. (EN-007 AC6)",
-   "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=50956 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+   "text": "Pointer parallax is applied on a fine pointer and not on touch. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC6)",
+   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
    "paths": [
     "apps/web/e2e/exercise-ps8.spec.ts",
     "apps/web/playwright.exercise.config.ts",
-    "apps/web/src/graph/",
-    "apps/web/src/pages/",
-    "apps/web/src/design/",
-    "apps/web/src/motion/"
+    "apps/web/src/graph/"
    ],
-   "raw_artifact": "::xpm-ac AC6::\ndesktop {\"fine\":true,\"moved\":true} touch {\"fine\":false,\"moved\":false}\n  7 passed (41.5s)\n",
+   "raw_artifact": "[7/7] e2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\ne2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\n::xpm-ac AC6::\ndesktop {\"fine\":true,\"moved\":true} touch {\"fine\":false,\"moved\":false}\n  7 passed (38.4s)\n",
    "verdict": "pass",
-   "no_visual_reason": "canvas/DOM contract measured by the playwright run; no single rendered state to photograph",
-   "verdict_reason": "fine pointer moved canvas, touch (pointer not fine) did not"
+   "verdict_reason": "fine pointer moved canvas; touch (pointer not fine) did not",
+   "no_visual_reason": "behavioural claim (frame requests / pointer response) proven by the runner, no rendered state"
   }
  ],
  "summary": {
@@ -113,7 +99,7 @@
   "total": 6
  },
  "branch": "feature/PS-8-the-constellation-graph-renders-behind",
- "commit_sha": "61df7617e3ccc247df1dcf1fd3f766cac4c65d98",
+ "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

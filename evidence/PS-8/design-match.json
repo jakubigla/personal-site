@@ -1,0 +1,44 @@
+{
+  "key": "PS-8",
+  "judge_model": "sonnet",
+  "screens_sha256": "49d9fb6beddae73ea5a142a92ad44756be0143b0c5254b2bbc153bb1b212ef62",
+  "round": 1,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 0,
+    "unverified": 2
+  },
+  "screens": [
+    {
+      "name": "graph-dark",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC4",
+        "AC5"
+      ],
+      "verdict": "unverified",
+      "differences": [],
+      "built": {},
+      "side_by_side": null,
+      "reason": "no built screenshot for AC1, AC2, AC4, AC5"
+    },
+    {
+      "name": "graph-light",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC4",
+        "AC5"
+      ],
+      "verdict": "unverified",
+      "differences": [],
+      "built": {},
+      "side_by_side": null,
+      "reason": "no built screenshot for AC1, AC2, AC4, AC5"
+    }
+  ],
+  "at": "2026-11-29T19:07:04Z"
+}
