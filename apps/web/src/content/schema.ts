@@ -19,7 +19,13 @@ const link = z
   });
 
 // Main-column sections the page can order; the footer always closes the page.
-export const MAIN_SECTIONS = ["hero", "how_i_deliver", "motion_demo"] as const;
+export const MAIN_SECTIONS = [
+  "hero",
+  "proof_strip",
+  "how_i_deliver",
+  "timeline",
+  "motion_demo",
+] as const;
 
 // A file the content names lives under public/: a site path, never a protocol-relative URL
 // (that would ship a third-party image) and never a `..` climb out of public/.
@@ -40,6 +46,13 @@ const badge = z.strictObject({
   alt: text,
 });
 
+// The Polish NIP checksum: the first nine digits weighted 6,5,7,2,3,4,5,6,7, sum mod 11 is the tenth.
+const NIP_WEIGHTS = [6, 5, 7, 2, 3, 4, 5, 6, 7];
+function isValidNip(nip: string): boolean {
+  const sum = NIP_WEIGHTS.reduce((total, weight, i) => total + weight * Number(nip[i]), 0);
+  return sum % 11 === Number(nip[9]);
+}
+
 const contentFileSchema = z.strictObject({
   section_order: z
     .array(z.enum(MAIN_SECTIONS))
@@ -59,7 +72,9 @@ const contentFileSchema = z.strictObject({
   }),
   sections: z.strictObject({
     hero: z.boolean(),
+    proof_strip: z.boolean(),
     how_i_deliver: z.boolean(),
+    timeline: z.boolean(),
     motion_demo: z.boolean(),
     footer: z.boolean(),
   }),
@@ -67,6 +82,8 @@ const contentFileSchema = z.strictObject({
     email: z.email(),
     linkedin: url,
     github: url,
+    // The public repository of this site, linked from the footer's built note.
+    repo: url,
   }),
   hero: z.strictObject({
     name: text,
@@ -76,9 +93,39 @@ const contentFileSchema = z.strictObject({
     secondary_link: link,
     tertiary_link: link,
   }),
+  proof: z.strictObject({
+    // The strip's accessible name: it has no visible heading.
+    label: text,
+    // A strip reads as proof only at a glance: fewer than 4 looks thin, more than 6 stops being scannable.
+    items: z
+      .array(z.strictObject({ value: text, label: text }))
+      .min(4)
+      .max(6),
+  }),
   how_i_deliver: z.strictObject({
     title: text,
     body: text,
+  }),
+  timeline: z.strictObject({
+    title: text,
+    // Ends the year range of the current role, e.g. "2025-now".
+    current_label: text,
+    entries: z
+      .array(
+        z
+          .strictObject({
+            employer: text,
+            start: z.number().int().min(1900).max(2100),
+            // Absent means the role is current.
+            end: z.number().int().min(1900).max(2100).optional(),
+            // Optional: shown only when the PO supplies a sourced line for the role.
+            description: text.optional(),
+          })
+          .refine((entry) => entry.end === undefined || entry.end >= entry.start, {
+            message: "end is before start",
+          }),
+      )
+      .min(1),
   }),
   motion_demo: z.strictObject({
     eyebrow: text,
@@ -89,7 +136,15 @@ const contentFileSchema = z.strictObject({
   }),
   footer: z.strictObject({
     entity: text,
+    // The company tax number, shown beside the entity; ten digits.
+    nip: z
+      .string()
+      .regex(/^\d{10}$/)
+      .refine(isValidNip, { message: "not a valid NIP (checksum fails)" }),
+    // The name the tax number is shown under, e.g. "NIP".
+    nip_label: text,
     privacy_note: text,
+    built_note: z.strictObject({ title: text, text, link_label: text }),
     links: z.array(link).min(1),
   }),
 });
@@ -105,8 +160,19 @@ export const contentSchema = contentFileSchema.transform((file) => {
           ? CV_PDF_PATH
           : file.contact[to],
   });
+  const timeline = {
+    ...file.timeline,
+    // Sorted here so the order never depends on how the file happens to list the roles.
+    entries: file.timeline.entries
+      .map((entry) => ({
+        ...entry,
+        years: `${entry.start}-${entry.end ?? file.timeline.current_label}`,
+      }))
+      .sort((a, b) => b.start - a.start || (b.end ?? Infinity) - (a.end ?? Infinity)),
+  };
   return {
     ...file,
+    timeline,
     // Alt text is built from the name, so no fact (name, role) is written twice in the file.
     portrait: { ...file.portrait, alt: `Portrait of ${file.hero.name}` },
     hero: {
@@ -117,7 +183,11 @@ export const contentSchema = contentFileSchema.transform((file) => {
       secondary_link: resolve(file.hero.secondary_link),
       tertiary_link: resolve(file.hero.tertiary_link),
     },
-    footer: { ...file.footer, links: file.footer.links.map(resolve) },
+    footer: {
+      ...file.footer,
+      built_note: { ...file.footer.built_note, href: file.contact.repo },
+      links: file.footer.links.map(resolve),
+    },
   };
 });
 
