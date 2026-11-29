@@ -102,7 +102,10 @@ test.describe("with script on", () => {
       addEventListener("DOMContentLoaded", () => {
         const el = document.querySelector("#proof li:first-child .value");
         if (!el) return;
-        new MutationObserver(() => w.__seen.push(el.textContent ?? "")).observe(el, {
+        new MutationObserver(() => {
+          const counted = el.querySelector('[aria-hidden="true"]');
+          if (counted) w.__seen.push(counted.textContent ?? "");
+        }).observe(el, {
           childList: true,
           characterData: true,
           subtree: true,
@@ -110,9 +113,15 @@ test.describe("with script on", () => {
       });
     });
     await page.goto("/");
-    await expect(page.locator("#proof li:first-child .value")).toHaveText("0 years");
+    // Only the drawn copy counts; what assistive tech reads keeps the final value throughout.
+    const counted = page.locator('#proof li:first-child .value [aria-hidden="true"]');
+    const first = page.getByRole("region", { name: "At a glance" }).getByRole("listitem").first();
+    await expect(counted).toHaveText("0 years");
+    expect(await first.ariaSnapshot()).toContain("20 years");
+    expect(await first.ariaSnapshot()).not.toMatch(/(^|\D)0 years/);
     await scrollToStrip(page);
-    await expect(page.locator("#proof li:first-child .value")).toHaveText("20 years");
+    await expect(counted).toHaveText("20 years");
+    expect(await first.ariaSnapshot()).not.toMatch(/(^|\D)0 years/);
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await scrollToStrip(page);

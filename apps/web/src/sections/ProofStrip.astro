@@ -56,6 +56,15 @@ const { proof } = Astro.props;
     line-height: 1.1;
     color: var(--accent);
   }
+  /* The final value main.ts keeps for assistive tech while the visible copy counts up. */
+  .value :global([data-count-final]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .label {
     font-size: var(--text-sm);
     color: var(--muted);
