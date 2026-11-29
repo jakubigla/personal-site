@@ -10,11 +10,11 @@ names: ["Vega Circle","Altair Guild","Rigel Crew","Deneb Troupe","Lyra","Orion",
 denylist-check: denylist-check: no denylist on this machine, skipped (CI still checks)
 
 
-HTTP status 200 http://127.0.0.1:61218/ <!DOCTYPE html><html lang="en" data-act1="on" data-motion="full" data-driver="native"><head><script src="/_astro/gate.DVm3d-2A.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jakub Igla - Principal Data Platform Architect</title><meta name="description" content="I design data platforms on Databricks and lead the teams that run them."><link rel="stylesheet" href="/_astro/index.iWpyyPCC.css"><link rel="stylesheet" href="/_astro/load.C3O_BviG.css"></head><body><canvas class="constellation" data-constellation="" aria-hidden="true" width
+HTTP status 200 http://127.0.0.1:64307/ <!DOCTYPE html><html lang="en" data-act1="on" data-motion="full" data-driver="native"><head><script src="/_astro/gate.DVm3d-2A.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jakub Igla - Principal Data Platform Architect</title><meta name="description" content="I design data platforms on Databricks and lead the teams that run them."><link rel="stylesheet" href="/_astro/index.iWpyyPCC.css"><link rel="stylesheet" href="/_astro/load.C3O_BviG.css"></head><body><canvas class="constellation" data-constellation="" aria-hidden="true" width
 
 canvas style {"position":"fixed","z":"-1"}
 
-inked pixels 457 headline visible: true
+inked pixels 450 headline visible: true
 
 [2/7] e2e/exercise-ps8.spec.ts:59:1 › AC2: progress 0 to 1 loose to ordered with paths
 e2e/exercise-ps8.spec.ts:59:1 › AC2: progress 0 to 1 loose to ordered with paths
@@ -66,4 +66,4 @@ e2e/exercise-ps8.spec.ts:149:1 › AC6: parallax on fine pointer, not on touch
 
 desktop {"fine":true,"moved":true} touch {"fine":false,"moved":false}
 
-  7 passed (38.4s)
+  7 passed (47.6s)

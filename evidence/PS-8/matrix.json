@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-8",
   "branch": "feature/PS-8-the-constellation-graph-renders-behind",
-  "local_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
+  "local_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e",
   "nonprd_sha": null,
-  "captured": "2026-11-29T19:09:37Z",
+  "captured": "2026-11-29T19:25:11Z",
   "exercisers_dispatched": [
     "web"
   ],
@@ -13,46 +13,45 @@
       "id": "AC1",
       "web": {
         "display_name": "Web",
-        "text": "The graph renders behind the skeleton page from a data set of invented node and layer names, and none of the names is a real client, catalog, domain or team name. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC1)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "text": "The graph renders behind the skeleton page from a data set of invented node and layer names, and none of the names is a real client, catalog, domain or team name. (EN-007 AC1)",
+        "command": "XPM_EVIDENCE_DIR=... PORT=64307 xpm evidence record --surface web -- mise -C apps/web exec -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts",
         "paths": [
-          "apps/web/e2e/exercise-ps8.spec.ts",
-          "apps/web/playwright.exercise.config.ts",
           "apps/web/src/graph/",
-          "apps/web/src/pages/",
-          "apps/web/src/styles/"
+          "apps/web/src/components/",
+          "apps/web/e2e/exercise-ps8.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
         ],
-        "raw_artifact": "[1/7] e2e/exercise-ps8.spec.ts:33:1 \u203a AC1: invented names, graph behind page\ne2e/exercise-ps8.spec.ts:33:1 \u203a AC1: invented names, graph behind page\n::xpm-ac AC1::\nnames: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\",\"Principals\",\"Catalogs\",\"Datasets\"]\ndenylist-check: denylist-check: no denylist on this machine, skipped (CI still checks)\nHTTP status 200 http://127.0.0.1:61218/ <!DOCTYPE html><html lang=\"en\" data-act1=\"on\" data-motion=\"full\" data-driver=\"native\"><head><script src=\"/_astro/gate.DVm3d-2A.js\"></script><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Jakub Igla - Principal Data Platform Architect</title><meta name=\"description\" content=\"I design data platforms on Databricks and lead the teams that run them.\"><link rel=\"stylesheet\" href=\"/_astro/index.iWpyyPCC.css\"><link rel=\"stylesheet\" href=\"/_astro/load.C3O_BviG.css\"></head><body><canvas class=\"constellation\" data-constellation=\"\" aria-hidden=\"true\" width\ncanvas style {\"position\":\"fixed\",\"z\":\"-1\"}\ninked pixels 457 headline visible: true\n",
+        "raw_artifact": "[1/7] e2e/exercise-ps8.spec.ts:33:1 \u203a AC1: invented names, graph behind page\ne2e/exercise-ps8.spec.ts:33:1 \u203a AC1: invented names, graph behind page\n::xpm-ac AC1::\nnames: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\",\"Principals\",\"Catalogs\",\"Datasets\"]\ndenylist-check: denylist-check: no denylist on this machine, skipped (CI still checks)\nHTTP status 200 http://127.0.0.1:64307/ <!DOCTYPE html><html lang=\"en\" data-act1=\"on\" data-motion=\"full\" data-driver=\"native\"><head><script src=\"/_astro/gate.DVm3d-2A.js\"></script><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Jakub Igla - Principal Data Platform Architect</title><meta name=\"description\" content=\"I design data platforms on Databricks and lead the teams that run them.\"><link rel=\"stylesheet\" href=\"/_astro/index.iWpyyPCC.css\"><link rel=\"stylesheet\" href=\"/_astro/load.C3O_BviG.css\"></head><body><canvas class=\"constellation\" data-constellation=\"\" aria-hidden=\"true\" width\ncanvas style {\"position\":\"fixed\",\"z\":\"-1\"}\ninked pixels 450 headline visible: true",
         "verdict": "pass",
-        "verdict_reason": "names are all star/collective words from invented set; canvas fixed z-index -1 with 457 inked pixels, HTTP 200 (denylist script skipped on this machine, no denylist present)",
-        "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
-        "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
+        "verdict_reason": "Canvas is fixed at z-index -1 with ink drawn and h1 visible; every node/layer word is in the invented star/guild allowlist (denylist script skipped: no denylist on this machine, CI checks).",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-8/.xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
+        "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC1/video.webm",
-            "bytes": 69481,
-            "sha256": "ec2f4ab3798d784fdd2c412d255a5f561f073ac2cb2d4cc0682eb0aa0bee7610",
+            "bytes": 117860,
+            "sha256": "749f606d2763130e7bc7cb8815268b95e25aaedb02ac7c4c2444e7aa74e6b8a5",
             "status": "ok",
-            "duration_s": 0.7,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "duration_s": 1.4,
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "trace",
             "path": "media/web/AC1/trace.zip",
-            "bytes": 1152786,
-            "sha256": "6d3f8f0fdd13758a6a62a9abc44213c97574980e5653f6e2ffe150a5bd2c563d",
+            "bytes": 1518882,
+            "sha256": "ee8b85c6c5318898fd275c9d3007cf605cee0ec6d53efc0e228658c7a3a1f201",
             "status": "ok",
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "har",
             "path": "media/web/AC1/http.har",
-            "bytes": 21209,
-            "sha256": "ddeb78574ebae07a5d96d9ebf3ff79aeaf8bbe38b0b056a3e0b4959f68708c45",
+            "bytes": 21203,
+            "sha256": "c9705b8fe7ae0373245bd5731c0808b1a1f1a2e8185b167758cc911fda46b689",
             "status": "ok",
             "requests": 7,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           }
         ],
         "crosscheck": "no-claims"
@@ -65,50 +64,51 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "The graph renders behind the skeleton page from a data set of invented node and layer names, and none of the names is a real client, catalog, domain or team name. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC1)"
+      "text": "The graph renders behind the skeleton page from a data set of invented node and layer names, and none of the names is a real client, catalog, domain or team name. (EN-007 AC1)"
     },
     {
       "id": "AC2",
       "web": {
         "display_name": "Web",
-        "text": "Driving the graph's progress from 0 to 1 moves it from the loose drifting state to the ordered, layered state with access paths drawn. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC2)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "text": "Driving the graph's progress from 0 to 1 moves it from the loose drifting state to the ordered, layered state with access paths drawn. (EN-007 AC2)",
+        "command": "XPM_EVIDENCE_DIR=... PORT=64307 xpm evidence record --surface web -- mise -C apps/web exec -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts",
         "paths": [
+          "apps/web/src/graph/",
+          "apps/web/src/components/",
           "apps/web/e2e/exercise-ps8.spec.ts",
-          "apps/web/playwright.exercise.config.ts",
-          "apps/web/src/graph/"
+          "apps/web/playwright.exercise.config.ts"
         ],
-        "raw_artifact": "[2/7] e2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\ne2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\n::xpm-ac AC2::\np0 edges drawn [0,0,0,0,0,0,0,0,0,0,0]\np1 edges drawn [1,1,1,1,1,1,1,1,1,1,1]\np0 nodes [[\"Vega Circle\",0.33,0.64],[\"Altair Guild\",0.1,0.8],[\"Rigel Crew\",0.92,0.06],[\"Deneb Troupe\",0.9,0.38],[\"Lyra\",0.49,0.48],[\"Orion\",0.9,0.31],[\"Cygnus\",0.85,0.61],[\"Draco\",0.67,0.19],[\"Pavo\",0.28,0.84],[\"Hydra\",0.3,0.08],[\"Aquila\",0.16,0.34],[\"Fornax\",0.64,0.56]]\np1 nodes [[\"Vega Circle\",0.13,0.17],[\"Altair Guild\",0.38,0.17],[\"Rigel Crew\",0.63,0.17],[\"Deneb Troupe\",0.88,0.17],[\"Lyra\",0.17,0.5],[\"Orion\",0.5,0.5],[\"Cygnus\",0.83,0.5],[\"Draco\",0.1,0.83],[\"Pavo\",0.3,0.83],[\"Hydra\",0.5,0.83],[\"Aquila\",0.7,0.83],[\"Fornax\",0.9,0.83]]\ncanvas ink top 452 end 4212\n",
+        "raw_artifact": "[2/7] e2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\ne2e/exercise-ps8.spec.ts:59:1 \u203a AC2: progress 0 to 1 loose to ordered with paths\n::xpm-ac AC2::\np0 edges drawn [0,0,0,0,0,0,0,0,0,0,0]\np1 edges drawn [1,1,1,1,1,1,1,1,1,1,1]\np0 nodes [[\"Vega Circle\",0.33,0.64],[\"Altair Guild\",0.1,0.8],[\"Rigel Crew\",0.92,0.06],[\"Deneb Troupe\",0.9,0.38],[\"Lyra\",0.49,0.48],[\"Orion\",0.9,0.31],[\"Cygnus\",0.85,0.61],[\"Draco\",0.67,0.19],[\"Pavo\",0.28,0.84],[\"Hydra\",0.3,0.08],[\"Aquila\",0.16,0.34],[\"Fornax\",0.64,0.56]]\np1 nodes [[\"Vega Circle\",0.13,0.17],[\"Altair Guild\",0.38,0.17],[\"Rigel Crew\",0.63,0.17],[\"Deneb Troupe\",0.88,0.17],[\"Lyra\",0.17,0.5],[\"Orion\",0.5,0.5],[\"Cygnus\",0.83,0.5],[\"Draco\",0.1,0.83],[\"Pavo\",0.3,0.83],[\"Hydra\",0.5,0.83],[\"Aquila\",0.7,0.83],[\"Fornax\",0.9,0.83]]\ncanvas ink top 452 end 4212",
         "verdict": "pass",
-        "verdict_reason": "p0 edges drawn all 0 and scattered rows; p1 all 11 edges drawn=1 in 3 layer rows; canvas ink 452 -> 4212",
-        "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
-        "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
+        "verdict_reason": "Progress 0 draws 0 of 11 edges with scattered nodes; progress 1 draws all 11 edges with nodes snapped to 3 layer rows; canvas ink rose on scroll to end.",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-8/.xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
+        "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
-            "bytes": 299305,
-            "sha256": "5fb952d8506444d76c26b4c0b4b988c97bd402569dd66409bc28414edabae1a4",
+            "bytes": 296012,
+            "sha256": "0e07b2c822d40ada23a1f32b99b34074cb0b1d43bb348d4ac168b1ee555c4ecd",
             "status": "ok",
-            "duration_s": 5.8,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "duration_s": 6.1,
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 3873243,
-            "sha256": "c3b608b5b4cbbe9f48b97b7d0f7a9bab43149ac0765144d13cbb1115349ba7b9",
+            "bytes": 3876101,
+            "sha256": "d1b0db2bd995b19e11dd47ac1feead30076f00d14477875322f482040e7981c4",
             "status": "ok",
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 21218,
-            "sha256": "6504c8eb6184735e5ac3d4b8c82cdf04136c5a35bb1815720d4f8a90049bf05b",
+            "bytes": 21214,
+            "sha256": "0ce8f1be8eb98433082af397ae688a8db949d5665503cc7ccf6bee7e07f266de",
             "status": "ok",
             "requests": 7,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           }
         ],
         "crosscheck": "no-claims"
@@ -121,50 +121,51 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "Driving the graph's progress from 0 to 1 moves it from the loose drifting state to the ordered, layered state with access paths drawn. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC2)"
+      "text": "Driving the graph's progress from 0 to 1 moves it from the loose drifting state to the ordered, layered state with access paths drawn. (EN-007 AC2)"
     },
     {
       "id": "AC3",
       "web": {
         "display_name": "Web",
-        "text": "With no scroll or pointer input the graph comes to rest within about 2 s and stops requesting animation frames. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC3)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "text": "With no scroll or pointer input the graph comes to rest within about 2 s and stops requesting animation frames. (EN-007 AC3)",
+        "command": "XPM_EVIDENCE_DIR=... PORT=64307 xpm evidence record --surface web -- mise -C apps/web exec -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts",
         "paths": [
+          "apps/web/src/graph/",
+          "apps/web/src/components/",
           "apps/web/e2e/exercise-ps8.spec.ts",
-          "apps/web/playwright.exercise.config.ts",
-          "apps/web/src/graph/"
+          "apps/web/playwright.exercise.config.ts"
         ],
-        "raw_artifact": "[3/7] e2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\ne2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\n::xpm-ac AC3::\nrAF count at 2.6s 122 at 3.6s 122 canvas unchanged true\n",
+        "raw_artifact": "[3/7] e2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\ne2e/exercise-ps8.spec.ts:83:1 \u203a AC3: rests within ~2s and stops requesting frames\n::xpm-ac AC3::\nrAF count at 2.6s 122 at 3.6s 122 canvas unchanged true",
         "verdict": "pass",
-        "verdict_reason": "rAF count 122 at 2.6s equals 122 at 3.6s and canvas unchanged",
-        "no_visual_reason": "behavioural claim (frame requests / pointer response) proven by the runner, no rendered state",
-        "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
+        "verdict_reason": "rAF count unchanged between 2.6s and 3.6s, canvas bytes unchanged.",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-8/.xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
+        "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC3/video.webm",
-            "bytes": 172384,
-            "sha256": "2bef34029fa4b5901ddcf72e360f4efa8eaad00612b3bb668e9df4377a6d0137",
+            "bytes": 172035,
+            "sha256": "88981bb6fb299b87543ad6c7626f46e43f93184ed057b51797c0c4dfb2d72c88",
             "status": "ok",
-            "duration_s": 4.3,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "duration_s": 4.6,
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "trace",
             "path": "media/web/AC3/trace.zip",
-            "bytes": 2511232,
-            "sha256": "c23d109f862f99efda6a3a95f09a3e83f78206d5ce7a600dd3fc13f984077997",
+            "bytes": 2590063,
+            "sha256": "d8d265dc4ce4416d3d57ab952394f6847685cfd572e044dc36842a7021682fe0",
             "status": "ok",
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "har",
             "path": "media/web/AC3/http.har",
-            "bytes": 21214,
-            "sha256": "9d3b3fca1b57e7b9dc401cf853dd1eeab346e5272341a4a21a54d03a47b13ee8",
+            "bytes": 21203,
+            "sha256": "eb56a9f4abaaaaf8a6cd2fc2a9534736d36e2dc8b3929750f5345bf6b28aec2c",
             "status": "ok",
             "requests": 7,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           }
         ],
         "crosscheck": "no-claims"
@@ -177,50 +178,51 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "With no scroll or pointer input the graph comes to rest within about 2 s and stops requesting animation frames. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC3)"
+      "text": "With no scroll or pointer input the graph comes to rest within about 2 s and stops requesting animation frames. (EN-007 AC3)"
     },
     {
       "id": "AC4",
       "web": {
         "display_name": "Web",
-        "text": "In the reduced variant the graph is drawn complete and static. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC4)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "text": "In the reduced variant the graph is drawn complete and static. (EN-007 AC4)",
+        "command": "XPM_EVIDENCE_DIR=... PORT=64307 xpm evidence record --surface web -- mise -C apps/web exec -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts",
         "paths": [
+          "apps/web/src/graph/",
+          "apps/web/src/components/",
           "apps/web/e2e/exercise-ps8.spec.ts",
-          "apps/web/playwright.exercise.config.ts",
-          "apps/web/src/graph/"
+          "apps/web/playwright.exercise.config.ts"
         ],
-        "raw_artifact": "[4/7] e2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\ne2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\n::xpm-ac AC4::\nreduced ink 4212 rAF 0 -> 0 unchanged true\nreduced equals fully-ordered animated render true\n",
+        "raw_artifact": "[4/7] e2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\ne2e/exercise-ps8.spec.ts:98:1 \u203a AC4: reduced variant complete and static\n::xpm-ac AC4::\nreduced ink 4212 rAF 0 -> 0 unchanged true\nreduced equals fully-ordered animated render true",
         "verdict": "pass",
-        "verdict_reason": "reduced: rAF 0->0, canvas unchanged, equals fully-ordered animated render",
-        "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
-        "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
+        "verdict_reason": "Reduced run: rAF 0 -> 0, unchanged after scroll/pointer, and equal to the fully-ordered animated render.",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-8/.xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
+        "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC4/video.webm",
-            "bytes": 201138,
-            "sha256": "c8748fcf9bc2f06cb0d1c06b7e0dddfbc40113ce9bf5550d9c8d0a9ab029adb3",
+            "bytes": 194345,
+            "sha256": "a9287ffbc9238cf0c73d34a778c6d4153c0f87f77fbd5a4dff0e1bfb1372d8a5",
             "status": "ok",
-            "duration_s": 5.4,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "duration_s": 6.0,
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "trace",
             "path": "media/web/AC4/trace.zip",
-            "bytes": 3892454,
-            "sha256": "ba367dc904203553e84476f6cc167f6a0f5cfc8a3d03faca1aa44b5f93e44de2",
+            "bytes": 3924813,
+            "sha256": "74dc5947f2bf0da82d39c130a08b5186e3032fc47c1f2dc77f6d34d9d49218c2",
             "status": "ok",
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "har",
             "path": "media/web/AC4/http.har",
-            "bytes": 40322,
-            "sha256": "4a154fed3921b84ca2a5882ca1a01e3810da5c1ba267c31b9fe85d316821e395",
+            "bytes": 40303,
+            "sha256": "15d1ff5d086d851d10245352a21335b3bf4b23235191c00313b658adb92591e8",
             "status": "ok",
             "requests": 14,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           }
         ],
         "crosscheck": "no-claims"
@@ -233,69 +235,68 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "In the reduced variant the graph is drawn complete and static. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC4)"
+      "text": "In the reduced variant the graph is drawn complete and static. (EN-007 AC4)"
     },
     {
       "id": "AC5",
       "web": {
         "display_name": "Web",
-        "text": "The graph is decorative to assistive technology (hidden from the accessibility tree), and text over it meets WCAG 2.2 AA contrast in both themes. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC5)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "text": "The graph is decorative to assistive technology (hidden from the accessibility tree), and text over it meets WCAG 2.2 AA contrast in both themes. (EN-007 AC5)",
+        "command": "XPM_EVIDENCE_DIR=... PORT=64307 xpm evidence record --surface web -- mise -C apps/web exec -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts",
         "paths": [
-          "apps/web/e2e/exercise-ps8.spec.ts",
-          "apps/web/playwright.exercise.config.ts",
           "apps/web/src/graph/",
-          "apps/web/src/pages/",
-          "apps/web/src/styles/"
+          "apps/web/src/components/",
+          "apps/web/e2e/exercise-ps8.spec.ts",
+          "apps/web/playwright.exercise.config.ts"
         ],
-        "raw_artifact": "[5/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\n::xpm-ac AC5::\nlight aria-hidden = true ; canvas in a11y tree: false\nlight axe violations [] color-contrast passes true\n[6/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\n::xpm-ac AC5::\ndark aria-hidden = true ; canvas in a11y tree: false\ndark axe violations [] color-contrast passes true\n",
+        "raw_artifact": "[5/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (light)\n::xpm-ac AC5::\nlight aria-hidden = true ; canvas in a11y tree: false\nlight axe violations [] color-contrast passes true\n\n[6/7] e2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\ne2e/exercise-ps8.spec.ts:131:3 \u203a AC5: decorative and AA contrast (dark)\n::xpm-ac AC5::\ndark aria-hidden = true ; canvas in a11y tree: false\ndark axe violations [] color-contrast passes true",
         "verdict": "pass",
-        "verdict_reason": "aria-hidden true, canvas absent from a11y tree, axe wcag22aa zero violations in light and dark",
-        "screenshot_path": ".xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
-        "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
+        "verdict_reason": "aria-hidden=true and no canvas in the a11y tree; axe wcag2aa/22aa violations [] in both light and dark.",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-8/.xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
+        "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC5/video.webm",
-            "bytes": 1407,
-            "sha256": "ccf8edd84871d3183d2be9713ad5777c1302b5382aa5fc60d23023316cd1b119",
+            "bytes": 144971,
+            "sha256": "06c813f97f6d18be3d004f40cfc6ee6f8acd649d1f0366f8728d5f5df072c33b",
             "status": "ok",
-            "duration_s": 1.5,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "duration_s": 2.3,
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "trace",
             "path": "media/web/AC5/trace.zip",
-            "bytes": 3614010,
-            "sha256": "0e1401bc94e032ec2fa8b5051fce0fdc9f45999882a0d5f9f1884f2e1f0a09d3",
+            "bytes": 4353776,
+            "sha256": "42effd4acbd2bc9b039334a83f177867169c7dd8d87686f0c5c1306d6c748f46",
             "status": "ok",
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "video",
             "path": "media/web/AC5/video-2.webm",
-            "bytes": 133918,
-            "sha256": "f7f78ace9b7934f322cae4229c624b099ff6fe3f9ee088cdbd23debecc99e0b7",
+            "bytes": 1408,
+            "sha256": "14442eb0c290de90b152710e9712cd4d98895b09795f611180ee464d6f266f03",
             "status": "ok",
-            "duration_s": 1.4,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "duration_s": 2.0,
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "trace",
             "path": "media/web/AC5/trace-2.zip",
-            "bytes": 3696328,
-            "sha256": "f525d3566b1c43fdfd26d1099c6e4db453f66ed915efedcde98ca18d08a948dc",
+            "bytes": 4093760,
+            "sha256": "810349c42fa2d506576859ff1f819658ebf13b11759f92cb575346a6a900475c",
             "status": "ok",
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "har",
             "path": "media/web/AC5/http.har",
-            "bytes": 42275,
-            "sha256": "ae9310d7940cae638a247a6b82a3e847d5a2f7020ee32abe7e55c1fc0637a214",
+            "bytes": 42271,
+            "sha256": "5b6a4c4158d21f2970dcb8403885bdc29fcb12527d6fd799e190d3541194f340",
             "status": "ok",
             "requests": 14,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           }
         ],
         "crosscheck": "no-claims"
@@ -308,50 +309,51 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "The graph is decorative to assistive technology (hidden from the accessibility tree), and text over it meets WCAG 2.2 AA contrast in both themes. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC5)"
+      "text": "The graph is decorative to assistive technology (hidden from the accessibility tree), and text over it meets WCAG 2.2 AA contrast in both themes. (EN-007 AC5)"
     },
     {
       "id": "AC6",
       "web": {
         "display_name": "Web",
-        "text": "Pointer parallax is applied on a fine pointer and not on touch. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC6)",
-        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=61218 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts --reporter=line",
+        "text": "Pointer parallax is applied on a fine pointer and not on touch. (EN-007 AC6)",
+        "command": "XPM_EVIDENCE_DIR=... PORT=64307 xpm evidence record --surface web -- mise -C apps/web exec -- node_modules/.bin/playwright test e2e/exercise-ps8.spec.ts --config playwright.exercise.config.ts",
         "paths": [
+          "apps/web/src/graph/",
+          "apps/web/src/components/",
           "apps/web/e2e/exercise-ps8.spec.ts",
-          "apps/web/playwright.exercise.config.ts",
-          "apps/web/src/graph/"
+          "apps/web/playwright.exercise.config.ts"
         ],
-        "raw_artifact": "[7/7] e2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\ne2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\n::xpm-ac AC6::\ndesktop {\"fine\":true,\"moved\":true} touch {\"fine\":false,\"moved\":false}\n  7 passed (38.4s)\n",
+        "raw_artifact": "[7/7] e2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\ne2e/exercise-ps8.spec.ts:149:1 \u203a AC6: parallax on fine pointer, not on touch\n::xpm-ac AC6::\ndesktop {\"fine\":true,\"moved\":true} touch {\"fine\":false,\"moved\":false}\n  7 passed (47.6s)",
         "verdict": "pass",
-        "verdict_reason": "fine pointer moved canvas; touch (pointer not fine) did not",
-        "no_visual_reason": "behavioural claim (frame requests / pointer response) proven by the runner, no rendered state",
-        "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf",
+        "verdict_reason": "Fine pointer: canvas changed after pointer move; touch context (pointer:fine false): canvas unchanged.",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-8/.xpm/state/evidence/PS-8/design-shots/graph-dark@desktop.png",
+        "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC6/video.webm",
-            "bytes": 10437,
-            "sha256": "874b29eb2d363e5805b84c316329a4404d9347c4b6cafe87d5189ffdbc6b17a3",
+            "bytes": 10632,
+            "sha256": "7346a246e31ac2081007b7fd49906862bc626852c1b7dd75be1c971447b301be",
             "status": "ok",
-            "duration_s": 14.1,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "duration_s": 15.0,
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "trace",
             "path": "media/web/AC6/trace.zip",
-            "bytes": 7769728,
-            "sha256": "6dbbfd59919782d941a425416fd78989188f3f61cbb9b3dcd7dd98dea2c89bec",
+            "bytes": 7810242,
+            "sha256": "c454add499ac937834dff6be75a1d2b58e1153dc5d899d237959e39fa23956f3",
             "status": "ok",
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           },
           {
             "kind": "har",
             "path": "media/web/AC6/http.har",
-            "bytes": 42272,
-            "sha256": "530b3975522c5a0467e067f6d2530464d0bb3fe894f5463558c62abd6b37d64c",
+            "bytes": 42264,
+            "sha256": "f1620d53ae233469547d9a090b6e7cdbc7d50c137aad2a6cfa4fca09ee745ce2",
             "status": "ok",
             "requests": 14,
-            "commit_sha": "8bb84786b09da60223a5635df1bab845b0cd49bf"
+            "commit_sha": "cfcd5fe5c61257030e3468e8afaf072b6bfca09e"
           }
         ],
         "crosscheck": "no-claims"
@@ -364,7 +366,7 @@
         "display_name": "Infrastructure (static checks)",
         "verdict": "not_run"
       },
-      "text": "Pointer parallax is applied on a fine pointer and not on touch. ([EN-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-007.md) AC6)"
+      "text": "Pointer parallax is applied on a fine pointer and not on touch. (EN-007 AC6)"
     }
   ],
   "summary": {
