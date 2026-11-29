@@ -1,0 +1,5 @@
+{"screens":[
+{"name":"proof-strip","acs":["AC1","AC2","AC3","AC4"],"state":"page loaded, no session; four proof items with value and label, placeholder values"},
+{"name":"timeline","acs":["AC5","AC6","AC7","AC8","AC9"],"state":"page loaded, JavaScript off; entries newest first with employer and years only, no invented description; desktop alternates around a centre line, mobile one column"},
+{"name":"footer","acs":["AC10","AC11","AC12","AC13","AC14","AC15","AC16"],"state":"page loaded; legal entity with NIP, how-this-site-was-built note linking to the repository, no cookies and no tracking note"}
+],"notes":[],"link":"https://claude.ai/artifact/GFguk6tm6gju1MNvTgVhzj"}

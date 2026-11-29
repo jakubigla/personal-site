@@ -1,0 +1,53 @@
+{
+  "ticket": "PS-11",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/GFguk6tm6gju1MNvTgVhzj",
+  "screens": [
+    {
+      "name": "proof-strip",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4"
+      ],
+      "png": "proof-strip@desktop.png",
+      "sha256": "9f25fa69c189a45a85b03f8e1de3db0336b09dec8e981a4051775654c4f3f3f2",
+      "mobile_png": "proof-strip@mobile.png",
+      "mobile_sha256": "38f15cecb8fb3b59251ca5c7dac0790674ec73ed2c379ca98e4aa6e4a475fdbd",
+      "state": "page loaded, no session; four proof items with value and label, placeholder values"
+    },
+    {
+      "name": "timeline",
+      "acs": [
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9"
+      ],
+      "png": "timeline@desktop.png",
+      "sha256": "3f914c13fb672d7fdbdf915df341418c03f7feca49ae1e331592467e94cea8aa",
+      "mobile_png": "timeline@mobile.png",
+      "mobile_sha256": "3f1542e579fc8a6cbff03dc2796c7d099d2132051d8d1270206bb04c281d8848",
+      "state": "page loaded, JavaScript off; entries newest first with employer and years only, no invented description; desktop alternates around a centre line, mobile one column"
+    },
+    {
+      "name": "footer",
+      "acs": [
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16"
+      ],
+      "png": "footer@desktop.png",
+      "sha256": "0989bbd9c9f1610e38c890525c8489b7bb32b056f29eb2b8fe0530d9188927f7",
+      "mobile_png": "footer@mobile.png",
+      "mobile_sha256": "7ac7dc1fd904cef54798650f3330fdd7d8ec4265807db361d342391de4ff2c5f",
+      "state": "page loaded; legal entity with NIP, how-this-site-was-built note linking to the repository, no cookies and no tracking note"
+    }
+  ]
+}
