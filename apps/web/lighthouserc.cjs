@@ -7,6 +7,8 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: "./dist",
+      // The 404 page is noindex on purpose, so the SEO budget (is-crawlable) does not apply to it.
+      autodiscoverUrlBlocklist: ["/404.html"],
       numberOfRuns: 3,
       // The Chromium that the browser specs already install, so CI needs no second browser.
       chromePath: chromium.executablePath(),

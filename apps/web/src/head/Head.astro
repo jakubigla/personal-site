@@ -11,4 +11,4 @@ const { seo } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{seo.title}</title>
 <meta name="description" content={seo.description} />
-<Fragment set:html={previewTags(seo)} />
+{seo.noindex ? <meta name="robots" content="noindex" /> : <Fragment set:html={previewTags(seo)} />}

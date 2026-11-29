@@ -18,4 +18,8 @@ describe("Lighthouse CI config", () => {
     }
     expect(assertions["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 2499 }]);
   });
+
+  it("leaves the noindex 404 page out of the SEO run", () => {
+    expect(config.ci.collect.autodiscoverUrlBlocklist).toContain("/404.html");
+  });
 });

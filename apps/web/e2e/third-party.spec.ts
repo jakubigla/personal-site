@@ -17,6 +17,13 @@ test("the built page loads nothing from another origin and sets no cookie", asyn
   expect(await thirdPartyViolations(browser, `${baseURL}/`)).toEqual([]);
 });
 
+test("the 404 page loads nothing from another origin and sets no cookie", async ({
+  browser,
+  baseURL,
+}) => {
+  expect(await thirdPartyViolations(browser, `${baseURL}/no-such-page-here`)).toEqual([]);
+});
+
 // The check must fail a build that breaks the rule: these pages stand in for one.
 test.describe("a page that breaks the rule fails the check", () => {
   let other: Server;
