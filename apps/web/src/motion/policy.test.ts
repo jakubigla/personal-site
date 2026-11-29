@@ -73,6 +73,19 @@ describe("createFrameMonitor", () => {
     expect(slow).toBe(false);
   });
 
+  it("does not count the resting gap after reset() as a slow frame", () => {
+    const monitor = createFrameMonitor();
+    monitor.frame(0);
+    monitor.frame(16);
+    monitor.reset();
+    // Without the reset this 5 s gap would be the median of the window and trip the monitor.
+    expect(monitor.frame(5016)).toBe(false);
+  });
+
+  it("treats a frame exactly at the budget as on budget", () => {
+    expect(feed(FRAME_BUDGET_MS, 3)).toBeNull();
+  });
+
   it("ignores the gap across a pause and starts a fresh window", () => {
     const monitor = createFrameMonitor();
     let t = 0;

@@ -126,6 +126,16 @@ describe("static build", () => {
     expect(base.html).toMatch(/<script[^>]* src="\/_astro\//);
   });
 
+  it("loads the Act 1 gate from the head as a same-origin file before the page paints", () => {
+    const head = /<head>[\s\S]*?<\/head>/i.exec(base.html)?.[0] ?? "";
+    const gate = /<script[^>]* src="(\/_astro\/gate[^"]*\.js)"[^>]*>/i.exec(head);
+    expect(gate).not.toBeNull();
+    // A plain classic script blocks the parser, so Act 1 is decided before first paint.
+    expect(gate?.[0]).not.toMatch(/\b(async|defer)\b|type=/i);
+    const file = readFileSync(join(base.outDir, (gate as RegExpExecArray)[1]));
+    expect(file.length).toBeLessThan(1024);
+  });
+
   it("keeps page JavaScript inside its size budget", () => {
     expect(budgetViolations(scriptWeight(base.outDir, base.html))).toEqual([]);
   });

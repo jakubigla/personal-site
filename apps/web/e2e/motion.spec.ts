@@ -3,6 +3,15 @@ import { expect, test, type Page } from "@playwright/test";
 // Unlike the no-JavaScript specs, these drive the engine, so script is on.
 test.use({ javaScriptEnabled: true, viewport: { width: 1000, height: 600 } });
 
+// Full-motion tests must not depend on the runner: a 4-vCPU runner reports LOW_CORES and would
+// get the reduced variant, so pin a capable device as the low-power tests pin a weak one.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value: 8 });
+    Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: 8 });
+  });
+});
+
 const acts = (page: Page) => page.locator("[data-act]");
 const opacityOf = (page: Page, index: number) =>
   acts(page)
@@ -98,8 +107,14 @@ test("prefers-reduced-motion shows final states with no transitions or animation
 });
 
 for (const [name, init] of [
-  ["few cores", () => Object.defineProperty(navigator, "hardwareConcurrency", { value: 2 })],
-  ["little memory", () => Object.defineProperty(navigator, "deviceMemory", { value: 1 })],
+  [
+    "few cores",
+    () => Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value: 2 }),
+  ],
+  [
+    "little memory",
+    () => Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: 1 }),
+  ],
 ] as const) {
   test(`a device with ${name} gets the reduced variant`, async ({ page }) => {
     await page.addInitScript(init);
@@ -189,4 +204,20 @@ test("the engine never prevents default scrolling", async ({ page }) => {
     await page.evaluate(() => (window as never as { __prevented: string[] }).__prevented),
   ).toEqual([]);
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+});
+
+test("the Act 1 gate runs before paint: on for a first visit, off for reduced motion or a seen session", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-act1", "on");
+
+  await page.evaluate(() => sessionStorage.setItem("act1-seen", "1"));
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-act1", /.*/);
+
+  await page.evaluate(() => sessionStorage.clear());
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-act1", /.*/);
 });
