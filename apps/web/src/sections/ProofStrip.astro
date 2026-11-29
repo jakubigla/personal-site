@@ -1,0 +1,50 @@
+---
+import type { Content } from "../content/schema";
+
+interface Props {
+  proof: Content["proof"];
+}
+const { proof } = Astro.props;
+---
+
+<section class="section" id="proof" aria-label={proof.label}>
+  <ul>
+    {
+      proof.items.map((item) => (
+        <li>
+          <strong class="value">{item.value}</strong>
+          <span class="label">{item.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .value {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--accent);
+  }
+  .label {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+</style>
