@@ -12,9 +12,9 @@ type size, space, radius, shadow, easing or duration.
 - Mockups: the hero, one work card and the mobile hero were approved by the site owner at the
   design gate on 2026-11-29. They are kept in `docs/design/mockups/`.
 
-| Mockup | Desktop | Mobile |
-|---|---|---|
-| Hero | `mockups/hero@desktop.png` | `mockups/hero@mobile.png` |
+| Mockup    | Desktop                         | Mobile                         |
+| --------- | ------------------------------- | ------------------------------ |
+| Hero      | `mockups/hero@desktop.png`      | `mockups/hero@mobile.png`      |
 | Work card | `mockups/work-card@desktop.png` | `mockups/work-card@mobile.png` |
 
 The mockups use a placeholder name and no portrait: the portrait slot is initials or an abstract
@@ -36,15 +36,15 @@ dark space, data that outgrows its frame, one idea per step); no asset, copy or 
 
 ## Tokens
 
-| Group | Tokens |
-|---|---|
-| Colour | `--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--on-accent`, `--border`, each with a dark and a light value |
-| Type | `--font-heading`, `--font-body`, `--text-xs` 12, `--text-sm` 14, `--text-base` 16, `--text-md` 19, `--text-lg` 24, `--text-xl` 26, `--text-2xl` 36, `--text-3xl` 40, `--text-hero` 68 (px) |
-| Spacing | `--space-1` to `--space-8`: 4, 8, 12, 16, 24, 32, 48, 72 (px) |
-| Radius | `--radius-sm` 4, `--radius-md` 10, `--radius-lg` 16 (px) |
-| Shadow | `--shadow-sm`, `--shadow-md`, `--shadow-lg`, with a dark and a light value |
-| Easing | `--ease-standard` for reveals, `--ease-stage` for the sheet and camera moves |
-| Duration | `--duration-fast` 150, `--duration-base` 300, `--duration-slow` 600, `--duration-stage` 900 (ms) |
+| Group    | Tokens                                                                                                                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Colour   | `--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--on-accent`, `--border`, each with a dark and a light value                                                                        |
+| Type     | `--font-heading`, `--font-body`, `--text-xs` 12, `--text-sm` 14, `--text-base` 16, `--text-md` 19, `--text-lg` 24, `--text-xl` 26, `--text-2xl` 36, `--text-3xl` 40, `--text-hero` 68 (px) |
+| Spacing  | `--space-1` to `--space-8`: 4, 8, 12, 16, 24, 32, 48, 72 (px)                                                                                                                              |
+| Radius   | `--radius-sm` 4, `--radius-md` 10, `--radius-lg` 16 (px)                                                                                                                                   |
+| Shadow   | `--shadow-sm`, `--shadow-md`, `--shadow-lg`, with a dark and a light value                                                                                                                 |
+| Easing   | `--ease-standard` for reveals, `--ease-stage` for the sheet and camera moves                                                                                                               |
+| Duration | `--duration-fast` 150, `--duration-base` 300, `--duration-slow` 600, `--duration-stage` 900, `--duration-follow` 220 (the constellation graph's follow time) (ms)                          |
 
 Every duration stays between 150 and 900 ms; only the Act 1 sequence may fall outside that range
 and it does not use a shared token.

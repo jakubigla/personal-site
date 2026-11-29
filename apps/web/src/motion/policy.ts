@@ -67,3 +67,9 @@ export function actProgress(rect: { top: number; height: number }, viewportHeigh
   const travelled = (viewportHeight - rect.top) / (rect.height * ENTRY_SHARE);
   return Math.min(1, Math.max(0, travelled));
 }
+
+// 0 at the top of the page, 1 at the bottom; a page that does not scroll stays at 0.
+export function pageProgress(scrollY: number, scrollHeight: number, viewportHeight: number) {
+  const room = scrollHeight - viewportHeight;
+  return room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0;
+}
