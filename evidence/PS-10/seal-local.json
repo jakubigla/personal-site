@@ -1,19 +1,19 @@
 {
  "version": 1,
  "surface": "local",
- "head": "2d70ea33e8f22d0100268c33792843564795a792",
- "sealed_at": "2026-11-29T17:04:08Z",
+ "head": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+ "sealed_at": "2026-11-29T17:38:09Z",
  "files": [
   {
    "path": "media/local/AC4/terminal.cast",
    "kind": "cast",
    "ac": "AC4",
-   "sha256": "50a838f0148ab2574531859cf79fad3f79402a8784b25f913c4f9cadd34a7c72",
-   "bytes": 1678,
+   "sha256": "b091bf12b70901edc9e3741d5a8fcf42b4666dbfa78e1783a8162df5b66365c4",
+   "bytes": 1348,
    "recorder": "asciinema==2.4.0",
-   "head": "2d70ea33e8f22d0100268c33792843564795a792",
-   "sealed_at": "2026-11-29T17:04:08Z",
-   "duration_s": 0.7
+   "head": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
+   "sealed_at": "2026-11-29T17:38:09Z",
+   "duration_s": 0.8
   }
  ],
  "not_recorded": []

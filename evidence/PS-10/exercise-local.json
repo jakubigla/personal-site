@@ -9,183 +9,184 @@
    "paths": [
     "apps/web/tests/repo-assets.test.ts",
     "apps/web/content/en.yaml",
-    "apps/web/public/"
+    "apps/web/public/",
+    ".xpm/state/evidence/PS-10/exercise-local.sh"
    ],
-   "raw_artifact": "== tracked image files matching databricks|champion|badge (outside docs/.xpm)\n(end list)\n== configured badge in content\n11:# Champion status always shows as text. To add the official badge, put the credential file under\n12:# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com\n13-# URL>, alt: <description> }.\n14:champion:\n15:  status: Databricks Partner Champion\n16-\n17-# Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.\n18-portrait:\n19-  alt: Portrait of Jakub Igla, principal data platform architect\n--\n30:  headline: Principal Data Platform Architect. Databricks Partner Champion.\n31-  value_statement: I design data platforms on Databricks and lead the teams that run them.\n32-  primary_link: # no label: the button shows contact.email\n33-    to: email\n34-  secondary_link:\n== vitest repo-assets\n\n RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/apps/web\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  18:04:06\n   Duration  259ms (import 55%, tests 28%, transform 12%, worker 4%)\n\nEXIT=0",
-   "no_visual_reason": "repository filesystem claim, nothing rendered",
-   "verdict_reason": "No tracked databricks/champion/badge image files outside docs and .xpm; vitest repo-assets 1 passed, EXIT=0.",
-   "verdict": "pass"
+   "raw_artifact": "== tracked image files matching databricks|champion|badge (outside docs/.xpm)\n(end list)\n== configured badge in content\n11:# Champion status always shows as text. To add the official badge, put the credential file under\n12:# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com\n13-# URL>, alt: <description>, width: <px>, height: <px> }.\n14:champion:\n15:  status: Databricks Partner Champion\n16-\n17-# Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.\n18-portrait: {}\n19-\n== vitest repo-assets\n\n RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/apps/web\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  18:38:06\n   Duration  263ms (import 65%, tests 18%, transform 15%, worker 2%)\n\nEXIT=0",
+   "verdict": "pass",
+   "no_visual_reason": "filesystem claim, no rendered state",
+   "verdict_reason": "No tracked image matches databricks|champion|badge, no badge configured, repo-assets vitest 1/1 passed."
   },
   {
    "id": "AC1",
-   "text": "Champion status is rendered as text wherever it appears.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC2",
-   "text": "When no badge file is configured in the content file, the page ships with no badge image and nothing broken in its place.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC3",
-   "text": "When the official badge file and its verification URL are configured, the badge image renders and links to the verification page on credentials.databricks.com.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC5",
-   "text": "At launch the portrait slot shows an on-brand placeholder graphic such as initials or an abstract avatar.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC6",
-   "text": "The placeholder is not a photograph and not a generated face.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC7",
-   "text": "Changing the single portrait path in the content file replaces the placeholder with the given image, with no layout code change.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC8",
-   "text": "The portrait image has meaningful alternative text.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC9",
-   "text": "The contact section shows a mailto link to jakub.igla@gmail.com.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC10",
-   "text": "The contact section links to https://www.linkedin.com/in/jakubigla and https://github.com/jacops.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC11",
-   "text": "The page has no contact form, no scheduling link and makes no request to a backend.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC12",
-   "text": "The contact values are read from the content file.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC13",
-   "text": "The email address appears unobfuscated in the served HTML as a plain mailto link, and the link works with JavaScript off.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC14",
-   "text": "All visible copy, numbers, links and section order come from the single content file.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC15",
-   "text": "Setting a section's flag to off removes that section from the built page; setting it on shows it.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC16",
-   "text": "Changing any fact in the content file changes the built page without editing layout code.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC17",
-   "text": "A content file that does not match its schema fails the build with a message naming the bad field.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC18",
-   "text": "The content file has a \"How I deliver\" section flag, set to off at launch.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC19",
-   "text": "With the flag off, the built page shows no \"How I deliver\" section and no empty gap.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   },
   {
    "id": "AC20",
-   "text": "The layout has a slot that renders the section when the flag is on and content is supplied.",
+   "text": "claimed by web",
    "command": "n/a",
    "paths": [],
-   "raw_artifact": "claimed by web",
-   "verdict_reason": "claimed by web",
-   "verdict": "skipped"
+   "raw_artifact": "skipped",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
   }
  ],
  "summary": {
@@ -196,7 +197,7 @@
   "total": 20
  },
  "branch": "feature/PS-10-contact-links-champion-status-and",
- "commit_sha": "2d70ea33e8f22d0100268c33792843564795a792",
+ "commit_sha": "c6ea298bd441cd6a576b73169cb3769d8cc3c364",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"

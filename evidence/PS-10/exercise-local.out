@@ -4,19 +4,13 @@
 == configured badge in content
 11:# Champion status always shows as text. To add the official badge, put the credential file under
 12:# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
-13-# URL>, alt: <description> }.
+13-# URL>, alt: <description>, width: <px>, height: <px> }.
 14:champion:
 15:  status: Databricks Partner Champion
 16-
 17-# Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.
-18-portrait:
-19-  alt: Portrait of Jakub Igla, principal data platform architect
---
-30:  headline: Principal Data Platform Architect. Databricks Partner Champion.
-31-  value_statement: I design data platforms on Databricks and lead the teams that run them.
-32-  primary_link: # no label: the button shows contact.email
-33-    to: email
-34-  secondary_link:
+18-portrait: {}
+19-
 == vitest repo-assets
 
  RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-10/apps/web
@@ -24,7 +18,7 @@
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  18:04:06
-   Duration  259ms (import 55%, tests 28%, transform 12%, worker 4%)
+   Start at  18:38:06
+   Duration  263ms (import 65%, tests 18%, transform 15%, worker 2%)
 
 EXIT=0
