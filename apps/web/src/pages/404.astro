@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="Page not found">
+  <main class="not-found">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p><a class="button primary" href="/">Back to the main page</a></p>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .code {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-hero);
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(var(--text-xl), 4vw, var(--text-3xl));
+  }
+  p {
+    margin: 0;
+  }
+  .button {
+    display: inline-block;
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    font-size: var(--text-base);
+    text-decoration: none;
+  }
+</style>
