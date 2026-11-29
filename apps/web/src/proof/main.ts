@@ -17,11 +17,16 @@ if (strip) {
   let observer: IntersectionObserver | undefined;
 
   // Screen readers, find-in-page and copied text keep reading the final value: it stays in the
-  // figure as visually hidden text, and only an aria-hidden copy beside it shows the count.
+  // figure as visually hidden text, and only an unselectable aria-hidden copy beside it shows the
+  // count. Once the count lands the figure goes back to its plain server-rendered text.
   const show = (progress: number) => {
     for (const figure of figures) {
+      if (progress >= 1) {
+        if (figure.counted) figure.el.textContent = figure.final;
+        figure.counted = undefined;
+        continue;
+      }
       if (!figure.counted) {
-        if (progress >= 1) continue;
         const kept = document.createElement("span");
         kept.setAttribute("data-count-final", "");
         kept.textContent = figure.final;

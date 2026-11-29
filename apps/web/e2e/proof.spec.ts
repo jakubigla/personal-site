@@ -103,8 +103,9 @@ test.describe("with script on", () => {
         const el = document.querySelector("#proof li:first-child .value");
         if (!el) return;
         new MutationObserver(() => {
-          const counted = el.querySelector('[aria-hidden="true"]');
-          if (counted) w.__seen.push(counted.textContent ?? "");
+          // The drawn copy while it counts, then the figure itself once it lands.
+          const counted = el.querySelector('[aria-hidden="true"]') ?? el;
+          w.__seen.push(counted.textContent ?? "");
         }).observe(el, {
           childList: true,
           characterData: true,
@@ -116,12 +117,21 @@ test.describe("with script on", () => {
     // Only the drawn copy counts; what assistive tech reads keeps the final value throughout.
     const counted = page.locator('#proof li:first-child .value [aria-hidden="true"]');
     const first = page.getByRole("region", { name: "At a glance" }).getByRole("listitem").first();
+    const copied = () =>
+      first.evaluate((el) => {
+        getSelection()?.selectAllChildren(el);
+        return getSelection()?.toString().replace(/\s+/g, " ").trim();
+      });
     await expect(counted).toHaveText("0 years");
     expect(await first.ariaSnapshot()).toContain("20 years");
     expect(await first.ariaSnapshot()).not.toMatch(/(^|\D)0 years/);
+    expect(await copied()).toBe("20 years in technology");
     await scrollToStrip(page);
-    await expect(counted).toHaveText("20 years");
+    // Once landed, the figure is its plain final text again, as the server sent it.
+    await expect(page.locator("#proof li:first-child .value")).toHaveText("20 years");
+    await expect(counted).toHaveCount(0);
     expect(await first.ariaSnapshot()).not.toMatch(/(^|\D)0 years/);
+    expect(await copied()).toBe("20 years in technology");
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await scrollToStrip(page);

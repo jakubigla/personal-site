@@ -65,6 +65,9 @@ const { proof } = Astro.props;
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  .value :global([data-count-final] + [aria-hidden="true"]) {
+    user-select: none;
+  }
   .label {
     font-size: var(--text-sm);
     color: var(--muted);
