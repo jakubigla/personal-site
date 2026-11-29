@@ -31,7 +31,9 @@ export function buildSeo(content: Content, site: URL) {
   };
 }
 
-export type Seo = ReturnType<typeof buildSeo>;
+// `noindex` marks a page that is not the home page's twin (the 404 page): it keeps only its own
+// title and description, tells crawlers to skip it, and carries no canonical, og:url or Person data.
+export type Seo = ReturnType<typeof buildSeo> & { noindex?: boolean };
 
 // Astro leaves `<` and `>` raw inside an attribute value; escaping them here keeps a page that
 // shows content as text from also carrying it as markup-looking text in the head.

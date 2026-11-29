@@ -33,6 +33,8 @@ run_fixture plain-http CKV_PS_003
 run_fixture old-tls CKV_PS_003
 run_fixture headers-incomplete CKV_PS_004
 run_fixture no-custom-404 CKV_PS_005
+run_fixture only-404-mapped CKV_PS_005
+run_fixture wrong-page-path CKV_PS_005
 run_fixture no-www-redirect CKV_PS_006
 run_fixture waf CKV_PS_007
 run_fixture nat-gateway CKV_PS_007
