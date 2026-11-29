@@ -1,0 +1,110 @@
+import { actProgress, chooseVariant, createFrameMonitor, type Variant } from "./policy";
+
+const FINAL = "final";
+
+// One engine drives every act, marked data-act in the page. Where the browser has native
+// scroll-driven animation the stylesheet animates and this code only watches frame time;
+// elsewhere an observer and a frame loop write each visible act's progress into a CSS variable.
+// It listens passively and never prevents default, so scrolling stays at native speed.
+export function startEngine(win: Window & typeof globalThis = window) {
+  const doc = win.document;
+  const root = doc.documentElement;
+  const acts = [...doc.querySelectorAll<HTMLElement>("[data-act]")];
+  if (acts.length === 0) return;
+
+  const native = win.CSS?.supports?.("animation-timeline: view()") ?? false;
+  const reducedQuery = win.matchMedia("(prefers-reduced-motion: reduce)");
+  const monitor = createFrameMonitor();
+  const visible = new Set<HTMLElement>();
+  let variant: Variant | undefined;
+  let frame = 0;
+  let observer: IntersectionObserver | undefined;
+
+  const setProgress = (act: HTMLElement) => {
+    act.style.setProperty(
+      "--act-progress",
+      String(actProgress(act.getBoundingClientRect(), win.innerHeight)),
+    );
+  };
+
+  const stopLoop = () => {
+    if (frame) win.cancelAnimationFrame(frame);
+    frame = 0;
+    monitor.reset();
+  };
+
+  const tick = (now: number) => {
+    frame = 0;
+    if (monitor.frame(now)) {
+      setVariant("reduced");
+      return;
+    }
+    if (!native) visible.forEach(setProgress);
+    frame = win.requestAnimationFrame(tick);
+  };
+
+  const startLoop = () => {
+    if (!frame && variant === "full" && !doc.hidden) frame = win.requestAnimationFrame(tick);
+  };
+
+  const observe = () => {
+    if (native || observer) return;
+    observer = new win.IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const act = target as HTMLElement;
+        if (isIntersecting) visible.add(act);
+        else {
+          visible.delete(act);
+          setProgress(act);
+        }
+      }
+    });
+    acts.forEach((act) => observer?.observe(act));
+  };
+
+  function setVariant(next: Variant) {
+    if (next === variant) return;
+    variant = next;
+    root.dataset.motion = next;
+    stopLoop();
+    if (next === "reduced") {
+      observer?.disconnect();
+      observer = undefined;
+      visible.clear();
+      acts.forEach((act) => act.style.removeProperty("--act-progress"));
+      return;
+    }
+    root.dataset.driver = native ? "native" : "js";
+    observe();
+    if (!native) acts.forEach(setProgress);
+    startLoop();
+  }
+
+  // Everything at or before the target has been "scrolled through", so it rests in its final state.
+  const settleAt = (hash: string) => {
+    const target = hash.length > 1 ? doc.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (!target) return;
+    for (const act of acts) {
+      const before = act.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING;
+      if (before || target.contains(act) || act.contains(target)) act.dataset.actState = FINAL;
+    }
+    target.scrollIntoView();
+  };
+
+  settleAt(win.location.hash);
+  win.addEventListener("hashchange", () => settleAt(win.location.hash));
+  reducedQuery.addEventListener("change", () => refresh());
+  doc.addEventListener("visibilitychange", () => (doc.hidden ? stopLoop() : startLoop()));
+
+  function refresh() {
+    const nav = win.navigator as Navigator & { deviceMemory?: number };
+    setVariant(
+      chooseVariant({
+        reducedMotion: reducedQuery.matches,
+        cores: nav.hardwareConcurrency,
+        memoryGb: nav.deviceMemory,
+      }),
+    );
+  }
+  refresh();
+}

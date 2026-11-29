@@ -7,6 +7,8 @@ import { budgetViolations, scriptWeight } from "./script-weight";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
+// The CSP is script-src 'self', so only a script loaded from a file may ship.
+const inlineScript = /<script(?![^>]* src=)/i;
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
 
 function build(name: string, contentText: string) {
@@ -118,9 +120,10 @@ describe("static build", () => {
     expect(relabelled.html).toMatch(/href="\/cv\.pdf"[^>]*>\s*Download my CV/);
   });
 
-  it("is readable without JavaScript: the text is in the HTML and no script ships", () => {
+  it("is readable without JavaScript: the text is in the HTML and no inline script ships", () => {
     expect(base.html).toContain("<h1");
-    expect(base.html).not.toMatch(/<script/i);
+    expect(base.html).not.toMatch(inlineScript);
+    expect(base.html).toMatch(/<script[^>]* src="\/_astro\//);
   });
 
   it("keeps page JavaScript inside its size budget", () => {
@@ -143,7 +146,7 @@ describe("static build", () => {
     );
     expect(hostile.run.status).toBe(0);
     expect(hostile.html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
-    expect(hostile.html).not.toContain("<script");
+    expect(hostile.html).not.toMatch(inlineScript);
     expect(hostile.html).not.toContain("<img src=x");
     expect(hostile.html).not.toContain("<b>bold");
   });

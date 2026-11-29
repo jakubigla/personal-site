@@ -1,0 +1,37 @@
+---
+import type { Content } from "../content/schema";
+
+interface Props {
+  section: Content["motion_demo"];
+}
+const { section } = Astro.props;
+---
+
+<section class="section demo" id="motion-demo">
+  <h2>{section.title}</h2>
+  <p>{section.body}</p>
+  <ol>
+    {section.steps.map((step) => <li class="step" data-act>{step}</li>)}
+  </ol>
+</section>
+
+<style>
+  .demo {
+    min-height: 100vh;
+  }
+  ol {
+    list-style: none;
+    margin: var(--space-7) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-8);
+  }
+  .step {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+</style>

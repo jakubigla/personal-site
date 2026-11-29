@@ -15,6 +15,7 @@ const contentFileSchema = z.strictObject({
   sections: z.strictObject({
     hero: z.boolean(),
     how_i_deliver: z.boolean(),
+    motion_demo: z.boolean(),
     footer: z.boolean(),
   }),
   contact: z.strictObject({
@@ -33,6 +34,11 @@ const contentFileSchema = z.strictObject({
   how_i_deliver: z.strictObject({
     title: text,
     body: text,
+  }),
+  motion_demo: z.strictObject({
+    title: text,
+    body: text,
+    steps: z.array(text).min(1),
   }),
   footer: z.strictObject({
     entity: text,
