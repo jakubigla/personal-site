@@ -6,13 +6,22 @@ import HowIDeliver from "../sections/HowIDeliver.astro";
 import Footer from "../sections/Footer.astro";
 
 const content = loadContent();
-const { sections } = content;
+const { sections, section_order } = content;
 ---
 
 <Base title={`${content.hero.name} - ${content.hero.role}`} description={content.hero.value_statement}>
   <main>
-    {sections.hero && <Hero hero={content.hero} />}
-    {sections.how_i_deliver && <HowIDeliver section={content.how_i_deliver} />}
+    {
+      section_order
+        .filter((name) => sections[name])
+        .map((name) =>
+          name === "hero" ? (
+            <Hero hero={content.hero} champion={content.champion} portrait={content.portrait} />
+          ) : (
+            <HowIDeliver section={content.how_i_deliver} />
+          ),
+        )
+    }
   </main>
   {sections.footer && <Footer footer={content.footer} />}
 </Base>

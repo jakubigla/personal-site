@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { contentSchema, type Content } from "./schema";
@@ -32,5 +32,18 @@ export function parseContent(source: string): Content {
 // this module, where a path relative to the module no longer points at apps/web.
 export function loadContent(): Content {
   const path = process.env.CONTENT_FILE ?? join(process.cwd(), "content/en.yaml");
-  return parseContent(readFileSync(path, "utf8"));
+  const content = parseContent(readFileSync(path, "utf8"));
+  // A named image that is not in public/ would ship as a broken image, so it fails the build.
+  const files = [
+    ["champion.badge.file", content.champion.badge?.file],
+    ["portrait.path", content.portrait.path],
+  ] as const;
+  const missing = files.filter(
+    ([, file]) => file && !existsSync(join(process.cwd(), "public", file)),
+  );
+  if (missing.length) {
+    const lines = missing.map(([field, file]) => `  - ${field}: no file public${file}`);
+    throw new ContentError(`Content file names a missing file:\n${lines.join("\n")}`);
+  }
+  return content;
 }

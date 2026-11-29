@@ -33,4 +33,32 @@ describe("content file", () => {
   it("rejects text that is not YAML with a readable error", () => {
     expect(() => parseContent("sections: [unclosed")).toThrow(ContentError);
   });
+
+  it("accepts a badge only with a verification URL on credentials.databricks.com", () => {
+    const withBadge = valid.replace(
+      /^champion:\n/m,
+      "champion:\n  badge:\n    file: /champion.png\n    verify_url: https://credentials.databricks.com/abc\n    alt: Databricks Champion badge\n",
+    );
+    expect(parseContent(withBadge).champion.badge?.file).toBe("/champion.png");
+    const elsewhere = withBadge.replace(
+      "https://credentials.databricks.com/abc",
+      "https://example.org/abc",
+    );
+    expect(() => parseContent(elsewhere)).toThrow(/champion\.badge\.verify_url/);
+  });
+
+  it("ships with no badge configured", () => {
+    expect(parseContent(valid).champion.badge).toBeUndefined();
+  });
+
+  it("requires meaningful portrait alt text and allows the path to be absent", () => {
+    expect(parseContent(valid).portrait.path).toBeUndefined();
+    const broken = valid.replace(/^ {2}alt:.*$/m, "  alt: x");
+    expect(() => parseContent(broken)).toThrow(/portrait\.alt/);
+  });
+
+  it("requires the section order to list each section once", () => {
+    const broken = valid.replace(/^section_order:.*$/m, "section_order: [hero, hero]");
+    expect(() => parseContent(broken)).toThrow(/section_order/);
+  });
 });

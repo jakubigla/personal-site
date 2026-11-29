@@ -11,7 +11,37 @@ const link = z.strictObject({
   to: z.enum(["email", "linkedin", "github", "cv"]),
 });
 
+// Main-column sections the page can order; the footer always closes the page.
+const MAIN_SECTIONS = ["hero", "how_i_deliver"] as const;
+
+// The badge is the official credential file only, so its link must go to Databricks' own
+// verification host rather than any URL the content happens to hold.
+const badge = z.strictObject({
+  file: z.string().regex(/^\/[\w./-]+$/, "must be a site path such as /champion.png"),
+  verify_url: url.refine((value) => new URL(value).hostname === "credentials.databricks.com", {
+    message: "must be a credentials.databricks.com URL",
+  }),
+  alt: text,
+});
+
 const contentFileSchema = z.strictObject({
+  section_order: z
+    .array(z.enum(MAIN_SECTIONS))
+    .refine((order) => new Set(order).size === MAIN_SECTIONS.length, {
+      message: `must list each of ${MAIN_SECTIONS.join(", ")} exactly once`,
+    }),
+  champion: z.strictObject({
+    status: text,
+    badge: badge.optional(),
+  }),
+  // No path: the page shows an initials placeholder. A path swaps in the image, nothing else.
+  portrait: z.strictObject({
+    path: z
+      .string()
+      .regex(/^\/[\w./-]+$/, "must be a site path such as /portrait.jpg")
+      .optional(),
+    alt: z.string().trim().min(10, "alt text must describe the image"),
+  }),
   sections: z.strictObject({
     hero: z.boolean(),
     how_i_deliver: z.boolean(),

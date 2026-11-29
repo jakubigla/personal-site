@@ -68,6 +68,15 @@ describe("CV PDF", () => {
     expect(baseText).toContain("jakub.igla@gmail.com");
   });
 
+  it("prints the champion status as text from the content file", async () => {
+    const changed = build(
+      "champion",
+      committed.replace(/^( {2}status:).*$/m, "$1 Distinct Champion Status"),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(await pdfText(changed.pdf)).toContain("Distinct Champion Status");
+  });
+
   it("changes a fact in the PDF when the same fact changes in the content file", async () => {
     const changed = build(
       "changed",
