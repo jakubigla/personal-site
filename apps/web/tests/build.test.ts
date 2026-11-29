@@ -10,6 +10,8 @@ const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
 // The tax number is read from the committed content, never typed here.
 const nip = parseContent(committed).footer.nip;
+// The CSP is script-src 'self', so only a script loaded from a file may ship.
+const inlineScript = /<script(?![^>]* src=)/i;
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
 
 function build(name: string, contentText: string) {
@@ -254,9 +256,20 @@ describe("static build", () => {
     expect(wrongSum.output).toMatch(/checksum/);
   });
 
-  it("is readable without JavaScript: the text is in the HTML and no script ships", () => {
+  it("is readable without JavaScript: the text is in the HTML and no inline script ships", () => {
     expect(base.html).toContain("<h1");
-    expect(base.html).not.toMatch(/<script/i);
+    expect(base.html).not.toMatch(inlineScript);
+    expect(base.html).toMatch(/<script[^>]* src="\/_astro\//);
+  });
+
+  it("loads the Act 1 gate from the head as a same-origin file before the page paints", () => {
+    const head = /<head>[\s\S]*?<\/head>/i.exec(base.html)?.[0] ?? "";
+    const gate = /<script[^>]* src="(\/_astro\/gate[^"]*\.js)"[^>]*>/i.exec(head);
+    expect(gate).not.toBeNull();
+    // A plain classic script blocks the parser, so Act 1 is decided before first paint.
+    expect(gate?.[0]).not.toMatch(/\b(async|defer)\b|type=/i);
+    const file = readFileSync(join(base.outDir, (gate as RegExpExecArray)[1]));
+    expect(file.length).toBeLessThan(1024);
   });
 
   it("keeps page JavaScript inside its size budget", () => {
@@ -279,7 +292,7 @@ describe("static build", () => {
     );
     expect(hostile.run.status).toBe(0);
     expect(hostile.html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
-    expect(hostile.html).not.toContain("<script");
+    expect(hostile.html).not.toMatch(inlineScript);
     expect(hostile.html).not.toContain("<img src=x");
     expect(hostile.html).not.toContain("<b>bold");
   });

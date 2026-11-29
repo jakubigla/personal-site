@@ -5,6 +5,7 @@ sections:
   proof_strip: true
   how_i_deliver: false # reserved slot, switched on by a later change
   timeline: true
+  motion_demo: true # shows the scroll engine; switch off once real acts use it
   footer: true
 
 # Each contact fact lives here once; links elsewhere name it with `to:`.
@@ -64,6 +65,20 @@ timeline:
     - employer: Own software company
       start: 2010
       end: 2015
+motion_demo:
+  eyebrow: Motion engine demo
+  title: One scroll position, one calm statement.
+  body: This section scrolls with the page. Its marker below moves with scroll progress and rests in its final place when motion is off.
+  track:
+    start: Progress 0%
+    end: Progress 100%
+  steps:
+    - title: Full motion
+      body: Marker follows scroll. Cards fade up as they enter.
+    - title: Reduced variant
+      body: Marker rests at the end. Reveals use opacity only.
+    - title: No JavaScript
+      body: Every line of text is visible in its final state.
 
 footer:
   entity: Jakub Igla JacOps

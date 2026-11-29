@@ -5,6 +5,7 @@ import Hero from "../sections/Hero.astro";
 import ProofStrip from "../sections/ProofStrip.astro";
 import Timeline from "../sections/Timeline.astro";
 import HowIDeliver from "../sections/HowIDeliver.astro";
+import MotionDemo from "../sections/MotionDemo.astro";
 import Footer from "../sections/Footer.astro";
 
 const content = loadContent();
@@ -17,6 +18,7 @@ const { sections } = content;
     {sections.proof_strip && <ProofStrip proof={content.proof} />}
     {sections.how_i_deliver && <HowIDeliver section={content.how_i_deliver} />}
     {sections.timeline && <Timeline section={content.timeline} />}
+    {sections.motion_demo && <MotionDemo section={content.motion_demo} />}
   </main>
   {sections.footer && <Footer footer={content.footer} />}
 </Base>
