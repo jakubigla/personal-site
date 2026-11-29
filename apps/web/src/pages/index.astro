@@ -1,6 +1,6 @@
 ---
 import { loadContent } from "../content/load";
-import type { MAIN_SECTIONS } from "../content/schema";
+import { MAIN_SECTIONS } from "../content/schema";
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
 import HowIDeliver from "../sections/HowIDeliver.astro";
@@ -10,9 +10,8 @@ import Footer from "../sections/Footer.astro";
 const content = loadContent();
 const { sections, section_order } = content;
 
-// One explicit row per section name: a section added to MAIN_SECTIONS without a row here is a type
-// error, so it can never fall back to rendering as another section. An id the content file names
-// that is not in MAIN_SECTIONS already fails the schema, and so the build.
+// One explicit row per section name, so a section can never fall back to rendering as another
+// one. An id the content file names that is not in MAIN_SECTIONS already fails the schema.
 const renderers = {
   hero: {
     Component: Hero,
@@ -21,6 +20,13 @@ const renderers = {
   how_i_deliver: { Component: HowIDeliver, props: { section: content.how_i_deliver } },
   motion_demo: { Component: MotionDemo, props: { section: content.motion_demo } },
 } satisfies Record<(typeof MAIN_SECTIONS)[number], unknown>;
+
+// Astro files are not type-checked, so check up front, whatever the flags say, that every section
+// has a row: a missing one fails the build naming it, instead of a crash with no name.
+const unrendered = MAIN_SECTIONS.filter((name) => !(name in renderers));
+if (unrendered.length) {
+  throw new Error(`index.astro has no renderer for section(s): ${unrendered.join(", ")}`);
+}
 ---
 
 <Base title={`${content.hero.name} - ${content.hero.role}`} description={content.hero.value_statement}>

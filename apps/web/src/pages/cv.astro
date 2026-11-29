@@ -21,8 +21,7 @@ const { sections, hero, champion, how_i_deliver, footer } = loadContent();
         sections.hero && (
           <header>
             <h1>{hero.name}</h1>
-            <p class="role">{hero.role}</p>
-            <p class="champion">{champion.status}</p>
+            <p class="headline">{hero.headline}</p>
             <p>{hero.value_statement}</p>
           </header>
         )
@@ -70,9 +69,9 @@ const { sections, hero, champion, how_i_deliver, footer } = loadContent();
     font-family: var(--font-heading);
     margin: 0 0 var(--space-2);
   }
-  .role {
+  .headline {
     margin: 0;
-    color: #555;
+    font-weight: 600;
   }
   footer ul {
     padding: 0;

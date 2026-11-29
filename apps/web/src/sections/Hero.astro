@@ -16,7 +16,7 @@ const { hero, champion, portrait } = Astro.props;
   <p class="identity"><span>{hero.name}</span></p>
   <div class="stage">
     <div class="copy">
-      <h1>{hero.role}</h1>
+      <h1>{hero.headline}</h1>
       <p class="lede">{hero.value_statement}</p>
       <ChampionStatus champion={champion} />
       <p class="actions">

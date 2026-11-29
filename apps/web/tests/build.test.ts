@@ -78,8 +78,14 @@ describe("static build", () => {
       committed.replace(/^( {2}role:).*$/m, '$1 "A brand new headline"'),
     );
     expect(changed.run.status).toBe(0);
-    expect(changed.html).toContain("A brand new headline");
+    // Inside the hero h1: the role also sits in <title>, so a loose match would survive the h1 going.
+    expect(changed.html).toMatch(
+      /<h1[^>]*>A brand new headline\. Databricks Partner Champion\.<\/h1>/,
+    );
     expect(base.html).not.toContain("A brand new headline");
+    expect(base.html).toMatch(
+      /<h1[^>]*>Principal Data Platform Architect\. Databricks Partner Champion\.<\/h1>/,
+    );
   });
 
   it("omits How I deliver while its flag is off and shows it when on", () => {
@@ -192,7 +198,6 @@ describe("static build", () => {
 
   it("shows champion status as text and ships no badge image when none is configured", () => {
     expect(base.html).toMatch(CHAMPION_TEXT("Databricks Partner Champion"));
-    expect(base.html.match(/Databricks Partner Champion/g)).toHaveLength(1);
     expect(base.html).not.toMatch(/<img/i);
     expect(base.html).not.toContain("credentials.databricks.com");
   });

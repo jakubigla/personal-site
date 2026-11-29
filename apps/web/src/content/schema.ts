@@ -111,6 +111,8 @@ export const contentSchema = contentFileSchema.transform((file) => {
     portrait: { ...file.portrait, alt: `Portrait of ${file.hero.name}` },
     hero: {
       ...file.hero,
+      // The decided headline is composed, so the status is still written once (champion.status).
+      headline: `${file.hero.role}. ${file.champion.status}.`,
       primary_link: resolve(file.hero.primary_link),
       secondary_link: resolve(file.hero.secondary_link),
       tertiary_link: resolve(file.hero.tertiary_link),

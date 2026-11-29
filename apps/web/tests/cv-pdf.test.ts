@@ -64,9 +64,8 @@ describe("CV PDF", () => {
 
   it("holds selectable text taken from the content file", () => {
     expect(baseText).toContain("Jakub Igla");
-    expect(baseText).toContain("Principal Data Platform Architect");
+    expect(baseText).toContain("Principal Data Platform Architect. Databricks Partner Champion.");
     expect(baseText).toContain("Databricks Partner Champion");
-    expect(baseText.match(/Databricks Partner Champion/g)).toHaveLength(1);
     expect(baseText).toContain("jakub.igla@gmail.com");
   });
 
