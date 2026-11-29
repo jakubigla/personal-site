@@ -206,12 +206,21 @@ describe("static build", () => {
   });
 
   it("shows the tax number next to the legal entity, read from the content file", () => {
-    const withNip = build(
+    expect(base.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*8411682287/);
+    const changed = build(
       "nip",
-      committed.replace(/^( {2}entity:.*)$/m, '$1\n  nip: "0000000000"'),
+      committed.replace(/^( {2}nip:).*$/m, '$1 "0000000000"'),
     );
-    expect(withNip.run.status).toBe(0);
-    expect(withNip.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*0000000000/);
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toMatch(/Jakub Igla JacOps[^<]*NIP[^<]*0000000000/);
+  });
+
+  it("fails the build when the tax number is missing or malformed", () => {
+    const missing = build("nip-missing", committed.replace(/^ {2}nip:.*\n/m, ""));
+    expect(missing.run.status).not.toBe(0);
+    expect(missing.output).toMatch(/footer\.nip/);
+    const malformed = build("nip-bad", committed.replace(/^( {2}nip:).*$/m, '$1 "12345"'));
+    expect(malformed.run.status).not.toBe(0);
   });
 
   it("is readable without JavaScript: the text is in the HTML and no script ships", () => {

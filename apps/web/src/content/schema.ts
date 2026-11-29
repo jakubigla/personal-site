@@ -65,8 +65,8 @@ const contentFileSchema = z.strictObject({
   }),
   footer: z.strictObject({
     entity: text,
-    // The company tax number; shown beside the entity while present.
-    nip: text.optional(),
+    // The company tax number, shown beside the entity; ten digits.
+    nip: z.string().regex(/^\d{10}$/),
     privacy_note: text,
     built_note: z.strictObject({ title: text, text, link_label: text }),
     links: z.array(link).min(1),
