@@ -1,0 +1,98 @@
+
+Running 6 tests using 1 worker
+
+[1/6] ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:34:1 › AC1: demo animates with scroll progress, native and JS driver
+../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:34:1 › AC1: demo animates with scroll progress, native and JS driver
+::xpm-ac AC1::
+
+native=true acts=4 driver=native
+
+opacity at top 0 marker share 0
+
+opacity scrolled 1
+
+marker share at end 1
+
+opacity back at top 0
+
+native=false acts=4 driver=js
+
+opacity at top 0 marker share 0
+
+opacity scrolled 1
+
+marker share at end 1
+
+opacity back at top 0
+
+
+
+{"url": "http://localhost:62829/#motion-demo", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@desktop.png", "viewport": "desktop"}
+
+
+
+
+{"url": "http://localhost:62829/#motion-demo", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-7/.xpm/state/evidence/PS-7/design-shots/motion-demo@mobile.png", "viewport": "mobile"}
+
+
+[2/6] ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:63:3 › js off › AC3: JS disabled, final state and text visible
+../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:63:3 › js off › AC3: JS disabled, final state and text visible
+::xpm-ac AC3::
+
+act 0 opacity=1 text="Progress 0%\nProgress 100%"
+
+act 1 opacity=1 text="Full motion\n\nMarker follows scroll. Card"
+
+act 2 opacity=1 text="Reduced variant\n\nMarker rests at the end"
+
+act 3 opacity=1 text="No JavaScript\n\nEvery line of text is vis"
+
+sections: 3
+
+[3/6] ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:82:1 › AC5: hash lands on section with act final
+../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:82:1 › AC5: hash lands on section with act final
+::xpm-ac AC5::
+
+section top -0.5
+
+last act data-act-state=final opacity 1
+
+note: no #work section exists on the skeleton page; #motion-demo used
+
+[4/6] ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:96:1 › AC2: reduced motion shows final states, no transitions
+../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:96:1 › AC2: reduced motion shows final states, no transitions
+::xpm-ac AC2::
+
+act 0 {"o":"1","t":"none","n":"none","d":"0s"}
+
+act 1 {"o":"1","t":"none","n":"none","d":"0s"}
+
+act 2 {"o":"1","t":"none","n":"none","d":"0s"}
+
+act 3 {"o":"1","t":"none","n":"none","d":"0s"}
+
+marker share 1
+
+[5/6] ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:110:1 › AC4: low cores, low memory, slow frames switch to reduced; capable stays full
+../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:110:1 › AC4: low cores, low memory, slow frames switch to reduced; capable stays full
+::xpm-ac AC4::
+
+negative: no override -> data-motion=full
+
+hardwareConcurrency=2 -> reduced, last act opacity 1
+
+deviceMemory=1 -> reduced
+
+60ms frames for >1s -> reduced
+
+[6/6] ../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:133:1 › AC6: no callbacks while hidden; never prevents default scrolling
+../../.xpm/state/evidence/PS-7/exercise-web.spec.ts:133:1 › AC6: no callbacks while hidden; never prevents default scrolling
+::xpm-ac AC6::
+
+frames while visible 19
+
+hidden: before=20 after=20
+
+prevented [] scrollY 617
+
+  6 passed (18.1s)

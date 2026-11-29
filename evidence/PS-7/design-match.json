@@ -1,0 +1,53 @@
+{
+  "key": "PS-7",
+  "judge_model": "sonnet",
+  "screens_sha256": "260115e1ac05d997fa466af164d85a91d9def4dd792b3c0429af1e920936139e",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 1,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "motion-demo",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built page is a full page with extra elements that the mockup does not draw: a header with the name 'Jakub Igla' and the role 'Principal Data Platform Architect', a hero headline and subtitle, 'Get in touch' and 'LinkedIn' buttons, and a footer with links (Email, LinkedIn, GitHub, CV (PDF)). ...",
+        "desktop: The colour theme is different. The mockup is dark (near-black background, light text, coral marker). The build is light (cream background, dark text, rust-red marker).",
+        "desktop: The demo heading is much smaller in the build and the intro paragraph runs on one wide line. The mockup has a larger heading and a paragraph wrapped to a narrow width over two lines.",
+        "desktop: The mockup's track panel has a drop shadow and is darker than the page. The build's panel is flat, beige and borderless-looking, and the marker is smaller.",
+        "desktop: The spacing and proportions differ. The mockup has a larger gap between the track panel and the three cards and a taller track panel. The build's cards sit closer to the panel and the content margins are wider (96px vs 80px).",
+        "desktop: The typography differs. The mockup uses a Georgia-like serif for the heading and Inter-like sans for the body. The build uses a different serif for headings and a Manrope-like sans for the body.",
+        "mobile: The built page is a full page, not a view scrolled to the demo section. It adds a header (name and title), a hero (headline, tagline, 'Get in touch' and 'LinkedIn' buttons) and a footer (privacy note and Email/LinkedIn/GitHub/CV links). The mockup shows only the demo section.",
+        "mobile: The theme is different. The mockup is dark, with a near-black background and light text. The build is light, with a cream background and dark text.",
+        "mobile: The accent colour is different. The marker and accents are coral/orange in the mockup and dark rust red in the build.",
+        "mobile: The slider labels are different. The mockup reads '0%' and '100%'. The build reads 'Progress 0%' and 'Progress 100%'.",
+        "mobile: The intro copy is different. The mockup says 'Its marker moves with scroll progress'. The build says 'Its marker below moves with scroll progress'.",
+        "mobile: The fonts are different. The mockup uses a Georgia-like serif heading and a system sans body. The build uses a different serif heading and a geometric sans body.",
+        "mobile: The cards have different styling. The mockup has dark cards with thin borders and small radii. The build has beige filled cards with larger radii and different padding.",
+        "mobile: The marker is a different size. It is larger in the mockup and smaller in the build."
+      ],
+      "built": {
+        "desktop": "design-shots/motion-demo@desktop.png",
+        "mobile": "design-shots/motion-demo@mobile.png"
+      },
+      "side_by_side": "design/motion-demo@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-29T13:40:46Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-29T16:54:16Z"
+  }
+}
