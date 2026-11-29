@@ -4,16 +4,29 @@
   "id": "PS-15",
   "ticket": "PS-15",
   "branch": "feature/PS-15-visitors-see-the-hero-selected-work",
-  "generated_at": "2026-11-29T21:47:03Z",
+  "generated_at": "2026-11-29T22:27:27Z",
   "coverage": "parent-and-subagents",
   "subagents": {
+    "general-purpose": {
+      "count": 56,
+      "output_tokens": 32515,
+      "input_tokens": 112,
+      "cache_read": 5090023,
+      "cache_create": 121647,
+      "cache_write_5m": 121647,
+      "cache_write_1h": 0,
+      "models": [
+        "claude-opus-5-5",
+        "opus"
+      ]
+    },
     "xpm:xpm-exerciser": {
-      "count": 99,
-      "output_tokens": 51895,
-      "input_tokens": 198,
-      "cache_read": 3065920,
-      "cache_create": 174583,
-      "cache_write_5m": 174583,
+      "count": 140,
+      "output_tokens": 70146,
+      "input_tokens": 280,
+      "cache_read": 3916002,
+      "cache_create": 280281,
+      "cache_write_5m": 280281,
       "cache_write_1h": 0,
       "models": [
         "claude-sonnet-5-5"
@@ -44,12 +57,12 @@
       ]
     },
     "xpm:xpm-step": {
-      "count": 191,
-      "output_tokens": 75953,
-      "input_tokens": 396,
-      "cache_read": 11189077,
-      "cache_create": 477952,
-      "cache_write_5m": 477952,
+      "count": 229,
+      "output_tokens": 86102,
+      "input_tokens": 476,
+      "cache_read": 12752252,
+      "cache_create": 579886,
+      "cache_write_5m": 579886,
       "cache_write_1h": 0,
       "models": [
         "claude-opus-5-5",
@@ -61,12 +74,12 @@
   },
   "cost": {
     "tokens": {
-      "output": 215363,
-      "input": 976,
-      "cache_read": 29871860,
-      "cache_create": 984758,
-      "cache_write_5m": 843606,
-      "cache_write_1h": 141152
+      "output": 288235,
+      "input": 1316,
+      "cache_read": 43655365,
+      "cache_create": 1350240,
+      "cache_write_5m": 1172885,
+      "cache_write_1h": 177355
     },
     "usd": null,
     "usd_source": null
@@ -116,25 +129,39 @@
       "trailing": false
     },
     {
-      "stage": "after-quality-gate-review",
+      "stage": "retro",
       "at": "2026-11-29T21:46:25Z",
       "output_tokens": 356,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "ready-flipped",
+      "at": "2026-11-29T21:47:14Z",
+      "output_tokens": 466,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "after-ready-flipped",
+      "at": "2026-11-29T21:54:10Z",
+      "output_tokens": 11491,
       "cost_usd": null,
       "trailing": true
     }
   ],
   "diff": {
     "files": 24,
-    "insertions": 900,
-    "deletions": 63,
+    "insertions": 1040,
+    "deletions": 69,
     "code": {
       "files": 15,
-      "insertions": 810,
-      "deletions": 40
+      "insertions": 942,
+      "deletions": 46
     },
     "docs": {
       "files": 9,
-      "insertions": 90,
+      "insertions": 98,
       "deletions": 23
     },
     "measured_from": "merge-base",
@@ -157,36 +184,38 @@
   "sessions": 1,
   "wall_clock": {
     "first": "2026-11-29T20:11:27.117Z",
-    "last": "2026-11-29T21:46:58.888Z"
+    "last": "2026-11-29T22:27:05.815Z"
   },
   "per_session": [
     {
       "sessionId": "f7ed082d-8178-4bc9-a4ac-130a5d43efa9",
-      "entries": 224,
-      "output_tokens": 35808,
+      "entries": 304,
+      "output_tokens": 47765,
       "first": "2026-11-29T20:11:27.117Z",
-      "last": "2026-11-29T21:46:58.888Z"
+      "last": "2026-11-29T22:27:05.815Z"
     }
   ],
-  "output_tokens": 35808,
+  "output_tokens": 47765,
   "models": {
     "claude-sonnet-5-5": {
-      "calls": 78,
-      "output_tokens": 35808,
-      "input_tokens": 176,
-      "cache_read": 11375957,
-      "cache_create": 141152,
+      "calls": 106,
+      "output_tokens": 47765,
+      "input_tokens": 242,
+      "cache_read": 17656182,
+      "cache_create": 177355,
       "cache_write_5m": 0,
-      "cache_write_1h": 141152
+      "cache_write_1h": 177355
     }
   },
   "skills": {
-    "xpm:xpm-finalize-branch": 1,
+    "xpm:xpm-exercise-acs": 1,
+    "xpm:xpm-finalize-branch": 2,
     "xpm:xpm-publish-evidence": 1,
     "xpm:xpm-ui-design": 1
   },
   "dispatches": {
-    "xpm:xpm-step": 7
+    "general-purpose": 1,
+    "xpm:xpm-step": 9
   },
   "dispatches_reported": {
     "exercise": 2,
@@ -194,19 +223,22 @@
   },
   "dispatches_reported_source": "evidence-dir",
   "tools": {
-    "Agent": 7,
+    "Agent": 10,
     "Artifact": 5,
-    "Bash": 44,
-    "Edit": 1,
+    "Bash": 60,
+    "Edit": 2,
     "Grep": 1,
-    "Read": 8,
-    "Skill": 3,
-    "Write": 14
+    "Read": 9,
+    "Skill": 5,
+    "Write": 15
   },
   "profile": {
     "skills": {
-      "xpm:xpm-finalize-branch": {
+      "xpm:xpm-exercise-acs": {
         "count": 1
+      },
+      "xpm:xpm-finalize-branch": {
+        "count": 2
       },
       "xpm:xpm-publish-evidence": {
         "count": 1
@@ -217,8 +249,8 @@
     },
     "tools": {
       "Agent": {
-        "count": 7,
-        "total_seconds": 6,
+        "count": 10,
+        "total_seconds": 9,
         "median_seconds": 1
       },
       "Artifact": {
@@ -227,13 +259,13 @@
         "median_seconds": 2
       },
       "Bash": {
-        "count": 43,
-        "total_seconds": 2311,
+        "count": 59,
+        "total_seconds": 2977,
         "median_seconds": 3
       },
       "Edit": {
-        "count": 1,
-        "total_seconds": 2,
+        "count": 2,
+        "total_seconds": 3,
         "median_seconds": 2
       },
       "Grep": {
@@ -242,42 +274,42 @@
         "median_seconds": 0
       },
       "Read": {
-        "count": 8,
-        "total_seconds": 26,
+        "count": 9,
+        "total_seconds": 28,
         "median_seconds": 2
       },
       "Skill": {
-        "count": 3,
-        "total_seconds": 3,
+        "count": 5,
+        "total_seconds": 6,
         "median_seconds": 1
       },
       "Write": {
-        "count": 14,
-        "total_seconds": 17,
+        "count": 15,
+        "total_seconds": 18,
         "median_seconds": 1
       }
     },
     "hooks": {
-      "fires": 21,
+      "fires": 33,
       "errors": 0,
       "by_command": {
         "\"${CLAUDE_PLUGIN_ROOT}/hooks/autonomous-keepalive.sh\"": {
-          "fires": 7,
-          "total_ms": 860
+          "fires": 11,
+          "total_ms": 1257
         },
         "\"${CLAUDE_PLUGIN_ROOT}/hooks/stage-keepalive.sh\"": {
-          "fires": 7,
-          "total_ms": 248
+          "fires": 11,
+          "total_ms": 351
         },
         "\"/Users/jakubigla/.config/iterm2/it2\" handle-agent-hook": {
-          "fires": 7,
-          "total_ms": 1046
+          "fires": 11,
+          "total_ms": 1572
         }
       }
     },
     "turns": {
-      "count": 7,
-      "total_seconds": 2508
+      "count": 11,
+      "total_seconds": 8998
     },
     "subagent_runs": [
       {
@@ -286,6 +318,13 @@
         "first": "2026-11-29T20:11:45.902Z",
         "last": "2026-11-29T20:12:04.323Z",
         "seconds": 19
+      },
+      {
+        "name": "agent-ab782f8d14d31c4fc",
+        "agent_type": "xpm:xpm-step",
+        "first": "2026-11-29T22:20:56.336Z",
+        "last": "2026-11-29T22:25:55.708Z",
+        "seconds": 299
       },
       {
         "name": "ex-web",
@@ -309,11 +348,25 @@
         "seconds": 31
       },
       {
+        "name": "agent-a37abd62375bb058a",
+        "agent_type": "xpm:xpm-step",
+        "first": "2026-11-29T22:14:19.020Z",
+        "last": "2026-11-29T22:17:46.308Z",
+        "seconds": 207
+      },
+      {
         "name": "agent-aed9e778a251096e4",
         "agent_type": "xpm:xpm-step",
         "first": "2026-11-29T21:40:37.561Z",
         "last": "2026-11-29T21:44:33.644Z",
         "seconds": 236
+      },
+      {
+        "name": "ex-web",
+        "agent_type": "xpm:xpm-exerciser",
+        "first": "2026-11-29T22:14:48.846Z",
+        "last": "2026-11-29T22:17:23.291Z",
+        "seconds": 155
       },
       {
         "name": "agent-a439428db8e3b1897",
@@ -353,6 +406,20 @@
       {
         "name": "ex-local",
         "agent_type": "xpm:xpm-exerciser",
+        "first": "2026-11-29T22:21:29.512Z",
+        "last": "2026-11-29T22:22:03.887Z",
+        "seconds": 34
+      },
+      {
+        "name": "ex-local",
+        "agent_type": "xpm:xpm-exerciser",
+        "first": "2026-11-29T22:14:49.921Z",
+        "last": "2026-11-29T22:15:18.741Z",
+        "seconds": 29
+      },
+      {
+        "name": "ex-local",
+        "agent_type": "xpm:xpm-exerciser",
         "first": "2026-11-29T21:41:00.762Z",
         "last": "2026-11-29T21:41:45.596Z",
         "seconds": 45
@@ -363,6 +430,13 @@
         "first": "2026-11-29T20:31:27.583Z",
         "last": "2026-11-29T20:44:52.423Z",
         "seconds": 805
+      },
+      {
+        "name": "agent-a890ed17e719c50be",
+        "agent_type": "general-purpose",
+        "first": "2026-11-29T22:04:39.044Z",
+        "last": "2026-11-29T22:13:33.077Z",
+        "seconds": 534
       },
       {
         "name": "agent-a3f4168abf84d304d",
@@ -391,31 +465,38 @@
         "first": "2026-11-29T21:40:59.758Z",
         "last": "2026-11-29T21:44:17.192Z",
         "seconds": 198
+      },
+      {
+        "name": "ex-web",
+        "agent_type": "xpm:xpm-exerciser",
+        "first": "2026-11-29T22:21:28.498Z",
+        "last": "2026-11-29T22:23:56.487Z",
+        "seconds": 148
       }
     ]
   },
   "spend": {
-    "usd": 10.455097599999997,
+    "usd": 14.669351399999998,
     "coverage": "exact",
     "coverage_tokens": {
-      "exact": 31339452
+      "exact": 45561651
     },
     "unpriced": [],
     "table_date": "2026-11-09",
-    "tokens": 31339452,
+    "tokens": 45561651,
     "tokens_by_model": {
       "claude-sonnet-5-5": {
-        "input": 616,
-        "output": 134361,
-        "cache_write_1h": 178031,
-        "cache_read": 20885455,
-        "cache_write_5m": 555759
+        "input": 844,
+        "output": 174718,
+        "cache_write_1h": 214234,
+        "cache_read": 29578937,
+        "cache_write_5m": 763391
       },
       "claude-opus-5-5": {
-        "input": 374,
-        "output": 81821,
-        "cache_write_5m": 287847,
-        "cache_read": 9215188
+        "input": 486,
+        "output": 114336,
+        "cache_write_5m": 409494,
+        "cache_read": 14305211
       }
     },
     "sessions": 1
@@ -434,7 +515,7 @@
     "evidence": {
       "fail": 20,
       "pass": 20,
-      "repins": 0
+      "repins": 1
     },
     "po_outcome": null,
     "review": {
