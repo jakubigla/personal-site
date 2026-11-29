@@ -3,21 +3,42 @@ import {
   chooseVariant,
   createFrameMonitor,
   IDLE_STOP_MS,
+  pageProgress,
   type Variant,
 } from "./policy";
 
 const FINAL = "final";
+
+export interface MotionFrame {
+  now: number;
+  // Milliseconds since the previous frame of this run; 0 on a run's first frame.
+  dt: number;
+  // How far the page is scrolled, 0 at the top to 1 at the bottom.
+  progress: number;
+  // Milliseconds since the last input; past IDLE_STOP_MS this is the run's last frame.
+  idle: number;
+}
+
+// What the engine publishes, so other renderers share its one frame loop and variant decision.
+export interface Motion {
+  // Called on every frame of the loop, the resting frame included.
+  onFrame(fn: (frame: MotionFrame) => void): void;
+  // Called with the current variant at once, then on every switch.
+  onVariant(fn: (variant: Variant) => void): void;
+  // Restarts the idle clock for input the engine does not listen to itself, such as a pointer.
+  wake(): void;
+}
 
 // One engine drives every act, marked data-act in the page. Where the browser has native
 // scroll-driven animation the stylesheet animates and this code only watches frame time;
 // elsewhere an observer and a frame loop write each visible act's progress into a CSS variable.
 // It listens passively and never prevents default, so scrolling stays at native speed. The frame
 // loop runs only while there is input to follow and rests IDLE_STOP_MS after the last of it.
-export function startEngine(win: Window & typeof globalThis = window) {
+// It runs on a page with no acts too: the variant and the loop also drive the graph.
+export function startEngine(win: Window & typeof globalThis = window): Motion {
   const doc = win.document;
   const root = doc.documentElement;
   const acts = [...doc.querySelectorAll<HTMLElement>("[data-act]")];
-  if (acts.length === 0) return;
 
   const native = win.CSS?.supports?.("animation-timeline: view()") ?? false;
   const reducedQuery = win.matchMedia("(prefers-reduced-motion: reduce)");
@@ -31,6 +52,9 @@ export function startEngine(win: Window & typeof globalThis = window) {
   let activeSince: number | null = null;
   let woken = false;
   let observer: IntersectionObserver | undefined;
+  let last: number | null = null;
+  const frameListeners: ((frame: MotionFrame) => void)[] = [];
+  const variantListeners: ((variant: Variant) => void)[] = [];
 
   const setProgress = (act: HTMLElement) => {
     act.style.setProperty(
@@ -43,6 +67,7 @@ export function startEngine(win: Window & typeof globalThis = window) {
     if (frame) win.cancelAnimationFrame(frame);
     frame = 0;
     activeSince = null;
+    last = null;
     // A resting gap is not a slow frame: the next run starts a fresh window.
     monitor.reset();
   };
@@ -59,7 +84,16 @@ export function startEngine(win: Window & typeof globalThis = window) {
       activeSince = now;
       woken = false;
     }
-    if (now - activeSince > IDLE_STOP_MS) {
+    const idle = now - activeSince;
+    const published: MotionFrame = {
+      now,
+      dt: last === null ? 0 : now - last,
+      progress: pageProgress(win.scrollY, root.scrollHeight, win.innerHeight),
+      idle,
+    };
+    last = now;
+    frameListeners.forEach((fn) => fn(published));
+    if (idle > IDLE_STOP_MS) {
       stopLoop();
       return;
     }
@@ -103,6 +137,7 @@ export function startEngine(win: Window & typeof globalThis = window) {
       observer = undefined;
       visible.clear();
       acts.forEach((act) => act.style.removeProperty("--act-progress"));
+      variantListeners.forEach((fn) => fn(next));
       return;
     }
     // Set the observer and first progress up before the attributes that hide acts until they
@@ -111,6 +146,7 @@ export function startEngine(win: Window & typeof globalThis = window) {
     if (!native) acts.forEach(setProgress);
     root.dataset.motion = next;
     root.dataset.driver = native ? "native" : "js";
+    variantListeners.forEach((fn) => fn(next));
     wake();
   }
 
@@ -157,4 +193,13 @@ export function startEngine(win: Window & typeof globalThis = window) {
     );
   }
   refresh();
+
+  return {
+    onFrame: (fn) => frameListeners.push(fn),
+    onVariant: (fn) => {
+      variantListeners.push(fn);
+      if (variant) fn(variant);
+    },
+    wake,
+  };
 }

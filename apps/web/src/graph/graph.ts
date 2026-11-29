@@ -1,7 +1,7 @@
+import type { Motion, MotionFrame } from "../motion/engine";
+import { IDLE_STOP_MS, type Variant } from "../motion/policy";
 import { buildScene } from "./scene";
 
-// The graph eases to rest this long after the last scroll or pointer input, then queues no more frames.
-export const REST_MS = 2000;
 // Pointer parallax in pixels at the screen edge; the layers move by different shares of it.
 export const PARALLAX_PX = 6;
 // Nothing is drawn more opaque than this, so text over the graph keeps its contrast (see the test).
@@ -12,50 +12,30 @@ const NODE_RADIUS = 3;
 
 export type Host = Pick<
   Window & typeof globalThis,
-  | "MutationObserver"
-  | "requestAnimationFrame"
-  | "cancelAnimationFrame"
   | "matchMedia"
   | "addEventListener"
   | "getComputedStyle"
   | "innerWidth"
   | "innerHeight"
-  | "scrollY"
   | "devicePixelRatio"
 > & {
-  document: Pick<Document, "hidden" | "addEventListener"> & {
-    documentElement: HTMLElement;
-  };
+  document: { documentElement: HTMLElement };
 };
 
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-
-export function startGraph(canvas: HTMLCanvasElement, win: Host = window) {
+// The engine owns the frame loop, the idle rest, the hidden-tab stop and the variant (reduced
+// motion, low power, frame budget); the graph only draws what each frame and variant say.
+export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host = window) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const doc = win.document;
-  const root = doc.documentElement;
-  const reducedQuery = win.matchMedia("(prefers-reduced-motion: reduce)");
+  const root = win.document.documentElement;
   const fineQuery = win.matchMedia("(pointer: fine)");
 
-  let frame = 0;
   let width = 0;
   let height = 0;
-  let target = 0;
   let shown = 0;
   let pointer = { x: 0, y: 0 };
   let offset = { x: 0, y: 0 };
-  let last: number | null = null;
-  let activeSince: number | null = null;
-  let woken = false;
-
-  // The engine switches the page to reduced on a slow device, so both signals count.
-  const reduced = () => reducedQuery.matches || root.dataset.motion === "reduced";
-
-  const scrollProgress = () => {
-    const room = root.scrollHeight - win.innerHeight;
-    return room > 0 ? clamp01(win.scrollY / room) : 0;
-  };
+  let variant: Variant | undefined;
 
   const colours = () => {
     const style = win.getComputedStyle(root);
@@ -117,73 +97,38 @@ export function startGraph(canvas: HTMLCanvasElement, win: Host = window) {
     draw(0, 1, 0);
   };
 
-  const stop = () => {
-    if (frame) win.cancelAnimationFrame(frame);
-    frame = 0;
-    last = null;
-    activeSince = null;
-  };
-
-  const tick = (now: number) => {
-    frame = 0;
-    const dt = last === null ? 16 : now - last;
-    last = now;
-    if (woken || activeSince === null) {
-      activeSince = now;
-      woken = false;
-    }
-    const idle = now - activeSince;
-    const resting = idle >= REST_MS;
+  const onFrame = ({ now, dt, progress, idle }: MotionFrame) => {
+    if (variant !== "full") return;
+    const resting = idle > IDLE_STOP_MS;
     const k = 1 - Math.exp(-dt / FOLLOW_MS);
-    target = scrollProgress();
-    shown = resting ? target : shown + (target - shown) * k;
+    shown = resting ? progress : shown + (progress - shown) * k;
     offset = resting
       ? offset
       : { x: offset.x + (pointer.x - offset.x) * k, y: offset.y + (pointer.y - offset.y) * k };
     // The wandering fades out over the rest window, so the graph settles instead of freezing.
-    draw(now, shown, resting ? 0 : 1 - idle / REST_MS);
-    if (resting) {
-      stop();
-      return;
-    }
-    frame = win.requestAnimationFrame(tick);
-  };
-
-  const wake = () => {
-    if (reduced()) return;
-    woken = true;
-    if (!frame && !doc.hidden) frame = win.requestAnimationFrame(tick);
-  };
-
-  const apply = () => {
-    stop();
-    if (reduced()) drawStatic();
-    else wake();
+    draw(now, shown, resting ? 0 : 1 - idle / IDLE_STOP_MS);
   };
 
   const onPointer = (event: PointerEvent) => {
     // Touch and pen have no hovering cursor to parallax against.
-    if (event.pointerType === "touch" || !fineQuery.matches || reduced()) return;
+    if (event.pointerType === "touch" || !fineQuery.matches || variant !== "full") return;
     pointer = {
       x: (event.clientX / win.innerWidth - 0.5) * 2 * PARALLAX_PX,
       y: (event.clientY / win.innerHeight - 0.5) * 2 * PARALLAX_PX,
     };
-    wake();
+    motion.wake();
   };
 
-  win.addEventListener("scroll", wake, { passive: true });
   win.addEventListener("pointermove", onPointer as EventListener, { passive: true });
+  // The engine wakes its loop on resize, so only the static graph needs drawing again here.
   win.addEventListener("resize", () => {
     resize();
-    apply();
-  });
-  doc.addEventListener("visibilitychange", () => (doc.hidden ? stop() : apply()));
-  reducedQuery.addEventListener("change", apply);
-  // The engine sets data-motion after this script may already have run.
-  new win.MutationObserver(apply).observe(root, {
-    attributes: true,
-    attributeFilter: ["data-motion"],
+    if (variant === "reduced") drawStatic();
   });
   resize();
-  apply();
+  motion.onFrame(onFrame);
+  motion.onVariant((next) => {
+    variant = next;
+    if (next === "reduced") drawStatic();
+  });
 }

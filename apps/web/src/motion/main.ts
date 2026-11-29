@@ -1,3 +1,4 @@
 import { startEngine } from "./engine";
 
-startEngine();
+// The graph takes its frames and variant from this one engine.
+export const motion = startEngine();
