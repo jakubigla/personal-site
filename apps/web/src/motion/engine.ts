@@ -1,11 +1,18 @@
-import { actProgress, chooseVariant, createFrameMonitor, type Variant } from "./policy";
+import {
+  actProgress,
+  chooseVariant,
+  createFrameMonitor,
+  IDLE_STOP_MS,
+  type Variant,
+} from "./policy";
 
 const FINAL = "final";
 
 // One engine drives every act, marked data-act in the page. Where the browser has native
 // scroll-driven animation the stylesheet animates and this code only watches frame time;
 // elsewhere an observer and a frame loop write each visible act's progress into a CSS variable.
-// It listens passively and never prevents default, so scrolling stays at native speed.
+// It listens passively and never prevents default, so scrolling stays at native speed. The frame
+// loop runs only while there is input to follow and rests IDLE_STOP_MS after the last of it.
 export function startEngine(win: Window & typeof globalThis = window) {
   const doc = win.document;
   const root = doc.documentElement;
@@ -18,6 +25,9 @@ export function startEngine(win: Window & typeof globalThis = window) {
   const visible = new Set<HTMLElement>();
   let variant: Variant | undefined;
   let frame = 0;
+  // Measured in frame timestamps, not performance.now(), so one clock judges both ends of the gap.
+  let activeSince: number | null = null;
+  let woken = false;
   let observer: IntersectionObserver | undefined;
 
   const setProgress = (act: HTMLElement) => {
@@ -30,6 +40,8 @@ export function startEngine(win: Window & typeof globalThis = window) {
   const stopLoop = () => {
     if (frame) win.cancelAnimationFrame(frame);
     frame = 0;
+    activeSince = null;
+    // A resting gap is not a slow frame: the next run starts a fresh window.
     monitor.reset();
   };
 
@@ -40,6 +52,14 @@ export function startEngine(win: Window & typeof globalThis = window) {
       return;
     }
     if (!native) visible.forEach(setProgress);
+    if (woken || activeSince === null) {
+      activeSince = now;
+      woken = false;
+    }
+    if (now - activeSince > IDLE_STOP_MS) {
+      stopLoop();
+      return;
+    }
     frame = win.requestAnimationFrame(tick);
   };
 
@@ -47,13 +67,21 @@ export function startEngine(win: Window & typeof globalThis = window) {
     if (!frame && variant === "full" && !doc.hidden) frame = win.requestAnimationFrame(tick);
   };
 
+  // Any input that can move an act restarts the idle clock and, if it was resting, the loop.
+  const wake = () => {
+    woken = true;
+    startLoop();
+  };
+
   const observe = () => {
     if (native || observer) return;
     observer = new win.IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         const act = target as HTMLElement;
-        if (isIntersecting) visible.add(act);
-        else {
+        if (isIntersecting) {
+          visible.add(act);
+          wake();
+        } else {
           visible.delete(act);
           setProgress(act);
         }
@@ -77,7 +105,7 @@ export function startEngine(win: Window & typeof globalThis = window) {
     root.dataset.driver = native ? "native" : "js";
     observe();
     if (!native) acts.forEach(setProgress);
-    startLoop();
+    wake();
   }
 
   // Everything at or before the target has been "scrolled through", so it rests in its final state.
@@ -94,7 +122,9 @@ export function startEngine(win: Window & typeof globalThis = window) {
   settleAt(win.location.hash);
   win.addEventListener("hashchange", () => settleAt(win.location.hash));
   reducedQuery.addEventListener("change", () => refresh());
-  doc.addEventListener("visibilitychange", () => (doc.hidden ? stopLoop() : startLoop()));
+  doc.addEventListener("visibilitychange", () => (doc.hidden ? stopLoop() : wake()));
+  win.addEventListener("scroll", wake, { passive: true });
+  win.addEventListener("resize", wake, { passive: true });
 
   function refresh() {
     const nav = win.navigator as Navigator & { deviceMemory?: number };

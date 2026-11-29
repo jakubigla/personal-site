@@ -53,12 +53,41 @@ const { section } = Astro.props;
   .marker {
     position: absolute;
     top: 50%;
-    left: calc(var(--act-progress, 0.5) * 100%);
+    /* At rest (script off, reduced motion, or scrolled through) the marker sits at the end. */
+    left: calc(var(--act-progress, 1) * 100%);
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 50%;
     background: var(--accent);
     transform: translate(-50%, -50%);
+  }
+  .track[data-act-state="final"] .marker {
+    left: 100%;
+  }
+  /* The native driver never writes --act-progress, so the marker runs on the track's own view
+     timeline over the same entry range the acts use; both drivers end with it at 100%. */
+  .track {
+    view-timeline-name: --demo-track;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :global(html[data-motion="full"][data-driver="native"]) .track:not([data-act-state="final"]) .marker {
+        animation-name: demo-marker-travel;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --demo-track;
+        animation-range: entry 0% entry 80%;
+      }
+    }
+  }
+  @keyframes demo-marker-travel {
+    from {
+      left: 0%;
+    }
+    to {
+      left: 100%;
+    }
   }
   .labels {
     display: flex;

@@ -3,7 +3,10 @@ export const LOW_CORES = 4;
 export const LOW_MEMORY_GB = 2;
 export const FRAME_BUDGET_MS = 25;
 export const FRAME_WINDOW_MS = 1000;
-// Share of its own height an act travels while it enters, matching the native range in motion.css,
+// The frame loop rests this long after the last scroll or resize, so an idle page runs no callbacks.
+export const IDLE_STOP_MS = 2000;
+// Share of its own height an act travels while it enters, matching the native ranges in motion.css
+// and on the demo marker,
 // so an act at the very end of the page still reaches its final state.
 export const ENTRY_SHARE = 0.8;
 
