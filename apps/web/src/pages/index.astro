@@ -1,5 +1,6 @@
 ---
 import { loadContent } from "../content/load";
+import { MAIN_SECTIONS } from "../content/schema";
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
 import ProofStrip from "../sections/ProofStrip.astro";
@@ -9,16 +10,37 @@ import MotionDemo from "../sections/MotionDemo.astro";
 import Footer from "../sections/Footer.astro";
 
 const content = loadContent();
-const { sections } = content;
+const { sections, section_order } = content;
+
+// One explicit row per section name, so a section can never fall back to rendering as another
+// one. An id the content file names that is not in MAIN_SECTIONS already fails the schema.
+const renderers = {
+  hero: {
+    Component: Hero,
+    props: { hero: content.hero, champion: content.champion, portrait: content.portrait },
+  },
+  proof_strip: { Component: ProofStrip, props: { proof: content.proof } },
+  how_i_deliver: { Component: HowIDeliver, props: { section: content.how_i_deliver } },
+  timeline: { Component: Timeline, props: { section: content.timeline } },
+  motion_demo: { Component: MotionDemo, props: { section: content.motion_demo } },
+} satisfies Record<(typeof MAIN_SECTIONS)[number], unknown>;
+
+// Astro files are not type-checked, so check up front, whatever the flags say, that every section
+// has a row: a missing one fails the build naming it, instead of a crash with no name.
+const unrendered = MAIN_SECTIONS.filter((name) => !(name in renderers));
+if (unrendered.length) {
+  throw new Error(`index.astro has no renderer for section(s): ${unrendered.join(", ")}`);
+}
 ---
 
 <Base title={`${content.hero.name} - ${content.hero.role}`} description={content.hero.value_statement}>
   <main>
-    {sections.hero && <Hero hero={content.hero} />}
-    {sections.proof_strip && <ProofStrip proof={content.proof} />}
-    {sections.how_i_deliver && <HowIDeliver section={content.how_i_deliver} />}
-    {sections.timeline && <Timeline section={content.timeline} />}
-    {sections.motion_demo && <MotionDemo section={content.motion_demo} />}
+    {
+      section_order
+        .filter((name) => sections[name])
+        .map((name) => renderers[name])
+        .map(({ Component, props }) => <Component {...props} />)
+    }
   </main>
   {sections.footer && <Footer footer={content.footer} />}
 </Base>

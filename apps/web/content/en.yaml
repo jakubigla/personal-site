@@ -8,6 +8,18 @@ sections:
   motion_demo: true # shows the scroll engine; switch off once real acts use it
   footer: true
 
+# Order of the main-column sections; the footer always comes last.
+section_order: [hero, proof_strip, how_i_deliver, timeline, motion_demo]
+
+# Champion status always shows as text. To add the official badge, put the credential file under
+# public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
+# URL>, alt: <description>, width: <px>, height: <px> }.
+champion:
+  status: Databricks Partner Champion
+
+# Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.
+portrait: {}
+
 # Each contact fact lives here once; links elsewhere name it with `to:`.
 contact:
   email: jakub.igla@gmail.com
@@ -18,14 +30,15 @@ contact:
 hero:
   name: Jakub Igla
   role: Principal Data Platform Architect
-  headline: Principal Data Platform Architect. Databricks Partner Champion.
   value_statement: I design data platforms on Databricks and lead the teams that run them.
-  primary_link:
-    label: Get in touch
+  primary_link: # no label: the button shows contact.email
     to: email
   secondary_link:
     label: LinkedIn
     to: linkedin
+  tertiary_link:
+    label: GitHub
+    to: github
 
 # 4 to 6 items. Words and roles only: never a client, a sector finer than one word, or a count that
 # could identify one. The Champion credential lives once, in hero.headline, so no item repeats it.

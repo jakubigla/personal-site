@@ -65,6 +65,7 @@ describe("CV PDF", () => {
   it("holds selectable text taken from the content file", () => {
     expect(baseText).toContain("Jakub Igla");
     expect(baseText).toContain("Principal Data Platform Architect. Databricks Partner Champion.");
+    expect(baseText).toContain("Databricks Partner Champion");
     expect(baseText).toContain("jakub.igla@gmail.com");
   });
 
@@ -95,11 +96,20 @@ describe("CV PDF", () => {
     expect(await pdfText(withDescription.pdf)).toContain("A fixture line about the role.");
   });
 
+  it("prints the champion status as text from the content file", async () => {
+    const changed = build(
+      "champion",
+      committed.replace(/^( {2}status:).*$/m, "$1 Distinct Champion Status"),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(await pdfText(changed.pdf)).toContain("Distinct Champion Status");
+  });
+
   it("changes a fact in the PDF when the same fact changes in the content file", async () => {
     const changed = build(
       "changed",
       committed
-        .replace(/^( {2}headline:).*$/m, '$1 "A brand new headline"')
+        .replace(/^( {2}role:).*$/m, '$1 "A brand new headline"')
         .replace(/^( {2}email:).*$/m, "$1 someone@example.org"),
     );
     expect(changed.run.status).toBe(0);
@@ -124,7 +134,7 @@ describe("CV PDF", () => {
     );
     expect(off.run.status).toBe(0);
     const text = await pdfText(off.pdf);
-    expect(text).not.toContain("Principal Data Platform Architect. Databricks");
+    expect(text).not.toContain("Principal Data Platform Architect");
     expect(text).not.toContain("jakub.igla@gmail.com");
   });
 

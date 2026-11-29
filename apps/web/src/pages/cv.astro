@@ -6,7 +6,7 @@ import { loadContent } from "../content/load";
 import { CV_PDF_PATH } from "../content/schema";
 
 // The print source of cv.pdf: the build renders this page to PDF, then drops it from the output.
-const { sections, hero, proof, how_i_deliver, timeline, footer } = loadContent();
+const { sections, hero, champion, proof, how_i_deliver, timeline, footer } = loadContent();
 ---
 
 <html lang="en">
@@ -21,7 +21,6 @@ const { sections, hero, proof, how_i_deliver, timeline, footer } = loadContent()
         sections.hero && (
           <header>
             <h1>{hero.name}</h1>
-            <p class="role">{hero.role}</p>
             <p class="headline">{hero.headline}</p>
             <p>{hero.value_statement}</p>
           </header>
@@ -98,11 +97,8 @@ const { sections, hero, proof, how_i_deliver, timeline, footer } = loadContent()
     font-family: var(--font-heading);
     margin: 0 0 var(--space-2);
   }
-  .role {
-    margin: 0;
-    color: #555;
-  }
   .headline {
+    margin: 0;
     font-weight: 600;
   }
   footer ul,

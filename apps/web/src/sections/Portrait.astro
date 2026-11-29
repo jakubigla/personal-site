@@ -1,0 +1,54 @@
+---
+import type { Content } from "../content/schema";
+
+interface Props {
+  portrait: Content["portrait"];
+  name: string;
+}
+const { portrait, name } = Astro.props;
+// An abstract initials mark stands in until a real image is supplied: never a photo or a face.
+const initials = name
+  .split(/\s+/)
+  .filter(Boolean)
+  .map((word) => word[0]?.toUpperCase())
+  .slice(0, 2)
+  .join("");
+---
+
+{
+  portrait.path ? (
+    <img class="portrait" src={portrait.path} alt={portrait.alt} width="240" height="240" />
+  ) : (
+    <svg class="portrait" viewBox="0 0 240 240" role="img" aria-label={`Initials of ${name}`}>
+      <rect width="240" height="240" rx="24" fill="var(--surface)" />
+      <rect x="1" y="1" width="238" height="238" rx="23" fill="none" stroke="var(--border)" />
+      <path
+        d="M36 60 L120 120 L204 44 M120 120 L196 180 M120 120 L52 196"
+        fill="none"
+        stroke="var(--accent)"
+        stroke-opacity="0.35"
+      />
+      <text
+        x="120"
+        y="120"
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-family="var(--font-heading)"
+        font-size="88"
+        fill="var(--text)">{initials}</text
+      >
+    </svg>
+  )
+}
+
+<style>
+  .portrait {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 1;
+    justify-self: end;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+  }
+</style>
