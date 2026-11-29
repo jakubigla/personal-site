@@ -1,0 +1,1 @@
+- AC12-14 (theme) were already delivered by the design tokens (prefers-color-scheme); this change adds specs proving them. The page has no graph yet, so AC13's 'graph in ink on paper' is proven only through the light tokens (ink text on paper).
