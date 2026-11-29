@@ -8,6 +8,7 @@ export const PARALLAX_PX = 6;
 export const GRAPH_MAX_ALPHA = 0.06;
 // Time constant of the easing towards the scroll position and the pointer.
 const FOLLOW_MS = 220;
+const NODE_RADIUS = 3;
 
 export type Host = Pick<
   Window & typeof globalThis,
@@ -89,22 +90,26 @@ export function startGraph(canvas: HTMLCanvasElement, win: Host = window) {
       const s = shift(n.layer);
       return { x: n.x * width + s.x, y: n.y * height + s.y };
     };
+    // One path per layer, painted once: where edges meet at a hub their alpha does not compound,
+    // so the darkest pixel is one edge layer under one node layer, which the contrast test judges.
+    ctx.beginPath();
     for (const edge of scene.edges) {
       if (edge.drawn <= 0) continue;
       const from = place(edge.a);
       const to = place(edge.b);
-      ctx.beginPath();
       ctx.moveTo(from.x, from.y);
       ctx.lineTo(from.x + (to.x - from.x) * edge.drawn, from.y + (to.y - from.y) * edge.drawn);
-      ctx.stroke();
     }
+    ctx.stroke();
     ctx.fillStyle = accent;
+    ctx.beginPath();
     for (const node of scene.nodes) {
       const { x, y } = place(node);
-      ctx.beginPath();
-      ctx.arc(x, y, 3, 0, Math.PI * 2);
-      ctx.fill();
+      // Start each dot on its own rim, or the path would join the dots with filled lines.
+      ctx.moveTo(x + NODE_RADIUS, y);
+      ctx.arc(x, y, NODE_RADIUS, 0, Math.PI * 2);
     }
+    ctx.fill();
   };
 
   const drawStatic = () => {

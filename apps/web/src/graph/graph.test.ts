@@ -10,20 +10,34 @@ function fakeBrowser(opts: { reduced?: boolean; fine?: boolean; scroll?: number 
   const on = (type: string, fn: (e: never) => void) =>
     listeners.set(type, [...(listeners.get(type) ?? []), fn]);
   let queued: ((t: number) => void) | null = null;
-  const calls = { arcs: [] as [number, number][], lines: 0, frames: 0 };
+  const calls = {
+    arcs: [] as [number, number][],
+    lines: 0,
+    frames: 0,
+    draws: 0,
+    strokes: 0,
+    fills: 0,
+  };
   const ctx = {
     setTransform() {},
     clearRect() {
       calls.arcs = [];
       calls.lines = 0;
+      calls.strokes = 0;
+      calls.fills = 0;
+      calls.draws++;
     },
     beginPath() {},
     moveTo() {},
     lineTo() {
       calls.lines++;
     },
-    stroke() {},
-    fill() {},
+    stroke() {
+      calls.strokes++;
+    },
+    fill() {
+      calls.fills++;
+    },
     arc(x: number, y: number) {
       calls.arcs.push([x, y]);
     },
@@ -59,7 +73,7 @@ function fakeBrowser(opts: { reduced?: boolean; fine?: boolean; scroll?: number 
     MutationObserver: class {
       observe() {}
     },
-    document: { hidden: false, documentElement: root, addEventListener: on },
+    document: { hidden: false as boolean, documentElement: root, addEventListener: on },
   };
   const step = (t: number) => {
     const cb = queued;
@@ -118,12 +132,59 @@ describe("the frame loop", () => {
     expect(b.calls.lines).toBeGreaterThan(0);
   });
 
+  it("paints each layer with one stroke and one fill, so overlaps inside a layer do not stack", () => {
+    const b = fakeBrowser({ scroll: 2000 });
+    startGraph(b.canvas, b.win);
+    runToRest(b);
+    expect(b.calls.lines).toBeGreaterThan(1);
+    expect(b.calls.arcs.length).toBeGreaterThan(1);
+    expect(b.calls.strokes).toBe(1);
+    expect(b.calls.fills).toBe(1);
+  });
+
   it("draws loose nodes and no paths at the top of the page", () => {
     const b = fakeBrowser({ scroll: 0 });
     startGraph(b.canvas, b.win);
     runToRest(b);
     expect(b.calls.lines).toBe(0);
     expect(b.calls.arcs.length).toBeGreaterThan(0);
+  });
+});
+
+describe("a hidden tab", () => {
+  const hide = (b: ReturnType<typeof fakeBrowser>, hidden: boolean) => {
+    b.w.document.hidden = hidden;
+    b.fire("visibilitychange");
+  };
+
+  it("stops the loop when the tab is hidden and starts it again when shown", () => {
+    const b = fakeBrowser();
+    startGraph(b.canvas, b.win);
+    b.step(16);
+    expect(b.pending()).toBe(true);
+    hide(b, true);
+    expect(b.pending()).toBe(false);
+    hide(b, false);
+    expect(b.pending()).toBe(true);
+  });
+
+  it("requests no frame for a scroll or pointer while hidden", () => {
+    const b = fakeBrowser();
+    startGraph(b.canvas, b.win);
+    hide(b, true);
+    const frames = b.calls.frames;
+    b.fire("scroll");
+    b.fire("pointermove", { pointerType: "mouse", clientX: 10, clientY: 10 });
+    expect(b.pending()).toBe(false);
+    expect(b.calls.frames).toBe(frames);
+  });
+
+  it("does not draw the reduced graph while hidden", () => {
+    const b = fakeBrowser({ reduced: true });
+    startGraph(b.canvas, b.win);
+    const draws = b.calls.draws;
+    hide(b, true);
+    expect(b.calls.draws).toBe(draws);
   });
 });
 
@@ -205,12 +266,15 @@ describe("text over the graph", () => {
   ] as const) {
     it(`keeps WCAG 2.2 AA contrast in the ${theme} theme`, () => {
       const get = (n: string) => token(block, n, token(dark, n, "#000000"));
-      // Two strokes crossing stack their alpha, so judge the doubled coverage in the graph's own colours.
-      const stacked = 1 - (1 - GRAPH_MAX_ALPHA) ** 2;
-      for (const ink of [get("text"), get("accent")]) {
-        const worst = mix(rgb(ink), rgb(get("bg")), stacked);
+      // Each layer is painted once, so a pixel takes at most one edge coat (text colour) under
+      // one node coat (accent colour). Judge every combination of the two.
+      const bg = rgb(get("bg"));
+      const edge = mix(rgb(get("text")), bg, GRAPH_MAX_ALPHA);
+      const node = (under: number[]) => mix(rgb(get("accent")), under, GRAPH_MAX_ALPHA);
+      const pixels = { edge, node: node(bg), "node over edge": node(edge) };
+      for (const [where, pixel] of Object.entries(pixels)) {
         for (const text of ["text", "muted", "accent"]) {
-          expect(contrast(rgb(get(text)), worst), `${text} over ${ink}`).toBeGreaterThanOrEqual(
+          expect(contrast(rgb(get(text)), pixel), `${text} over ${where}`).toBeGreaterThanOrEqual(
             4.5,
           );
         }
