@@ -270,7 +270,7 @@ describe("static build", () => {
     const on = committed.replace(/how_i_deliver: false/, "how_i_deliver: true");
     const swapped = build(
       "order",
-      on.replace(/^section_order:.*$/m, "section_order: [how_i_deliver, hero]"),
+      on.replace(/^section_order:.*$/m, "section_order: [how_i_deliver, hero, motion_demo]"),
     );
     expect(swapped.run.status).toBe(0);
     expect(swapped.html.indexOf('id="how-i-deliver"')).toBeLessThan(

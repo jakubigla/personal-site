@@ -70,7 +70,7 @@ describe("content file", () => {
     expect(() => parseContent(broken)).toThrow(/section_order/);
     const repeated = valid.replace(
       /^section_order:.*$/m,
-      "section_order: [hero, how_i_deliver, hero]",
+      "section_order: [hero, how_i_deliver, motion_demo, hero]",
     );
     expect(() => parseContent(repeated)).toThrow(/section_order/);
   });
