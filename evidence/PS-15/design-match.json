@@ -1,0 +1,131 @@
+{
+  "key": "PS-15",
+  "judge_model": "sonnet",
+  "screens_sha256": "81f43c6232dedde760d9258efb60561a195193ed7ed004f70289bbad140b242b",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 4,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "hero",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: Theme is different: the mockup is dark (near-black background, light text), and the build is light (cream background, dark text).",
+        "desktop: The right side of the hero is different: the mockup shows a constellation line-and-dot graphic, and the build shows a rounded card with a 'JI' monogram and crossed lines.",
+        "desktop: The build is a full-page screenshot with extra sections below the hero (Selected work, How I can help, RFP response, Certifications, Speaking, Motion engine demo, footer). The mockup shows only the hero.",
+        "desktop: The primary contact button is coral/salmon with dark text in the mockup, and dark rust red with white text in the build.",
+        "desktop: The hero layout is different: the mockup has larger type and the content is vertically centred in a viewport-height screen, while the build has smaller type and a compact hero at the top of the page.",
+        "desktop: The value statement wraps differently: 'them.' sits alone on the second line in the mockup, and the build breaks the line after 'lead'.",
+        "desktop: The build has faint decorative speckles in the background that the mockup does not have.",
+        "mobile: The theme is different. The mockup is dark (near-black background, light text). The build is light (cream background, dark text).",
+        "mobile: The build shows an extra large monogram/portrait card (\"JI\") above the eyebrow and name. The mockup has no image in the hero.",
+        "mobile: The LinkedIn and GitHub buttons are laid out differently. The mockup puts them side by side in one row. The build stacks them full width in separate rows.",
+        "mobile: The mockup is a single hero screen with vertically centred content. The build is a long page with extra sections below the hero: Selected work, How I can help, Certifications, Speaking, a motion demo and a footer.",
+        "mobile: The primary email button is a dark rust/red in the build. In the mockup it is a light coral/salmon with dark text.",
+        "mobile: The hero content sits at the top under the monogram in the build. In the mockup it is vertically centred with large empty space above and below."
+      ],
+      "built": {
+        "desktop": "design-shots/hero@desktop.png",
+        "mobile": "design-shots/hero@mobile.png"
+      },
+      "side_by_side": "design/hero@side-by-side.png"
+    },
+    {
+      "name": "selected-work",
+      "acs": [
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The theme is wrong. The mockup is dark (near-black background, dark glass cards, light text). The build is light (cream background, beige cards, dark text).",
+        "desktop: The mockup shows only the #work section. The build shows the whole page: hero with name, headline, contact buttons and JI portrait, plus How I can help, RFP response, Certifications, Speaking, a motion demo section and a footer.",
+        "desktop: The Selected work heading is larger and bolder in the mockup than in the build.",
+        "desktop: The cards in the build are not glass. They are flat beige with no translucent dark look. The tag pills and icon tiles are also light-styled instead of dark.",
+        "desktop: The cards and their content are smaller in the build, because the page layout is different (narrower viewport and scale). The copy and the card structure (six cards, icon, title, dates, Problem/Built/Outcome, tags) are the same.",
+        "mobile: The theme is different. The mockup is dark (near-black background, dark glass cards). The build is light (beige background, light cream cards).",
+        "mobile: The cards look different. The mockup's glass cards have a dark translucent fill with thin borders. The build's cards are solid beige.",
+        "mobile: The card icons differ. The mockup shows an orange database icon in a rounded square next to each title. The build shows a small red icon at a smaller size.",
+        "mobile: The card typography and spacing differ. The mockup has larger titles, larger body text and more padding. The build's text is smaller and denser.",
+        "mobile: The Selected work heading is different. The mockup has a white serif heading on dark. The build has a dark serif heading on beige.",
+        "mobile: The tag chips differ. The mockup has dark pill chips with light text and outlines. The build has smaller beige chips.",
+        "mobile: The build is a full page, with hero (JI monogram, name, title, CTA buttons), How I can help, RFP response, Certifications, Speaking, motion demo and footer sections around the work section. The mockup shows only the work section."
+      ],
+      "built": {
+        "desktop": "design-shots/selected-work@desktop.png",
+        "mobile": "design-shots/selected-work@mobile.png"
+      },
+      "side_by_side": "design/selected-work@side-by-side.png"
+    },
+    {
+      "name": "offer-result",
+      "acs": [
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built page is a full page with a hero (name, title, contact buttons, JI portrait), Selected work cards, Certifications, Speaking, a motion demo section and a footer. The mockup shows only the How I can help section and the result line.",
+        "desktop: The theme is light (cream background, dark text) in the build. The mockup is dark.",
+        "desktop: The card headings in the build use a bold sans-serif font. The mockup uses a serif font.",
+        "desktop: The cards in the build have a beige fill with a light border. The mockup cards are dark with a subtle border and rounded corners.",
+        "desktop: The build has much more content around the section, so the section sits in a different position and the spacing differs.",
+        "mobile: The built screen is in the light theme (cream background, dark text), while the mockup draws the dark theme. The How I can help cards, copy, order and the result line \"RFP response that won a multi-million contract\" otherwise match.",
+        "mobile: The built screenshot is the full page, with the hero, Selected work, Certifications, Speaking and footer around the section. The mockup shows only the How I can help section and the result line. This is context outside the drawn section, not a change to it."
+      ],
+      "built": {
+        "desktop": "design-shots/offer-result@desktop.png",
+        "mobile": "design-shots/offer-result@mobile.png"
+      },
+      "side_by_side": "design/offer-result@side-by-side.png"
+    },
+    {
+      "name": "certifications-speaking",
+      "acs": [
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The mockup is drawn in the dark theme (near-black background, cream text). The build is in the light theme (cream background, dark text). The Certifications and Speaking sections are otherwise the same.",
+        "desktop: The build screenshot is a full-page capture with the hero, Selected work, How I can help, a motion demo and a footer around the section. The mockup shows only the Certifications/Speaking section. I treated this as framing, not as extra elements.",
+        "desktop: Layout, copy, list dividers, the SQLDay Lite 2026 card and the absence of verification links all match the mockup.",
+        "mobile: The build has a light/cream theme. The mockup is dark.",
+        "mobile: The build shows a hero block (monogram, name, headline, contact buttons) that the mockup does not have. The mockup shows only the Certifications and Speaking sections.",
+        "mobile: The build has extra sections the mockup does not draw: Selected work, How I can help, an RFP response link, a Motion engine demo and a footer.",
+        "mobile: The Certifications list is rendered with different styling. The mockup has divider lines between rows, which the build lacks, and the build's text is smaller.",
+        "mobile: The Speaking card in the build has a different style: a light card, not the mockup's dark bordered card."
+      ],
+      "built": {
+        "desktop": "design-shots/certifications-speaking@desktop.png",
+        "mobile": "design-shots/certifications-speaking@mobile.png"
+      },
+      "side_by_side": "design/certifications-speaking@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-29T20:51:33Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-29T21:19:02Z"
+  }
+}

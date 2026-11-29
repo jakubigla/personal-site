@@ -1,0 +1,1241 @@
+{
+  "ticket_key": "PS-15",
+  "branch": "feature/PS-15-visitors-see-the-hero-selected-work",
+  "local_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+  "nonprd_sha": null,
+  "captured": "2026-11-29T21:44:22Z",
+  "exercisers_dispatched": [
+    "web",
+    "local"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "The hero shows the name \"Jakub Igla\" as the main heading. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC1)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Hero.astro"
+        ],
+        "raw_artifact": "HTTP/ status 200\nh1 count 1 text Jakub Igla\nshoot hero@desktop: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png\", \"viewport\": \"desktop\"}\nshoot hero@mobile: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@mobile.png\", \"viewport\": \"mobile\"}",
+        "verdict": "pass",
+        "verdict_reason": "h1 count 1 with text Jakub Igla, assertion passed",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC1/video.webm",
+            "bytes": 127210,
+            "sha256": "7e3639adea18ab72f1027b25ea96c4cb7609efa68b67a784f91056162b1a6592",
+            "status": "ok",
+            "duration_s": 5.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC1/trace.zip",
+            "bytes": 263879,
+            "sha256": "140425da3510b2e7f12e8fcb480cb15b889d7ea274fef8ee91ab687c62125e9e",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC1/http.har",
+            "bytes": 20241,
+            "sha256": "7ca9de561db60247f2377be868344606477c3bcc0799bcb6de0392573583f4ef",
+            "status": "ok",
+            "requests": 7,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The hero shows the name \"Jakub Igla\" as the main heading. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC1)"
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "text": "The hero shows the headline \"Principal Data Platform Architect. Databricks Partner Champion.\" as read from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC2)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Hero.astro"
+        ],
+        "raw_artifact": "headline: Principal Data Platform Architect. Databricks Partner Champion.",
+        "verdict": "pass",
+        "verdict_reason": "headline text equals the required string and content file holds role and status",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC2/video.webm",
+            "bytes": 60500,
+            "sha256": "1aa6aea9249eabc262aa06a04474dab12b08f1cf1691840a92b9de29f33ebc9a",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC2/trace.zip",
+            "bytes": 225013,
+            "sha256": "f26627a17d5ade2ccfb0d67c3412a08f4d4352de83fa0f0fb538aded2904eb83",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC2/http.har",
+            "bytes": 14027,
+            "sha256": "f83ba4ea8c69316fe09001a1474eb64f7364613e5a33ab05584d7704ad08b801",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The hero shows the headline \"Principal Data Platform Architect. Databricks Partner Champion.\" as read from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC2)"
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "text": "The hero shows a one-line value statement taken from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC3)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Hero.astro"
+        ],
+        "raw_artifact": "lede: I design data platforms on Databricks and lead the teams that run them.",
+        "verdict": "pass",
+        "verdict_reason": "lede equals content-file value_statement",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC3/video.webm",
+            "bytes": 60754,
+            "sha256": "26eab61e6f7ab9e6f0be5f802870811789e0d7c84017545f791d740960b7fcf6",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC3/trace.zip",
+            "bytes": 198103,
+            "sha256": "f69608fc40d21f41646aacb76cf689329cac1f4051bdb5193418239c22b3779a",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC3/http.har",
+            "bytes": 14017,
+            "sha256": "aa6c29bc38397ee3df034c3e1cbb1bfd721d40b03053d82f6737a5a4b7badbfc",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The hero shows a one-line value statement taken from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC3)"
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "text": "The hero carries a primary call to action that takes the visitor to the contact links ([FR-015](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-015.md)). ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC4)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Hero.astro"
+        ],
+        "raw_artifact": "primary: jakub.igla@gmail.com mailto:jakub.igla@gmail.com\nsecondary: LinkedIn https://www.linkedin.com/in/jakubigla | GitHub https://github.com/jacops",
+        "verdict": "pass",
+        "verdict_reason": "primary link is mailto contact email plus two contact links; assertion passed",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC4/video.webm",
+            "bytes": 60754,
+            "sha256": "ccb85773fab15149bce50ae277d6836caa934bec6f44f308968932da517659e3",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC4/trace.zip",
+            "bytes": 198578,
+            "sha256": "69ef7fcbe3c6cb4b24989fe53f7204c39929662e7af7fbd48fc0ed1b558f000c",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC4/http.har",
+            "bytes": 14017,
+            "sha256": "fb33f49352fb7ca15b9efe06448215f433d3d33e851f090d4d4129689327ef7f",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The hero carries a primary call to action that takes the visitor to the contact links ([FR-015](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-015.md)). ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC4)"
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "text": "The hero name, headline and call to action are real HTML text present in the first paint, not drawn only on a canvas. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC5)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Hero.astro"
+        ],
+        "raw_artifact": "HTTP/ status 200\n<header id=\"hero\" data-astro-cid-yig24ztu><div class=\"stage\" data-astro-cid-yig24ztu><div class=\"copy\" data-astro-cid-yig24ztu><p class=\"champion\" data-astro-cid-y6tqhfk3><span data-astro-cid-y6tqhfk3>Databricks Partner Champion</span></p><h1 data-astro-cid-yig24ztu>Jakub Igla</h1><p class=\"headline\" data-astro-cid-yig24ztu>Principal Data Platform Architect. Databricks Partner Champion.</p><p class=\"lede\" data-astro-cid-yig24ztu>I design data platforms on Databricks and lead the teams that run them.</p><p class=\"actions\" data-astro-cid-yig24ztu><a class=\"button primary\" href=\"mailto:jakub.igla@gmail.com\" data-astro-cid-yig24ztu>jakub.igla@gmail.com</a><a class=\"button secondary\" href=\"https://www.linkedin.com/in/jakubigla\" rel=\"noopener\" data-astro-cid-yig24ztu>LinkedIn</a><a class=\"button secondary\" href=\"https://github.com/jacops\" rel=\"noopener\" data-astro-cid-yig24ztu>GitHub</a></p></div><svg class=\"portrait\" viewBox=\"0 0 240 240\" role=\"img\" aria-label=\"Initials of Jakub Igla\" data-astro-cid-unvnjesa><rect width=\"240\" height=\"240\" rx=\"24\" fill=\"var(--surface)\" data-astro-cid-unvnjesa></rect><rect x=\"1\" y=\"1\" width=\"238\" height=\"238\" rx=\"23\" fill=\"none\" stroke=\"var(--border)\" data-astro-cid-unvnjesa></rect><path d=\"M36 60 L120 120 L204 44 M120 120 L196 180 M120 120 L52 196\" fill=\"none\" stroke=\"var(--accent)\" stroke-opacity=\"0.35\" data-astro-cid-unvnjesa></path><text x=\"120\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"central\" font-family=\"var(--font-heading)\" font-size=",
+        "verdict": "pass",
+        "verdict_reason": "server-rendered HTML of hero contains h1, headline and contact link",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC5/video.webm",
+            "bytes": 60754,
+            "sha256": "f61e02ca9bed1adcdb17758e60d3bbf04eab7030c400e903713f727894e0acc3",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC5/trace.zip",
+            "bytes": 201094,
+            "sha256": "5aba3dff9f71b405fafbda7163e4a31c401321d0ec90e84f40b920721767afcc",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC5/http.har",
+            "bytes": 15978,
+            "sha256": "9e375868220f9487d7c9b7cf849dae173f4bc4a0825ba5fea5775d675d4cad33",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The hero name, headline and call to action are real HTML text present in the first paint, not drawn only on a canvas. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC5)"
+    },
+    {
+      "id": "AC6",
+      "web": {
+        "display_name": "Web",
+        "text": "The brand on the hero is the person; \"JacOps\" does not appear in the hero final state. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC6)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Hero.astro"
+        ],
+        "raw_artifact": "hero text: \"DATABRICKS PARTNER CHAMPION\\n\\nJakub Igla\\n\\nPrincipal Data Platform Architect. Databricks Partner Champion.\\n\\nI design data platforms on Databricks and lead the teams that run them.\\n\\njakub.igla@gmail.com\\nLinkedIn\\nGitHub\\n\\nJI\"\nhero hrefs: mailto:jakub.igla@gmail.com https://www.linkedin.com/in/jakubigla https://github.com/jacops",
+        "verdict": "pass",
+        "verdict_reason": "hero text and hrefs lack JacOps; footer control does contain it",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/hero@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC6/video.webm",
+            "bytes": 44388,
+            "sha256": "1d6de5872d97bceade645e98e25bf550839b96062505bc7daa39f71f43408e99",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC6/trace.zip",
+            "bytes": 182357,
+            "sha256": "439e58ab98f7e04df3a05940f4d4b39f53ae1a78b6ac5745d8047ecb1dc8e528",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC6/http.har",
+            "bytes": 14025,
+            "sha256": "a63c2150c011dc4f31deb31985ffdb13edd84201fefef93e9730542e4a0c9185",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The brand on the hero is the person; \"JacOps\" does not appear in the hero final state. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC6)"
+    },
+    {
+      "id": "AC7",
+      "web": {
+        "display_name": "Web",
+        "text": "The section shows between 4 and 6 cards, each read from the content file. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC1)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/content/schema.ts"
+        ],
+        "raw_artifact": "cards on page: 6 label entries in content file (cards+nothing else): 10\nLarge European retailer\nSame retailer, streaming\nEuropean energy utility\nGreenfield data mesh (two clients)\nLogistics company\nEngineering firm\nshoot selected-work@desktop: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png\", \"viewport\": \"desktop\"}\nshoot selected-work@mobile: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@mobile.png\", \"viewport\": \"mobile\"}",
+        "verdict": "pass",
+        "verdict_reason": "6 cards on page, each label present in content file",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC7/video.webm",
+            "bytes": 109983,
+            "sha256": "d08dc7955ab59d29a57a3efdefd0e3bd364275e3bbbc7309a09aac39f774e897",
+            "status": "ok",
+            "duration_s": 4.0,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC7/trace.zip",
+            "bytes": 274118,
+            "sha256": "d74987e80cb6c555df43a62044f042793b317c486d773a55f9729d416a624605",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC7/http.har",
+            "bytes": 11917,
+            "sha256": "3fe004e45d185246c6aeffacc4f934219820f9765bdc3e436db35ba2ee2f16f7",
+            "status": "ok",
+            "requests": 4,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The section shows between 4 and 6 cards, each read from the content file. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC1)"
+    },
+    {
+      "id": "AC8",
+      "web": {
+        "display_name": "Web",
+        "text": "Each card shows its anonymized label, years, problem, what was built, outcome numbers and a row of tech pills. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC2)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/content/schema.ts"
+        ],
+        "raw_artifact": "0 \"Large European retailer 2022-2026 Problem. Data access to govern across several countries. Built. Unity Catalog rollout plus self-service access management. Outcome. Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform. Databricks Unity Catalog Terraform\"\n1 \"Same retailer, streaming 2023-2025 Problem. Streaming workloads spread across Kafka clusters. Built. A streaming paved road. Outcome. About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters. Kafka Databricks\"\n2 \"European energy utility 2026 Problem. An enterprise lakehouse that needed review and a target architecture. Built. Lakehouse review and a data product framework, as Resident Solutions Architect via Databricks Professional Services. Outcome. Target architecture recorded in 25 ADRs. Databricks Lakehouse\"\n3 \"Greenfield data mesh (two clients) 2025-2026 Problem. Starting from zero. Built. A governed data mesh. Outcome. Zero to a governed mesh in 13 months; new domains onboard self-service. Data mesh Databricks\"\n4 \"Logistics company 2022-2023 Problem. A platform that needed an audit. Built. Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code. Outcome. Access as code before Unity Catalog existed. Databricks Terraform\"\n5 \"Engineering firm 2026 Problem. A Microsoft-only environment. Built. A secure-by-default lakehouse as code. Outcome. Secure by default, delivered as code. Databricks Azure Terraform\"",
+        "verdict": "pass",
+        "verdict_reason": "every card shows label, years, Problem/Built/Outcome and pills",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC8/video.webm",
+            "bytes": 60754,
+            "sha256": "6a01ae54158bf34cd900a0f565b264043e7d5c2d090277123ac7bd0e672d6573",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC8/trace.zip",
+            "bytes": 203314,
+            "sha256": "126cc79358787b8771ac1c19060eb6a4f84e0100e4468eead7d183d58d7dcd79",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC8/http.har",
+            "bytes": 14032,
+            "sha256": "ee8d8c34d14e8b6899765085cf21952547b237c7fa2c4bdc67c7f949a64ea7d3",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Each card shows its anonymized label, years, problem, what was built, outcome numbers and a row of tech pills. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC2)"
+    },
+    {
+      "id": "AC9",
+      "web": {
+        "display_name": "Web",
+        "text": "Every card label is one of the default anonymized labels (for example \"Large European retailer\"); no card shows a real client name. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC3)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/content/schema.ts"
+        ],
+        "raw_artifact": "Large European retailer | Same retailer, streaming | European energy utility | Greenfield data mesh (two clients) | Logistics company | Engineering firm",
+        "verdict": "pass",
+        "verdict_reason": "every label is in the schema WORK_LABELS enum; Acme Corp negative control absent",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC9/video.webm",
+            "bytes": 60500,
+            "sha256": "be702c28b43c5759ed4f40f64465836618aea02e22b82977b49c99e581ba7df9",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC9/trace.zip",
+            "bytes": 225291,
+            "sha256": "b4be9276331a7831efaf410525fecbb66131a731552059c32f0ac78b562e74a2",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC9/http.har",
+            "bytes": 14025,
+            "sha256": "c90550f7fabd221cab5e549187757065691178d14080b203dbb2a7184d2f44d6",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Every card label is one of the default anonymized labels (for example \"Large European retailer\"); no card shows a real client name. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC3)"
+    },
+    {
+      "id": "AC10",
+      "web": {
+        "display_name": "Web",
+        "text": "No card states a country or region finer than \"European\", a sector finer than one word, counts of subsidiaries or business units, or internal codenames. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC4)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/content/schema.ts"
+        ],
+        "raw_artifact": "\"Selected work\\nLarge European retailer\\n\\n2022-2026\\n\\nProblem. Data access to govern across several countries.\\n\\nBuilt. Unity Catalog rollout plus self-service access management.\\n\\nOutcome. Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform.\\n\\nDatabricks\\nUnity Catalog\\nTerraform\\nSame retailer, streaming\\n\\n2023-2025\\n\\nProblem. Streaming workloads spread across Kafka clusters.\\n\\nBuilt. A streaming paved road.\\n\\nOutcome. About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters.\\n\\nKafka\\nDatabricks\\nEuropean energy utility\\n\\n2026\\n\\nProblem. An enterprise lakehouse that needed review and a target architecture.\\n\\nBuilt. Lakehouse review and a data product framework, as Resident Solutions Architect via Databricks Professional Services.\\n\\nOutcome. Target architecture recorded in 25 ADRs.\\n\\nDatabricks\\nLakehouse\\nGreenfield data mesh (two clients)\\n\\n2025-2026\\n\\nProblem. Starting from zero.\\n\\nBuilt. A governed data mesh.\\n\\nOutcome. Zero to a governed mesh in 13 months; new domains onboard self-service.\\n\\nData mesh\\nDatabricks\\nLogistics company\\n\\n2022-2023\\n\\nProblem. A platform that needed an audit.\\n\\nBuilt. Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code.\\n\\nOutcome. Access as code before Unity Catalog existed.\\n\\nDatabricks\\nTerraform\\nEngineering firm\\n\\n2026\\n\\nProblem. A Microsoft-only environment.\\n\\nBuilt. A secure-by-default lakehouse as code.\\n\\nOutcome. Secure by default, delivered as code.\\n\\nDatabricks\\nAzure\\nTerraform\"",
+        "verdict": "pass",
+        "verdict_reason": "no place, unit-count or sector terms in cards; control string matched the pattern",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC10/video.webm",
+            "bytes": 60500,
+            "sha256": "3afc7e9e89f4a07d882f38062498c64e440b0b4f86c3782bb279eeabfc949755",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC10/trace.zip",
+            "bytes": 226392,
+            "sha256": "56249933f8c66b4004aa851bc19881c31483ec395fc70c7d66d2e303e9489184",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC10/http.har",
+            "bytes": 14024,
+            "sha256": "9d2be6493a3693d763fd851efd4a3fe0e243b815fc7b39892b243573e539f48a",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "No card states a country or region finer than \"European\", a sector finer than one word, counts of subsidiaries or business units, or internal codenames. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC4)"
+    },
+    {
+      "id": "AC11",
+      "web": {
+        "display_name": "Web",
+        "text": "Each card has a small icon tile top left and a translucent glass surface with a hairline border. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC5)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/content/schema.ts"
+        ],
+        "raw_artifact": "0 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":339,\"quadrant\":true}\n1 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.671875,\"cardH\":339,\"quadrant\":true}\n2 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":339,\"quadrant\":true}\n3 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":40,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":297,\"quadrant\":true}\n4 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.671875,\"cardH\":297,\"quadrant\":true}\n5 {\"bg\":\"color(srgb 0.92549 0.901961 0.854902 / 0.7)\",\"bf\":\"blur(12px)\",\"bw\":\"1px\",\"bs\":\"solid\",\"tileDx\":25,\"tileDy\":30,\"tileW\":40,\"tileLeftOfTitle\":true,\"cardW\":346.65625,\"cardH\":297,\"quadrant\":true}",
+        "verdict": "pass",
+        "verdict_reason": "all cards: translucent bg (alpha 0.7), blur, 1px solid border, tile in top-left quadrant",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/selected-work@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC11/video.webm",
+            "bytes": 35084,
+            "sha256": "3623eb592eac706145ae6a1bbb355664509015d77ccda7a6ea8f645044dab48e",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC11/trace.zip",
+            "bytes": 147527,
+            "sha256": "1b1abed3e5a94b3f6511a0a3272268ceae4f8b8b68a1f99aa4ce1490b89950e4",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC11/http.har",
+            "bytes": 14028,
+            "sha256": "50c85d39a5407e7200387b70185367c2e6c579ccf697003666eda356c5caa856",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Each card has a small icon tile top left and a translucent glass surface with a hairline border. ([FR-006](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-006.md) AC5)"
+    },
+    {
+      "id": "AC12",
+      "web": {
+        "display_name": "Web",
+        "text": "The section shows exactly the four offer items from the content file. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC1)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/HowICanHelp.astro"
+        ],
+        "raw_artifact": "Platform audit and target architecture\nArchitect-lead for a platform or data mesh program\nPre-sales and RFP support\nAdvisory\nshoot offer-result@desktop: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png\", \"viewport\": \"desktop\"}\nshoot offer-result@mobile: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@mobile.png\", \"viewport\": \"mobile\"}",
+        "verdict": "pass",
+        "verdict_reason": "exactly the four offer titles listed",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC12/video.webm",
+            "bytes": 72199,
+            "sha256": "15b748f6fd7b5b05a728df1fbbc723ef4621fccaa65d2a7b41960d14736190e3",
+            "status": "ok",
+            "duration_s": 3.4,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC12/trace.zip",
+            "bytes": 181737,
+            "sha256": "8a66ba00766888ae63890d477cb25a5999c980ddc58e71b06a0ae1ced35ab71e",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC12/http.har",
+            "bytes": 20233,
+            "sha256": "67309ec1f09de6bf6a16745b7d2d223d6a1217e9e9356490d28ba7a690c143f3",
+            "status": "ok",
+            "requests": 7,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The section shows exactly the four offer items from the content file. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC1)"
+    },
+    {
+      "id": "AC13",
+      "web": {
+        "display_name": "Web",
+        "text": "Each item states who it is for and what they get. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC2)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/HowICanHelp.astro"
+        ],
+        "raw_artifact": "\"Platform audit and target architecture\\n\\nFor. Teams on Databricks that need a view of Unity Catalog and governance.\\n\\nYou get. An audit and a target architecture.\"\n\"Architect-lead for a platform or data mesh program\\n\\nFor. A platform or data mesh program.\\n\\nYou get. An architect who also leads the team.\"\n\"Pre-sales and RFP support\\n\\nFor. Consultancies.\\n\\nYou get. Solution architecture, estimates and the proposal.\"\n\"Advisory\\n\\nFor. Teams working on access management, data products or AI-assisted delivery.\\n\\nYou get. Advice on those three areas.\"",
+        "verdict": "pass",
+        "verdict_reason": "each item text has For. and You get. lines",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC13/video.webm",
+            "bytes": 60754,
+            "sha256": "95db5cfacafde3f106201f9d7c0b6b37670190c3cded0347586b21fc07f5f02e",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC13/trace.zip",
+            "bytes": 199113,
+            "sha256": "80c3b13b26789779a4647010b46a1e20259a5a77f356d5d07dc48038ab329d62",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC13/http.har",
+            "bytes": 14017,
+            "sha256": "12fdc20dc7443978b082b295948f6cbcb83ed0fc3fb2bbbf09abef341a0d4f76",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Each item states who it is for and what they get. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC2)"
+    },
+    {
+      "id": "AC14",
+      "web": {
+        "display_name": "Web",
+        "text": "The section shows no rates, no \"for hire\" banner and no availability date. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC3)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/HowICanHelp.astro"
+        ],
+        "raw_artifact": "\"How I can help\\nPlatform audit and target architecture\\n\\nFor. Teams on Databricks that need a view of Unity Catalog and governance.\\n\\nYou get. An audit and a target architecture.\\n\\nArchitect-lead for a platform or data mesh program\\n\\nFor. A platform or data mesh program.\\n\\nYou get. An architect who also leads the team.\\n\\nPre-sales and RFP support\\n\\nFor. Consultancies.\\n\\nYou get. Solution architecture, estimates and the proposal.\\n\\nAdvisory\\n\\nFor. Teams working on access management, data products or AI-assisted delivery.\\n\\nYou get. Advice on those three areas.\\n\\nRFP response that won a multi-million contract\"\nbody has no 'for hire'/'open to work'/'available for'",
+        "verdict": "pass",
+        "verdict_reason": "no rate, for-hire or availability patterns in section or body",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC14/video.webm",
+            "bytes": 44388,
+            "sha256": "50ebb18f991578dbc8bcb5c0c18ad0e28ce5cb72d80dd969502e719dc3a5ab98",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC14/trace.zip",
+            "bytes": 183026,
+            "sha256": "cc1a8ff410090e6b5a6ea39fb4c2562409e01568facf9b34f5dce3b986777f16",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC14/http.har",
+            "bytes": 14023,
+            "sha256": "4358134ce816ef2b1d9b2c6171860fe14704f29c2b48af98ee886afa44166a83",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The section shows no rates, no \"for hire\" banner and no availability date. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC3)"
+    },
+    {
+      "id": "AC15",
+      "web": {
+        "display_name": "Web",
+        "text": "The page shows the line \"RFP response that won a multi-million contract\" read from the content file. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC1)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/HowICanHelp.astro"
+        ],
+        "raw_artifact": "result: RFP response that won a multi-million contract",
+        "verdict": "pass",
+        "verdict_reason": "result line text matches and is in content file",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC15/video.webm",
+            "bytes": 60754,
+            "sha256": "d1069acda24418994f25e8dc5ba4e148ba8355f3640ae14f53185f79cf30979a",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC15/trace.zip",
+            "bytes": 198334,
+            "sha256": "8e1ba3e080f2a46d87d597729231065c055efe1af8119c9a577d342f682f817a",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC15/http.har",
+            "bytes": 14026,
+            "sha256": "c9f595ae6835549858fa94ffe5b8fd0502c0ee20bf7c531483611a62753aa6aa",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The page shows the line \"RFP response that won a multi-million contract\" read from the content file. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC1)"
+    },
+    {
+      "id": "AC16",
+      "web": {
+        "display_name": "Web",
+        "text": "The line names no client and states no contract figure. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC2)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/HowICanHelp.astro"
+        ],
+        "raw_artifact": "result: RFP response that won a multi-million contract",
+        "verdict": "pass",
+        "verdict_reason": "result line has no digits, currency, client or sector words",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/offer-result@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC16/video.webm",
+            "bytes": 61190,
+            "sha256": "e700449cba6c6eccdfdcf05c600d6b3986e2f10ab380f627998130a6415b007c",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC16/trace.zip",
+            "bytes": 225577,
+            "sha256": "2e07143976ee24050843afed9703fcf9e4c35cde1fd52b965c40e3f93a83b883",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC16/http.har",
+            "bytes": 14015,
+            "sha256": "ed5d8c967110d6e873e58ca30bfb2b72792812f0ffa61ab5a7e7a9c6f8a15dbe",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The line names no client and states no contract figure. ([FR-009](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-009.md) AC2)"
+    },
+    {
+      "id": "AC17",
+      "web": {
+        "display_name": "Web",
+        "text": "The section lists the eight certifications from the content file: Databricks Data Engineer Associate, Databricks Data Engineer Professional, CKA, Terraform Associate, Azure Solutions Architect Expert, Azure Security Engineer, Azure Administrator and AWS Solutions Architect Associate. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC1)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Credentials.astro"
+        ],
+        "raw_artifact": "Databricks Data Engineer Associate\nDatabricks Data Engineer Professional\nCKA\nTerraform Associate\nAzure Solutions Architect Expert\nAzure Security Engineer\nAzure Administrator\nAWS Solutions Architect Associate",
+        "verdict": "pass",
+        "verdict_reason": "eight certification items equal the required list in order",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC17/video.webm",
+            "bytes": 60754,
+            "sha256": "7ffbd952be799a5c0165b6a819cb53ac46b3f09a59ce061e18fa6858faa0f262",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC17/trace.zip",
+            "bytes": 198157,
+            "sha256": "75c260fcd4066fe7464f413eb10d0d59e0b26ef27956ea005ff8d11c8c50a10a",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC17/http.har",
+            "bytes": 14026,
+            "sha256": "4c658d5add0cf27f4da97f4f9b57060ad293e1c4e7b2998d93b9c79cf02c0d5c",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The section lists the eight certifications from the content file: Databricks Data Engineer Associate, Databricks Data Engineer Professional, CKA, Terraform Associate, Azure Solutions Architect Expert, Azure Security Engineer, Azure Administrator and AWS Solutions Architect Associate. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC1)"
+    },
+    {
+      "id": "AC18",
+      "web": {
+        "display_name": "Web",
+        "text": "An item with a public verification or event URL in the content file renders as a link to it. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC2)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Credentials.astro"
+        ],
+        "raw_artifact": "items: 8 links in section: 0\nurl keys in content file: 0\nshoot certifications-speaking@desktop: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png\", \"viewport\": \"desktop\"}\nshoot certifications-speaking@mobile: {\"url\": \"http://127.0.0.1:64880/\", \"png\": \"/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@mobile.png\", \"viewport\": \"mobile\"}\n              {item.url ? (\n                <a href={item.url} rel=\"noopener\">\n              {session.url ? (\n                <a href={session.url} rel=\"noopener\">",
+        "verdict": "pass",
+        "verdict_reason": "8 items, 0 links, 0 url keys in content file (none render as links); source renders a link when url is set",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC18/video.webm",
+            "bytes": 87778,
+            "sha256": "7b09354697f20f7f251ff82e20c13ab3645fd84ceaeb42a4649ae61296a68ab3",
+            "status": "ok",
+            "duration_s": 3.6,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC18/trace.zip",
+            "bytes": 224770,
+            "sha256": "54f9a125089a19961690829803dfe31ff6e3aab73373916e1155eecb94cce708",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC18/http.har",
+            "bytes": 28557,
+            "sha256": "2294cfaaf5708b991c920d567c72d1052acfeebc2ad094b623b8c5279ea5a760",
+            "status": "ok",
+            "requests": 10,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "An item with a public verification or event URL in the content file renders as a link to it. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC2)"
+    },
+    {
+      "id": "AC19",
+      "web": {
+        "display_name": "Web",
+        "text": "Speaking shows SQLDay Lite 2026 (Gdansk, 25 Sep 2026), \"SQL Server to Databricks Migration - A Practical Guide Using GenAI\", and no other session. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC3)",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<ev> PORT=64880 xpm evidence record --surface web --evidence-dir <ev> -- mise exec -- node_modules/.bin/playwright test --config playwright.exercise.config.ts e2e/exercise-ps15.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          ".xpm/state/evidence/PS-15/exercise-web.spec.ts",
+          "apps/web/src/sections/Credentials.astro"
+        ],
+        "raw_artifact": "sessions: 1 \"SQLDay Lite 2026 Gdansk, 25 Sep 2026 SQL Server to Databricks Migration - A Practical Guide Using GenAI\"\n  19 passed (29.9s)",
+        "verdict": "pass",
+        "verdict_reason": "one session with SQLDay Lite 2026, Gdansk, 25 Sep 2026 and the talk title",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/design-shots/certifications-speaking@desktop.png",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC19/video.webm",
+            "bytes": 62118,
+            "sha256": "bbdbeecb633d822686059768229f5a84ebbd8a98071a1162fed94420bdf60e00",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC19/trace.zip",
+            "bytes": 227023,
+            "sha256": "179ebb02e2055ca931b2f56286c3663c1f2e89a163c60651a52907731f1781d3",
+            "status": "ok",
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC19/http.har",
+            "bytes": 14026,
+            "sha256": "91a17b6373a9c9aca0afaf0831365565dd228277073c94c04e30f770f0dad652",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "routed to web",
+        "command": "n/a",
+        "raw_artifact": "skipped",
+        "verdict_reason": "claimed by web",
+        "verdict": "skipped",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Speaking shows SQLDay Lite 2026 (Gdansk, 25 Sep 2026), \"SQL Server to Databricks Migration - A Practical Guide Using GenAI\", and no other session. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC3)"
+    },
+    {
+      "id": "AC20",
+      "web": {
+        "display_name": "Web",
+        "text": "Negative: a work card or result line in the content file that holds a term from the client-name denylist fails CI without printing the term.",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "n/a",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by local",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "Negative: a work card or result line in the content file that holds a term from the client-name denylist fails CI without printing the term.",
+        "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/exercise-local.sh",
+        "paths": [
+          "scripts/denylist-check.sh",
+          "scripts/denylist-check.test.sh",
+          "apps/web/content/en.yaml"
+        ],
+        "raw_artifact": "::xpm-ac AC20::\n== real content file copy, real script, placeholder term ==\n--- clean: exit=0\ndenylist-check: clean (1 files)\nterm not printed\n--- card_outcome: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n--- result_line: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n",
+        "no_visual_reason": "CLI exit codes and output, no rendered state",
+        "verdict_reason": "clean copy exits 0; card outcome and result_line holding the placeholder term each exit 1, naming the file, term not printed",
+        "verdict": "pass",
+        "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC20/terminal.cast",
+            "bytes": 772,
+            "sha256": "0199cb1b2245bf9c32f0fbf29cd55156fc1d7f396660fb6888128373ecb05c31",
+            "status": "ok",
+            "duration_s": 0.4,
+            "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Negative: a work card or result line in the content file that holds a term from the client-name denylist fails CI without printing the term."
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 19,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 1,
+      "total": 20
+    },
+    "local": {
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 19,
+      "total": 20
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-15/acs.md",
+  "evidence_id": "PS-15"
+}

@@ -1,0 +1,13 @@
+::xpm-ac AC20::
+== real content file copy, real script, placeholder term ==
+--- clean: exit=0
+denylist-check: clean (1 files)
+term not printed
+--- card_outcome: exit=1
+denylist-check: denied term in apps/web/content/en.yaml
+denylist-check: failed; terms are never printed
+term not printed
+--- result_line: exit=1
+denylist-check: denied term in apps/web/content/en.yaml
+denylist-check: failed; terms are never printed
+term not printed

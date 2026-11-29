@@ -1,0 +1,84 @@
+{
+ "routing": [
+  {
+   "ac_id": "AC1",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC2",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC3",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC4",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC5",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC6",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC7",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC8",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC9",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC10",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC11",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC12",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC13",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC14",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC15",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC16",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC17",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC18",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC19",
+   "surface": "web"
+  },
+  {
+   "ac_id": "AC20",
+   "surface": "local"
+  }
+ ]
+}

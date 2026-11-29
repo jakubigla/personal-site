@@ -1,0 +1,31 @@
+{
+ "surface": "local",
+ "planned": [
+  "cast"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC20": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC20/terminal.cast",
+    "bytes": 772,
+    "sha256": "0199cb1b2245bf9c32f0fbf29cd55156fc1d7f396660fb6888128373ecb05c31",
+    "status": "ok",
+    "duration_s": 0.4,
+    "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1"
+   }
+  ]
+ },
+ "unassigned": [],
+ "unavailable": {},
+ "warnings": [
+  "mp4: agg not on PATH - casts only (xpm doctor names the install)"
+ ],
+ "run_acs": [
+  "AC20"
+ ],
+ "recorders": {
+  "cast": "asciinema==2.4.0"
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "exerciser": "local",
+ "display_name": "Local tooling",
+ "acs": [
+  {
+   "id": "AC20",
+   "text": "Negative: a work card or result line in the content file that holds a term from the client-name denylist fails CI without printing the term.",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-15/.xpm/state/evidence/PS-15/exercise-local.sh",
+   "paths": [
+    "scripts/denylist-check.sh",
+    "scripts/denylist-check.test.sh",
+    "apps/web/content/en.yaml"
+   ],
+   "raw_artifact": "::xpm-ac AC20::\n== real content file copy, real script, placeholder term ==\n--- clean: exit=0\ndenylist-check: clean (1 files)\nterm not printed\n--- card_outcome: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n--- result_line: exit=1\ndenylist-check: denied term in apps/web/content/en.yaml\ndenylist-check: failed; terms are never printed\nterm not printed\n",
+   "no_visual_reason": "CLI exit codes and output, no rendered state",
+   "verdict_reason": "clean copy exits 0; card outcome and result_line holding the placeholder term each exit 1, naming the file, term not printed",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC1",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC2",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC3",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC4",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC5",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC6",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC7",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC8",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC9",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC10",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC11",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC12",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC13",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC14",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC15",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC16",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC17",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC18",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  },
+  {
+   "id": "AC19",
+   "text": "routed to web",
+   "command": "n/a",
+   "raw_artifact": "skipped",
+   "verdict_reason": "claimed by web",
+   "verdict": "skipped"
+  }
+ ],
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 19,
+  "total": 20
+ },
+ "branch": "feature/PS-15-visitors-see-the-hero-selected-work",
+ "commit_sha": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

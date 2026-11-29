@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "surface": "local",
+ "head": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+ "sealed_at": "2026-11-29T21:41:37Z",
+ "files": [
+  {
+   "path": "media/local/AC20/terminal.cast",
+   "kind": "cast",
+   "ac": "AC20",
+   "sha256": "0199cb1b2245bf9c32f0fbf29cd55156fc1d7f396660fb6888128373ecb05c31",
+   "bytes": 772,
+   "recorder": "asciinema==2.4.0",
+   "head": "3a98536ddf688f37ec7a8de4c9175519867827b1",
+   "sealed_at": "2026-11-29T21:41:37Z",
+   "duration_s": 0.4
+  }
+ ],
+ "not_recorded": []
+}
