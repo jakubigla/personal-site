@@ -1,0 +1,4 @@
+- ui-design: ticket has no designed screens beyond one demo section; drew one motion-demo screen and recorded it as an e2e agent design decision (xpm design decide), not PO approval.
+- Demo section is a content-flagged section (sections.motion_demo, on) with three data-act steps; the heading and intro stay un-animated so accessibility scans never read half-transparent text.
+- Motion script is bundled as a same-origin file (assetsInlineLimit 0) to keep the CSP script-src 'self'; the build tests now forbid inline scripts rather than all scripts.
+- Acts count as final when the entry range (80% of their own height) is crossed, native and fallback alike; a hash marks the target's acts and all earlier acts final.

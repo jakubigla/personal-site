@@ -19,7 +19,7 @@ const link = z
   });
 
 // Main-column sections the page can order; the footer always closes the page.
-export const MAIN_SECTIONS = ["hero", "how_i_deliver"] as const;
+export const MAIN_SECTIONS = ["hero", "how_i_deliver", "motion_demo"] as const;
 
 // A file the content names lives under public/: a site path, never a protocol-relative URL
 // (that would ship a third-party image) and never a `..` climb out of public/.
@@ -60,6 +60,7 @@ const contentFileSchema = z.strictObject({
   sections: z.strictObject({
     hero: z.boolean(),
     how_i_deliver: z.boolean(),
+    motion_demo: z.boolean(),
     footer: z.boolean(),
   }),
   contact: z.strictObject({
@@ -78,6 +79,13 @@ const contentFileSchema = z.strictObject({
   how_i_deliver: z.strictObject({
     title: text,
     body: text,
+  }),
+  motion_demo: z.strictObject({
+    eyebrow: text,
+    title: text,
+    body: text,
+    track: z.strictObject({ start: text, end: text }),
+    steps: z.array(z.strictObject({ title: text, body: text })).min(1),
   }),
   footer: z.strictObject({
     entity: text,

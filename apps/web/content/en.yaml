@@ -3,10 +3,11 @@
 sections:
   hero: true
   how_i_deliver: false # reserved slot, switched on by a later change
+  motion_demo: true # shows the scroll engine; switch off once real acts use it
   footer: true
 
 # Order of the main-column sections; the footer always comes last.
-section_order: [hero, how_i_deliver]
+section_order: [hero, how_i_deliver, motion_demo]
 
 # Champion status always shows as text. To add the official badge, put the credential file under
 # public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
@@ -39,6 +40,21 @@ hero:
 how_i_deliver:
   title: How I deliver
   body: Placeholder text until this section is written.
+
+motion_demo:
+  eyebrow: Motion engine demo
+  title: One scroll position, one calm statement.
+  body: This section scrolls with the page. Its marker below moves with scroll progress and rests in its final place when motion is off.
+  track:
+    start: Progress 0%
+    end: Progress 100%
+  steps:
+    - title: Full motion
+      body: Marker follows scroll. Cards fade up as they enter.
+    - title: Reduced variant
+      body: Marker rests at the end. Reveals use opacity only.
+    - title: No JavaScript
+      body: Every line of text is visible in its final state.
 
 footer:
   entity: Jakub Igla JacOps

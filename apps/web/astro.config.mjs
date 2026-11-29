@@ -6,4 +6,6 @@ export default defineConfig({
   site: "https://jacops.pl",
   devToolbar: { enabled: false },
   integrations: [cvPdf()],
+  // The CSP allows same-origin scripts only (ADR-0004), so the motion script must stay a file.
+  vite: { build: { assetsInlineLimit: 0 } },
 });
