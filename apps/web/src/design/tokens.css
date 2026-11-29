@@ -1,7 +1,17 @@
-/* Editorial Stage tokens: the dark stage is the one approved theme, whatever the system setting. */
+/* Editorial Stage tokens, the single source for the build. Dark is the base; the light theme
+   follows the system setting. */
 :root {
   --font-heading: "Fraunces Variable", Georgia, serif;
   --font-body: "Manrope Variable", system-ui, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 19px;
+  --text-lg: 24px;
+  --text-xl: 26px;
+  --text-2xl: 36px;
+  --text-3xl: 40px;
+  --text-hero: 68px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -17,6 +27,8 @@
   --ease-stage: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-fast: 150ms;
   --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --duration-stage: 900ms;
   --bg: #111014;
   --surface: #19171d;
   --text: #f3eee6;
@@ -24,7 +36,26 @@
   --accent: #ff8a66;
   --on-accent: #1a1210;
   --border: #3a363f;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 6px 16px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 18px 40px rgb(0 0 0 / 0.5);
   color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f2ea;
+    --surface: #ece6da;
+    --text: #1a1714;
+    --muted: #5c554c;
+    --accent: #a63a1a;
+    --on-accent: #ffffff;
+    --border: #d2cabc;
+    --shadow-sm: 0 1px 2px rgb(26 23 20 / 0.12);
+    --shadow-md: 0 6px 16px rgb(26 23 20 / 0.14);
+    --shadow-lg: 0 18px 40px rgb(26 23 20 / 0.18);
+    color-scheme: light;
+  }
 }
 
 * {
@@ -36,7 +67,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 19px;
+  font-size: var(--text-md);
   line-height: 1.5;
 }
 
