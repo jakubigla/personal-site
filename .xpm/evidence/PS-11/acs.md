@@ -1,6 +1,6 @@
 # PS-11 acceptance criteria
 
-Source: taken from the ticket as written.
+Source: confirmed by the operator.
 
 ## Acceptance Criteria
 
@@ -9,7 +9,7 @@ Source: taken from the ticket as written.
 - AC3: Changing a proof item in the content file changes the rendered strip without any layout code change. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC3)
 - AC4: No proof item names a client or combines facts that identify one. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC4)
 - AC5: The timeline lists every career entry from the content file, newest first. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC1)
-- AC6: Each entry shows the employer or company, the years and a short description. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC2)
+- AC6: [po-signoff] Each entry shows the employer or company, the years and a short description. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC2)
 - AC7: On a desktop-width viewport the entry cards alternate left and right of a centre line, with a node dot on the line per role. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC3)
 - AC8: On a 360 px wide viewport the entries show in a single column. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC4)
 - AC9: With JavaScript off the full timeline, including the centre line, is visible. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC5)
