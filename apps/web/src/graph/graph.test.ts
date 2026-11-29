@@ -2,9 +2,10 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { startEngine, type Motion, type MotionFrame } from "../motion/engine";
 import { FRAME_WINDOW_MS, IDLE_STOP_MS, LOW_CORES } from "../motion/policy";
-import { EDGES, NODES } from "./data";
+import { EDGES, NODES, type GraphNode } from "./data";
 import { GRAPH_MAX_ALPHA, LAYER_DEPTH, PARALLAX_PX, startGraph, type Host } from "./graph";
-import { orderedPosition } from "./scene";
+import { parseCurve } from "./ease";
+import { buildScene, orderedPosition } from "./scene";
 
 // The real token file: the fake browser serves its values, so the graph reads what ships.
 const tokenCss = readFileSync(new URL("../design/tokens.css", import.meta.url), "utf8");
@@ -15,9 +16,19 @@ const baseTokens = (name: string) =>
 // by hand, media queries it flips, and a canvas that records what is drawn. The page has no
 // acts, as when the motion demo is switched off.
 function fakeBrowser(
-  opts: { reduced?: boolean; fine?: boolean; scroll?: number; cores?: number } = {},
+  opts: {
+    reduced?: boolean;
+    fine?: boolean;
+    hover?: boolean;
+    scroll?: number;
+    cores?: number;
+  } = {},
 ) {
-  const media = { reduced: opts.reduced ?? false, fine: opts.fine ?? true };
+  const media = {
+    reduced: opts.reduced ?? false,
+    fine: opts.fine ?? true,
+    hover: opts.hover ?? true,
+  };
   const overrides: Record<string, string> = {};
   const schemeListeners: (() => void)[] = [];
   const listeners = new Map<string, ((e: never) => void)[]>();
@@ -27,24 +38,31 @@ function fakeBrowser(
   const calls = {
     arcs: [] as [number, number][],
     lines: 0,
+    // Each access path as drawn: where it starts and where it ends.
+    segments: [] as { from: [number, number]; to: [number, number] }[],
     frames: 0,
     draws: 0,
     strokes: 0,
     fills: 0,
   };
+  let pen: [number, number] = [0, 0];
   const ctx = {
     setTransform() {},
     clearRect() {
       calls.arcs = [];
       calls.lines = 0;
+      calls.segments = [];
       calls.strokes = 0;
       calls.fills = 0;
       calls.draws++;
     },
     beginPath() {},
-    moveTo() {},
-    lineTo() {
+    moveTo(x: number, y: number) {
+      pen = [x, y];
+    },
+    lineTo(x: number, y: number) {
       calls.lines++;
+      calls.segments.push({ from: pen, to: [x, y] });
     },
     stroke() {
       calls.strokes++;
@@ -78,7 +96,13 @@ function fakeBrowser(
     matchMedia(q: string) {
       return {
         get matches() {
-          return q.includes("reduce") ? media.reduced : media.fine;
+          if (q.includes("reduce")) return media.reduced;
+          if (q.includes("color-scheme")) return false;
+          // Each clause of a pointer query is its own flag, so dropping one is seen.
+          return (
+            (!q.includes("pointer: fine") || media.fine) &&
+            (!q.includes("hover: hover") || media.hover)
+          );
         },
         addEventListener(_type: string, fn: () => void) {
           if (q.includes("color-scheme")) schemeListeners.push(fn);
@@ -225,6 +249,16 @@ describe("a hidden tab", () => {
 // node at its ordered position (the canvas is 1000 x 1000 at ratio 1, with no parallax).
 function expectCompleteOrderedDraw(b: ReturnType<typeof fakeBrowser>) {
   expect(b.calls.lines).toBe(EDGES.length);
+  // Every path runs the whole way: from its first node's ordered position to its second's.
+  const ordered = (id: string) => orderedPosition(NODES.find((n) => n.id === id) as GraphNode);
+  EDGES.forEach((edge, i) => {
+    const [from, to] = [ordered(edge.from), ordered(edge.to)];
+    const seg = b.calls.segments[i];
+    expect(seg.from[0]).toBeCloseTo(from.x * 1000, 6);
+    expect(seg.from[1]).toBeCloseTo(from.y * 1000, 6);
+    expect(seg.to[0]).toBeCloseTo(to.x * 1000, 6);
+    expect(seg.to[1]).toBeCloseTo(to.y * 1000, 6);
+  });
   expect(b.calls.arcs).toHaveLength(NODES.length);
   NODES.forEach((node, i) => {
     const at = orderedPosition(node);
@@ -312,10 +346,60 @@ describe("the engine's progress", () => {
   });
 });
 
+describe("the motion tokens", () => {
+  // One frame at progress 1 after a stretch at progress 0, with the tokens the page serves
+  // overridden; returns how many access paths that frame draws.
+  const pathsAfterOneFrame = (overrides: Record<string, string>) => {
+    const b = fakeBrowser();
+    Object.assign(b.overrides, overrides);
+    const frames: ((frame: MotionFrame) => void)[] = [];
+    const motion: Motion = {
+      onFrame: (fn) => frames.push(fn),
+      onVariant: (fn) => fn("full"),
+      wake() {},
+    };
+    startGraph(b.canvas, motion, b.win);
+    frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 1, idle: 0 }));
+    return b.calls.lines;
+  };
+
+  it("takes the follow time from --duration-follow: none means one frame lands on the target", () => {
+    expect(pathsAfterOneFrame({ "--duration-follow": "0ms" })).toBe(EDGES.length);
+  });
+
+  it("takes the follow time from --duration-follow: a long one barely moves in one frame", () => {
+    expect(pathsAfterOneFrame({ "--duration-follow": "100000ms" })).toBe(0);
+  });
+
+  it("passes the --ease-standard curve to the scene", () => {
+    const curve = "cubic-bezier(0.8, 0, 0.9, 0.2)";
+    const b = fakeBrowser();
+    b.overrides["--duration-follow"] = "0ms";
+    b.overrides["--ease-standard"] = curve;
+    const frames: ((frame: MotionFrame) => void)[] = [];
+    const motion: Motion = {
+      onFrame: (fn) => frames.push(fn),
+      onVariant: (fn) => fn("full"),
+      wake() {},
+    };
+    startGraph(b.canvas, motion, b.win);
+    frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 0.5, idle: 0 }));
+    const expected = buildScene(0.5, 5000, 1, parseCurve(curve));
+    const linear = buildScene(0.5, 5000, 1);
+    expect(b.calls.arcs).toHaveLength(NODES.length);
+    expected.nodes.forEach((n, i) => {
+      expect(b.calls.arcs[i][0]).toBeCloseTo(n.x * 1000, 6);
+      expect(b.calls.arcs[i][1]).toBeCloseTo(n.y * 1000, 6);
+    });
+    // The curve really bends the move: the same frame with no easing lands elsewhere.
+    expect(Math.abs(linear.nodes[0].y - expected.nodes[0].y)).toBeGreaterThan(0.01);
+  });
+});
+
 describe("pointer parallax", () => {
   // How far each node moved, in x and y, after the pointer settles at the given spot.
-  const shifts = (pointer: object, fine: boolean) => {
-    const b = fakeBrowser({ fine });
+  const shifts = (pointer: object, fine: boolean, hover = true) => {
+    const b = fakeBrowser({ fine, hover });
     start(b);
     runToRest(b);
     const before = b.calls.arcs.map(([x, y]) => [x, y]);
@@ -352,8 +436,14 @@ describe("pointer parallax", () => {
     expect(largest(shifts({ pointerType: "pen", clientX: 1000, clientY: 500 }, true))).toBe(0);
   });
 
-  it("does nothing when the primary pointer is coarse or cannot hover", () => {
+  it("does nothing when the primary pointer is coarse", () => {
     expect(largest(shifts({ pointerType: "mouse", clientX: 1000, clientY: 500 }, false))).toBe(0);
+  });
+
+  it("does nothing for a fine pointer that cannot hover", () => {
+    expect(
+      largest(shifts({ pointerType: "mouse", clientX: 1000, clientY: 500 }, true, false)),
+    ).toBe(0);
   });
 });
 
