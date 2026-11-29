@@ -31,7 +31,7 @@ html text: About 15 | platform engineers led in my practice
 e2e/exercise-web.spec.ts:51:1 › AC3: changing a proof item in the content file changes the rendered strip
 ::xpm-ac AC3::
 
-built to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-86494/dist contains changed value: true
+built to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-74892/dist contains changed value: true
 
 layout file holds no proof literal
 
@@ -125,4 +125,4 @@ e2e/exercise-web.spec.ts:229:1 › AC16: footer shows the NIP next to the entity
 
 "Jakub Igla JacOps, NIP [NIP redacted]. This site sets no cookies and does no tracking."
 
-  16 passed (13.7s)
+  16 passed (11.6s)
