@@ -29,6 +29,7 @@
   --duration-base: 300ms;
   --duration-slow: 600ms;
   --duration-stage: 900ms;
+  --duration-follow: 220ms;
   --bg: #111014;
   --surface: #19171d;
   --text: #f3eee6;

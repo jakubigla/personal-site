@@ -7,6 +7,7 @@ import {
   actProgress,
   chooseVariant,
   createFrameMonitor,
+  pageProgress,
 } from "./policy";
 
 const capable = { reducedMotion: false, cores: 8, memoryGb: 8 };
@@ -114,5 +115,19 @@ describe("actProgress", () => {
     expect(a).toBeGreaterThan(0);
     expect(b).toBeGreaterThan(a);
     expect(b).toBeLessThanOrEqual(1);
+  });
+});
+
+describe("pageProgress", () => {
+  it("runs from 0 at the top to 1 at the bottom and stays inside that range", () => {
+    expect(pageProgress(0, 3000, 1000)).toBe(0);
+    expect(pageProgress(1000, 3000, 1000)).toBe(0.5);
+    expect(pageProgress(2000, 3000, 1000)).toBe(1);
+    expect(pageProgress(2500, 3000, 1000)).toBe(1);
+    expect(pageProgress(-50, 3000, 1000)).toBe(0);
+  });
+
+  it("stays at 0 on a page that does not scroll", () => {
+    expect(pageProgress(0, 800, 1000)).toBe(0);
   });
 });
