@@ -1,0 +1,45 @@
+{
+  "ticket": "PS-12",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/3K67DdnN7kC256RHemMH6T",
+  "screens": [
+    {
+      "name": "og-card",
+      "acs": [
+        "AC2",
+        "AC6",
+        "AC9",
+        "AC10"
+      ],
+      "png": "og-card@desktop.png",
+      "sha256": "6a5e31211c2576e84d75011ab4fe6225b7df02ce2d64494132b5303047b3bf39",
+      "mobile_png": "og-card@mobile.png",
+      "mobile_sha256": "014213f67b9d566d054cb9083a35b070c11dde0bc94d8191166c6fd55bd43f80",
+      "state": "the 1200 x 627 preview image rendered from the content file: name Jakub Igla, role Principal Data Platform Architect, the value statement, Champion status as text, dark theme, no badge and no portrait"
+    },
+    {
+      "name": "home-dark",
+      "acs": [
+        "AC12",
+        "AC14"
+      ],
+      "png": "home-dark@desktop.png",
+      "sha256": "7062f2deee614ee98426db0594b81d98d72dc639444341c391f08e7594f5329d",
+      "mobile_png": "home-dark@mobile.png",
+      "mobile_sha256": "c358b928a5f4eb01031ce2f5826132cbc198fa50507f5cb58c0de48fbd6ab7bd",
+      "state": "home page, system theme set to dark, content file as shipped, motion off or at rest"
+    },
+    {
+      "name": "home-light",
+      "acs": [
+        "AC13",
+        "AC14"
+      ],
+      "png": "home-light@desktop.png",
+      "sha256": "43534b7d79f5245d12c876a22b0ec398ba83c2b94e699cc2364bb7fdd848b61c",
+      "mobile_png": "home-light@mobile.png",
+      "mobile_sha256": "e9be2bfd5d1362c5624ff88ba07997072f77c5a9b3bdf3cc3e31165d84da9227",
+      "state": "home page, system theme set to light (ink lines on ivory paper), content file as shipped, motion off or at rest"
+    }
+  ]
+}

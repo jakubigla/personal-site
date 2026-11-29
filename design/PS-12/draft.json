@@ -1,0 +1,5 @@
+{"screens":[
+{"name":"og-card","acs":["AC2","AC6","AC9","AC10"],"state":"the 1200 x 627 preview image rendered from the content file: name Jakub Igla, role Principal Data Platform Architect, the value statement, Champion status as text, dark theme, no badge and no portrait","reference":false},
+{"name":"home-dark","acs":["AC12","AC14"],"state":"home page, system theme set to dark, content file as shipped, motion off or at rest"},
+{"name":"home-light","acs":["AC13","AC14"],"state":"home page, system theme set to light (ink lines on ivory paper), content file as shipped, motion off or at rest"}
+],"link":"https://claude.ai/artifact/3K67DdnN7kC256RHemMH6T","notes":[]}
