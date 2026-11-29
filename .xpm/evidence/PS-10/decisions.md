@@ -1,0 +1,1 @@
+- Contact section stays the footer (id contact): it already links mailto, LinkedIn and GitHub from the content file. Section order is a section_order list in the content file; the footer always closes the page. Portrait and badge files must exist under public/ or the build fails. How I deliver keeps its flag off with placeholder body, so the slot renders only when switched on.
