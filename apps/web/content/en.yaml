@@ -2,7 +2,9 @@
 # A section renders only while its flag below is true.
 sections:
   hero: true
+  proof_strip: true
   how_i_deliver: false # reserved slot, switched on by a later change
+  timeline: true
   footer: true
 
 # Each contact fact lives here once; links elsewhere name it with `to:`.
@@ -23,9 +25,48 @@ hero:
     label: LinkedIn
     to: linkedin
 
+# 4 to 6 items. Words and roles only: never a client, a sector finer than one word, or a count that
+# could identify one.
+proof:
+  items:
+    - value: 20 years
+      label: in technology
+    - value: 6-7 years
+      label: building on Databricks
+    - value: Champion
+      label: Databricks Partner Champion, 2026
+    - value: Former RSA
+      label: Resident Solutions Architect, Databricks Professional Services
+    - value: About 15
+      label: platform engineers led in my practice
+
 how_i_deliver:
   title: How I deliver
   body: Placeholder text until this section is written.
+
+# Newest first on the page whatever the order here; a role without `end` is current.
+timeline:
+  title: Experience
+  entries:
+    - employer: Xebia
+      start: 2025
+      description: Principal Data Platform Architect for Databricks platforms and their governance.
+    - employer: GetInData
+      start: 2021
+      end: 2025
+      description: Platform and data engineering consulting, from Terraform delivery to streaming platforms.
+    - employer: Zuhlke
+      start: 2020
+      end: 2021
+      description: Engineering consulting on cloud platforms and delivery.
+    - employer: Valtech London
+      start: 2014
+      end: 2020
+      description: Platform and DevOps engineering in a consultancy.
+    - employer: Own software company
+      start: 2010
+      end: 2015
+      description: Founded and ran a software company.
 
 footer:
   entity: Jakub Igla JacOps

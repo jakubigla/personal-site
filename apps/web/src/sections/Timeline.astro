@@ -1,0 +1,102 @@
+---
+import type { Content } from "../content/schema";
+
+interface Props {
+  section: Content["timeline"];
+}
+const { section } = Astro.props;
+---
+
+<section class="section" id="timeline">
+  <h2>{section.title}</h2>
+  <ol>
+    {
+      section.entries.map((entry) => (
+        <li>
+          <span class="node" aria-hidden="true" />
+          <article>
+            <h3>{entry.employer}</h3>
+            <p class="years">{entry.years}</p>
+            <p class="description">{entry.description}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  /* The line and the dots are plain CSS, so the whole timeline shows with JavaScript off. */
+  ol {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ol::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+    background: var(--border);
+  }
+  li {
+    position: relative;
+    padding: 0 0 var(--space-5) var(--space-6);
+  }
+  .node {
+    position: absolute;
+    top: var(--space-5);
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  article {
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 400;
+  }
+  .years {
+    margin: var(--space-1) 0 var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+  .description {
+    margin: 0;
+    font-size: var(--text-base);
+  }
+  @media (min-width: 48rem) {
+    ol::before {
+      left: 50%;
+      margin-left: -1px;
+    }
+    li {
+      width: 50%;
+      padding: 0 var(--space-6) var(--space-5) 0;
+    }
+    li:nth-child(even) {
+      margin-left: auto;
+      padding: 0 0 var(--space-5) var(--space-6);
+    }
+    .node {
+      left: auto;
+      right: -7px;
+    }
+    li:nth-child(even) .node {
+      right: auto;
+      left: -7px;
+    }
+  }
+</style>

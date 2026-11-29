@@ -118,6 +118,55 @@ describe("static build", () => {
     expect(relabelled.html).toMatch(/href="\/cv\.pdf"[^>]*>\s*Download my CV/);
   });
 
+  it("renders each proof item as text from the content file, 4 to 6 of them", () => {
+    const strip = /<section[^>]*id="proof"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+    const items = strip.match(/<li[\s>]/g) ?? [];
+    expect(items.length).toBeGreaterThanOrEqual(4);
+    expect(items.length).toBeLessThanOrEqual(6);
+    expect(strip).toMatch(
+      /<li[^>]*>\s*<[^>]+>\s*20 years\s*<\/[^>]+>\s*<[^>]+>\s*in technology\s*</,
+    );
+  });
+
+  it("changes the proof strip from the content file alone", () => {
+    const changed = build(
+      "proof-changed",
+      committed.replace(/^( {4}- value:) 20 years$/m, "$1 21 years"),
+    );
+    expect(changed.run.status).toBe(0);
+    expect(changed.html).toContain("21 years");
+    expect(base.html).not.toContain("21 years");
+  });
+
+  it("omits the proof strip and the timeline while their flags are off", () => {
+    const off = build(
+      "proof-timeline-off",
+      committed
+        .replace(/proof_strip: true/, "proof_strip: false")
+        .replace(/timeline: true/, "timeline: false"),
+    );
+    expect(off.run.status).toBe(0);
+    expect(off.html).not.toContain('id="proof"');
+    expect(off.html).not.toContain('id="timeline"');
+  });
+
+  it("lists every career entry newest first with employer, years and description", () => {
+    const section = /<section[^>]*id="timeline"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+    const employers = ["Xebia", "GetInData", "Zuhlke", "Valtech London", "Own software company"];
+    const at = employers.map((name) => section.indexOf(name));
+    expect(at.every((i) => i >= 0)).toBe(true);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    expect(section).toContain("2025-now");
+    expect(section).toContain("2021-2025");
+    expect(section).toContain("Founded and ran a software company.");
+  });
+
+  it("puts a node dot on the centre line for each role", () => {
+    const section = /<section[^>]*id="timeline"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+    expect(section.match(/<li[\s>]/g)).toHaveLength(5);
+    expect(section.match(/class="[^"]*\bnode\b/g)).toHaveLength(5);
+  });
+
   it("is readable without JavaScript: the text is in the HTML and no script ships", () => {
     expect(base.html).toContain("<h1");
     expect(base.html).not.toMatch(/<script/i);

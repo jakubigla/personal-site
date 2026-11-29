@@ -14,7 +14,9 @@ const link = z.strictObject({
 const contentFileSchema = z.strictObject({
   sections: z.strictObject({
     hero: z.boolean(),
+    proof_strip: z.boolean(),
     how_i_deliver: z.boolean(),
+    timeline: z.boolean(),
     footer: z.boolean(),
   }),
   contact: z.strictObject({
@@ -30,9 +32,34 @@ const contentFileSchema = z.strictObject({
     primary_link: link,
     secondary_link: link,
   }),
+  proof: z.strictObject({
+    // A strip reads as proof only at a glance: fewer than 4 looks thin, more than 6 stops being scannable.
+    items: z
+      .array(z.strictObject({ value: text, label: text }))
+      .min(4)
+      .max(6),
+  }),
   how_i_deliver: z.strictObject({
     title: text,
     body: text,
+  }),
+  timeline: z.strictObject({
+    title: text,
+    entries: z
+      .array(
+        z
+          .strictObject({
+            employer: text,
+            start: z.number().int().min(1900).max(2100),
+            // Absent means the role is current.
+            end: z.number().int().min(1900).max(2100).optional(),
+            description: text,
+          })
+          .refine((entry) => entry.end === undefined || entry.end >= entry.start, {
+            message: "end is before start",
+          }),
+      )
+      .min(1),
   }),
   footer: z.strictObject({
     entity: text,
@@ -52,8 +79,16 @@ export const contentSchema = contentFileSchema.transform((file) => {
           ? CV_PDF_PATH
           : file.contact[to],
   });
+  const timeline = {
+    ...file.timeline,
+    // Sorted here so the order never depends on how the file happens to list the roles.
+    entries: file.timeline.entries
+      .map((entry) => ({ ...entry, years: `${entry.start}-${entry.end ?? "now"}` }))
+      .sort((a, b) => b.start - a.start || (b.end ?? Infinity) - (a.end ?? Infinity)),
+  };
   return {
     ...file,
+    timeline,
     hero: {
       ...file.hero,
       primary_link: resolve(file.hero.primary_link),
