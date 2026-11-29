@@ -1,0 +1,32 @@
+{
+  "ticket": "PS-14",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/CxUDobyC7DT8YPZ3EqjhBD",
+  "screens": [
+    {
+      "name": "not-found-dark",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "png": "not-found-dark@desktop.png",
+      "sha256": "f811b9a4e1b4f87d777904b764740ce6d68db1964b148fa22828d59e94609bc8",
+      "mobile_png": "not-found-dark@mobile.png",
+      "mobile_sha256": "cb2165846a2cafc3984ae82ecd3065f1d990315ba78df0ae38acfa36428e2662",
+      "state": "visitor requested an unknown path, dark theme (system setting); the custom 404 page shows the 404 mark, 'Page not found' and a link back to the main page"
+    },
+    {
+      "name": "not-found-light",
+      "acs": [
+        "AC2",
+        "AC3"
+      ],
+      "png": "not-found-light@desktop.png",
+      "sha256": "4e54015ebe1f330fc4c5de358aa198506123603c157c07ddb931743179d4e75a",
+      "mobile_png": "not-found-light@mobile.png",
+      "mobile_sha256": "88bd099c257657992e80fb43db7ff3c8b182f393bba725f4df99127c66f14c96",
+      "state": "same 404 page, light theme (system setting)"
+    }
+  ]
+}
