@@ -22,19 +22,21 @@ import Base from "../layouts/Base.astro";
   .code {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: var(--text-hero);
+    font-size: clamp(88px, 11vw, 144px);
+    line-height: 1;
     color: var(--accent);
   }
   h1 {
     margin: 0;
-    font-size: clamp(var(--text-xl), 4vw, var(--text-3xl));
+    font-size: clamp(var(--text-2xl), 5vw, 62px);
   }
   p {
     margin: 0;
   }
   .button {
     display: inline-block;
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-3) 22px;
+    line-height: 1.4;
     border-radius: var(--radius-md);
     border: 1px solid var(--accent);
     background: var(--accent);
