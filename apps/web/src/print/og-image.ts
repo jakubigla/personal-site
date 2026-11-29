@@ -14,8 +14,8 @@ export function ogImage(): AstroIntegration {
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const out = fileURLToPath(dir).replace(/\/$/, "");
-        // Shares the CV PDF's switch: both need the browser, and tests that only read the page skip it.
-        if (process.env.SKIP_CV_PDF === "1") {
+        // SKIP_BROWSER_RENDER covers both build-time browser renders (this image and the CV PDF); tests that only read the page set it.
+        if (process.env.SKIP_BROWSER_RENDER === "1") {
           await rm(join(out, "og"), { recursive: true, force: true });
           return;
         }

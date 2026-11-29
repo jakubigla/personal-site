@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { inflateSync } from "node:zlib";
 import { parse } from "yaml";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -46,6 +47,23 @@ const pngSize = (file: string) => {
     height: bytes.readUInt32BE(20),
   };
 };
+
+// The first pixel of a PNG as [r, g, b]. Every PNG filter reduces to the raw byte at x = 0 of the
+// first row (nothing sits left of it or above it), so no full decoder is needed.
+function firstPixel(file: string) {
+  const bytes = readFileSync(file);
+  const channels = bytes[25] === 6 ? 4 : 3; // colour type 6 is RGBA, 2 is RGB; both 8-bit
+  const idat: Buffer[] = [];
+  for (let at = 8; at < bytes.length;) {
+    const length = bytes.readUInt32BE(at);
+    if (bytes.toString("latin1", at + 4, at + 8) === "IDAT") {
+      idat.push(bytes.subarray(at + 8, at + 8 + length));
+    }
+    at += 12 + length;
+  }
+  const row = inflateSync(Buffer.concat(idat));
+  return { channels, rgb: [row[1], row[2], row[3]] };
+}
 
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
@@ -104,16 +122,25 @@ describe("link preview", () => {
     expect(existsSync(join(base.outDir, "og"))).toBe(false);
   });
 
+  it("draws the card in the dark theme whatever the build machine's system setting is", () => {
+    const { rgb } = firstPixel(join(base.outDir, "og.png"));
+    expect(rgb).toEqual([17, 16, 20]); // --bg of the dark theme, #111014
+  });
+
   it("renders the image from the content file, with no hand-made image committed", () => {
     expect(existsSync(join(root, "public/og.png"))).toBe(false);
-    const changed = build(
-      "changed",
+    const before = readFileSync(join(base.outDir, "og.png"));
+    const reroled = build(
+      "reroled",
       committed.replace(/^( {2}role:).*$/m, '$1 "A different headline entirely"'),
     );
-    expect(changed.run.status).toBe(0);
-    expect(metaTags(changed.html)["og:title"]).toContain("A different headline entirely");
-    const before = readFileSync(join(base.outDir, "og.png"));
-    const after = readFileSync(join(changed.outDir, "og.png"));
-    expect(after.equals(before)).toBe(false);
+    expect(reroled.run.status).toBe(0);
+    expect(metaTags(reroled.html)["og:title"]).toContain("A different headline entirely");
+    expect(readFileSync(join(reroled.outDir, "og.png")).equals(before)).toBe(false);
+    // The name alone: a name hard-coded in the card would leave this image unchanged.
+    const renamed = build("renamed", committed.replace(/^( {2}name:).*$/m, "$1 Another Name"));
+    expect(renamed.run.status).toBe(0);
+    expect(metaTags(renamed.html)["og:title"]).toContain("Another Name");
+    expect(readFileSync(join(renamed.outDir, "og.png")).equals(before)).toBe(false);
   });
 });

@@ -13,8 +13,8 @@ export function cvPdf(): AstroIntegration {
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const out = fileURLToPath(dir).replace(/\/$/, "");
-        // Unit tests that only inspect the page skip the browser to stay fast on a shared machine.
-        if (process.env.SKIP_CV_PDF === "1") {
+        // SKIP_BROWSER_RENDER covers both build-time browser renders (the CV PDF and the preview image); tests that only read the page set it to stay fast on a shared machine.
+        if (process.env.SKIP_BROWSER_RENDER === "1") {
           await rm(join(out, "cv"), { recursive: true, force: true });
           return;
         }

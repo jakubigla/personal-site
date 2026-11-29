@@ -31,7 +31,7 @@ function build(name: string, contentText: string) {
       ...process.env,
       CONTENT_FILE: contentFile,
       PUBLIC_DIR: join(work, "public"),
-      SKIP_CV_PDF: "1",
+      SKIP_BROWSER_RENDER: "1",
     },
     encoding: "utf8",
   });
