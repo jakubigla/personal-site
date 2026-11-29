@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "PS-15",
+  "ticket": "PS-15",
+  "title": "PS-15 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/65/files",
+  "feature_label": "Hero, selected work, offer and certifications - PR #65 diff (not deployed) - PR #65 diff (not deployed)",
+  "frs": [
+    "FR-001",
+    "FR-006",
+    "FR-008",
+    "FR-009",
+    "FR-012",
+    "FR-015"
+  ],
+  "pr": 65,
+  "steps": [
+    {
+      "label": "Open the home page and confirm the main heading reads Jakub Igla, with the headline Principal Data Platform Architect. Databricks Partner Champion. and the one-line value statement under it, and no JacOps in the hero."
+    },
+    {
+      "label": "Click the primary button in the hero and confirm it takes you to the contact links."
+    },
+    {
+      "label": "Scroll to Selected work and confirm there are between four and six glass cards, each with an anonymized label, years, problem, what was built, outcome and tech pills, and no real client name."
+    },
+    {
+      "label": "Scroll to How I can help and confirm exactly four items, each saying who it is for and what you get, with no rates or availability, followed by the line RFP response that won a multi-million contract."
+    },
+    {
+      "label": "Scroll to the certifications and confirm the eight listed, and under Speaking only SQLDay Lite 2026 (Gdansk, 25 Sep 2026) with its talk title."
+    },
+    {
+      "label": "Reload with JavaScript turned off and confirm every section's text is still present."
+    }
+  ],
+  "generated_at": "2026-11-29T21:45:26Z"
+}
