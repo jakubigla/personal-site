@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "PS-12",
+  "ticket": "PS-12",
+  "title": "PS-12 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/60/files",
+  "feature_label": "Link preview card and system theme - PR #60 diff (not deployed)",
+  "frs": [
+    "FR-024",
+    "FR-027"
+  ],
+  "pr": 60,
+  "steps": [
+    {
+      "label": "Build the site and open the built home page source: the head has the title, description, canonical URL, og:title, og:description, og:image, og:url and og:type."
+    },
+    {
+      "label": "Check that og:image is an absolute URL on the site's own origin and the head declares og:image:width 1200 and og:image:height 627."
+    },
+    {
+      "label": "Open the generated og.png and confirm it is 1200 x 627 and shows the name, role and value statement from the content file."
+    },
+    {
+      "label": "Open the page's JSON-LD block and confirm it is a Person with name, job title and the LinkedIn and GitHub links."
+    },
+    {
+      "label": "Open the page with the system set to dark, then to light, and confirm each theme shows; switch the system setting while the page is open and confirm it follows without a reload."
+    }
+  ],
+  "generated_at": "2026-11-29T19:38:42Z"
+}

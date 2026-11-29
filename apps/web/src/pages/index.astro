@@ -1,6 +1,7 @@
 ---
 import { loadContent } from "../content/load";
 import { MAIN_SECTIONS } from "../content/schema";
+import { buildSeo } from "../head/seo";
 import Base from "../layouts/Base.astro";
 import Hero from "../sections/Hero.astro";
 import HowIDeliver from "../sections/HowIDeliver.astro";
@@ -9,6 +10,7 @@ import Footer from "../sections/Footer.astro";
 
 const content = loadContent();
 const { sections, section_order } = content;
+const seo = buildSeo(content, Astro.site as URL);
 
 // One explicit row per section name, so a section can never fall back to rendering as another
 // one. An id the content file names that is not in MAIN_SECTIONS already fails the schema.
@@ -29,7 +31,7 @@ if (unrendered.length) {
 }
 ---
 
-<Base title={`${content.hero.name} - ${content.hero.role}`} description={content.hero.value_statement}>
+<Base seo={seo}>
   <main>
     {
       section_order

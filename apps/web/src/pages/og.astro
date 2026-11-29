@@ -1,0 +1,87 @@
+---
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/manrope";
+import "../design/tokens.css";
+import { loadContent } from "../content/load";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "../head/seo";
+
+// The source of og.png: the build screenshots this page, then drops it from the output.
+const { hero, champion } = loadContent();
+
+const nodes = [[721, 34], [861, 124], [1000, 4], [1091, 164], [821, 244], [941, 273], [971, 434]];
+const edges = [[0, 1], [1, 2], [2, 3], [1, 5], [2, 5], [3, 5], [4, 5], [4, 6], [3, 6]];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{hero.name} - {hero.role}</title>
+  </head>
+  <body>
+    <main>
+      <svg class="graph" viewBox={`0 0 ${OG_IMAGE_WIDTH} ${OG_IMAGE_HEIGHT}`} aria-hidden="true">
+        {edges.map(([from, to]) => (
+          <line x1={nodes[from][0]} y1={nodes[from][1]} x2={nodes[to][0]} y2={nodes[to][1]} />
+        ))}
+        {nodes.map(([x, y]) => <circle cx={x} cy={y} r="5" />)}
+      </svg>
+      <p class="status">{champion.status}</p>
+      <h1>{hero.name}</h1>
+      <p class="role">{hero.role}</p>
+      <p class="statement">{hero.value_statement}</p>
+    </main>
+  </body>
+</html>
+
+<style define:vars={{ width: `${OG_IMAGE_WIDTH}px`, height: `${OG_IMAGE_HEIGHT}px` }}>
+  body {
+    width: var(--width);
+    height: var(--height);
+    overflow: hidden;
+  }
+  main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-7) var(--space-8);
+    background: var(--bg);
+  }
+  .graph {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+  .status {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  h1 {
+    margin: auto 0 0;
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 96px;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+  .role {
+    margin: var(--space-3) 0 0;
+    color: var(--muted);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+  }
+  .statement {
+    margin: var(--space-8) 0 0;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+  }
+</style>
