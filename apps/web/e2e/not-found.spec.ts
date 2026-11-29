@@ -5,6 +5,18 @@ const UNKNOWN = "/no-such-page-here";
 test("an unknown path answers HTTP 404", async ({ request }) => {
   const response = await request.get(UNKNOWN);
   expect(response.status()).toBe(404);
+  // The body is the page this repo ships: it fails when 404.astro is gone.
+  expect(await response.text()).toContain("Page not found");
+});
+
+test("the 404 page is hidden from search and claims no other page's identity", async ({
+  request,
+}) => {
+  const html = await (await request.get(UNKNOWN)).text();
+  expect(html).toContain('<meta name="robots" content="noindex"');
+  expect(html).not.toContain('rel="canonical"');
+  expect(html).not.toContain("og:url");
+  expect(html).not.toContain("application/ld+json");
 });
 
 test("the 404 body is the custom page, in the site's look", async ({ page }) => {

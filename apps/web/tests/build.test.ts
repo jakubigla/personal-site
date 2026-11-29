@@ -69,6 +69,8 @@ describe("static build", () => {
     expect(base.run.status).toBe(0);
     const files = readdirSync(base.outDir, { recursive: true }).map(String);
     expect(files).toContain("index.html");
+    // The CDN maps missing paths to /404.html (infra, CKV_PS_005): the build must emit that file.
+    expect(files).toContain("404.html");
     expect(files.some((f) => f.endsWith(".css")) || base.html.includes("<style")).toBe(true);
     expect(files.some((f) => /\.(mjs|cjs)$/.test(f) && f.includes("server"))).toBe(false);
   });

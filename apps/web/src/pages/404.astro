@@ -1,13 +1,14 @@
 ---
 import { loadContent } from "../content/load";
-import { buildSeo } from "../head/seo";
+import { buildSeo, type Seo } from "../head/seo";
 import Base from "../layouts/Base.astro";
 
 // Content is loaded first, so a broken content file fails the build readably before any page renders.
-const seo = {
+const seo: Seo = {
   ...buildSeo(loadContent(), Astro.site as URL),
   title: "Page not found",
   description: "Page not found",
+  noindex: true,
 };
 ---
 
