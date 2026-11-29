@@ -1,0 +1,62 @@
+{
+  "key": "PS-11",
+  "judge_model": "sonnet",
+  "screens_sha256": "9c01f1aa72b170f4136d4af46a8d55df77e17ebec57b368fdbd42526ba617e59",
+  "round": 1,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 0,
+    "unverified": 3
+  },
+  "screens": [
+    {
+      "name": "proof-strip",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4"
+      ],
+      "verdict": "unverified",
+      "differences": [],
+      "built": {},
+      "side_by_side": null,
+      "reason": "no built screenshot for AC1, AC2, AC3, AC4"
+    },
+    {
+      "name": "timeline",
+      "acs": [
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9"
+      ],
+      "verdict": "unverified",
+      "differences": [],
+      "built": {},
+      "side_by_side": null,
+      "reason": "no built screenshot for AC5, AC6, AC7, AC8, AC9"
+    },
+    {
+      "name": "footer",
+      "acs": [
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16"
+      ],
+      "verdict": "unverified",
+      "differences": [],
+      "built": {},
+      "side_by_side": null,
+      "reason": "no built screenshot for AC10, AC11, AC12, AC13, AC14, AC15, AC16"
+    }
+  ],
+  "at": "2026-11-29T17:47:11Z"
+}

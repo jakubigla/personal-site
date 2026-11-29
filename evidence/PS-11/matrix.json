@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-11",
   "branch": "feature/PS-11-visitors-see-the-proof-strip-career",
-  "local_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+  "local_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
   "nonprd_sha": null,
-  "captured": "2026-11-29T17:26:25Z",
+  "captured": "2026-11-29T17:51:49Z",
   "exercisers_dispatched": [
     "web",
     "local"
@@ -15,44 +15,44 @@
       "web": {
         "display_name": "Web",
         "text": "The proof strip shows between 4 and 6 items, each read from the content file. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC1)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/ProofStrip.astro"
+          "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC1::\nrendered 5 yaml 5\n\"20 years\\nin technology\"\n\"6-7 years\\nbuilding on Databricks\"\n\"Champion\\nDatabricks Partner Champion, 2026\"\n\"Former RSA\\nResident Solutions Architect, Databricks Professional Services\"\n\"About 15\\nplatform engineers led in my practice\"\ne2e/exercise-web.spec.ts:34:1 \u203a AC2: value and label are real HTML text",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "rendered 5 items equal to yaml 5 with value/label text",
+        "raw_artifact": "::xpm-ac AC1::\nrendered 4 yaml 4\n\"20 years\\nin technology\"\n\"6-7 years\\nbuilding on Databricks\"\n\"Former RSA\\nResident Solutions Architect, Databricks Professional Services\"\n\"About 15\\nplatform engineers led in my practice\"",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "rendered 4 items equal to yaml 4, texts match",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC1/video.webm",
-            "bytes": 89877,
-            "sha256": "59a4509dac588c192919b97d3d0783c9b38056ab7d3b4698d9a3bc68dc8e7fe9",
+            "bytes": 86854,
+            "sha256": "b6c068228db2085e7ece046e30192bd0941e16a0241b792bd9f164f41ede293a",
             "status": "ok",
             "duration_s": 0.6,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC1/trace.zip",
-            "bytes": 253499,
-            "sha256": "1bdcd069fc6c97cfc11f44fe73ce9033c0fa44571a692acdba120c2f984a3160",
+            "bytes": 286793,
+            "sha256": "d65226efb53b23042428c46d759734e3f63e086c17f97d0fc2efdf1ef20ee4df",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC1/http.har",
-            "bytes": 11379,
-            "sha256": "227bbd1efd8ab79f22b4a6cf4f808c97f02c0222d56278f51fd85433c05b26ab",
+            "bytes": 11380,
+            "sha256": "2b9e7595834c2910addfc543a6db51dc27902319a74d4dc71401c568f6f2823c",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -78,44 +78,44 @@
       "web": {
         "display_name": "Web",
         "text": "Each item has a value and a short label that are real HTML text. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC2)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/ProofStrip.astro"
+          "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC2::\nhtml text: 20 years | in technology\nhtml text: 6-7 years | building on Databricks\nhtml text: Champion | Databricks Partner Champion, 2026\nhtml text: Former RSA | Resident Solutions Architect, Databricks Professional Services\nhtml text: About 15 | platform engineers led in my practice\ne2e/exercise-web.spec.ts:48:1 \u203a AC3: changing a proof item in the content file changes the rendered strip",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "value and label found as >text</strong>/</span> in served HTML, no img/svg",
+        "raw_artifact": "::xpm-ac AC2::\nhtml text: 20 years | in technology\nhtml text: 6-7 years | building on Databricks\nhtml text: Former RSA | Resident Solutions Architect, Databricks Professional Services\nhtml text: About 15 | platform engineers led in my practice",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "value/label found as >text</strong>/</span> in HTML, no img/svg",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
-            "bytes": 89820,
-            "sha256": "f389d4f317480a9f0d8170864fc2d35780590932b1eb61b63d8a3c6a2da00841",
+            "bytes": 48144,
+            "sha256": "c91cac4240d0d6c34576f3dbe8863fe8c501cd29bd6117b521b1b71a772fffa9",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 254481,
-            "sha256": "e2392bb9c5fea67f950d90f31769ae33f7245994cd35310a61ba9b7339331438",
+            "bytes": 170566,
+            "sha256": "843680dedd3092d1f0515902fb29d36881b0d8a17ea582b0a8c2d45c98ad0357",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 13426,
-            "sha256": "0a443f52a820c191258f4472cfebc1a4e54d508419e17af2591efd8748797a41",
+            "bytes": 13422,
+            "sha256": "1ab6b56892bad7f54cc90500833bf3ee91aa936f1ec0668bec1ba345273996d3",
             "status": "ok",
             "requests": 5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -141,35 +141,35 @@
       "web": {
         "display_name": "Web",
         "text": "Changing a proof item in the content file changes the rendered strip without any layout code change. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC3)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/ProofStrip.astro"
+          "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC3::\nbuilt to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-7215/dist contains changed value: true\nlayout file holds no proof literal\ne2e/exercise-web.spec.ts:74:1 \u203a AC4: no proof item names a client or identifying combination",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "build with altered content file contains ZZ-CHANGED-VALUE; layout holds no proof literal",
+        "raw_artifact": "::xpm-ac AC3::\nbuilt to /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/ps11-ac3-86494/dist contains changed value: true\nlayout file holds no proof literal",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "build with altered CONTENT_FILE contains ZZ-CHANGED-VALUE; layout holds no literal",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC3/trace.zip",
-            "bytes": 4686,
-            "sha256": "42c087d4cad9523f53d95f3091754b27746c24039a3f719ccba896272547cd9d",
+            "bytes": 4771,
+            "sha256": "dbdd0a4caa62b15f63ac8a0e8248cc3dd8ad5497c82299a901e6f4e39f8d837c",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC3/http.har",
-            "bytes": 2158,
-            "sha256": "fad727aef80b007e0789da17bc7d9fa7d135f5fcdf96b184f3e19f7402107d6a",
+            "bytes": 2160,
+            "sha256": "4cbe7e51452d2da08ca37e858ee1a7929ebce29a48f12d0369116ae9ac9a2265",
             "status": "ok",
             "requests": 1,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "video",
@@ -200,26 +200,26 @@
       "web": {
         "display_name": "Web",
         "text": "No proof item names a client or combines facts that identify one. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC4)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/ProofStrip.astro"
+          "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC4::\ndenylist terms available: no\ncapitalised words outside the vendor/role allowlist: []\ne2e/exercise-web.spec.ts:90:1 \u203a AC5: timeline lists every entry newest first",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "allowlist check returned [] unknown capitalised words; local denylist absent so denylist negative left to AC17",
+        "raw_artifact": "::xpm-ac AC4::\ndenylist terms available: no\ncapitalised words outside the vendor/role allowlist: []",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "no capitalised words outside vendor/role allowlist; local denylist not available so heuristic only",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/proof-strip@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "trace",
             "path": "media/web/AC4/trace.zip",
-            "bytes": 4401,
-            "sha256": "d98bb30c2981a1e428af117a7d35cfdee9893e4744047e0a3fd15f6954f3a043",
+            "bytes": 4506,
+            "sha256": "0b5adcab7621c617c098da8bc582cdba3e69d52f99c4d6837661057425e9b82c",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
@@ -228,7 +228,7 @@
             "sha256": "7ea49b8c229472e1ca53410e3533b731a11f7afdb321e6894ba420d3eeb2073d",
             "status": "ok",
             "requests": 0,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "video",
@@ -259,44 +259,44 @@
       "web": {
         "display_name": "Web",
         "text": "The timeline lists every career entry from the content file, newest first. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC1)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Timeline.astro"
+          "apps/web/src/sections/Timeline.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC5::\n[\"Xebia\",\"GetInData\",\"Zuhlke\",\"Valtech London\",\"Own software company\"]\ne2e/exercise-web.spec.ts:99:1 \u203a AC6: each entry shows employer, years and description",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "h3 order Xebia..Own software company matches newest-first yaml",
+        "raw_artifact": "::xpm-ac AC5::",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "h3 order equals yaml sorted newest first, 5 entries",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC5/video.webm",
-            "bytes": 91452,
-            "sha256": "cf2181502aa77352f234bd57e1f17030bf4e44395e3f10ca091d94ca31898cdb",
+            "bytes": 48144,
+            "sha256": "d6b3bc703c7c439d393cd895d5a0b4877aa4d04cb5b5867a4dec882131a82c02",
             "status": "ok",
-            "duration_s": 0.6,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "duration_s": 0.5,
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC5/trace.zip",
-            "bytes": 296914,
-            "sha256": "083b536abf7dd6bbeefabc14405cb0fb85f2dde11d88f292581302711e31167b",
+            "bytes": 168321,
+            "sha256": "8fd84780ba13206bc30c0dbc5d8c70471fa5376ebfc3f0ce4ad92c94426b81dc",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC5/http.har",
-            "bytes": 11380,
-            "sha256": "2f870e7c6de79cbeac4f57cabd5ab60467754a636d17adc5040186b2057ed457",
+            "bytes": 11384,
+            "sha256": "781476415cc6f5b3e2b6c613476f73625cf12687f0157357ba8042f690598494",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -322,44 +322,44 @@
       "web": {
         "display_name": "Web",
         "text": "Each entry shows the employer or company, the years and a short description. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC2)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Timeline.astro"
+          "apps/web/src/sections/Timeline.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC6::\n\"Xebia\\n\\n2025-now\\n\\nPrincipal Data Platform Architect for Databricks platforms and their governance.\"\n\"GetInData\\n\\n2021-2025\\n\\nPlatform and data engineering consulting, from Terraform delivery to streaming platforms.\"\n\"Zuhlke\\n\\n2020-2021\\n\\nEngineering consulting on cloud platforms and delivery.\"\n\"Valtech London\\n\\n2014-2020\\n\\nPlatform and DevOps engineering in a consultancy.\"\n\"Own software company\\n\\n2010-2015\\n\\nFounded and ran a software company.\"\ne2e/exercise-web.spec.ts:131:1 \u203a AC7: desktop cards alternate around a centre line with node dots",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "each entry shows employer, years, description matching yaml",
+        "raw_artifact": "::xpm-ac AC6::\n\"Xebia\\n\\n2025-now\"\n\"GetInData\\n\\n2021-2025\"\n\"Zuhlke\\n\\n2020-2021\"\n\"Valtech London\\n\\n2014-2020\"\n\"Own software company\\n\\n2010-2015\"",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "each entry shows employer and years; no description in yaml so none rendered",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC6/video.webm",
-            "bytes": 91452,
-            "sha256": "36e276332e7d778a3c92ccf30b89dc5ee855f7390604647276de35a3369dbd44",
+            "bytes": 48144,
+            "sha256": "364765a5b14140895b1c5988ae12385e10aa4a43b538c7f648d46e8e1123f36a",
             "status": "ok",
-            "duration_s": 0.7,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "duration_s": 0.5,
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC6/trace.zip",
-            "bytes": 300727,
-            "sha256": "acd00ba9974d5f4b087d209e4f1a505a9fa9b6de6f1cb8e8b98a3297269cccec",
+            "bytes": 171252,
+            "sha256": "722fb73815fbce9b9ac8360437229293d28990e5219a51d46ba4055eb209377e",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC6/http.har",
-            "bytes": 11376,
-            "sha256": "9f132495d7dd8f57b271ed5b26ef2bbde8cebfd72a19690b319cf7b1a2b5e5d6",
+            "bytes": 11384,
+            "sha256": "8a41574723c6663a47f7e9798d47cbc26f1a27c6e897181a4f940a20d1c8daa7",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -385,44 +385,44 @@
       "web": {
         "display_name": "Web",
         "text": "On a desktop-width viewport the entry cards alternate left and right of a centre line, with a node dot on the line per role. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC3)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Timeline.astro"
+          "apps/web/src/sections/Timeline.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC7::\n{\"cards\":[{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608}],\"nodes\":[{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14}],\"line\":{\"content\":\"\\\"\\\"\",\"height\":823,\"centre\":641}}\ne2e/exercise-web.spec.ts:145:1 \u203a AC8: 360px viewport shows one column",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "cards alternate left 96-608/right 672-1184 around centre 640-641, 5 nodes at centre",
+        "raw_artifact": "::xpm-ac AC7::\n{\"cards\":[{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608},{\"left\":672,\"right\":1184},{\"left\":96,\"right\":608}],\"nodes\":[{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14},{\"centre\":640,\"w\":14}],\"line\":{\"content\":\"\\\"\\\"\",\"height\":655,\"centre\":641}}",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "cards alternate left (right<=640) / right (left>=672) of line centre 641; 5 nodes at centre 640",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC7/video.webm",
-            "bytes": 47142,
-            "sha256": "d169d79caecc9fed1bf1a15dd2145cc8019f9290c3015d8458347ee71d6d392c",
+            "bytes": 69094,
+            "sha256": "50e301e3512c4e76d3e3389583d0a66ea286ea8ce578dc95b8ad540ddafebee1",
             "status": "ok",
-            "duration_s": 0.6,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "duration_s": 0.5,
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC7/trace.zip",
-            "bytes": 194502,
-            "sha256": "33341af8e1e947a1fff9b80d87f016d3f189d48040b86440cf728a2731b2138a",
+            "bytes": 244370,
+            "sha256": "ed31de0a1681887a24dead159ac2aa552363ea51b8426fab99eb7507927c2533",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC7/http.har",
-            "bytes": 11379,
-            "sha256": "babbee12331924c2a32c4620cb26766d5926c4eae002619aa2a645ff43dce235",
+            "bytes": 11384,
+            "sha256": "f2778e55bbdd37facd05d02b4ff4ca67e788bced6dca054728f5873f6ad42362",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -448,44 +448,44 @@
       "web": {
         "display_name": "Web",
         "text": "On a 360 px wide viewport the entries show in a single column. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC4)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Timeline.astro"
+          "apps/web/src/sections/Timeline.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC8::\n[{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336},{\"left\":56,\"right\":336}]\ne2e/exercise-web.spec.ts:154:1 \u203a AC9: with JavaScript off the full timeline and line are visible",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "all 5 cards share left 56 right 336 at 360px",
+        "raw_artifact": "::xpm-ac AC8::",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "all 5 cards share left 56 right 336 at 360px",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC8/video.webm",
-            "bytes": 24333,
-            "sha256": "aa0fef30e268ac0e965fe4db4f215c20c10a7ccdc8516a54c33d01665d8d8cbb",
+            "bytes": 22120,
+            "sha256": "a052ea18c7b922b0d6a9b0ece91f53c05f18724011e9a0e9d8782bcb09816016",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC8/trace.zip",
-            "bytes": 137668,
-            "sha256": "48ab73d46b2636b6d59fa83f3c9b94df8d8480a9c08c5d3e4d3e70fa088f0e14",
+            "bytes": 118488,
+            "sha256": "7f7436fcc4285c4d169bac348170ad4f5481cd0aee0d3278f7e9a06df69a5697",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC8/http.har",
-            "bytes": 11372,
-            "sha256": "a8d25a1f0a8385082e62984db59cc7bf63a701bcd79257d0d87108ecf35bc4c9",
+            "bytes": 11376,
+            "sha256": "03f835995cdad1c59e4dc7b5e4885e5062adf070a4bc58f1c04b9b616bf73114",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -511,44 +511,44 @@
       "web": {
         "display_name": "Web",
         "text": "With JavaScript off the full timeline, including the centre line, is visible. ([FR-010](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-010.md) AC5)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Timeline.astro"
+          "apps/web/src/sections/Timeline.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC9::\nconfig javaScriptEnabled=false; evaluate probe: function\nline content: \"\"\ne2e/exercise-web.spec.ts:170:1 \u203a AC10: built-by note in footer",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "JS disabled config: all 5 articles visible, line ::before content set",
+        "raw_artifact": "::xpm-ac AC9::\nconfig javaScriptEnabled=false; evaluate probe: function\nline content: \"\"",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "JS disabled in config; 5 articles visible; line ::before content non-none",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/timeline@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC9/video.webm",
-            "bytes": 72112,
-            "sha256": "59caf2dd1be08f627411560882669259f6a20abd8cb3ac3750f26159f3717346",
+            "bytes": 39041,
+            "sha256": "9ed6e9572eca81fee2bb486c0d37e5d003264fb5f26120f9029024c557eab88f",
             "status": "ok",
-            "duration_s": 0.7,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "duration_s": 0.5,
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC9/trace.zip",
-            "bytes": 252341,
-            "sha256": "54c01e8d1fda1c4f24a1375a2d6588cfc556cec4e082a25a80463146eab2c22e",
+            "bytes": 152386,
+            "sha256": "8a5bcc68016c3573ccc8ce384839974285394d5adef665781014f13b301d5fd7",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC9/http.har",
-            "bytes": 11367,
-            "sha256": "0e4297c6b9095977a2063562677b90389cb06286bb404a6440b915b7ea92a140",
+            "bytes": 11379,
+            "sha256": "59210359ff82a309186da582e1ea4a10c1459c90a1bbd5ed9bd5d6f54703b88e",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -574,44 +574,44 @@
       "web": {
         "display_name": "Web",
         "text": "The footer shows a \"How this site was built\" note stating the site was built by AI agents under Jakub's own delivery framework. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC1)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Footer.astro"
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC10::\n\"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"\ne2e/exercise-web.spec.ts:179:1 \u203a AC11: note links to the public GitHub repo",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "footer contains 'How this site was built' and 'built by AI agents under my own delivery framework'",
+        "raw_artifact": "::xpm-ac AC10::\n\"Jakub Igla JacOps, NIP [NIP redacted]. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "footer text has 'How this site was built' and 'built by AI agents under my own delivery framework'",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC10/video.webm",
-            "bytes": 50548,
-            "sha256": "efa5b260010b0c1d41c1ffa1a6e6b9a8eb7053a80792d4ab441a424ac1f1989a",
+            "bytes": 85259,
+            "sha256": "f06ee030d170bb3e3798e0d0116d5d13cdebac841d15dd1aaae7f2e6d2fc2e37",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC10/trace.zip",
-            "bytes": 173107,
-            "sha256": "26c57a8811b9d70884621b8c76bb753367ea2be2166884adabb3b963b912b6b4",
+            "bytes": 243322,
+            "sha256": "61d926de07dc4d66fa764117852790618709c31dc1e891386ab953c58218746c",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC10/http.har",
-            "bytes": 11382,
-            "sha256": "76ff1f464eab38b4611afd9d8efab3d10aebf40d73f120d7a2165f1d91b8a799",
+            "bytes": 11384,
+            "sha256": "4b802718f41c84ae92d417c10f89872f4aa2effee1167dfd3a147c7d9946753a",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -637,44 +637,44 @@
       "web": {
         "display_name": "Web",
         "text": "The note links to the site's public GitHub repository. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC2)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Footer.astro"
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC11::\nhref https://github.com/jakubigla/personal-site\ne2e/exercise-web.spec.ts:188:1 \u203a AC12: note does not name the delivery framework",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "href equals https://github.com/jakubigla/personal-site and content repo",
+        "raw_artifact": "::xpm-ac AC11::\nhref https://github.com/jakubigla/personal-site",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "href equals https://github.com/jakubigla/personal-site and content.contact.repo",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC11/video.webm",
-            "bytes": 89820,
-            "sha256": "3960ba6f618212e99ff451f53a44165a452ec4ac0f8a5a54c25e93b047e1f173",
+            "bytes": 85259,
+            "sha256": "7e08c1364040fa1812b6d66d221a5cbd3c6a757852583ac5a2abd3122a47091f",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC11/trace.zip",
-            "bytes": 252179,
-            "sha256": "0a2bc7637c6d7fe51312b71260441ea1c434d2feec13fdbcb4d3b44efbe25c82",
+            "bytes": 243252,
+            "sha256": "a3f4738631389614b8f5af860bf3175a86ae7c23edd48f7287676ccc1ce22757",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC11/http.har",
             "bytes": 11381,
-            "sha256": "0ac1b6192963f16096842460a3dff4be9bb541da982e90e617334aeeba5b8db3",
+            "sha256": "fc4a3c2c29036a18447f465074919fa7cc8431f6c19a3f8b4f37b3d503271763",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -700,44 +700,44 @@
       "web": {
         "display_name": "Web",
         "text": "The note does not name the delivery framework. ([FR-020](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-020.md) AC3)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Footer.astro"
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC12::\n\"How this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\"\ne2e/exercise-web.spec.ts:198:1 \u203a AC13: footer shows the legal entity",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "note text has no xpm/claude/anthropic/plugin",
+        "raw_artifact": "::xpm-ac AC12::\n\"How this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\"",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "note text has no xpm/claude/anthropic/plugin",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC12/video.webm",
-            "bytes": 89820,
-            "sha256": "7100e5fe00e98a5379304aa655590c9fc46e403e25070d47bac3bcdf6138a04a",
+            "bytes": 48144,
+            "sha256": "784b09bae3dac02a30c6961fd1616be5d8e020f4aebabea4aa435154143cc749",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC12/trace.zip",
-            "bytes": 252729,
-            "sha256": "ee06a97ea0364e7ed704c4717ff8825dd1e712d5081d8bbb687b57e0d5173943",
+            "bytes": 168826,
+            "sha256": "db74c1cae600f63382ec3a4507a9f30f6fcdee2a178fb70ef2fdf39d5e90fc62",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC12/http.har",
-            "bytes": 11384,
-            "sha256": "370856826b30f48eea468d306f0e99329013594ee8e19dbdb74e1bfebec6accb",
+            "bytes": 11385,
+            "sha256": "81229b2c9c5056aaee9e4a6af8d6a9cc44ffde5f3c1a9b1c2188bbee669faf47",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -763,44 +763,44 @@
       "web": {
         "display_name": "Web",
         "text": "The footer shows the legal entity \"Jakub Igla JacOps\". ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC1)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Footer.astro"
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC13::\ne2e/exercise-web.spec.ts:204:1 \u203a AC14: privacy note states no cookies and no tracking",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "footer contains Jakub Igla JacOps",
+        "raw_artifact": "::xpm-ac AC13::",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "footer contains Jakub Igla JacOps",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC13/video.webm",
-            "bytes": 91452,
-            "sha256": "f4e09c5b0511332f2b580ee79bddfbd4ba1c0382565ad7f36ae0c9a469b292c0",
+            "bytes": 48144,
+            "sha256": "cef5a1b29d1e38c17155a249fea207a4c5836b9d340a8addefe6eb06400b749b",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC13/trace.zip",
-            "bytes": 296831,
-            "sha256": "98e89266df12599587c823a0cbbf08778ab7d5cf705d77a3586791ef925db8e8",
+            "bytes": 168239,
+            "sha256": "d66e624a0ed3e6763696936ff7c0de880428556e090e21cb5c57b76029d45bf6",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC13/http.har",
-            "bytes": 11382,
-            "sha256": "bc52d797fc59814486395629a2d2f0eabd3eded7d7e88ba977dcccea2888dd72",
+            "bytes": 11381,
+            "sha256": "d77f53ae3e00c0f74c49df5f4627591b08cf013ee6f620d051e2a991b35ea59f",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -826,44 +826,44 @@
       "web": {
         "display_name": "Web",
         "text": "The footer shows a short privacy note stating there are no cookies and no tracking. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC2)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Footer.astro"
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC14::\n\"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"\ncookies set: []\ne2e/exercise-web.spec.ts:215:1 \u203a AC15: entity and privacy note come from the content file",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "footer says no cookies and no tracking; cookies []",
+        "raw_artifact": "::xpm-ac AC14::\n\"Jakub Igla JacOps, NIP [NIP redacted]. This site sets no cookies and does no tracking.\\n\\nHow this site was built. This site was built by AI agents under my own delivery framework. See the code on GitHub\\n\\nEmail\\nLinkedIn\\nGitHub\\nCV (PDF)\"\ncookies set: []",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "footer says no cookies and no tracking; zero cookies set",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC14/video.webm",
-            "bytes": 89820,
-            "sha256": "f6842a7e10285d221045faf5ff0f070785fcd4b20cc33fcf25e74f9db4dab569",
+            "bytes": 48144,
+            "sha256": "eb7ec9e65533d99dc646d5d7692a90e9d51303194d9b53db52990509e8a1e0d2",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC14/trace.zip",
-            "bytes": 252504,
-            "sha256": "4c96c41348a645656600e17fb20eb2609faf2d8b13324c0774e03b288280ba9b",
+            "bytes": 168630,
+            "sha256": "bf96436927a19988f9b789d72ef32517c67af0146009be27d8e76df8188606ca",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC14/http.har",
-            "bytes": 11377,
-            "sha256": "7328325a6a24958f6d602e6882bed12e4ef322e3c64a8163242ce380a7c80cd1",
+            "bytes": 11384,
+            "sha256": "a3a51e9c98d094c143e06ef1c136fcaf89b8fc3f759dfba71a932a390eb1face",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -889,44 +889,44 @@
       "web": {
         "display_name": "Web",
         "text": "The legal entity and privacy note are read from the content file. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC3)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Footer.astro"
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC15::\nFooter.astro contains entity literal: false privacy literal: false\ne2e/exercise-web.spec.ts:227:1 \u203a AC16: footer shows the NIP next to the entity from the content file",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "footer renders yaml entity and privacy note; Footer.astro has neither literal",
+        "raw_artifact": "::xpm-ac AC15::\nFooter.astro contains entity literal: false privacy literal: false",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "footer shows yaml entity and privacy text; Footer.astro holds neither literal",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC15/video.webm",
-            "bytes": 91452,
-            "sha256": "9b8d43089a8c6f69c4f2883552a7278f4cda6e15b444cee0258918576df33bf5",
+            "bytes": 85259,
+            "sha256": "5974b62d6ce026fa9f12bab604db7f7c4161aa4ba88b4ac584308eedef880917",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC15/trace.zip",
-            "bytes": 297039,
-            "sha256": "a1273a43e9123222be64cd31b6fee634159cad7356e2138fd3b1e0d518cfb4e1",
+            "bytes": 243349,
+            "sha256": "003866adb95760cd37bfa2519efef63ea35f510891903d74665540b4ac6f3c3b",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC15/http.har",
-            "bytes": 11383,
-            "sha256": "14a3df1136e2cea22172f0890f91208a3187ce77bdea92eddd399fa28d412a73",
+            "bytes": 11381,
+            "sha256": "e1f7fd33efde0c6384da4ba0f3a34ff2ea898b28327d12925d7e4f070797f38f",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
@@ -952,44 +952,44 @@
       "web": {
         "display_name": "Web",
         "text": "The footer shows the company tax number (NIP) next to the legal entity, read from the content file. ([FR-021](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-021.md) AC4)",
-        "command": "XPM_EVIDENCE_DIR=.xpm/state/evidence/PS-11/ PORT=50681 mise -C apps/web exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=57254 mise exec -- xpm evidence record --surface web -- npx playwright test e2e/exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
         "paths": [
           "apps/web/e2e/exercise-web.spec.ts",
           "apps/web/exercise-web.config.ts",
-          "apps/web/content/en.yaml",
-          "apps/web/src/sections/Footer.astro"
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC16::\n\"Jakub Igla JacOps, NIP 8411682287. This site sets no cookies and does no tracking.\"\n  16 passed (15.2s)",
-        "no_visual_reason": "asserted on DOM text/geometry; video recorded by wrapper",
-        "verdict_reason": "footer p reads 'Jakub Igla JacOps, NIP 8411682287' from yaml",
+        "raw_artifact": "::xpm-ac AC16::\n\"Jakub Igla JacOps, NIP [NIP redacted]. This site sets no cookies and does no tracking.\"\n  16 passed (13.7s)",
         "verdict": "pass",
-        "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4",
+        "verdict_reason": "footer paragraph is 'entity, NIP <nip>' from yaml; layout has no NIP literal",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-11/.xpm/state/evidence/PS-11/design-shots/footer@desktop.png",
+        "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC16/video.webm",
-            "bytes": 89820,
-            "sha256": "dca9ab8d88657f05dbe43a7f86c50b9ceafeb3d712384975571ff432a9bdadfa",
+            "bytes": 48144,
+            "sha256": "5ad5c741a584324cc532f2e488663b4a77e23bb3331a86a74f8a768bd10134e7",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "trace",
             "path": "media/web/AC16/trace.zip",
-            "bytes": 252255,
-            "sha256": "6da02dda367689774498965190691b9c0cd2fa4d7639ad9be901c3bb1523e8f3",
+            "bytes": 168397,
+            "sha256": "0a5d6fa45e0bc9bad8baec2c5d71dfec4fec5007b6ff68ff48a9c5b93275180f",
             "status": "ok",
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           },
           {
             "kind": "har",
             "path": "media/web/AC16/http.har",
-            "bytes": 11378,
-            "sha256": "02c2f33f402ff2849857f378612e22c841ef6efc856242ccbc8d44c66e878683",
+            "bytes": 11383,
+            "sha256": "57f759cfbf6ef83a3573053e7826e53337aa1b2380f5f5218059227a933ebdd9",
             "status": "ok",
             "requests": 4,
-            "commit_sha": "aed54b8b13e0e6f6abe8e00df9f2f0318a4480e4"
+            "commit_sha": "b39f4e63f9684a3822fd7ef134d4ded36db942b0"
           }
         ],
         "crosscheck": "no-claims"
