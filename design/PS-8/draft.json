@@ -1,0 +1,8 @@
+{
+  "screens": [
+    {"name": "graph-dark", "acs": ["AC1", "AC2", "AC4", "AC5"], "state": "dark theme, page scrolled to the end so the graph is ordered with every access path drawn (the reduced variant draws the same); six percent opacity, thin ivory lines and 3 px coral dots, no glow and no labels. The ticket's 'glowing edges on navy' is reconciled with the approved Editorial Stage direction (warm near-black stage, quiet constellation), which wins."},
+    {"name": "graph-light", "acs": ["AC1", "AC2", "AC4", "AC5"], "state": "light theme (system setting), page scrolled to the end so the graph is ordered with every access path drawn; six percent opacity, ink lines on warm paper and 3 px brick-red dots."}
+  ],
+  "link": "https://claude.ai/artifact/3uDGhE4z761wpk9RTsDbDQ",
+  "notes": []
+}

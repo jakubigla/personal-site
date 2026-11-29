@@ -1,0 +1,35 @@
+{
+  "ticket": "PS-8",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/3uDGhE4z761wpk9RTsDbDQ",
+  "screens": [
+    {
+      "name": "graph-dark",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC4",
+        "AC5"
+      ],
+      "png": "graph-dark@desktop.png",
+      "sha256": "f4b1cbafee6f37a0cc94c99caf92be73d4984d96cb1dc65782a8db0a34e9734d",
+      "mobile_png": "graph-dark@mobile.png",
+      "mobile_sha256": "45122adffc75d51b095d23a103e4fe5d82a06df55803ba4e9c7247146361f56d",
+      "state": "dark theme, page scrolled to the end so the graph is ordered with every access path drawn (the reduced variant draws the same); six percent opacity, thin ivory lines and 3 px coral dots, no glow and no labels. The ticket's 'glowing edges on navy' is reconciled with the approved Editorial Stage direction (warm near-black stage, quiet constellation), which wins."
+    },
+    {
+      "name": "graph-light",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC4",
+        "AC5"
+      ],
+      "png": "graph-light@desktop.png",
+      "sha256": "135f3d4f5bac19d32007b8b50d95e01e4944ef3f4387133914364aa0775726a9",
+      "mobile_png": "graph-light@mobile.png",
+      "mobile_sha256": "2034887620859a38cc76a977e3592297b2ff8d6d8ca99140098ef90be9be6cc2",
+      "state": "light theme (system setting), page scrolled to the end so the graph is ordered with every access path drawn; six percent opacity, ink lines on warm paper and 3 px brick-red dots."
+    }
+  ]
+}
