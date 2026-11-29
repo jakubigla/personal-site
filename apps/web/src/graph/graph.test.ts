@@ -2,7 +2,14 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { startEngine, type Motion, type MotionFrame } from "../motion/engine";
 import { FRAME_WINDOW_MS, IDLE_STOP_MS, LOW_CORES } from "../motion/policy";
-import { GRAPH_MAX_ALPHA, PARALLAX_PX, startGraph, type Host } from "./graph";
+import { EDGES, NODES } from "./data";
+import { GRAPH_MAX_ALPHA, LAYER_DEPTH, PARALLAX_PX, startGraph, type Host } from "./graph";
+import { orderedPosition } from "./scene";
+
+// The real token file: the fake browser serves its values, so the graph reads what ships.
+const tokenCss = readFileSync(new URL("../design/tokens.css", import.meta.url), "utf8");
+const baseTokens = (name: string) =>
+  tokenCss.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim() ?? "";
 
 // A just-enough browser for the real motion engine and the graph: a frame queue the test steps
 // by hand, media queries it flips, and a canvas that records what is drawn. The page has no
@@ -11,6 +18,8 @@ function fakeBrowser(
   opts: { reduced?: boolean; fine?: boolean; scroll?: number; cores?: number } = {},
 ) {
   const media = { reduced: opts.reduced ?? false, fine: opts.fine ?? true };
+  const overrides: Record<string, string> = {};
+  const schemeListeners: (() => void)[] = [];
   const listeners = new Map<string, ((e: never) => void)[]>();
   const on = (type: string, fn: (e: never) => void) =>
     listeners.set(type, [...(listeners.get(type) ?? []), fn]);
@@ -46,6 +55,7 @@ function fakeBrowser(
     arc(x: number, y: number) {
       calls.arcs.push([x, y]);
     },
+    strokeStyle: "",
   };
   const canvas = { width: 0, height: 0, getContext: () => ctx } as unknown as HTMLCanvasElement;
   const root = {
@@ -70,10 +80,14 @@ function fakeBrowser(
         get matches() {
           return q.includes("reduce") ? media.reduced : media.fine;
         },
-        addEventListener() {},
+        addEventListener(_type: string, fn: () => void) {
+          if (q.includes("color-scheme")) schemeListeners.push(fn);
+        },
       };
     },
-    getComputedStyle: () => ({ getPropertyValue: () => "#888888" }),
+    getComputedStyle: () => ({
+      getPropertyValue: (name: string) => overrides[name] ?? baseTokens(name),
+    }),
     addEventListener: on,
     CSS: { supports: () => true },
     navigator: { hardwareConcurrency: opts.cores ?? 8, deviceMemory: 8 },
@@ -101,6 +115,9 @@ function fakeBrowser(
     step,
     fire,
     pending: () => queued !== null,
+    ctx,
+    overrides,
+    switchScheme: () => schemeListeners.forEach((fn) => fn()),
     w: win,
   };
 }
@@ -204,15 +221,28 @@ describe("a hidden tab", () => {
   });
 });
 
+// AC4: the reduced graph is the whole ordered graph: every access path stroked in full and every
+// node at its ordered position (the canvas is 1000 x 1000 at ratio 1, with no parallax).
+function expectCompleteOrderedDraw(b: ReturnType<typeof fakeBrowser>) {
+  expect(b.calls.lines).toBe(EDGES.length);
+  expect(b.calls.arcs).toHaveLength(NODES.length);
+  NODES.forEach((node, i) => {
+    const at = orderedPosition(node);
+    expect(b.calls.arcs[i][0]).toBeCloseTo(at.x * 1000, 6);
+    expect(b.calls.arcs[i][1]).toBeCloseTo(at.y * 1000, 6);
+  });
+}
+
 describe("the reduced variant", () => {
   it("draws the complete graph once and never requests a frame", () => {
     const b = fakeBrowser({ reduced: true });
     start(b);
     expect(b.calls.frames).toBe(0);
-    expect(b.calls.lines).toBeGreaterThan(0);
+    expectCompleteOrderedDraw(b);
     b.fire("scroll");
     b.fire("pointermove", { pointerType: "mouse", clientX: 10, clientY: 10 });
     expect(b.calls.frames).toBe(0);
+    expectCompleteOrderedDraw(b);
   });
 
   it("is chosen on a low-power device even with no acts on the page", () => {
@@ -220,7 +250,7 @@ describe("the reduced variant", () => {
     start(b);
     expect(b.w.document.documentElement.dataset.motion).toBe("reduced");
     expect(b.calls.frames).toBe(0);
-    expect(b.calls.lines).toBeGreaterThan(0);
+    expectCompleteOrderedDraw(b);
   });
 
   it("follows the engine when slow frames drop the page to reduced", () => {
@@ -230,9 +260,33 @@ describe("the reduced variant", () => {
     while (b.pending() && t < FRAME_WINDOW_MS * 3) b.step((t += 40));
     expect(b.w.document.documentElement.dataset.motion).toBe("reduced");
     expect(b.pending()).toBe(false);
-    expect(b.calls.lines).toBeGreaterThan(0);
+    expectCompleteOrderedDraw(b);
     b.fire("scroll");
     expect(b.pending()).toBe(false);
+  });
+
+  it("redraws in the new ink when the colour scheme changes, with no loop", () => {
+    const b = fakeBrowser({ reduced: true });
+    start(b);
+    const draws = b.calls.draws;
+    b.overrides["--text"] = "#123456";
+    b.switchScheme();
+    expect(b.calls.draws).toBe(draws + 1);
+    expect(b.ctx.strokeStyle).toBe("#123456");
+    expect(b.calls.frames).toBe(0);
+  });
+});
+
+describe("the full variant on a colour scheme change", () => {
+  it("wakes the loop, which draws in the new ink", () => {
+    const b = fakeBrowser();
+    start(b);
+    runToRest(b);
+    b.overrides["--text"] = "#654321";
+    b.switchScheme();
+    expect(b.pending()).toBe(true);
+    runToRest(b, 5000);
+    expect(b.ctx.strokeStyle).toBe("#654321");
   });
 });
 
@@ -259,29 +313,47 @@ describe("the engine's progress", () => {
 });
 
 describe("pointer parallax", () => {
-  const restingX = (pointer: object, fine: boolean) => {
+  // How far each node moved, in x and y, after the pointer settles at the given spot.
+  const shifts = (pointer: object, fine: boolean) => {
     const b = fakeBrowser({ fine });
     start(b);
     runToRest(b);
-    const before = b.calls.arcs[0][0];
+    const before = b.calls.arcs.map(([x, y]) => [x, y]);
     b.fire("pointermove", pointer);
-    const stopped = runToRest(b, 5000);
-    expect(stopped).toBeGreaterThan(0);
-    return b.calls.arcs[0][0] - before;
+    runToRest(b, 5000);
+    return b.calls.arcs.map(([x, y], i) => [x - before[i][0], y - before[i][1]]);
   };
+  const largest = (moves: number[][]) => Math.max(...moves.flat().map(Math.abs));
 
-  it("shifts the graph a few pixels on a fine pointer", () => {
-    const moved = restingX({ pointerType: "mouse", clientX: 1000, clientY: 500 }, true);
-    expect(moved).toBeGreaterThan(0.5);
-    expect(moved).toBeLessThanOrEqual(PARALLAX_PX * 2);
+  it("shifts the graph a few pixels on a fine pointer, and no node more than PARALLAX_PX", () => {
+    const moves = shifts({ pointerType: "mouse", clientX: 1000, clientY: 1000 }, true);
+    expect(moves).toHaveLength(NODES.length);
+    expect(largest(moves)).toBeGreaterThan(0.5);
+    // Every node, on every layer, at the screen corner where the shift is greatest.
+    for (const [dx, dy] of moves) {
+      expect(Math.abs(dx)).toBeLessThanOrEqual(PARALLAX_PX + 1e-6);
+      expect(Math.abs(dy)).toBeLessThanOrEqual(PARALLAX_PX + 1e-6);
+    }
+    expect(Math.max(...LAYER_DEPTH)).toBeLessThanOrEqual(1);
+  });
+
+  it("moves deeper layers more than shallower ones", () => {
+    const moves = shifts({ pointerType: "mouse", clientX: 1000, clientY: 1000 }, true);
+    const first = NODES.findIndex((n) => n.layer === "Principals");
+    const last = NODES.findIndex((n) => n.layer === "Datasets");
+    expect(Math.abs(moves[last][0])).toBeGreaterThan(Math.abs(moves[first][0]));
   });
 
   it("does nothing for a touch pointer", () => {
-    expect(restingX({ pointerType: "touch", clientX: 1000, clientY: 500 }, true)).toBe(0);
+    expect(largest(shifts({ pointerType: "touch", clientX: 1000, clientY: 500 }, true))).toBe(0);
   });
 
-  it("does nothing when the primary pointer is coarse", () => {
-    expect(restingX({ pointerType: "mouse", clientX: 1000, clientY: 500 }, false)).toBe(0);
+  it("does nothing for a pen", () => {
+    expect(largest(shifts({ pointerType: "pen", clientX: 1000, clientY: 500 }, true))).toBe(0);
+  });
+
+  it("does nothing when the primary pointer is coarse or cannot hover", () => {
+    expect(largest(shifts({ pointerType: "mouse", clientX: 1000, clientY: 500 }, false))).toBe(0);
   });
 });
 

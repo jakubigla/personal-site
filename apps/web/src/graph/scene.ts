@@ -24,7 +24,6 @@ const EDGES_FROM = 0.4;
 const EDGES_SPAN = 0.1;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-const ease = (t: number) => t * t * (3 - 2 * t);
 
 // A stable pseudo-random value per node and salt, so the loose layout is the same on every visit.
 function seeded(id: string, salt: number) {
@@ -49,7 +48,13 @@ export function orderedPosition(node: GraphNode): Point {
 
 // progress 0 is the loose, drifting state; 1 is the ordered, layered state with every path drawn.
 // drift (0 to 1) scales the wandering, so a graph at rest holds still.
-export function buildScene(progress: number, time: number, drift: number): Scene {
+// ease shapes the loose-to-ordered move; the renderer passes the curve from the easing tokens.
+export function buildScene(
+  progress: number,
+  time: number,
+  drift: number,
+  ease: (t: number) => number = (t) => t,
+): Scene {
   const p = clamp01(progress);
   const t = ease(p);
   const wander = DRIFT_AMPLITUDE * drift * (1 - t);

@@ -44,12 +44,22 @@ test("scrolling orders the graph: more of it is drawn at the end than at the top
   await expect.poll(() => inkedPixels(page)).toBeGreaterThan(top);
 });
 
-test("the reduced variant draws the complete graph without a frame loop", async ({ page }) => {
+// The canvas as an image: any pixel that moves changes it.
+const snapshot = (page: Page) =>
+  page
+    .locator("canvas[data-constellation]")
+    .evaluate((el) => (el as HTMLCanvasElement).toDataURL());
+
+test("the reduced variant draws the complete graph and holds still on scroll and pointer", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect.poll(() => inkedPixels(page)).toBeGreaterThan(0);
-  const drawn = await inkedPixels(page);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(300);
-  expect(await inkedPixels(page)).toBe(drawn);
+  const drawn = await snapshot(page);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.mouse.move(40, 40);
+  await page.mouse.move(900, 500, { steps: 10 });
+  await page.waitForTimeout(400);
+  expect(await snapshot(page)).toBe(drawn);
 });
