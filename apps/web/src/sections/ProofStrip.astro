@@ -7,13 +7,26 @@ interface Props {
 const { proof } = Astro.props;
 ---
 
-<section class="section" id="proof" aria-label={proof.label}>
+<section class="section" id="proof" aria-label={proof.label} data-proof>
   <ul>
     {
       proof.items.map((item) => (
-        <li>
-          <strong class="value">{item.value}</strong>
+        <li class:list={{ breakout: item.breakout }}>
+          {item.breakout && (
+            <>
+              <span class="panel" style="--n: 2" aria-hidden="true" />
+              <span class="panel" style="--n: 1" aria-hidden="true" />
+            </>
+          )}
+          <strong class="value" data-count={item.breakout ? undefined : ""}>
+            {item.value}
+          </strong>
           <span class="label">{item.label}</span>
+          {item.breakout && (
+            <span class="chart" aria-hidden="true">
+              <span class="bar" />
+            </span>
+          )}
         </li>
       ))
     }
@@ -46,5 +59,87 @@ const { proof } = Astro.props;
   .label {
     font-size: var(--text-sm);
     color: var(--muted);
+  }
+
+  /* The breakout card: its bar outgrows the card, and two panels stack behind it to hold the bar.
+     This is also the resting state: with script off or reduced motion the stack is already settled. */
+  .breakout {
+    --settle: var(--space-1);
+    --lift: var(--space-3);
+    position: relative;
+    isolation: isolate;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transform: translate(calc(var(--n) * var(--settle)), calc(var(--n) * var(--settle)));
+  }
+  .chart {
+    position: relative;
+    height: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    /* Past the card's padding and border, and a step beyond its edge. */
+    width: calc(100% + var(--space-4) + var(--space-4));
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Held at the start until the strip is seen; only the engine's full variant sets data-motion. */
+    :global(html[data-motion="full"]) :global([data-proof]:not([data-proof-run])) .bar {
+      transform: scaleX(0);
+    }
+    :global(html[data-motion="full"]) :global([data-proof]:not([data-proof-run])) .panel {
+      opacity: 0;
+    }
+    :global(html[data-motion="full"]) :global([data-proof][data-proof-run]) .bar {
+      animation: bar-grow 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    /* Each panel appears in turn, then both settle together once the third is in. */
+    :global(html[data-motion="full"]) :global([data-proof][data-proof-run]) .panel {
+      animation:
+        panel-in 400ms ease-out calc(var(--n) * 400ms) both,
+        panel-settle 500ms ease-in-out 1500ms forwards;
+    }
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate(calc(var(--n) * var(--lift)), calc(var(--n) * var(--lift)));
+    }
+  }
+  @keyframes panel-settle {
+    from {
+      transform: translate(calc(var(--n) * var(--lift)), calc(var(--n) * var(--lift)));
+    }
+    to {
+      transform: translate(calc(var(--n) * var(--settle)), calc(var(--n) * var(--settle)));
+    }
   }
 </style>

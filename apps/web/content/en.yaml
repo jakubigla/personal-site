@@ -52,6 +52,8 @@ proof:
       label: Resident Solutions Architect, Databricks Professional Services
     - value: About 15
       label: platform engineers led in my practice
+      # The one scale figure drawn as a bar that outgrows its card; the others count up.
+      breakout: true
   # The strip's name for screen readers; it has no visible heading.
   label: At a glance
 

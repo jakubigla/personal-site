@@ -179,6 +179,20 @@ describe("static build", () => {
     expect(base.html).not.toContain("21 years");
   });
 
+  it("moves the breakout figure by editing the content file alone", () => {
+    const moved = build(
+      "proof-breakout-moved",
+      committed
+        .replace(/^ {6}# The one scale figure.*\n {6}breakout: true\n/m, "")
+        .replace(/^( {4}- value: 20 years\n {6}label: .*\n)/m, "$1      breakout: true\n"),
+    );
+    expect(moved.run.status).toBe(0);
+    expect(moved.html).toMatch(
+      /<li[^>]*class="[^"]*\bbreakout\b[^"]*"[^>]*>\s*(<span[^>]*><\/span>\s*)*<strong[^>]*>\s*20 years/,
+    );
+    expect(moved.html.match(/class="[^"]*\bbreakout\b/g)).toHaveLength(1);
+  });
+
   it("omits the proof strip and the timeline while their flags are off", () => {
     const off = build(
       "proof-timeline-off",
