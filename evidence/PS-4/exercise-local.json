@@ -1,0 +1,54 @@
+{
+ "exerciser": "local",
+ "display_name": "Local tooling",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "A design direction document exists in the repo and records the owner's approval at the design gate.",
+   "command": "xpm evidence record --surface local -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4/exercise-local.sh",
+   "paths": [
+    "docs/design/direction.md"
+   ],
+   "raw_artifact": "::xpm-ac AC1::\nexists exit=0\n# Design direction: Editorial Stage\n\nThe look and feel every UI ticket builds on. The tokens live in one file,\n`apps/web/src/design/tokens.css`, which the base layout imports; nothing else defines a colour,\ntype size, space, radius, shadow, easing or duration.\n\n## Approval\n\n- Direction: approved by the site owner at the design gate on 2026-11-27 (round 1 options A, B\n  and C; the owner picked C, \"Editorial Stage\"). The working record is\n  `.xpm/design/design-direction/` (`direction.md`, `tokens.json`, `screens.json`).\n- Mockups: the hero, one work card and the mobile hero were approved by the site owner at the\n  design gate on 2026-11-29. They are kept in `docs/design/mockups/`.\n\n9:- Direction: approved by the site owner at the design gate on 2026-11-27 (round 1 options A, B\ngrep exit=0",
+   "verdict": "pass",
+   "verdict_reason": "docs/design/direction.md exists and its Approval section records owner approval at the design gate.",
+   "no_visual_reason": "filesystem/document claim, no rendered state"
+  },
+  {
+   "id": "AC2",
+   "text": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC3",
+   "text": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC4",
+   "text": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  },
+  {
+   "id": "AC5",
+   "text": "claimed by web",
+   "verdict": "skipped",
+   "verdict_reason": "claimed by web"
+  }
+ ],
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 4,
+  "total": 5
+ },
+ "branch": "feature/PS-4-design-tokens-and-the-approved",
+ "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

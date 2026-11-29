@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "surface": "local",
+ "acs": {
+  "AC1": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "cast",
+   "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0"
+  }
+ }
+}

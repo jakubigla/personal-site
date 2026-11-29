@@ -1,0 +1,16 @@
+
+Running 1 test using 1 worker
+
+[1/1] ../../.xpm/state/evidence/PS-4/exercise-web.spec.ts:4:1 › AC4: tokens are one CSS custom-property source consumed by the page
+../../.xpm/state/evidence/PS-4/exercise-web.spec.ts:4:1 › AC4: tokens are one CSS custom-property source consumed by the page
+::xpm-ac AC4::
+
+declared tokens: 48
+
+{"vals":{"--bg":"#f6f2ea","--text":"#1a1714","--accent":"#a63a1a","--space-4":"16px","--text-hero":"68px","--font-heading":"\"Fraunces Variable\", Georgia, serif"},"bodyBg":"rgb(246, 242, 234)","h1Size":"68px","h1Family":"\"Fraunces Variable\", Georgia, serif"}
+
+body background rgb(246, 242, 234) equals --bg as rgb(246, 242, 234)
+
+page links stylesheet or inlines tokens: true
+
+  1 passed (4.8s)

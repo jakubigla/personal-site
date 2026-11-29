@@ -1,0 +1,278 @@
+{
+  "ticket_key": "PS-4",
+  "branch": "feature/PS-4-design-tokens-and-the-approved",
+  "local_sha": "b184b0456e67c89fa89f878cb45df84e05e2a140",
+  "nonprd_sha": null,
+  "captured": "2026-11-29T12:26:01Z",
+  "exercisers_dispatched": [
+    "web",
+    "local"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "A design direction document exists in the repo and records the owner's approval at the design gate.",
+        "command": "n/a",
+        "paths": [],
+        "raw_artifact": "skipped",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by local",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "A design direction document exists in the repo and records the owner's approval at the design gate.",
+        "command": "xpm evidence record --surface local -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4/exercise-local.sh",
+        "paths": [
+          "docs/design/direction.md"
+        ],
+        "raw_artifact": "::xpm-ac AC1::\nexists exit=0\n# Design direction: Editorial Stage\n\nThe look and feel every UI ticket builds on. The tokens live in one file,\n`apps/web/src/design/tokens.css`, which the base layout imports; nothing else defines a colour,\ntype size, space, radius, shadow, easing or duration.\n\n## Approval\n\n- Direction: approved by the site owner at the design gate on 2026-11-27 (round 1 options A, B\n  and C; the owner picked C, \"Editorial Stage\"). The working record is\n  `.xpm/design/design-direction/` (`direction.md`, `tokens.json`, `screens.json`).\n- Mockups: the hero, one work card and the mobile hero were approved by the site owner at the\n  design gate on 2026-11-29. They are kept in `docs/design/mockups/`.\n\n9:- Direction: approved by the site owner at the design gate on 2026-11-27 (round 1 options A, B\ngrep exit=0",
+        "verdict": "pass",
+        "verdict_reason": "docs/design/direction.md exists and its Approval section records owner approval at the design gate.",
+        "no_visual_reason": "filesystem/document claim, no rendered state",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC1/terminal.cast",
+            "bytes": 1141,
+            "sha256": "7c70bbfe7c97c13d9d8fc7fc65c710a6391f1a67a0c387a7a5b9a47ed20e0850",
+            "status": "ok",
+            "duration_s": 0.0,
+            "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A design direction document exists in the repo and records the owner's approval at the design gate."
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "text": "Colour, type, spacing, radius and shadow tokens are defined for both light and dark themes, and every text-on-background pair listed meets WCAG 2.2 AA contrast.",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence> PORT=52895 xpm evidence record --surface web -- mise exec -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/src/design/tokens.css",
+          "apps/web/src/design/tokens.test.ts",
+          ".xpm/state/evidence/PS-4/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC2::\ndark --text #f3eee6 on --bg #111014 = 16.41:1\ndark --text #f3eee6 on --surface #19171d = 15.39:1\ndark --muted #bdb5a8 on --bg #111014 = 9.33:1\ndark --muted #bdb5a8 on --surface #19171d = 8.75:1\ndark --accent #ff8a66 on --bg #111014 = 8.19:1\ndark --accent #ff8a66 on --surface #19171d = 7.68:1\ndark --on-accent #1a1210 on --accent #ff8a66 = 7.98:1\ndark --text-base = 16px\ndark --text-hero = 68px\ndark --space-4 = 16px\ndark --radius-md = 10px\ndark --shadow-md = 0 6px 16px rgb(0 0 0 / 0.45)\ndark --font-body = \"Manrope Variable\", system-ui, sans-serif\nlight --text #1a1714 on --bg #f6f2ea = 15.98:1\nlight --text #1a1714 on --surface #ece6da = 14.36:1\nlight --muted #5c554c on --bg #f6f2ea = 6.58:1\nlight --muted #5c554c on --surface #ece6da = 5.91:1\nlight --accent #a63a1a on --bg #f6f2ea = 5.80:1\nlight --accent #a63a1a on --surface #ece6da = 5.21:1\nlight --on-accent #ffffff on --accent #a63a1a = 6.48:1\nlight --text-base = 16px\nlight --text-hero = 68px\nlight --space-4 = 16px\nlight --radius-md = 10px\nlight --shadow-md = 0 6px 16px rgb(26 23 20 / 0.14)\nlight --font-body = \"Manrope Variable\", system-ui, sans-serif\nlight bg #f6f2ea dark bg #111014\n[2/4] e2e/exercise-web.spec.ts:46:1 \u203a AC3: named easing and durations within 150-900 ms\ne2e/exercise-web.spec.ts:46:1 \u203a AC3: named easing and durations within 150-900 ms",
+        "verdict": "pass",
+        "verdict_reason": "Both themes define type/space/radius/shadow tokens and all 7 pairs are >=5.21:1 in each theme (min 4.5).",
+        "no_visual_reason": "token-definition and file-existence claim proven by computed values in the transcript",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0",
+        "media": [
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "no recording for this AC"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Colour, type, spacing, radius and shadow tokens are defined for both light and dark themes, and every text-on-background pair listed meets WCAG 2.2 AA contrast."
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "text": "Easing curves and durations are defined as named tokens, none under 150 ms or over 900 ms except the Act 1 sequence.",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence> PORT=52895 xpm evidence record --surface web -- mise exec -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
+        "paths": [
+          "apps/web/src/design/tokens.css",
+          ".xpm/state/evidence/PS-4/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC3::\n[[\"--duration-fast\",\"150ms\"],[\"--duration-base\",\"300ms\"],[\"--duration-slow\",\"600ms\"],[\"--duration-stage\",\"900ms\"]] [[\"--ease-standard\",\"cubic-bezier(0.2, 0.7, 0.2, 1)\"],[\"--ease-stage\",\"cubic-bezier(0.65, 0, 0.35, 1)\"]]\n--duration-fast = 150 ms\n--duration-base = 300 ms\n--duration-slow = 600 ms\n--duration-stage = 900 ms\n[3/4] e2e/exercise-web.spec.ts:62:1 \u203a AC4: single source consumed by the built page\ne2e/exercise-web.spec.ts:62:1 \u203a AC4: single source consumed by the built page",
+        "verdict": "pass",
+        "verdict_reason": "Durations 150/300/600/900 ms and two cubic-bezier easing tokens, all within 150-900 ms.",
+        "no_visual_reason": "token-definition and file-existence claim proven by computed values in the transcript",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0",
+        "media": [
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "no recording for this AC"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Easing curves and durations are defined as named tokens, none under 150 ms or over 900 ms except the Act 1 sequence."
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "text": "The tokens are available to the build as a single source (for example CSS custom properties) that the skeleton page consumes. ([EN-005](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-005.md) AC4)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4 PORT=60918 mise -C apps/web exec -- xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4 -- node_modules/.bin/playwright test exercise-web.spec.ts --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/design/tokens.css",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/pages/cv.astro",
+          "apps/web/src/sections/"
+        ],
+        "raw_artifact": "::xpm-ac AC4::\ndeclared tokens: 48\n{\"vals\":{\"--bg\":\"#f6f2ea\",\"--text\":\"#1a1714\",\"--accent\":\"#a63a1a\",\"--space-4\":\"16px\",\"--text-hero\":\"68px\",\"--font-heading\":\"\"Fraunces Variable\", Georgia, serif\"},\"bodyBg\":\"rgb(246, 242, 234)\",\"h1Size\":\"68px\",\"h1Family\":\"\"Fraunces Variable\", Georgia, serif\"}\nbody background rgb(246, 242, 234) equals --bg as rgb(246, 242, 234)\npage links stylesheet or inlines tokens: true\n1 passed (4.8s)",
+        "verdict": "pass",
+        "no_visual_reason": "computed-style and custom-property check, no rendered state to photograph",
+        "verdict_reason": "48 custom properties in tokens.css resolve on the built page; body background and h1 size come from them.",
+        "commit_sha": "b184b0456e67c89fa89f878cb45df84e05e2a140",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC4/video.webm",
+            "bytes": 77941,
+            "sha256": "4a0bbfff199bae8ef58ff205c6c3c34b1c38b2d26a00a06349dd5ea95a82dfff",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "b184b0456e67c89fa89f878cb45df84e05e2a140"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC4/trace.zip",
+            "bytes": 227104,
+            "sha256": "b0a9657aa8ab715b73587790c9ba273a3b3c4d81a14c0869a29143c2e46bcc28",
+            "status": "ok",
+            "commit_sha": "b184b0456e67c89fa89f878cb45df84e05e2a140"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC4/http.har",
+            "bytes": 13387,
+            "sha256": "022f98110417505374c58a211e8153ee26ed6e1593287c081c23eccd4d96b498",
+            "status": "ok",
+            "requests": 5,
+            "commit_sha": "b184b0456e67c89fa89f878cb45df84e05e2a140"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The tokens are available to the build as a single source (for example CSS custom properties) that the skeleton page consumes. ([EN-005](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-005.md) AC4)"
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "text": "Approved mockups exist for the hero, one work card and the mobile hero.",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence> PORT=52895 xpm evidence record --surface web -- mise exec -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
+        "paths": [
+          "docs/design/mockups/",
+          "docs/design/direction.md",
+          ".xpm/state/evidence/PS-4/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "::xpm-ac AC5::\nhero@desktop 78843 bytes PNG\nhero@mobile 40415 bytes PNG\nwork-card@desktop 47267 bytes PNG\nwork-card@mobile 40819 bytes PNG\n- Direction: approved by the site owner at the design gate on 2026-11-27 (round 1 options A, B\n- Mockups: the hero, one work card and the mobile hero were approved by the site owner at the\n  4 passed (3.2s)",
+        "verdict": "pass",
+        "verdict_reason": "Four mockup PNGs (hero, work-card, desktop and mobile) exist and direction.md records the owner's approval.",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4/design-shots/hero@desktop.png",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0",
+        "media": [
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "no recording for this AC"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "claimed by web",
+        "verdict": "skipped",
+        "verdict_reason": "claimed by web",
+        "commit_sha": "ddc6b2ae53facc444c7b25d85fde10ef8c89f3a0"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Approved mockups exist for the hero, one work card and the mobile hero."
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 4,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 1,
+      "total": 5
+    },
+    "local": {
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 4,
+      "total": 5
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-4/acs.md",
+  "evidence_id": "PS-4"
+}

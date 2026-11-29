@@ -1,0 +1,18 @@
+::xpm-ac AC1::
+exists exit=0
+# Design direction: Editorial Stage
+
+The look and feel every UI ticket builds on. The tokens live in one file,
+`apps/web/src/design/tokens.css`, which the base layout imports; nothing else defines a colour,
+type size, space, radius, shadow, easing or duration.
+
+## Approval
+
+- Direction: approved by the site owner at the design gate on 2026-11-27 (round 1 options A, B
+  and C; the owner picked C, "Editorial Stage"). The working record is
+  `.xpm/design/design-direction/` (`direction.md`, `tokens.json`, `screens.json`).
+- Mockups: the hero, one work card and the mobile hero were approved by the site owner at the
+  design gate on 2026-11-29. They are kept in `docs/design/mockups/`.
+
+9:- Direction: approved by the site owner at the design gate on 2026-11-27 (round 1 options A, B
+grep exit=0

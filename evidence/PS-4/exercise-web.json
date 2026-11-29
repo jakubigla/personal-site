@@ -1,0 +1,33 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC4",
+   "text": "The tokens are available to the build as a single source (for example CSS custom properties) that the skeleton page consumes. ([EN-005](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/en/EN-005.md) AC4)",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4 PORT=60918 mise -C apps/web exec -- xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4 -- node_modules/.bin/playwright test exercise-web.spec.ts --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-4/.xpm/state/evidence/PS-4/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/design/tokens.css",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/pages/cv.astro",
+    "apps/web/src/sections/"
+   ],
+   "raw_artifact": "::xpm-ac AC4::\ndeclared tokens: 48\n{\"vals\":{\"--bg\":\"#f6f2ea\",\"--text\":\"#1a1714\",\"--accent\":\"#a63a1a\",\"--space-4\":\"16px\",\"--text-hero\":\"68px\",\"--font-heading\":\"\"Fraunces Variable\", Georgia, serif\"},\"bodyBg\":\"rgb(246, 242, 234)\",\"h1Size\":\"68px\",\"h1Family\":\"\"Fraunces Variable\", Georgia, serif\"}\nbody background rgb(246, 242, 234) equals --bg as rgb(246, 242, 234)\npage links stylesheet or inlines tokens: true\n1 passed (4.8s)",
+   "verdict": "pass",
+   "no_visual_reason": "computed-style and custom-property check, no rendered state to photograph",
+   "verdict_reason": "48 custom properties in tokens.css resolve on the built page; body background and h1 size come from them."
+  }
+ ],
+ "summary": {
+  "passed": 1,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 1
+ },
+ "branch": "feature/PS-4-design-tokens-and-the-approved",
+ "commit_sha": "b184b0456e67c89fa89f878cb45df84e05e2a140",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

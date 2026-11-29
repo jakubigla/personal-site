@@ -1,0 +1,76 @@
+{
+  "key": "PS-4",
+  "judge_model": "sonnet",
+  "screens_sha256": "f92df0137db2159d93ddc35f8f88ae709007ef569108da0ec34f704ff8c3774f",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 2,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "hero",
+      "acs": [
+        "AC5"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: Theme: the mockup is dark (near-black background, light text). The build is light (cream background, dark text).",
+        "desktop: Header: the mockup has the name on the left and a bordered 'Contact' button on the right. The build has the name on the left and the plain text 'Principal Data Platform Architect' on the right, with no Contact button.",
+        "desktop: Eyebrow: the mockup has an orange 'PLATFORM PARTNER CHAMPION' label above the headline. The build has no eyebrow.",
+        "desktop: Headline copy and layout: the mockup headline is 'Principal Data Platform Architect.' on two lines. The build headline runs on to 'Databricks Partner Champion.' over three lines, and it is larger and wider.",
+        "desktop: Subhead copy: the mockup says 'I design data platforms and lead the teams that run them.' in a serif font on two lines. The build says '...platforms on Databricks and lead...' in a sans font on one line.",
+        "desktop: Secondary button: the mockup has 'Download CV'. The build has 'LinkedIn'. The button styling also differs: the mockup's primary is coral with dark text and its secondary is dark and outlined, while the build's primary is rust-red with white text and its secondary is beige.",
+        "desktop: Illustration: the mockup has a tilted card with a bar chart on the right of the hero. The build has no illustration.",
+        "desktop: Proof statements: the mockup has a row of four statements under a divider (18 years, Practice lead, Program architect, Pre-sales). The build has none.",
+        "desktop: Footer: the build adds a footer with the line 'Jakub Igla JacOps. This site sets no cookies and does no tracking.' and Email, LinkedIn and GitHub links. The mockup has no footer.",
+        "mobile: Theme differs: the mockup is dark and the build is light, with a cream background and dark text.",
+        "mobile: The header differs. The mockup has the name in a serif font and a Contact button at top right. The build has a small name with a title line below it and no Contact button.",
+        "mobile: The mockup has an orange eyebrow label 'PLATFORM PARTNER CHAMPION'. The build has no eyebrow, and 'Databricks Partner Champion' is folded into the headline instead.",
+        "mobile: The headline copy differs. The build adds 'Databricks Partner Champion.' to the headline.",
+        "mobile: The subhead copy differs. The build says 'on Databricks', and the mockup does not.",
+        "mobile: The mockup has an illustration, a bar-chart card, in place of the portrait. The build has no illustration.",
+        "mobile: The second button differs. The mockup says 'Download CV' and the build says 'LinkedIn'.",
+        "mobile: The mockup has no proof statements or footer. The build has an extra footer with a divider, a privacy note ('This site sets no cookies and does no tracking') and Email, LinkedIn and GitHub links.",
+        "mobile: The mockup's four proof statements are not visible in the build.",
+        "mobile: The button colours differ. The mockup's primary button is light orange with dark text, and the build's is dark rust with white text. The mockup's secondary button is outlined and dark, and the build's is a filled beige."
+      ],
+      "built": {
+        "desktop": "design-shots/hero@desktop.png",
+        "mobile": "design-shots/hero@mobile.png"
+      },
+      "side_by_side": "design/hero@side-by-side.png"
+    },
+    {
+      "name": "work-card",
+      "acs": [
+        "AC5"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built screen shows the hero/landing page instead of the Selected work section. The 'SELECTED WORK' label and the 'Platforms that teams could rely on.' heading are missing.",
+        "desktop: The work card (RETAIL \u00b7 2023 label, title, description, 'Read the story' link) is missing, and so is the placeholder sample card beside it.",
+        "desktop: The built UI uses a light cream theme, while the mockup uses a dark theme.",
+        "desktop: Extra elements in the build: a header with a name and role, a hero headline, a subtitle, 'Get in touch' and 'LinkedIn' buttons, and a footer with a cookie note and Email/LinkedIn/GitHub links.",
+        "mobile: The built screen is a different screen. It shows a hero or landing page, not the Selected work section with a work card.",
+        "mobile: The Selected work eyebrow label and the 'Platforms that teams could rely on.' heading are missing.",
+        "mobile: The work card is missing: the category/year label, the title, the description, the divider and the 'Read the story' link are all absent. The placeholder sample card is also missing.",
+        "mobile: The built UI uses a light cream theme, not the dark theme in the mockup.",
+        "mobile: The built UI has extra elements: a name and role header, a hero heading, a subheading, 'Get in touch' and 'LinkedIn' buttons, and a footer with Email, LinkedIn and GitHub links and a no-cookies notice."
+      ],
+      "built": {
+        "desktop": "design-shots/work-card@desktop.png",
+        "mobile": "design-shots/work-card@mobile.png"
+      },
+      "side_by_side": "design/work-card@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-29T09:41:58Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-29T12:16:39Z"
+  }
+}
