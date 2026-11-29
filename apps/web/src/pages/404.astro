@@ -1,0 +1,58 @@
+---
+import { loadContent } from "../content/load";
+import { buildSeo, type Seo } from "../head/seo";
+import Base from "../layouts/Base.astro";
+
+// Content is loaded first, so a broken content file fails the build readably before any page renders.
+const seo: Seo = {
+  ...buildSeo(loadContent(), Astro.site as URL),
+  title: "Page not found",
+  description: "Page not found",
+  noindex: true,
+};
+---
+
+<Base seo={seo}>
+  <main class="not-found">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p><a class="button primary" href="/">Back to the main page</a></p>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .code {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(88px, 11vw, 144px);
+    line-height: 1;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(var(--text-2xl), 5vw, 62px);
+  }
+  p {
+    margin: 0;
+  }
+  .button {
+    display: inline-block;
+    padding: var(--space-3) 22px;
+    line-height: 1.4;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    font-size: var(--text-base);
+    text-decoration: none;
+  }
+</style>
