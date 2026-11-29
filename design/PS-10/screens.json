@@ -1,0 +1,37 @@
+{
+  "ticket": "PS-10",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/PN18wXtWssJj5EvYUZUT3S",
+  "screens": [
+    {
+      "name": "contact",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC5",
+        "AC6",
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11",
+        "AC13"
+      ],
+      "png": "contact@desktop.png",
+      "sha256": "f55cc6ea2f76cb52eb015cdeda9f1ca95b38e8ea659fd376d79677639a0e57ad",
+      "mobile_png": "contact@mobile.png",
+      "mobile_sha256": "1d0d39444d3f2254638e5d4a192010d027310f404cd633e562e09e35331f7e97",
+      "state": "Dark theme, JavaScript off; content file has no badge file configured and no portrait path, so the initials placeholder shows; placeholder contact values (email, LinkedIn, GitHub)."
+    },
+    {
+      "name": "contact-with-badge",
+      "acs": [
+        "AC3"
+      ],
+      "png": "contact-with-badge@desktop.png",
+      "sha256": "695f1c0779b9ad0a1e5a9b05d35a5dc33e70aed91128353dd14591ef8b42570d",
+      "mobile_png": "contact-with-badge@mobile.png",
+      "mobile_sha256": "447e70b9e8df1e1d8ada0e90a6659f0ec4b54ca8be996b7cb70c8e349a9e4a06",
+      "state": "Dark theme; content file configures an official badge file and its credentials.databricks.com verification URL; same placeholder contact values and portrait."
+    }
+  ]
+}

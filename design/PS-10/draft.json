@@ -1,0 +1,4 @@
+{"screens":[
+{"name":"contact","acs":["AC1","AC2","AC5","AC6","AC8","AC9","AC10","AC11","AC13"],"state":"Dark theme, JavaScript off; content file has no badge file configured and no portrait path, so the initials placeholder shows; placeholder contact values (email, LinkedIn, GitHub)."},
+{"name":"contact-with-badge","acs":["AC3"],"state":"Dark theme; content file configures an official badge file and its credentials.databricks.com verification URL; same placeholder contact values and portrait."}
+],"link":"https://claude.ai/artifact/PN18wXtWssJj5EvYUZUT3S","notes":[]}
