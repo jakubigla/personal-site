@@ -1,0 +1,116 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { extractText, getDocumentProxy } from "unpdf";
+
+const root = new URL("..", import.meta.url).pathname;
+const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
+const work = mkdtempSync(join(tmpdir(), "cv-pdf-"));
+const localList = join(root, "../../.denylist.local");
+const denied = (
+  process.env.DENYLIST ?? (existsSync(localList) ? readFileSync(localList, "utf8") : "")
+)
+  .split("\n")
+  .map((t) => t.trim().toLowerCase())
+  .filter(Boolean);
+
+function build(name: string, contentText: string) {
+  const contentFile = join(work, `${name}.yaml`);
+  const outDir = join(work, `${name}-dist`);
+  writeFileSync(contentFile, contentText);
+  const run = spawnSync("npx", ["astro", "build", "--outDir", outDir], {
+    cwd: root,
+    env: { ...process.env, CONTENT_FILE: contentFile },
+    encoding: "utf8",
+  });
+  return { run, outDir, pdf: join(outDir, "cv.pdf") };
+}
+
+// The text a reader can select, not pixels: an image-only PDF would give an empty string here.
+async function pdfText(path: string): Promise<string> {
+  const doc = await getDocumentProxy(new Uint8Array(readFileSync(path)));
+  const { text } = await extractText(doc, { mergePages: true });
+  return text.replace(/\s+/g, " ");
+}
+
+afterAll(() => rmSync(work, { recursive: true, force: true }));
+
+describe("CV PDF", () => {
+  let base: ReturnType<typeof build>;
+  let baseText = "";
+  beforeAll(async () => {
+    base = build("base", committed);
+    if (existsSync(base.pdf)) baseText = await pdfText(base.pdf);
+  });
+
+  it("is written into the static output by the build, with no manual step", () => {
+    expect(base.run.status).toBe(0);
+    expect(readFileSync(base.pdf).subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  // The deploy writes into a fresh bucket, so a 2020 file can only reach visitors by being in this output.
+  it("publishes exactly one PDF, the current CV", () => {
+    const pdfs = readdirSync(base.outDir, { recursive: true })
+      .map(String)
+      .filter((f) => f.toLowerCase().endsWith(".pdf"));
+    expect(pdfs).toEqual(["cv.pdf"]);
+  });
+
+  it("keeps the print page out of the published files", () => {
+    expect(existsSync(join(base.outDir, "cv"))).toBe(false);
+  });
+
+  it("holds selectable text taken from the content file", () => {
+    expect(baseText).toContain("Jakub Igla");
+    expect(baseText).toContain("Principal Data Platform Architect. Databricks Partner Champion.");
+    expect(baseText).toContain("jakub.igla@gmail.com");
+  });
+
+  it("changes a fact in the PDF when the same fact changes in the content file", async () => {
+    const changed = build(
+      "changed",
+      committed
+        .replace(/^( {2}headline:).*$/m, '$1 "A brand new headline"')
+        .replace(/^( {2}email:).*$/m, "$1 someone@example.org"),
+    );
+    expect(changed.run.status).toBe(0);
+    const text = await pdfText(changed.pdf);
+    expect(text).toContain("A brand new headline");
+    expect(text).toContain("someone@example.org");
+    expect(text).not.toContain("jakub.igla@gmail.com");
+    expect(baseText).not.toContain("A brand new headline");
+  });
+
+  it("leaves out a section whose flag is off and shows it when on", async () => {
+    expect(baseText).not.toContain("How I deliver");
+    const on = build(
+      "deliver-on",
+      committed.replace(/how_i_deliver: false/, "how_i_deliver: true"),
+    );
+    expect(await pdfText(on.pdf)).toContain("How I deliver");
+
+    const off = build(
+      "hero-footer-off",
+      committed.replace(/hero: true/, "hero: false").replace(/footer: true/, "footer: false"),
+    );
+    expect(off.run.status).toBe(0);
+    const text = await pdfText(off.pdf);
+    expect(text).not.toContain("Principal Data Platform Architect. Databricks");
+    expect(text).not.toContain("jakub.igla@gmail.com");
+  });
+
+  // Reported as skipped, never as passed, when no list is on this machine. CI does not rely on
+  // this case, and its web job never holds the secret: the web job extracts the PDF's text, and
+  // the separate denylist-pdf job, which installs nothing, scans it and fails closed.
+  it.skipIf(denied.length === 0)("holds no client name from the local denylist", () => {
+    for (const term of denied) expect(baseText.toLowerCase().includes(term)).toBe(false);
+  });
+
+  it("is never a committed file: no PDF is tracked in the repository", () => {
+    const tracked = spawnSync("git", ["ls-files", "--", "*.pdf"], { cwd: root, encoding: "utf8" });
+    expect(tracked.status).toBe(0);
+    expect(tracked.stdout.trim()).toBe("");
+  });
+});

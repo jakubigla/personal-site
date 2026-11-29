@@ -38,3 +38,5 @@ footer:
       to: linkedin
     - label: GitHub
       to: github
+    - label: CV (PDF)
+      to: cv

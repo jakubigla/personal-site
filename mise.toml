@@ -88,16 +88,28 @@ run = "gitleaks git --redact --no-banner ."
 description = "Client-name denylist over the tree; fails closed without DENYLIST"
 run = "scripts/denylist-check.sh"
 
+[tasks."web:cv-text"]
+description = "Extract the built CV PDF's selectable text into cv-text/cv.txt for the denylist"
+# The PDF's words sit in compressed streams that the denylist's grep cannot read. CI runs this in
+# the web job, which holds no secret, and hands the file to the denylist-pdf job.
+run = "mkdir -p cv-text && scripts/pdf-text.py apps/web/dist/cv.pdf >cv-text/cv.txt"
+
+[tasks."web:denylist"]
+description = "Client-name denylist over the built CV PDF's selectable text; fails closed without DENYLIST"
+# What the denylist-pdf job runs over the web job's cv-text artifact, after a local build.
+depends = ["web:cv-text"]
+run = "scripts/denylist-check.sh cv-text/cv.txt"
+
 [tasks."repo:dashes"]
 description = "Fails on an em or en dash in the content file or source code"
 run = "scripts/dash-check.sh"
 
 [tasks."repo:test"]
 description = "Behaviour tests for the repo's own scripts"
-run = ["bash scripts/denylist-check.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh", "bash scripts/dash-check.test.sh"]
+run = ["bash scripts/denylist-check.test.sh", "bash scripts/pdf-text.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh", "bash scripts/dash-check.test.sh"]
 
 [tasks."repo:workflows"]
-description = "Only the deploy job holds the OIDC token, every action is SHA-pinned, installs are locked"
+description = "Only the deploy job holds the OIDC token, every action is SHA-pinned, installs are locked, the denylist secret never meets an install"
 # Every workflow file, not a named list: the deploy role trusts any workflow that runs on main.
 run = """
 scripts/check-workflow-security.py --require-deploy .github/workflows/ci.yml mise.toml

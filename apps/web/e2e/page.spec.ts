@@ -12,3 +12,13 @@ test("the page reads top to bottom with JavaScript off", async ({ page }) => {
   await expect(page.getByText("This site sets no cookies")).toBeVisible();
   await expect(page.getByRole("heading", { name: "How I deliver" })).toHaveCount(0);
 });
+
+test("the CV link downloads a PDF", async ({ page, request }) => {
+  await page.goto("/");
+  const link = page.locator("#contact").getByRole("link", { name: "CV (PDF)" });
+  await expect(link).toBeVisible();
+  const response = await request.get((await link.getAttribute("href")) ?? "");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});
