@@ -196,10 +196,10 @@ describe("content file", () => {
     }
   });
 
-  it("allows a card to name no tech, but never an empty tech list", () => {
+  it("requires at least one tech pill on every work card", () => {
     const parsed = parse(valid) as { selected_work: { cards: { tech?: string[] }[] } };
     delete parsed.selected_work.cards[0].tech;
-    expect(parseContent(stringify(parsed)).selected_work.cards[0].tech).toBeUndefined();
+    expect(() => parseContent(stringify(parsed))).toThrow(/selected_work\.cards\.0\.tech/);
     parsed.selected_work.cards[0].tech = [];
     expect(() => parseContent(stringify(parsed))).toThrow(/selected_work\.cards\.0\.tech/);
   });

@@ -55,8 +55,8 @@ const workCard = z.strictObject({
   problem: text,
   built: text,
   outcome: text,
-  // Optional: a card lists only tools its source states, and some state none.
-  tech: z.array(text).min(1).optional(),
+  // Every card shows a row of tech pills (AC8): at least one, each named by its source.
+  tech: z.array(text).min(1),
 });
 
 const offerItem = z.strictObject({
