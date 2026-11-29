@@ -1,0 +1,67 @@
+{
+  "ticket": "PS-15",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/Mb77p7X8jobxuAeGjEMG3J",
+  "screens": [
+    {
+      "name": "hero",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6"
+      ],
+      "png": "hero@desktop.png",
+      "sha256": "52c55cd54405dad953a9c65eb8b2fc6972589854fb8c3d2aa0bf10a4115fa5db",
+      "mobile_png": "hero@mobile.png",
+      "mobile_sha256": "6ac68d35b55034471f616f587f2357f87c6809a77fe2486e12e603a4a7821133",
+      "state": "Signed-out visitor, page after the opening sequence has ended or been skipped, dark theme; the hero shows the name, the Champion status, the headline, the value statement and the contact buttons",
+      "prior": "PS-4"
+    },
+    {
+      "name": "selected-work",
+      "acs": [
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11"
+      ],
+      "png": "selected-work@desktop.png",
+      "sha256": "41cc51a4d6d4607b9239442a16bc747cbd1a3e16c13ba12f056b11ed82840150",
+      "mobile_png": "selected-work@mobile.png",
+      "mobile_sha256": "c873acc17692830f3ddaa3749ac5821fcd654acfb2445e43480277cfa3c9f530",
+      "state": "Signed-out visitor, dark theme, section #work with six anonymized glass cards from the content file"
+    },
+    {
+      "name": "offer-result",
+      "acs": [
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15",
+        "AC16"
+      ],
+      "png": "offer-result@desktop.png",
+      "sha256": "b3460e7212b585dc396bb21980502320b77364e56de838d82a7b944f7e0a8673",
+      "mobile_png": "offer-result@mobile.png",
+      "mobile_sha256": "366fb70b5f0f4131c40153a80d7ee9ef61897bcd3c4f9a128c37b548e5eee597",
+      "state": "Signed-out visitor, dark theme, the four How I can help items and the pre-sales result line, no rates and no availability"
+    },
+    {
+      "name": "certifications-speaking",
+      "acs": [
+        "AC17",
+        "AC18",
+        "AC19"
+      ],
+      "png": "certifications-speaking@desktop.png",
+      "sha256": "7f7df38ec3ddad6bbb7473593ac6119f249abb046f7d09f5f943dcbbe914d328",
+      "mobile_png": "certifications-speaking@mobile.png",
+      "mobile_sha256": "12ac043133834f12266653d950a92986dc52adde875a66555a8ec5387d5d861d",
+      "state": "Signed-out visitor, dark theme, eight certifications and the single SQLDay Lite 2026 session; no verification URLs are in the content file yet, so none render as links"
+    }
+  ]
+}

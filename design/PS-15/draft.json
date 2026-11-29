@@ -1,0 +1,6 @@
+{"link":"https://claude.ai/artifact/Mb77p7X8jobxuAeGjEMG3J","notes":[],"screens":[
+{"name":"hero","acs":["AC1","AC2","AC3","AC4","AC5","AC6"],"state":"Signed-out visitor, page after the opening sequence has ended or been skipped, dark theme; the hero shows the name, the Champion status, the headline, the value statement and the contact buttons","from_prior":[]},
+{"name":"selected-work","acs":["AC7","AC8","AC9","AC10","AC11"],"state":"Signed-out visitor, dark theme, section #work with six anonymized glass cards from the content file"},
+{"name":"offer-result","acs":["AC12","AC13","AC14","AC15","AC16"],"state":"Signed-out visitor, dark theme, the four How I can help items and the pre-sales result line, no rates and no availability"},
+{"name":"certifications-speaking","acs":["AC17","AC18","AC19"],"state":"Signed-out visitor, dark theme, eight certifications and the single SQLDay Lite 2026 session; no verification URLs are in the content file yet, so none render as links"}
+]}
