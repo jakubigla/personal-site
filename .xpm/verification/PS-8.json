@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "PS-8",
+  "ticket": "PS-8",
+  "title": "PS-8 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/57/files",
+  "feature_label": "Constellation graph behind the page - PR #57 diff (not deployed)",
+  "frs": [],
+  "pr": 57,
+  "steps": [
+    {
+      "label": "Open the page and look behind the content: a faint constellation of nodes and lines is visible in both the light and dark theme."
+    },
+    {
+      "label": "Scroll down the page: the nodes move from a loose drifting state towards ordered layers and the access paths between them are drawn."
+    },
+    {
+      "label": "Stop scrolling and moving the pointer for about 2 seconds: the graph stops moving."
+    },
+    {
+      "label": "Turn on the system reduced-motion setting and reload: the graph is drawn complete and does not move on scroll or pointer movement."
+    },
+    {
+      "label": "With a mouse, move the pointer over the page: the graph shifts by a few pixels. On a touch device, it does not shift."
+    }
+  ],
+  "generated_at": "2026-11-29T18:30:43Z"
+}
