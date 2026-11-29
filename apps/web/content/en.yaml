@@ -64,6 +64,11 @@ proof:
 # name a client, a country or region finer than "European", or an internal codename.
 selected_work:
   title: Selected work
+  # The lead-in word before each card field.
+  labels:
+    problem: Problem.
+    built: Built.
+    outcome: Outcome.
   cards:
     - label: Large European retailer
       years: 2022-2026
@@ -105,6 +110,10 @@ selected_work:
 # Soft offer: no rates, no "for hire" banner, no availability date.
 how_i_can_help:
   title: How I can help
+  # The lead-in words before each offer item's two lines.
+  labels:
+    for: For.
+    get: You get.
   items:
     - title: Platform audit and target architecture
       for: Teams on Databricks that need a view of Unity Catalog and governance.

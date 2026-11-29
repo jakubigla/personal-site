@@ -146,10 +146,12 @@ const contentFileSchema = z.strictObject({
   }),
   selected_work: z.strictObject({
     title: text,
+    labels: z.strictObject({ problem: text, built: text, outcome: text }),
     cards: z.array(workCard).min(4).max(6),
   }),
   how_i_can_help: z.strictObject({
     title: text,
+    labels: z.strictObject({ for: text, get: text }),
     items: z.array(offerItem).length(4),
     result_line: text,
   }),

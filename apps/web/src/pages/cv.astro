@@ -6,7 +6,17 @@ import { loadContent } from "../content/load";
 import { CV_PDF_PATH } from "../content/schema";
 
 // The print source of cv.pdf: the build renders this page to PDF, then drops it from the output.
-const { sections, hero, champion, proof, how_i_deliver, timeline, footer } = loadContent();
+const {
+  sections,
+  hero,
+  champion,
+  proof,
+  selected_work,
+  how_i_deliver,
+  timeline,
+  credentials,
+  footer,
+} = loadContent();
 ---
 
 <html lang="en">
@@ -40,6 +50,30 @@ const { sections, hero, champion, proof, how_i_deliver, timeline, footer } = loa
         )
       }
       {
+        sections.selected_work && (
+          <section>
+            <h2>{selected_work.title}</h2>
+            {selected_work.cards.map((card) => (
+              <article>
+                <h3>
+                  {card.label}, {card.years}
+                </h3>
+                <p>
+                  <strong>{selected_work.labels.problem}</strong> {card.problem}
+                </p>
+                <p>
+                  <strong>{selected_work.labels.built}</strong> {card.built}
+                </p>
+                <p>
+                  <strong>{selected_work.labels.outcome}</strong> {card.outcome}
+                </p>
+                <p>{card.tech.join(", ")}</p>
+              </article>
+            ))}
+          </section>
+        )
+      }
+      {
         sections.how_i_deliver && (
           <section>
             <h2>{how_i_deliver.title}</h2>
@@ -57,6 +91,27 @@ const { sections, hero, champion, proof, how_i_deliver, timeline, footer } = loa
                   {entry.employer}, {entry.years}
                 </h3>
                 {entry.description && <p>{entry.description}</p>}
+              </article>
+            ))}
+          </section>
+        )
+      }
+      {
+        sections.credentials && (
+          <section>
+            <h2>{credentials.certifications.title}</h2>
+            <ul>
+              {credentials.certifications.items.map((item) => (
+                <li>{item.name}</li>
+              ))}
+            </ul>
+            <h2>{credentials.speaking.title}</h2>
+            {credentials.speaking.sessions.map((session) => (
+              <article>
+                <h3>
+                  {session.event}, {session.place}, {session.date}
+                </h3>
+                <p>{session.talk}</p>
               </article>
             ))}
           </section>

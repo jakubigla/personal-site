@@ -144,6 +144,20 @@ describe("static build", () => {
       expect(bad.output).toMatch(/selected_work\.cards\.4\.label/);
     });
 
+    it("takes the card field labels and the offer item labels from the content file", () => {
+      const changed = build(
+        "field-labels",
+        committed
+          .replace(/^( {4}problem:) Problem\.$/m, "$1 Challenge.")
+          .replace(/^( {4}get:) You get\.$/m, "$1 Result."),
+      );
+      expect(changed.run.status).toBe(0);
+      expect(changed.html).toMatch(/Challenge\.<\/strong> \S/);
+      expect(changed.html).not.toContain("Problem.");
+      expect(changed.html).toMatch(/Result\.<\/strong> \S/);
+      expect(changed.html).not.toContain("You get.");
+    });
+
     it("is removed while its flag is off", () => {
       const off = build(
         "work-off",

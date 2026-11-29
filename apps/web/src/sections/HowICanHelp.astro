@@ -15,11 +15,11 @@ const { section } = Astro.props;
         <article class="item">
           <h3>{item.title}</h3>
           <p>
-            <strong>For.</strong>{" "}
+            <strong>{section.labels.for}</strong>{" "}
             {item.for}
           </p>
           <p>
-            <strong>You get.</strong>{" "}
+            <strong>{section.labels.get}</strong>{" "}
             {item.get}
           </p>
         </article>

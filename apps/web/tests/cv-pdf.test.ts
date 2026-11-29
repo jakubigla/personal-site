@@ -84,6 +84,27 @@ describe("CV PDF", () => {
     expect(text).not.toContain("Xebia");
   });
 
+  it("lists the selected work, certifications and speaking from the content file", async () => {
+    expect(baseText).toContain("Selected work");
+    expect(baseText).toContain("Large European retailer");
+    expect(baseText).toContain("A streaming paved road.");
+    expect(baseText).toContain("Certifications");
+    expect(baseText).toContain("Terraform Associate");
+    expect(baseText).toContain("Speaking");
+    expect(baseText).toContain("SQLDay Lite 2026");
+    const changed = build(
+      "credentials-changed",
+      committed
+        .replace(/^( {6}- name:) CKA$/m, "$1 A Distinct Certification")
+        .replace("A streaming paved road.", "A distinct streaming road."),
+    );
+    expect(changed.run.status).toBe(0);
+    const text = await pdfText(changed.pdf);
+    expect(text).toContain("A Distinct Certification");
+    expect(text).toContain("A distinct streaming road.");
+    expect(text).not.toContain("A streaming paved road.");
+  });
+
   it("lists a role's description in the PDF when the content file gives one", async () => {
     const withDescription = build(
       "timeline-description",

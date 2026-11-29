@@ -27,15 +27,15 @@ const { section } = Astro.props;
             </div>
           </header>
           <p>
-            <strong>Problem.</strong>{" "}
+            <strong>{section.labels.problem}</strong>{" "}
             {card.problem}
           </p>
           <p>
-            <strong>Built.</strong>{" "}
+            <strong>{section.labels.built}</strong>{" "}
             {card.built}
           </p>
           <p>
-            <strong>Outcome.</strong>{" "}
+            <strong>{section.labels.outcome}</strong>{" "}
             {card.outcome}
           </p>
           <ul class="pills">
