@@ -9,20 +9,22 @@ if (list) {
   const nodes = [...list.querySelectorAll<HTMLElement>(".node")];
   let running = false;
   let queued = false;
+  // Out of view the line does no per-frame work: the observer wakes it on the way in and gives
+  // it one last update on the way out, so it rests fully drawn or empty.
+  let inView = !("IntersectionObserver" in window);
 
   const update = () => {
     queued = false;
+    // Every measurement first, then every write, so a frame costs one layout.
     const rect = list.getBoundingClientRect();
+    const centres = nodes.map((node) => {
+      const r = node.getBoundingClientRect();
+      return r.top + r.height / 2;
+    });
     const progress = drawProgress(rect, window.innerHeight);
-    list.style.setProperty("--draw", String(progress));
-    const positions = nodePositions(
-      rect,
-      nodes.map((node) => {
-        const r = node.getBoundingClientRect();
-        return r.top + r.height / 2;
-      }),
-    );
+    const positions = nodePositions(rect, centres);
     const lit = litNodes(progress, positions);
+    list.style.setProperty("--draw", String(progress));
     nodes.forEach((node, i) => {
       node.style.setProperty(
         "--node-mix",
@@ -32,14 +34,28 @@ if (list) {
     });
   };
 
-  // One update per frame however many scroll events arrive.
+  // One update per frame however many events arrive, and only while it can be seen.
   const schedule = () => {
-    if (!running || queued) return;
+    if (!running || !inView || queued) return;
     queued = true;
     requestAnimationFrame(update);
   };
 
-  window.addEventListener("scroll", schedule, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (running) update();
+    }).observe(list);
+  }
+
+  // A list opened by its link rests drawn whatever the scroll, so scrolling it changes nothing.
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (list.dataset.actState !== "final") schedule();
+    },
+    { passive: true },
+  );
   window.addEventListener("resize", schedule, { passive: true });
   motion.onVariant((variant) => {
     running = variant === "full";

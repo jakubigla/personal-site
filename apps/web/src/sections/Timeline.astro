@@ -60,6 +60,9 @@ const { section } = Astro.props;
   }
   .node {
     position: absolute;
+    /* The drawn line comes after the roles in paint order: lift the dots above it, so it runs
+       behind them as the track does. */
+    z-index: 1;
     top: var(--space-5);
     left: 0;
     width: 14px;

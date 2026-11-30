@@ -68,24 +68,92 @@ test("the line's gradient runs from the current colour at the newest role to the
   page,
 }) => {
   await page.goto("/");
+  await scrollListTo(page, 1);
+  // The nodes ease into their colour as they light: judge them once they have arrived.
+  await page.locator("#timeline .node").evaluateAll(async (els) => {
+    await Promise.all(els.flatMap((el) => el.getAnimations()).map((a) => a.finished));
+  });
   const colours = await page.evaluate(() => {
     const root = getComputedStyle(document.documentElement);
+    // Custom properties come back as written and mixed colours in their own space; painting
+    // each onto a pixel gives one rgb() form that can be compared.
+    const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+    const toRgb = (value: string) => {
+      pixel.clearRect(0, 0, 1, 1);
+      pixel.fillStyle = value;
+      pixel.fillRect(0, 0, 1, 1);
+      const [r, g, b] = pixel.getImageData(0, 0, 1, 1).data;
+      return `rgb(${r}, ${g}, ${b})`;
+    };
     const line = getComputedStyle(document.querySelector("#timeline ol")!, "::after");
     return {
-      now: root.getPropertyValue("--timeline-now").trim(),
-      early: root.getPropertyValue("--timeline-early").trim(),
-      accent: root.getPropertyValue("--accent").trim(),
+      now: toRgb(root.getPropertyValue("--timeline-now").trim()),
+      early: toRgb(root.getPropertyValue("--timeline-early").trim()),
+      accent: toRgb(root.getPropertyValue("--accent").trim()),
       image: line.backgroundImage,
+      nodes: [...document.querySelectorAll("#timeline .node")].map((el) =>
+        toRgb(getComputedStyle(el).backgroundColor),
+      ),
     };
   });
   expect(colours.now).not.toBe(colours.early);
   expect(colours.now).toBe(colours.accent);
+  // The newest role is at the top, so the gradient starts with the current colour.
+  const stops = colours.image.match(/rgba?\([^)]*\)/g) ?? [];
   expect(colours.image).toMatch(/^linear-gradient\(/);
+  expect(stops[0]).toBe(colours.now);
+  expect(stops.at(-1)).toBe(colours.early);
+  const channels = (rgb: string) => (rgb.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+  const distance = (a: string, b: string) => {
+    const [x, y] = [channels(a), channels(b)];
+    return Math.hypot(...x.map((v, i) => v - y[i]));
+  };
+  const nearer = (colour: string) =>
+    distance(colour, colours.now) < distance(colour, colours.early) ? "now" : "early";
+  expect(nearer(colours.nodes[0])).toBe("now");
+  expect(nearer(colours.nodes.at(-1)!)).toBe("early");
+});
+
+test("the drawn line runs behind the role nodes, not across them", async ({ page }) => {
+  await page.goto("/");
   await scrollListTo(page, 1);
-  const nodes = await page
-    .locator("#timeline .node")
-    .evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
-  expect(new Set(nodes).size).toBeGreaterThan(1);
+  const nodes = page.locator("#timeline .node");
+  const count = await nodes.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    // A point off screen hits nothing, so bring each node into view first; the line stays fully
+    // drawn while the node sits above the reach line.
+    await nodes.nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      window.scrollBy(0, r.top - window.innerHeight * 0.3);
+    });
+    await frames(page);
+    const top = await nodes.nth(i).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return hit === el ? "node" : `${hit?.tagName ?? "nothing"}.${hit?.className ?? ""}`;
+    });
+    expect(top).toBe("node");
+  }
+});
+
+test("the line does no work while the timeline is out of view", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+  const list = page.locator("#timeline ol");
+  expect(await list.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThan(700);
+  await frames(page);
+  // A marker no update would write: any per-frame update while out of view replaces it.
+  await list.evaluate((el) => el.style.setProperty("--draw", "0.5"));
+  await page.evaluate(() => window.scrollBy(0, 40));
+  await frames(page);
+  await page.evaluate(() => window.scrollBy(0, 40));
+  await frames(page);
+  expect(await list.evaluate((el) => el.style.getPropertyValue("--draw"))).toBe("0.5");
+  // Back in view, it follows the scroll again.
+  await scrollListTo(page, 0.3);
+  expect(await drawn(page)).toBeGreaterThan(0.2);
+  expect(await drawn(page)).toBeLessThan(0.4);
 });
 
 test("opening at #timeline shows the line fully drawn with every node lit", async ({ page }) => {
@@ -129,7 +197,27 @@ test("a section link lands on the section with sections above it shown at rest",
     await expect(section).toHaveAttribute("data-act-state", "final");
     expect(await section.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
   }
-  await expect(page.locator("html")).not.toHaveAttribute("data-act1", /.*/);
+});
+
+test("a section link skips the opening, which a plain first visit gets", async ({ browser }) => {
+  // Fresh contexts without this file's act1-seen seed: only the hash may skip the opening.
+  const firstVisit = async (path: string) => {
+    const context = await browser.newContext({ javaScriptEnabled: true });
+    await context.addInitScript(() => {
+      Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value: 8 });
+      Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: 8 });
+    });
+    const page = await context.newPage();
+    await page.goto("http://localhost:" + (process.env.PORT ?? 4173) + path);
+    return page;
+  };
+  const control = await firstVisit("/");
+  await expect(control.locator("html")).toHaveAttribute("data-act1", "on");
+  await control.context().close();
+  const linked = await firstVisit("/#timeline");
+  await expect(linked.locator("html")).toHaveAttribute("data-motion", "full");
+  await expect(linked.locator("html")).not.toHaveAttribute("data-act1", /.*/);
+  await linked.context().close();
 });
 
 test("browser back and forward move between hashes with native scroll", async ({ page }) => {
