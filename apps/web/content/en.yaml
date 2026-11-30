@@ -25,6 +25,25 @@ champion:
 # Leave `path` out to show the initials placeholder; set it to a site path such as /portrait.jpg.
 portrait: {}
 
+# Act 1 starts from a recreation of the plain page this site replaces; this is its old title.
+opening:
+  old_title: JacOps - Cloud Native and Cyber Security
+
+# The practice areas, shown as labels on the background graph. Each `id` is one of the graph's
+# areas; a work card's `graph_area` names the one it relates to, so the graph lights that part up.
+graph:
+  practice_areas:
+    - id: governance
+      label: Governance and Unity Catalog at scale
+    - id: self-service
+      label: Self-service platforms from declarative config
+    - id: iac
+      label: Infrastructure as code
+    - id: streaming
+      label: Streaming platforms
+    - id: ai-delivery
+      label: AI-assisted engineering and delivery
+
 # Each contact fact lives here once; links elsewhere name it with `to:`.
 contact:
   email: jakub.igla@gmail.com
@@ -86,36 +105,42 @@ selected_work:
       problem: Data access to govern across several countries.
       built: Unity Catalog rollout plus self-service access management.
       outcome: Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform.
+      graph_area: governance
       tech: [Unity Catalog, Terraform]
     - label: Same retailer, streaming
       years: 2023-2025
       problem: Streaming workloads spread across Kafka clusters.
       built: A streaming paved road.
       outcome: About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters.
+      graph_area: streaming
       tech: [Kafka]
     - label: European energy utility
       years: "2026"
       problem: An enterprise lakehouse that needed review and a target architecture.
       built: Lakehouse review and a data product framework.
       outcome: Target architecture recorded in 25 ADRs.
+      graph_area: governance
       tech: [Databricks, Lakehouse]
     - label: Greenfield data mesh (two clients)
       years: 2025-2026
       problem: Starting from zero.
       built: A governed data mesh.
       outcome: Zero to a governed mesh in 13 months; new domains onboard self-service.
+      graph_area: self-service
       tech: [Data mesh]
     - label: Logistics company
       years: 2022-2023
       problem: A platform that needed an audit.
       built: "Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code."
       outcome: Access as code before Unity Catalog existed.
+      graph_area: iac
       tech: [Hub-and-spoke, Access as code]
     - label: Engineering firm
       years: "2026"
       problem: A Microsoft-only environment.
       built: A secure-by-default lakehouse as code.
       outcome: Secure by default, delivered as code.
+      graph_area: iac
       tech: [Azure, Lakehouse]
 
 # Soft offer: no rates, no "for hire" banner, no availability date.

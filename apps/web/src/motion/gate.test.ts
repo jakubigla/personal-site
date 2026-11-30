@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 const source = readFileSync(new URL("./gate.js", import.meta.url), "utf8");
 
 // Runs the head script against a stand-in browser and returns the data-act1 it set, if any.
-function run({ reduced = false, seen = false, storageThrows = false } = {}) {
+function run({ reduced = false, seen = false, storageThrows = false, hash = "" } = {}) {
   const dataset: Record<string, string> = {};
   const globals = {
     sessionStorage: {
@@ -15,6 +15,7 @@ function run({ reduced = false, seen = false, storageThrows = false } = {}) {
       },
     },
     matchMedia: () => ({ matches: reduced }),
+    location: { hash },
   };
   new Function("document", ...Object.keys(globals), source)(
     { documentElement: { dataset } },
@@ -34,6 +35,10 @@ describe("Act 1 gate script", () => {
 
   it("leaves Act 1 off once it has been seen this session", () => {
     expect(run({ seen: true })).toBeUndefined();
+  });
+
+  it("leaves Act 1 off for a link to a section, which goes straight there", () => {
+    expect(run({ hash: "#contact" })).toBeUndefined();
   });
 
   it("leaves Act 1 off when storage is blocked rather than replaying it on every load", () => {

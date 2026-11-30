@@ -4,8 +4,11 @@ import { expect, test } from "@playwright/test";
 test("the page reads top to bottom with JavaScript off", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Jakub Igla" })).toBeVisible();
+  // Act 1's cover keeps a hidden copy of the headline to type; the one a reader sees is the hero's.
   await expect(
-    page.getByText("Principal Data Platform Architect. Databricks Partner Champion."),
+    page
+      .locator("#hero")
+      .getByText("Principal Data Platform Architect. Databricks Partner Champion."),
   ).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Selected work" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "How I can help" })).toBeVisible();

@@ -1,0 +1,33 @@
+---
+interface Props {
+  // The title of the page this site replaces, and the headline typed over it.
+  oldTitle: string;
+  headline: string;
+}
+const { oldTitle, headline } = Astro.props;
+---
+
+<!--
+  Act 1's cover. It is in the first HTML so it paints in the first frame, over the hero, which
+  paints beneath it as ordinary text; the head gate shows it only on a first visit with motion
+  allowed, and the script removes it from the page when it is not playing.
+-->
+<div class="opening" data-opening aria-hidden="true">
+  <!-- A text node, so markup in the content is escaped, not carried in an attribute. -->
+  <span data-headline hidden>{headline}</span>
+  <div class="sheet">
+    <div class="icons">
+      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5 4.75 4.75 0 0 1 17 18z"></path>
+      </svg>
+      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path>
+      </svg>
+      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="5" width="18" height="14" rx="1"></rect>
+        <path d="M7 10l3 2-3 2M12 15h4"></path>
+      </svg>
+    </div>
+    <p class="line"><span data-before></span><span class="selected" data-selected></span><span class="caret" data-caret hidden></span><span data-after>{oldTitle}</span></p>
+  </div>
+</div>
