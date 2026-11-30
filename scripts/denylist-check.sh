@@ -36,7 +36,7 @@ root="$(git rev-parse --show-toplevel)" || exit 2
 cd "$root" || exit 2
 
 terms="$(mktemp)"
-trap 'rm -f "$terms"' EXIT
+trap 'rm -f "$terms" "$terms.branch"' EXIT
 
 if [ -n "${DENYLIST:-}" ]; then
   printf '%s\n' "$DENYLIST" >"$terms"
@@ -120,10 +120,22 @@ fi
 # Free text a PR author writes. Each value arrives only through its environment variable and is
 # read as data: printf '%s' takes it as an argument, never as a format or a command, and grep's -f
 # reads the terms from a file, so nothing in a text can run or turn into an option.
+#
+# A branch name holds no spaces, so a name of several words is joined there by '-', '_', '/' or '.'.
+# The branch and a copy of the terms are both read with those separators folded to a space; a term
+# left empty by the fold is dropped, since an empty pattern would match every branch.
+sep='[-_/.]'
+sed -e 's#[-_/.]# #g' -e 's/  */ /g' -e 's/^ //' -e 's/ $//' "$terms" | grep -v '^$' >"$terms.branch" || true
 for var in DENYLIST_TITLE DENYLIST_BODY DENYLIST_BRANCH; do
   text="${!var:-}"
   [ -n "$text" ] || continue
-  if printf '%s\n' "$text" | flat | grep -qiFf "$terms"; then
+  list="$terms"
+  if [ "$var" = DENYLIST_BRANCH ]; then
+    text="${text//$sep/ }"
+    list="$terms.branch"
+  fi
+  [ -s "$list" ] || continue
+  if printf '%s\n' "$text" | flat | grep -qiFf "$list"; then
     echo "denylist-check: denied term in $var" >&2
     bad=1
   fi

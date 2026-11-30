@@ -130,6 +130,18 @@ for pair in "DENYLIST_BODY|description" "DENYLIST_BRANCH|branch name"; do
   env DENYLIST="$term" "$var=A clean text" "$check" >/dev/null 2>&1; expect "a clean $label passes" 0 $?
   env DENYLIST="$term" "$var=" "$check" >/dev/null 2>&1; expect "an empty $label passes" 0 $?
 done
+# A branch name holds no spaces, so a name of several words is joined there by -, _, / or .
+new_repo
+git add .
+for branch in feature/zzq-alpha-zzq-beta-site feature/zzq-alpha_zzq-beta zzq-alpha/zzq-beta fix/ZZQ-ALPHA.ZZQ-BETA; do
+  out="$(DENYLIST="zzq-alpha zzq-beta" DENYLIST_BRANCH="$branch" "$check" 2>&1)"; code=$?
+  expect "a two-word term joined by separators in the branch name $branch fails" 1 "$code"
+  case "$out" in *zzq-alpha*|*zzq-beta*) echo "FAIL the joined term was printed"; fails=$((fails + 1)) ;; *) echo "ok   a joined term is never printed" ;; esac
+done
+DENYLIST="$term" DENYLIST_BRANCH="feature/zzq_placeholder_client" "$check" >/dev/null 2>&1; expect "a hyphenated term written with other separators in the branch name fails" 1 $?
+DENYLIST="zzq-alpha zzq-beta" DENYLIST_BRANCH="feature/zzq-alpha-and-zzq-beta" "$check" >/dev/null 2>&1; expect "the two words apart in the branch name pass" 0 $?
+DENYLIST=$'-\n'"$term" DENYLIST_BRANCH="cleanwork" "$check" >/dev/null 2>&1; expect "a term made only of separators does not match every branch" 0 $?
+
 new_repo
 git add . && DENYLIST="$term" DENYLIST_BODY="$(printf 'first line\nthe %s\nlast' "$term")" "$check" >/dev/null 2>&1; expect "a denied term on a later line of the description fails" 1 $?
 git add . && DENYLIST="$term" DENYLIST_BODY="$(printf 'zzq-placeholder\n-client')" "$check" >/dev/null 2>&1; expect "a term only joined by a line break does not match as one word" 0 $?
