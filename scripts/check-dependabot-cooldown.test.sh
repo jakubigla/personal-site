@@ -54,6 +54,34 @@ cfg nodefault '  - package-ecosystem: npm
       semver-major-days: 30'
 "$check" "$work/nodefault.yml" >/dev/null 2>&1; expect "a cooldown with no default-days is rejected" 1 $?
 
+# A per-update-type override or a dependency list can shorten the wait below 7 days for some
+# releases while default-days still says 7.
+for kind in major minor patch; do
+  cfg "short-$kind" "$ok
+      semver-$kind-days: 1"
+  out="$("$check" "$work/short-$kind.yml" 2>&1)"; code=$?
+  expect "semver-$kind-days of 1 is rejected" 1 "$code"
+  case "$out" in *semver-$kind-days*) echo "ok   the short semver-$kind-days is named" ;; *) echo "FAIL the short semver-$kind-days is not named"; fails=$((fails + 1)) ;; esac
+  cfg "long-$kind" "$ok
+      semver-$kind-days: 30"
+  "$check" "$work/long-$kind.yml" >/dev/null 2>&1; expect "semver-$kind-days of 30 passes" 0 $?
+done
+cfg semvertext "$ok
+      semver-patch-days: soon"
+"$check" "$work/semvertext.yml" >/dev/null 2>&1; expect "a non-numeric semver-patch-days is rejected" 1 $?
+cfg exclude "$ok
+      exclude: ['*']"
+"$check" "$work/exclude.yml" >/dev/null 2>&1; expect "a cooldown that excludes dependencies is rejected" 1 $?
+cfg excludeone "$ok
+      exclude: [lodash]"
+"$check" "$work/excludeone.yml" >/dev/null 2>&1; expect "a cooldown that excludes one dependency is rejected" 1 $?
+cfg include "$ok
+      include: [lodash]"
+"$check" "$work/include.yml" >/dev/null 2>&1; expect "a cooldown limited to some dependencies is rejected" 1 $?
+cfg includeall "$ok
+      include: ['*']"
+"$check" "$work/includeall.yml" >/dev/null 2>&1; expect "a cooldown that includes every dependency passes" 0 $?
+
 # A new entry beside a compliant one is the case a pull request adds.
 cfg added "$ok
   - package-ecosystem: github-actions
