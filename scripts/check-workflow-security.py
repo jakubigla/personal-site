@@ -48,6 +48,14 @@ SECRET_FETCH = re.compile(
     r"|\b(curl|wget)\b[^\n]*\|\s*(sudo\s+)?(ba|z|da)?sh\b"
 )
 SHELL_SHEBANG = re.compile(rb"^#!\s*(/usr/bin/env\s+(-S\s+)?)?(/usr)?(/bin/)?(ba)?sh(\s|$)")
+# The only runner labels the deploy job may name: a GitHub-hosted image, spelled out. A variable, an
+# expression, a list or a custom label could resolve to a machine earlier jobs left files on.
+HOSTED_LABEL = re.compile(r"^ubuntu-(latest|\d{2}\.\d{2}(-arm)?)$")
+# Text an outsider writes: the PR title and description and the branch name. Inside a run: block the
+# runner expands `${{ }}` before the shell parses it, so these must reach a step through env only.
+UNTRUSTED = re.compile(
+    r"\$\{\{[^}]*\b(github\.event\.pull_request\.(title|body|head\.ref)|github\.head_ref)\b[^}]*\}\}"
+)
 NODE_INSTALL = re.compile(r"\bnpm\s+(ci|install|i|add)\b[^\n;&|]*")
 
 
@@ -159,6 +167,9 @@ def check(workflow, tasks, require_deploy, forbid_deploy=False, base="."):
         if require_deploy:
             bad.append(f"no job named {DEPLOY!r}")
     else:
+        runner = deploy.get("runs-on")
+        if not isinstance(runner, str) or not HOSTED_LABEL.match(runner):
+            bad.append(f"job {DEPLOY!r} runs on {runner!r}; it must name a literal GitHub-hosted label such as ubuntu-latest, never a variable, expression or self-hosted label")
         if perms(deploy).get("id-token") != "write":
             bad.append(f"job {DEPLOY!r} does not hold id-token: write, so it cannot assume the role")
         for step in steps_of(deploy):
@@ -199,6 +210,10 @@ def check(workflow, tasks, require_deploy, forbid_deploy=False, base="."):
             if uses and not str(uses).startswith("./") and not SHA.match(str(uses)):
                 bad.append(f"job {name!r} uses {uses}, not pinned by a full commit SHA")
     bad += denylist_failures(workflow, tasks, base)
+    for n, j in jobs.items():
+        for run in runs_of(j):
+            if UNTRUSTED.search(run):
+                bad.append(f"job {n!r} interpolates PR-author text into a run step; pass it through env instead: {run.strip().splitlines()[0]}")
     commands = [(f"job {n!r}", r) for n, j in jobs.items() for r in runs_of(j)]
     for tname, task in tasks.items():
         run = task.get("run", [])
