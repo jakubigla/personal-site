@@ -1,0 +1,1 @@
+{"count":1,"kind":"wrong-tool","note":"xpm done failed: bare jq resolved to a mise shim with no version set (--arg parsed by mise). Worked with /opt/homebrew/bin first on PATH.","owner":"project","skill":"xpm-start","source":"agent","step":"run-loop","ts":"2026-11-30T20:30:13Z","unit":"PS-79","v":1}
