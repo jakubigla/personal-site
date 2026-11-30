@@ -1,0 +1,85 @@
+{
+  "ticket": "PS-17",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/GbSuXzGEmzDHziXywzCtcX",
+  "screens": [
+    {
+      "name": "act1-old-homepage",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC7"
+      ],
+      "png": "act1-old-homepage@desktop.png",
+      "sha256": "01e2f7dca7bcf4e5da5a18000624accf1537c7a36b40bfc87c04fda9b9dee2dc",
+      "mobile_png": "act1-old-homepage@mobile.png",
+      "mobile_sha256": "0805b8247eb1a258f34a1058b0baf711a006ac2c64e122bdfe5d8cf9ba9f98c1",
+      "state": "first visit in a browser session, Act 1 starting: white default-styled page, three icons and the old title"
+    },
+    {
+      "name": "act1-rewrite",
+      "acs": [
+        "AC3"
+      ],
+      "png": "act1-rewrite@desktop.png",
+      "sha256": "5425a31775873bbbdd85cd08bec5604d6cdfd0272a2498f2ba79c558f8f0bb79",
+      "mobile_png": "act1-rewrite@mobile.png",
+      "mobile_sha256": "29b3716c3cf3f987bc9b554b5df6a895fcf440d6cf3c0ef4a2a69c940f233135",
+      "state": "first visit, Act 1 mid-sequence: editor cursor has deleted the old title and is typing the new headline (the hero role)"
+    },
+    {
+      "name": "act1-sheet",
+      "acs": [
+        "AC4"
+      ],
+      "png": "act1-sheet@desktop.png",
+      "sha256": "72ab5909a48d2cc7f0be913a659355a5d14913765afc98fe57d51a6f5d7419b8",
+      "mobile_png": "act1-sheet@mobile.png",
+      "mobile_sha256": "0337fe9dddebd368f4aae95fd3feb52982c8c2213c3e96a46a448527d7bdfb5b",
+      "state": "first visit, Act 1 end: the page tilted back as a sheet in dark navy space, hero name and value statement assembling below"
+    },
+    {
+      "name": "graph-governed",
+      "acs": [
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13"
+      ],
+      "png": "graph-governed@desktop.png",
+      "sha256": "2bc2012d407fdb7281b7c403d219e6254cceab71a210c899dea8b515248354c9",
+      "mobile_png": "graph-governed@mobile.png",
+      "mobile_sha256": "d4eac78572386c4c6d13de0465045c56ccd31d4dac2b27704c43b77add9b6c75",
+      "state": "scrolled past the hero: nodes sorted into three layers, six access paths drawn and lit, the rest dim; five practice-area labels"
+    },
+    {
+      "name": "work-card-hover",
+      "acs": [
+        "AC14",
+        "AC15",
+        "AC16",
+        "AC17"
+      ],
+      "png": "work-card-hover@desktop.png",
+      "sha256": "ebbcc705492fa860185ec37b78b41bbf19696a2ebea1893efe0cab7ede87ad66",
+      "mobile_png": "work-card-hover@mobile.png",
+      "mobile_sha256": "15cdad140ab89a277fb76bb9f5414f59a28130bc5f8287c176be93a3e70b7ccc",
+      "state": "Selected work in view, first card hovered or keyboard-focused: inner glow on the card and its related graph nodes and edges lit, the others dim"
+    },
+    {
+      "name": "contact-settled",
+      "acs": [
+        "AC18",
+        "AC19",
+        "AC20"
+      ],
+      "png": "contact-settled@desktop.png",
+      "sha256": "954763bfd5cb7afba71913438d4152241a38cefe01ab8de0615797bf091cf672",
+      "mobile_png": "contact-settled@mobile.png",
+      "mobile_sha256": "3c33c97d5f786d684d179a3df862a14977ffcf167d1df2503632f52ab1c07970",
+      "state": "contact section in view or loaded by its hash: constellation faded and still, the three contact links the focus"
+    }
+  ]
+}

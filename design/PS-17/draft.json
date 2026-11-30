@@ -1,0 +1,8 @@
+{"link":"https://claude.ai/artifact/GbSuXzGEmzDHziXywzCtcX","notes":[],"screens":[
+{"name":"act1-old-homepage","acs":["AC1","AC2","AC7"],"state":"first visit in a browser session, Act 1 starting: white default-styled page, three icons and the old title"},
+{"name":"act1-rewrite","acs":["AC3"],"state":"first visit, Act 1 mid-sequence: editor cursor has deleted the old title and is typing the new headline (the hero role)"},
+{"name":"act1-sheet","acs":["AC4"],"state":"first visit, Act 1 end: the page tilted back as a sheet in dark navy space, hero name and value statement assembling below"},
+{"name":"graph-governed","acs":["AC8","AC9","AC10","AC11","AC12","AC13"],"state":"scrolled past the hero: nodes sorted into three layers, six access paths drawn and lit, the rest dim; five practice-area labels"},
+{"name":"work-card-hover","acs":["AC14","AC15","AC16","AC17"],"state":"Selected work in view, first card hovered or keyboard-focused: inner glow on the card and its related graph nodes and edges lit, the others dim"},
+{"name":"contact-settled","acs":["AC18","AC19","AC20"],"state":"contact section in view or loaded by its hash: constellation faded and still, the three contact links the focus"}
+]}
