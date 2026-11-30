@@ -204,6 +204,27 @@ test("after landing at #timeline the line rests drawn, then follows the scroll o
   expect(await drawn(page)).toBeGreaterThan(0.6);
 });
 
+test("after landing at #timeline the line follows the scroll again once the list has left the view", async ({
+  page,
+}) => {
+  await page.goto("/#timeline");
+  const list = page.locator("#timeline ol");
+  await expect(list).toHaveAttribute("data-act-state", "final");
+  // Back up until the whole list sits below the viewport: the scroll never caught up with the
+  // drawn line, so only leaving the view can hand it back without a visible jump.
+  await list.evaluate((el) => {
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, top - window.innerHeight - 10);
+  });
+  await frames(page);
+  expect(await list.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(700);
+  await expect(list).not.toHaveAttribute("data-act-state", "final");
+  await scrollListTo(page, 0.3);
+  expect(await drawn(page)).toBeGreaterThan(0.2);
+  expect(await drawn(page)).toBeLessThan(0.4);
+  expect(await clipped(page)).not.toBe("none");
+});
+
 test("after landing past the timeline the line follows the scroll on the way back up", async ({
   page,
 }) => {
