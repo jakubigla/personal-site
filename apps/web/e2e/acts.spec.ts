@@ -275,6 +275,11 @@ test.describe("settling at contact", () => {
         links.flatMap((el) => el.getAnimations().filter((a) => a instanceof CSSTransition)).length,
     );
     expect(fades).toBe(0);
+    // The graph stepping back is the other half of the same settle, so it must open still too.
+    const graphFades = await page
+      .locator("canvas[data-constellation]")
+      .evaluate((el) => el.getAnimations().filter((a) => a instanceof CSSTransition).length);
+    expect(graphFades).toBe(0);
   });
 
   test("leaving the section unsettles the page again", async ({ page }) => {

@@ -13,6 +13,10 @@
 .constellation {
   transition: opacity var(--duration-slow) var(--ease-standard);
 }
+/* A page that opens already settled starts with the graph stepped back, not fading there. */
+html[data-arriving] .constellation {
+  transition: none;
+}
 html[data-settled] .constellation {
   opacity: 0.5;
 }
