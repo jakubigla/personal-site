@@ -16,8 +16,24 @@ import { budgetViolations, scriptWeight } from "./script-weight";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
-// The tax number is read from the committed content, never typed here.
-const nip = parseContent(committed).footer.nip;
+// Facts are read from the committed content, never typed here: the tax number, the contact
+// email, the work cards and the offer items.
+const facts = parseContent(committed);
+const nip = facts.footer.nip;
+
+// A content value as it appears in the HTML: escaped text.
+const asHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+// The same, ready to sit inside a RegExp.
+const inHtml = (value: string) => asHtml(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// A field's lead-in label followed by its value in the same paragraph, so an empty value fails.
+const field = (label: string, value: string) =>
+  new RegExp(`<strong[^>]*>${inHtml(label)}</strong>\\s+${inHtml(value)}\\s*</p>`);
 // The CSP is script-src 'self', so only a script loaded from a file may ship.
 // A JSON-LD block is data the browser never runs, so the CSP does not govern it.
 const inlineScript = /<script(?![^>]* src=)(?![^>]* type="application\/ld\+json")/i;
@@ -84,14 +100,173 @@ describe("static build", () => {
       committed.replace(/^( {2}role:).*$/m, '$1 "A brand new headline"'),
     );
     expect(changed.run.status).toBe(0);
-    // Inside the hero h1: the role also sits in <title>, so a loose match would survive the h1 going.
+    // Inside the hero's headline element: the role also sits in <title>, so a loose match would
+    // survive the headline going.
     expect(changed.html).toMatch(
-      /<h1[^>]*>A brand new headline\. Databricks Partner Champion\.<\/h1>/,
+      /<p class="headline"[^>]*>A brand new headline\. Databricks Partner Champion\.<\/p>/,
     );
     expect(base.html).not.toContain("A brand new headline");
     expect(base.html).toMatch(
-      /<h1[^>]*>Principal Data Platform Architect\. Databricks Partner Champion\.<\/h1>/,
+      /<p class="headline"[^>]*>Principal Data Platform Architect\. Databricks Partner Champion\.<\/p>/,
     );
+  });
+
+  it("makes the person's name the one main heading, and keeps the brand name out of the hero", () => {
+    expect(base.html.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(base.html).toMatch(/<h1[^>]*>Jakub Igla<\/h1>/);
+    const hero = /<header id="hero"[\s\S]*?<\/header>/.exec(base.html)?.[0] ?? "";
+    expect(hero).not.toContain("JacOps");
+  });
+
+  it("has the hero call to action as real text in the HTML, linking to a contact fact", () => {
+    const hero = /<header id="hero"[\s\S]*?<\/header>/.exec(base.html)?.[0] ?? "";
+    const email = inHtml(facts.contact.email);
+    expect(hero).toMatch(
+      new RegExp(`<a class="button primary" href="mailto:${email}"[^>]*>\\s*${email}\\s*</a>`),
+    );
+    expect(hero).toMatch(new RegExp(`>\\s*${inHtml(facts.hero.value_statement)}\\s*<`));
+  });
+
+  describe("selected work", () => {
+    const work = () => /<section[^>]*id="work"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+
+    it("shows one article per card from the content file, each with every field", () => {
+      const { labels, cards } = facts.selected_work;
+      const articles = work().match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(articles).toHaveLength(cards.length);
+      cards.forEach((card, i) => {
+        const article = articles[i];
+        expect(article).toMatch(/class="tile"[^>]*aria-hidden="true"[^>]*><svg/);
+        expect(article).toMatch(new RegExp(`<h3[^>]*>${inHtml(card.label)}</h3>`));
+        expect(article).toMatch(new RegExp(`class="years"[^>]*>${inHtml(card.years)}</p>`));
+        expect(article).toMatch(field(labels.problem, card.problem));
+        expect(article).toMatch(field(labels.built, card.built));
+        expect(article).toMatch(field(labels.outcome, card.outcome));
+        // Pills only for the tools the content names; a card naming none has no pill list.
+        const pills = /<ul class="pills"[\s\S]*?<\/ul>/.exec(article)?.[0] ?? "";
+        const names = [...pills.matchAll(/<li[^>]*>([^<]*)<\/li>/g)].map((m) => m[1]);
+        expect(names).toEqual((card.tech ?? []).map(asHtml));
+      });
+    });
+
+    it("reads a card's text from the content file", () => {
+      const changed = build(
+        "card-text",
+        committed.replace("A streaming paved road.", "A distinct streaming road."),
+      );
+      expect(changed.html).toContain("A distinct streaming road.");
+      expect(base.html).not.toContain("A distinct streaming road.");
+    });
+
+    it("fails the build on a card label that is not in the content file's allowed labels", () => {
+      const { label } = facts.selected_work.cards[4];
+      const bad = build(
+        "card-label",
+        committed.replace(`- label: ${label}\n`, "- label: Some Named Client\n"),
+      );
+      expect(bad.run.status).not.toBe(0);
+      expect(bad.output).toMatch(/selected_work\.cards\.4\.label/);
+    });
+
+    it("takes the card field labels and the offer item labels from the content file", () => {
+      const relabel: [string, string, string][] = [
+        ["problem", "Problem.", "Label One."],
+        ["built", "Built.", "Label Two."],
+        ["outcome", "Outcome.", "Label Three."],
+        ["for", "For.", "Label Four."],
+        ["get", "You get.", "Label Five."],
+      ];
+      const changed = build(
+        "field-labels",
+        relabel.reduce(
+          (text, [key, from, to]) =>
+            text.replace(
+              new RegExp(`^( {4}${key}:) ${from.replace(".", "\\.")}$`, "m"),
+              `$1 ${to}`,
+            ),
+          committed,
+        ),
+      );
+      expect(changed.run.status).toBe(0);
+      for (const [, from, to] of relabel) {
+        expect(changed.html).toContain(`${to}</strong> `);
+        expect(changed.html).not.toContain(`>${from}</strong>`);
+        expect(base.html).toContain(`>${from}</strong> `);
+      }
+    });
+
+    it("is removed while its flag is off", () => {
+      const off = build(
+        "work-off",
+        committed.replace(/selected_work: true/, "selected_work: false"),
+      );
+      expect(off.run.status).toBe(0);
+      expect(off.html).not.toContain('id="work"');
+    });
+  });
+
+  describe("how I can help", () => {
+    const help = () => /<section[^>]*id="help"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+
+    it("shows the four offer items, each saying who it is for and what they get", () => {
+      const { labels, items } = facts.how_i_can_help;
+      const articles = help().match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(articles).toHaveLength(4);
+      items.forEach((item, i) => {
+        expect(articles[i]).toMatch(new RegExp(`<h3[^>]*>${inHtml(item.title)}</h3>`));
+        expect(articles[i]).toMatch(field(labels.for, item.for));
+        expect(articles[i]).toMatch(field(labels.get, item.get));
+      });
+    });
+
+    it("shows the result line from the content file and no rates, banner or date", () => {
+      expect(help()).toContain("RFP response that won a multi-million contract");
+      expect(help()).not.toMatch(/for hire|\bavailab|\brates?\b|\$|€|£|per day|per hour/i);
+      const changed = build(
+        "result-line",
+        committed.replace(
+          "RFP response that won a multi-million contract",
+          "A different result line",
+        ),
+      );
+      expect(changed.html).toContain("A different result line");
+      expect(changed.html).not.toContain("RFP response that won");
+    });
+  });
+
+  describe("certifications and speaking", () => {
+    const credentials = () =>
+      /<section[^>]*id="credentials"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
+
+    it("lists the eight certifications and only the SQLDay Lite session", () => {
+      const html = credentials();
+      const certs = /<ul class="certifications"[\s\S]*?<\/ul>/.exec(html)?.[0] ?? "";
+      expect(certs.match(/<li[\s>]/g)).toHaveLength(8);
+      expect(certs).toContain("AWS Solutions Architect Associate");
+      const sessions = html.match(/<article[\s\S]*?<\/article>/g) ?? [];
+      expect(sessions).toHaveLength(1);
+      expect(sessions[0]).toContain("SQLDay Lite 2026");
+      expect(sessions[0]).toContain("Gdansk");
+      expect(sessions[0]).toContain("25 Sep 2026");
+      expect(sessions[0]).toContain(
+        "SQL Server to Databricks Migration - A Practical Guide Using GenAI",
+      );
+    });
+
+    it("renders an item that has a public URL as a link and the rest as plain text", () => {
+      expect(credentials()).not.toContain("<a ");
+      const linked = build(
+        "cert-url",
+        committed
+          .replace(/^( {6}- name: CKA)$/m, "$1\n        url: https://example.org/verify/cka")
+          .replace(/^( {8}talk: SQL.*)$/m, "$1\n        url: https://example.org/events/sqlday"),
+      );
+      expect(linked.run.status).toBe(0);
+      expect(linked.html).toMatch(
+        /<a[^>]*href="https:\/\/example\.org\/verify\/cka"[^>]*>\s*CKA\s*<\/a>/,
+      );
+      expect(linked.html).toMatch(/<a[^>]*href="https:\/\/example\.org\/events\/sqlday"/);
+    });
   });
 
   it("omits How I deliver while its flag is off and shows it when on", () => {
@@ -443,7 +618,7 @@ describe("static build", () => {
       "order",
       on.replace(
         /^section_order:.*$/m,
-        "section_order: [how_i_deliver, hero, proof_strip, timeline, motion_demo]",
+        "section_order: [how_i_deliver, hero, proof_strip, selected_work, how_i_can_help, timeline, credentials, motion_demo]",
       ),
     );
     expect(swapped.run.status).toBe(0);
