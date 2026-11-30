@@ -212,7 +212,14 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
     measureSettle();
   };
 
+  // A page that opens already settled must not play the settling fade: styles flagged by
+  // data-arriving skip their transitions while the first state is computed, and the forced
+  // style flush makes that state the starting point before the flag comes off.
+  root.dataset.arriving = "true";
   settleAt(win.location.hash);
+  win.getComputedStyle(root).getPropertyValue("color");
+  void root.offsetHeight;
+  delete root.dataset.arriving;
   win.addEventListener("hashchange", () => settleAt(win.location.hash));
   reducedQuery.addEventListener("change", () => refresh());
   doc.addEventListener("visibilitychange", () => (doc.hidden ? stopLoop() : wake()));
