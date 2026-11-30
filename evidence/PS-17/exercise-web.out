@@ -265,7 +265,7 @@ areas governance vs self-service light different graph parts: true
 e2e/exercise-web.spec.ts:725:3 › graph › AC18: with the contact section in view the constellation slows to a full stop
 ::xpm-ac AC18::
 
-away from contact (top, just loaded): pixels changed in 150 ms = 48550
+away from contact (top, just loaded): pixels changed in 150 ms = 48456
 
 contact in view: data-settled=true; pixels changed in 120 ms = 0, then 0
 
@@ -291,4 +291,4 @@ data-settled=true on load, contact link background=rgb(166, 58, 26); graph still
 
 without the hash: data-settled=null
 
-  20 passed (2.9m)
+  20 passed (3.7m)
