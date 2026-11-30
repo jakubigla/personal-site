@@ -1,0 +1,4 @@
+{"link": "https://claude.ai/artifact/KZVKnUbUcNnVdbRGWd8TSv", "notes": [], "screens": [
+{"name": "timeline-scroll-draw", "acs": ["AC1", "AC2", "AC3", "AC4"], "state": "dark theme, signed-out visitor mid-scroll through the timeline section: the centre line is drawn about 55% of the way down, the three newest role nodes are lit, the oldest is still dim; line gradient runs from the current colour (coral) to the early-career colour (blue-grey)"},
+{"name": "section-reveal", "acs": ["AC9", "AC13", "AC14", "AC15"], "state": "dark theme, visitor scrolling: the Selected work section is fully revealed, the Career timeline section below is mid fade-and-rise; each section title carries its own gradient accent; the constellation shows faintly behind both"}
+]}

@@ -1,0 +1,35 @@
+{
+  "ticket": "PS-18",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/KZVKnUbUcNnVdbRGWd8TSv",
+  "screens": [
+    {
+      "name": "timeline-scroll-draw",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4"
+      ],
+      "png": "timeline-scroll-draw@desktop.png",
+      "sha256": "46e0595e1a4d9f730938d972be2797bf54bb8460c9be24d60583943dc4c4377e",
+      "mobile_png": "timeline-scroll-draw@mobile.png",
+      "mobile_sha256": "8705e9f022512c2d247ff64f9d8f48aa8a47e66cddbb1a12932f3d83c1244acc",
+      "state": "dark theme, signed-out visitor mid-scroll through the timeline section: the centre line is drawn about 55% of the way down, the three newest role nodes are lit, the oldest is still dim; line gradient runs from the current colour (coral) to the early-career colour (blue-grey)"
+    },
+    {
+      "name": "section-reveal",
+      "acs": [
+        "AC9",
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "png": "section-reveal@desktop.png",
+      "sha256": "0d7a3113f3862cfd735d27543f84df6822541105267753e8ca75cca465e2e0ff",
+      "mobile_png": "section-reveal@mobile.png",
+      "mobile_sha256": "e886a114a68d0c5c3d776094cd3699fb5dab8eccb2b61ef71e432b5ee1dbbadc",
+      "state": "dark theme, visitor scrolling: the Selected work section is fully revealed, the Career timeline section below is mid fade-and-rise; each section title carries its own gradient accent; the constellation shows faintly behind both"
+    }
+  ]
+}
