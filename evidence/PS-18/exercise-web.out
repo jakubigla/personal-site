@@ -1,19 +1,19 @@
 
-Running 8 tests using 1 worker
+Running 12 tests using 1 worker
 
-[1/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:49:1 › AC1: line drawn follows scroll both ways
+[1/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:49:1 › AC1: line drawn follows scroll both ways
 ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:49:1 › AC1: line drawn follows scroll both ways
 ::xpm-ac AC1::
 
-draw@0.3=0.3001908396946565 draw@0.7=0.7049987327051527 draw back@0.3=0.30418803673664124
+draw@0.3=0.3001908396946565 draw@0.7=0.705407994394084 draw back@0.3=0.30401993380248094
 
-[2/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:66:1 › AC2: nodes light as line reaches them
+[2/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:66:1 › AC2: nodes light as line reaches them
 ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:66:1 › AC2: nodes light as line reaches them
 ::xpm-ac AC2::
 
 lit nodes at share -0.05,0.5,1,-0.05 = 0,3,5,0
 
-[3/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:77:1 › AC3: gradient early to current colour
+[3/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:77:1 › AC3: gradient early to current colour
 ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:77:1 › AC3: gradient early to current colour
 ::xpm-ac AC3::
 
@@ -21,13 +21,13 @@ lit nodes at share -0.05,0.5,1,-0.05 = 0,3,5,0
 
 node colours newest->oldest in DOM order: ["color(srgb 0.63 0.233922 0.132353)","color(srgb 0.546078 0.259804 0.253922)","color(srgb 0.462157 0.285686 0.37549)","color(srgb 0.378235 0.311569 0.497059)","color(srgb 0.294314 0.337451 0.618627)"]
 
-[4/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:101:1 › AC4: #timeline loads fully drawn, all lit
+[4/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:101:1 › AC4: #timeline loads fully drawn, all lit
 ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:101:1 › AC4: #timeline loads fully drawn, all lit
 ::xpm-ac AC4::
 
 clip-path=none surface=rgb(236, 230, 218) nodes=["color(srgb 0.63 0.233922 0.132353)","color(srgb 0.546078 0.259804 0.253922)","color(srgb 0.462157 0.285686 0.37549)","color(srgb 0.378235 0.311569 0.497059)","color(srgb 0.294314 0.337451 0.618627)"]
 
-[5/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:120:1 › AC5: stable section ids
+[5/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:120:1 › AC5: stable section ids
 ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:120:1 › AC5: stable section ids
 ::xpm-ac AC5::
 
@@ -43,8 +43,50 @@ clip-path=none surface=rgb(236, 230, 218) nodes=["color(srgb 0.63 0.233922 0.132
 
 #contact count=1
 
-[6/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:127:1 › AC14: content present in HTML before reveal
-../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:127:1 › AC14: content present in HTML before reveal
+[6/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:128:1 › AC6: section hash lands with act final, no partial animation
+../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:128:1 › AC6: section hash lands with act final, no partial animation
+::xpm-ac AC6::
+
+#work {"top":0,"opacity":"1","transform":"none","act":"final","actOpacity":"1"} acts=["final","final","final","final","final","final","final",null,null,null,null]
+
+#help {"top":0,"opacity":"1","transform":"none","act":"none","actOpacity":"n/a"} acts=["final","final","final","final","final","final","final",null,null,null,null]
+
+#credentials {"top":0,"opacity":"1","transform":"none","act":"none","actOpacity":"n/a"} acts=["final","final","final","final","final","final","final",null,null,null,null]
+
+[7/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:146:1 › AC8: back/forward restore with native scroll
+../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:146:1 › AC8: back/forward restore with native scroll
+::xpm-ac AC8::
+
+wheelY=600 hashY=3281 backY=600 fwdY=3281 {"html":"visible","body":"visible","prevented":0}
+
+[8/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:178:1 › AC10: constellation drifts on input, rests within ~2s after
+../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:178:1 › AC10: constellation drifts on input, rests within ~2s after
+::xpm-ac AC10::
+
+before input (rest): -1642026424:27277 / -1642026424:27277
+
+distinct canvas frames during pointer movement: 12
+
+after pointer stop +2400ms: -224098565:27255 / -224098565:27255
+
+distinct canvas frames during scroll: 12
+
+after scroll stop +2600ms: -1686127574:4577 / -1686127574:4577
+
+[9/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:207:1 › AC13: first entry plays fade-and-rise, once
+../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:207:1 › AC13: first entry plays fade-and-rise, once
+::xpm-ac AC13::
+
+before entering: {"revealed":false,"opacity":0,"ty":32}
+
+samples [opacity, translateY]: [["0.00","32.0"],["0.48","16.5"],["0.83","5.6"],["0.94","1.9"],["0.98","0.5"],["1.00","0.1"],["1.00","0.0"],["1.00","0.0"]]
+
+after: {"revealed":true,"opacity":1,"ty":0}
+
+scrolled away and back: {"revealed":true,"opacity":1,"ty":0}
+
+[10/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:233:1 › AC14: content present in HTML before reveal
+../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:233:1 › AC14: content present in HTML before reveal
 ::xpm-ac AC14::
 
 HTTP/ status 200
@@ -57,8 +99,8 @@ HTTP/ status 200
 
 #credentials raw html text length=335: Certifications Databricks Data Engineer Associate Databricks Data Engineer Profe
 
-[7/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:145:1 › AC15: each title own gradient accent
-../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:145:1 › AC15: each title own gradient accent
+[11/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:251:1 › AC15: each title own gradient accent
+../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:251:1 › AC15: each title own gradient accent
 ::xpm-ac AC15::
 
 h2 #0: linear-gradient(90deg, rgb(166, 58, 26), rgb(138, 97, 0))
@@ -71,16 +113,16 @@ h2 #3: linear-gradient(90deg, rgb(138, 97, 0), rgb(179, 38, 92))
 
 h2 #4: linear-gradient(90deg, rgb(122, 70, 200), rgb(179, 38, 92))
 
-[8/8] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:154:1 › design shots
-../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:154:1 › design shots
+[12/12] ../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:260:1 › design shots
+../../.xpm/state/evidence/PS-18/exercise-web.spec.ts:260:1 › design shots
 
 
-shot timeline-scroll-draw@desktop: {"url": "http://localhost:55162/#timeline", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@des
+shot timeline-scroll-draw@desktop: {"url": "http://localhost:63366/#timeline", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@des
 
-shot timeline-scroll-draw@mobile: {"url": "http://localhost:55162/#timeline", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@mob
+shot timeline-scroll-draw@mobile: {"url": "http://localhost:63366/#timeline", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@mob
 
-shot section-reveal@desktop: {"url": "http://localhost:55162/#work", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png",
+shot section-reveal@desktop: {"url": "http://localhost:63366/#work", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png",
 
-shot section-reveal@mobile: {"url": "http://localhost:55162/#work", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@mobile.png",
+shot section-reveal@mobile: {"url": "http://localhost:63366/#work", "png": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@mobile.png",
 
-  8 passed (19.7s)
+  12 passed (1.6m)
