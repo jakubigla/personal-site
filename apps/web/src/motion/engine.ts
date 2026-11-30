@@ -50,6 +50,11 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
     if (dx !== undefined) act.style.setProperty("--act-dx", dx);
     if (dy !== undefined) act.style.setProperty("--act-dy", dy);
   }
+  // What rests in its final state when a link opens the page at a section: the acts, the drawn
+  // timeline line and the section reveals.
+  const finalists = [
+    ...doc.querySelectorAll<HTMLElement>("[data-act], [data-draw], [data-reveal]"),
+  ];
   const closing = doc.querySelector<HTMLElement>("[data-settle]");
 
   const native = win.CSS?.supports?.("animation-timeline: view()") ?? false;
@@ -199,7 +204,7 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
   const settleAt = (hash: string) => {
     const target = hash.length > 1 ? doc.getElementById(idFromHash(hash)) : null;
     if (!target) return;
-    for (const act of acts) {
+    for (const act of finalists) {
       const before = act.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING;
       if (before || target.contains(act) || act.contains(target)) act.dataset.actState = FINAL;
     }
