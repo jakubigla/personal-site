@@ -10,7 +10,7 @@ export type OpeningHost = Pick<
   Window & typeof globalThis,
   "addEventListener" | "removeEventListener"
 > & {
-  getComputedStyle(root: Element): Pick<CSSStyleDeclaration, "getPropertyValue">;
+  getComputedStyle(element: Element): Pick<CSSStyleDeclaration, "getPropertyValue">;
   sessionStorage?: Pick<Storage, "setItem">;
   document: {
     documentElement: HTMLElement;
@@ -66,6 +66,17 @@ export function startOpening(motion: Motion, win: OpeningHost = window) {
     opening.style.setProperty("--assemble", String(state.assemble));
     stage?.style.setProperty("--act1-assemble", String(state.assemble));
   };
+
+  // The CSS failsafe is for a script that never runs. A script that does run owns the cover from
+  // here on: left alone, the failsafe's timer would hide the cover in a tab opened in the
+  // background, whose frames only start when it is shown, and the sequence would play unseen.
+  // A script that comes after the failsafe already gave way plays nothing and records no visit,
+  // so the next visit in this session still gets the sequence.
+  if (win.getComputedStyle(opening).getPropertyValue("visibility") === "hidden") {
+    finish();
+    return;
+  }
+  opening.style.animation = "none";
 
   // Passive and never prevented: the page scrolls at the browser's own speed.
   for (const type of SKIP_EVENTS) win.addEventListener(type, finish, { passive: true });

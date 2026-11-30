@@ -63,17 +63,14 @@ const { footer } = Astro.props;
     border-radius: var(--radius-md);
   }
   /* Settled: the page has reached its end and the graph has come to rest. The three contact
-     links light up in the accent colour while the note and the graph step back, so they are what
-     the eye lands on. Colour, glow and opacity only: nothing may change the page's size, or the
+     links light up in the accent colour while the graph steps back, so they are what the eye
+     lands on. The note keeps its muted colour and is not faded: its small text is already near
+     the AA contrast floor. Colour and glow only: nothing may change the page's size, or the
      footer would leave the view that settled it. */
-  .note,
   .contact-link {
-    transition-property: opacity, background-color, color, box-shadow;
+    transition-property: background-color, color, box-shadow;
     transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-standard);
-  }
-  :global(html[data-settled]) .note {
-    opacity: 0.6;
   }
   :global(html[data-settled]) .contact-link {
     background: var(--accent);
@@ -81,7 +78,6 @@ const { footer } = Astro.props;
     box-shadow: 0 0 var(--space-6) color-mix(in srgb, var(--accent) 45%, transparent);
   }
   @media (prefers-reduced-motion: reduce) {
-    .note,
     .contact-link {
       transition: none;
     }

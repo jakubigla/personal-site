@@ -15,7 +15,7 @@ const NEW = "Principal Data Platform Architect. Databricks Partner Champion.";
 
 // A stand-in page: the overlay with its four parts, the root element, the engine's two feeds and
 // the window's listeners. An event handler that touched preventDefault would throw here.
-function page({ on = true } = {}) {
+function page({ on = true, failsafeFired = false } = {}) {
   const el = (text = "") => ({ textContent: text, hidden: false, removed: false });
   const parts = { before: el(), selected: el(), caret: el(), after: el(OLD), headline: el(NEW) };
   const vars: Record<string, string> = {};
@@ -28,7 +28,7 @@ function page({ on = true } = {}) {
     },
   };
   const opening = {
-    style: { setProperty: (k: string, v: string) => (vars[k] = v) },
+    style: { animation: "", setProperty: (k: string, v: string) => (vars[k] = v) },
     removed: false,
     remove() {
       this.removed = true;
@@ -58,7 +58,14 @@ function page({ on = true } = {}) {
       querySelector: (s: string) =>
         s === "[data-opening]" ? opening : s === "#hero .stage" ? stage : null,
     },
-    getComputedStyle: () => ({ getPropertyValue: token }),
+    getComputedStyle: (element: object) => ({
+      getPropertyValue: (name: string) =>
+        element === opening && name === "visibility"
+          ? failsafeFired
+            ? "hidden"
+            : "visible"
+          : token(name),
+    }),
     sessionStorage: { setItem: (k: string, v: string) => (stored[k] = v) },
     addEventListener: (type: string, fn: (event: object) => void) => listeners.set(type, fn),
     removeEventListener: (type: string) => listeners.delete(type),
@@ -165,6 +172,26 @@ describe("skipping", () => {
     p.variants.forEach((fn) => fn("reduced"));
     expect(p.opening.removed).toBe(true);
     expect(p.root.dataset.act1).toBe("done");
+  });
+});
+
+describe("the CSS failsafe", () => {
+  it("is taken over by a script that runs, so a tab opened in the background still plays it", () => {
+    const p = page();
+    expect(p.opening.style.animation).toBe("none");
+    p.frame(1000);
+    expect(p.opening.removed).toBe(false);
+    expect(p.stored[SEEN_KEY]).toBe("1");
+  });
+
+  it("already gave way: a late script plays nothing and leaves the visit unrecorded", () => {
+    const p = page({ failsafeFired: true });
+    expect(p.opening.removed).toBe(true);
+    expect(p.root.dataset.act1).toBe("done");
+    expect(p.listeners.size).toBe(0);
+    p.frame(1000);
+    expect(p.stored[SEEN_KEY]).toBeUndefined();
+    expect(p.stageVars["--act1-assemble"]).toBeUndefined();
   });
 });
 
