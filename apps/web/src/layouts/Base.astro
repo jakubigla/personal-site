@@ -10,8 +10,10 @@ import type { Seo } from "../head/seo";
 
 interface Props {
   seo: Seo;
+  // The practice areas the graph labels; a page with none draws an unlabelled graph.
+  areas?: { id: string; label: string }[];
 }
-const { seo } = Astro.props;
+const { seo, areas = [] } = Astro.props;
 ---
 
 <html lang="en">
@@ -20,7 +22,7 @@ const { seo } = Astro.props;
     <Head seo={seo} />
   </head>
   <body>
-    <canvas class="constellation" data-constellation aria-hidden="true"></canvas>
+    <canvas class="constellation" data-constellation data-areas={JSON.stringify(areas)} aria-hidden="true"></canvas>
     <div class="page">
       <slot />
     </div>

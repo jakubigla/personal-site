@@ -177,7 +177,11 @@ describe("content file", () => {
     expect(parseContent(valid).hero.primary_link.label).toBe("jakub.igla@gmail.com");
     const changed = valid.replace(/^( {2}email:).*$/m, "$1 someone@example.org");
     const link = parseContent(changed).hero.primary_link;
-    expect(link).toEqual({ label: "someone@example.org", href: "mailto:someone@example.org" });
+    expect(link).toEqual({
+      to: "email",
+      label: "someone@example.org",
+      href: "mailto:someone@example.org",
+    });
   });
 
   it("requires a label on a link that does not go to email", () => {
@@ -295,6 +299,55 @@ describe("content file", () => {
       parseContent(set("https://example.org/verify/1")).credentials.certifications.items[2]?.url,
     ).toBe("https://example.org/verify/1");
     expect(() => parseContent(set("http://example.org/verify/1"))).toThrow(/certifications/);
+  });
+});
+
+describe("the graph's practice areas and the cards' link to them", () => {
+  type File = {
+    graph: { practice_areas: { id: string; label: string }[] };
+    selected_work: { cards: { graph_area: string }[] };
+  };
+
+  it("holds the five practice areas from the brief, each named once", () => {
+    const areas = parseContent(valid).graph.practice_areas;
+    expect(areas.map((a) => a.id)).toEqual([
+      "governance",
+      "self-service",
+      "iac",
+      "streaming",
+      "ai-delivery",
+    ]);
+    expect(areas.map((a) => a.label)).toEqual([
+      "Governance and Unity Catalog at scale",
+      "Self-service platforms from declarative config",
+      "Infrastructure as code",
+      "Streaming platforms",
+      "AI-assisted engineering and delivery",
+    ]);
+  });
+
+  it("rejects a practice area list that drops or repeats an area", () => {
+    const file = parse(valid) as File;
+    file.graph.practice_areas.pop();
+    expect(() => parseContent(stringify(file))).toThrow(/practice_areas/);
+    const repeated = parse(valid) as File;
+    repeated.graph.practice_areas[4] = { ...repeated.graph.practice_areas[0] };
+    expect(() => parseContent(stringify(repeated))).toThrow(/practice_areas/);
+  });
+
+  it("gives every work card the area of the graph it relates to", () => {
+    for (const card of parseContent(valid).selected_work.cards) {
+      expect(card.graph_area).toMatch(/^(governance|self-service|iac|streaming|ai-delivery)$/);
+    }
+  });
+
+  it("rejects a card that names no area or one the graph does not have", () => {
+    const missing = parse(valid) as { selected_work: { cards: Record<string, unknown>[] } };
+    delete missing.selected_work.cards[0].graph_area;
+    expect(() => parseContent(stringify(missing))).toThrow(/selected_work\.cards\.0\.graph_area/);
+    const unknown = parse(valid) as File;
+    unknown.selected_work.cards[1].graph_area = "no-such-area";
+    expect(() => parseContent(stringify(unknown))).toThrow(/selected_work\.cards\.1\.graph_area/);
   });
 });
 

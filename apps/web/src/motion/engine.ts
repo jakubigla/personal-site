@@ -4,6 +4,8 @@ import {
   createFrameMonitor,
   IDLE_STOP_MS,
   pageProgress,
+  SETTLED_FROM,
+  settleProgress,
   type Variant,
 } from "./policy";
 
@@ -17,6 +19,8 @@ export interface MotionFrame {
   progress: number;
   // Milliseconds since the last input; past IDLE_STOP_MS this is the run's last frame.
   idle: number;
+  // How much of the closing section, marked data-settle, is in view: 0 not at all, 1 all of it.
+  settle: number;
 }
 
 // What the engine publishes, so other renderers share its one frame loop and variant decision.
@@ -39,6 +43,7 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
   const doc = win.document;
   const root = doc.documentElement;
   const acts = [...doc.querySelectorAll<HTMLElement>("[data-act]")];
+  const closing = doc.querySelector<HTMLElement>("[data-settle]");
 
   const native = win.CSS?.supports?.("animation-timeline: view()") ?? false;
   const reducedQuery = win.matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,6 +68,15 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
     );
   };
 
+  // The closing section's share in view; html[data-settled] marks it fully in view for the
+  // stylesheet, with or without a frame loop.
+  const measureSettle = () => {
+    const share = closing ? settleProgress(closing.getBoundingClientRect(), win.innerHeight) : 0;
+    if (share >= SETTLED_FROM) root.dataset.settled = "true";
+    else delete root.dataset.settled;
+    return share;
+  };
+
   const stopLoop = () => {
     if (frame) win.cancelAnimationFrame(frame);
     frame = 0;
@@ -79,7 +93,10 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
       setVariant("reduced");
       return;
     }
-    if (!native) visible.forEach(setProgress);
+    // Input can carry the page past an act between two observer reports (the End key, a dragged
+    // scrollbar), leaving it unseen at progress 0. So the first frame after input judges every
+    // act; the frames that follow only the ones in view.
+    if (!native) (woken ? acts : visible).forEach(setProgress);
     if (woken || activeSince === null) {
       activeSince = now;
       woken = false;
@@ -90,6 +107,7 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
       dt: last === null ? 0 : now - last,
       progress: pageProgress(win.scrollY, root.scrollHeight, win.innerHeight),
       idle,
+      settle: measureSettle(),
     };
     last = now;
     frameListeners.forEach((fn) => fn(published));
@@ -169,13 +187,21 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
       if (before || target.contains(act) || act.contains(target)) act.dataset.actState = FINAL;
     }
     target.scrollIntoView();
+    measureSettle();
   };
 
   settleAt(win.location.hash);
   win.addEventListener("hashchange", () => settleAt(win.location.hash));
   reducedQuery.addEventListener("change", () => refresh());
   doc.addEventListener("visibilitychange", () => (doc.hidden ? stopLoop() : wake()));
-  win.addEventListener("scroll", wake, { passive: true });
+  win.addEventListener(
+    "scroll",
+    () => {
+      measureSettle();
+      wake();
+    },
+    { passive: true },
+  );
   win.addEventListener("resize", wake, { passive: true });
 
   function refresh() {
@@ -193,6 +219,7 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
     );
   }
   refresh();
+  measureSettle();
 
   return {
     onFrame: (fn) => frameListeners.push(fn),

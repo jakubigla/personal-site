@@ -42,3 +42,45 @@ export const EDGES: readonly GraphEdge[] = [
   { from: "Cygnus", to: "Fornax" },
   { from: "Cygnus", to: "Aquila" },
 ];
+
+// The practice areas the page names. The wording lives in the content file; this list is the
+// closed set of ids it may use, each tied to the part of the graph it stands for.
+export const AREA_IDS = ["governance", "self-service", "iac", "streaming", "ai-delivery"] as const;
+export type AreaId = (typeof AREA_IDS)[number];
+
+export interface AreaGraph {
+  // The node its label sits beside on the graph.
+  anchor: string;
+  // The part of the graph the area relates to: these nodes and the paths between them light up.
+  nodes: readonly string[];
+  // The access path (an index into EDGES) a work card on this area slides in along.
+  edge: number;
+}
+
+export const AREAS: Record<AreaId, AreaGraph> = {
+  governance: {
+    anchor: "Lyra",
+    nodes: ["Vega Circle", "Altair Guild", "Lyra", "Orion"],
+    edge: 0,
+  },
+  "self-service": {
+    anchor: "Altair Guild",
+    nodes: ["Altair Guild", "Rigel Crew", "Orion", "Hydra", "Aquila"],
+    edge: 3,
+  },
+  iac: {
+    anchor: "Draco",
+    nodes: ["Lyra", "Draco", "Pavo", "Orion", "Hydra"],
+    edge: 5,
+  },
+  streaming: {
+    anchor: "Cygnus",
+    nodes: ["Deneb Troupe", "Cygnus", "Fornax", "Aquila"],
+    edge: 4,
+  },
+  "ai-delivery": {
+    anchor: "Hydra",
+    nodes: ["Orion", "Hydra", "Aquila", "Cygnus"],
+    edge: 8,
+  },
+};

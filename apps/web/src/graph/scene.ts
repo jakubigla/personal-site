@@ -1,4 +1,4 @@
-import { EDGES, LAYERS, NODES, type GraphNode } from "./data";
+import { AREAS, EDGES, LAYERS, NODES, type AreaId, type GraphNode } from "./data";
 
 export interface Point {
   x: number;
@@ -14,7 +14,7 @@ export interface Scene {
   // Normalised to the unit square; the renderer scales them to the canvas.
   nodes: SceneNode[];
   // Share of each access path drawn, 0 to 1, in EDGES order.
-  edges: { a: SceneNode; b: SceneNode; drawn: number }[];
+  edges: { index: number; a: SceneNode; b: SceneNode; drawn: number }[];
 }
 
 // How far a drifting node wanders, as a share of the canvas.
@@ -73,9 +73,36 @@ export function buildScene(
     return placedNode;
   });
   const edges = EDGES.map((edge, i) => ({
+    index: i,
     a: placed.get(edge.from) as SceneNode,
     b: placed.get(edge.to) as SceneNode,
     drawn: clamp01((p - (EDGES_FROM + (0.5 * i) / EDGES.length)) / EDGES_SPAN),
   }));
   return { nodes, edges };
+}
+
+// The part of the graph an area stands for: its nodes, and the access paths between two of them.
+export function areaPart(area: AreaId) {
+  const nodes = new Set(AREAS[area].nodes);
+  const edges = new Set(
+    EDGES.flatMap((edge, i) => (nodes.has(edge.from) && nodes.has(edge.to) ? [i] : [])),
+  );
+  return { nodes, edges };
+}
+
+// A screen is wider than it is tall; the unit square of the layout is stretched to this ratio
+// before a direction is read off it, so a card slides at the angle the edge has on a desktop.
+const REFERENCE_ASPECT = 1.6;
+
+// The unit direction an access path runs, from its identity end to its data end, in the ordered
+// layout. A work card slides in along this line.
+export function edgeDirection(edgeIndex: number): Point {
+  const edge = EDGES[edgeIndex];
+  const find = (id: string) => orderedPosition(NODES.find((n) => n.id === id) as GraphNode);
+  const from = find(edge.from);
+  const to = find(edge.to);
+  const dx = (to.x - from.x) * REFERENCE_ASPECT;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy) || 1;
+  return { x: dx / length, y: dy / length };
 }

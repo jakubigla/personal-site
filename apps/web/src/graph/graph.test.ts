@@ -2,8 +2,15 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { startEngine, type Motion, type MotionFrame } from "../motion/engine";
 import { FRAME_WINDOW_MS, IDLE_STOP_MS, LOW_CORES } from "../motion/policy";
-import { EDGES, NODES, type GraphNode } from "./data";
-import { GRAPH_MAX_ALPHA, LAYER_DEPTH, PARALLAX_PX, startGraph, type Host } from "./graph";
+import { AREAS, EDGES, NODES, type GraphNode } from "./data";
+import {
+  GRAPH_MAX_ALPHA,
+  GRAPH_STRONG_ALPHA,
+  LAYER_DEPTH,
+  PARALLAX_PX,
+  startGraph,
+  type Host,
+} from "./graph";
 import { parseCurve } from "./ease";
 import { buildScene, orderedPosition } from "./scene";
 
@@ -22,6 +29,9 @@ function fakeBrowser(
     hover?: boolean;
     scroll?: number;
     cores?: number;
+    // The closing section's box, when the page has one; its hash is "#contact".
+    closing?: { top: number; height: number };
+    hash?: string;
   } = {},
 ) {
   const media = {
@@ -41,17 +51,31 @@ function fakeBrowser(
     // Each access path as drawn: where it starts and where it ends.
     segments: [] as { from: [number, number]; to: [number, number] }[],
     frames: 0,
+    labels: [] as string[],
+    strokeColours: [] as string[],
+    strokeAlphas: [] as number[],
     draws: 0,
     strokes: 0,
     fills: 0,
   };
   let pen: [number, number] = [0, 0];
+  const closingRect = opts.closing ?? { top: 5000, height: 100 };
+  const closing = opts.closing
+    ? {
+        getBoundingClientRect: () => ({ ...closingRect }),
+        // A hash navigation brings the section to the bottom of the window, as the page's end does.
+        scrollIntoView: () => (closingRect.top = 1000 - closingRect.height),
+      }
+    : null;
   const ctx = {
     setTransform() {},
     clearRect() {
       calls.arcs = [];
       calls.lines = 0;
       calls.segments = [];
+      calls.labels = [];
+      calls.strokeColours = [];
+      calls.strokeAlphas = [];
       calls.strokes = 0;
       calls.fills = 0;
       calls.draws++;
@@ -66,6 +90,8 @@ function fakeBrowser(
     },
     stroke() {
       calls.strokes++;
+      calls.strokeColours.push(ctx.strokeStyle);
+      calls.strokeAlphas.push(ctx.globalAlpha);
     },
     fill() {
       calls.fills++;
@@ -74,6 +100,16 @@ function fakeBrowser(
       calls.arcs.push([x, y]);
     },
     strokeStyle: "",
+    globalAlpha: 1,
+    lineWidth: 1,
+    fillStyle: "",
+    font: "",
+    textAlign: "",
+    shadowColor: "",
+    shadowBlur: 0,
+    fillText(text: string) {
+      calls.labels.push(text);
+    },
   };
   const canvas = { width: 0, height: 0, getContext: () => ctx } as unknown as HTMLCanvasElement;
   const root = {
@@ -115,13 +151,14 @@ function fakeBrowser(
     addEventListener: on,
     CSS: { supports: () => true },
     navigator: { hardwareConcurrency: opts.cores ?? 8, deviceMemory: 8 },
-    location: { hash: "" },
+    location: { hash: opts.hash ?? "" },
     document: {
       hidden: false as boolean,
       documentElement: root,
       addEventListener: on,
       querySelectorAll: () => [],
-      getElementById: () => null,
+      querySelector: (selector: string) => (selector === "[data-settle]" ? closing : null),
+      getElementById: (id: string) => (id === "contact" ? closing : null),
     },
   };
   const step = (t: number) => {
@@ -143,11 +180,18 @@ function fakeBrowser(
     overrides,
     switchScheme: () => schemeListeners.forEach((fn) => fn()),
     w: win,
+    closingRect,
+    root,
   };
 }
 
+const LABELS = [
+  { id: "governance", label: "Label one" },
+  { id: "iac", label: "Label two" },
+] as const;
+
 function start(b: ReturnType<typeof fakeBrowser>) {
-  startGraph(b.canvas, startEngine(b.engineWin), b.win);
+  return startGraph(b.canvas, startEngine(b.engineWin), b.win, LABELS);
 }
 
 // Runs frames every 16 ms until the loop stops or the limit passes; returns the time it stopped.
@@ -303,24 +347,24 @@ describe("the reduced variant", () => {
     const b = fakeBrowser({ reduced: true });
     start(b);
     const draws = b.calls.draws;
-    b.overrides["--text"] = "#123456";
+    b.overrides["--muted"] = "#123456";
     b.switchScheme();
     expect(b.calls.draws).toBe(draws + 1);
-    expect(b.ctx.strokeStyle).toBe("#123456");
+    expect(b.ctx.fillStyle).toBe("#123456");
     expect(b.calls.frames).toBe(0);
   });
 });
 
 describe("the full variant on a colour scheme change", () => {
   it("wakes the loop, which draws in the new ink", () => {
-    const b = fakeBrowser();
+    const b = fakeBrowser({ scroll: 2000 });
     start(b);
     runToRest(b);
-    b.overrides["--text"] = "#654321";
+    b.overrides["--muted"] = "#654321";
     b.switchScheme();
     expect(b.pending()).toBe(true);
     runToRest(b, 5000);
-    expect(b.ctx.strokeStyle).toBe("#654321");
+    expect(b.ctx.fillStyle).toBe("#654321");
   });
 });
 
@@ -338,10 +382,14 @@ describe("the engine's progress", () => {
     expect(b.calls.frames).toBe(0);
     expect(b.calls.draws).toBe(0);
     // Progress 0 at rest is the loose top-of-page graph, whatever the window's scroll says.
-    frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 0, idle: IDLE_STOP_MS + 1 }));
+    frames.forEach((fn) =>
+      fn({ now: 5000, dt: 16, progress: 0, idle: IDLE_STOP_MS + 1, settle: 0 }),
+    );
     expect(b.calls.draws).toBe(1);
     expect(b.calls.lines).toBe(0);
-    frames.forEach((fn) => fn({ now: 5016, dt: 16, progress: 1, idle: IDLE_STOP_MS + 1 }));
+    frames.forEach((fn) =>
+      fn({ now: 5016, dt: 16, progress: 1, idle: IDLE_STOP_MS + 1, settle: 0 }),
+    );
     expect(b.calls.lines).toBeGreaterThan(0);
   });
 });
@@ -359,7 +407,9 @@ describe("the motion tokens", () => {
       wake() {},
     };
     startGraph(b.canvas, motion, b.win);
-    frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 1, idle: 0 }));
+    // The first frame lands where the page is; the one after it has to travel.
+    frames.forEach((fn) => fn({ now: 4984, dt: 0, progress: 0, idle: 0, settle: 0 }));
+    frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 1, idle: 0, settle: 0 }));
     return b.calls.lines;
   };
 
@@ -383,7 +433,8 @@ describe("the motion tokens", () => {
       wake() {},
     };
     startGraph(b.canvas, motion, b.win);
-    frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 0.5, idle: 0 }));
+    frames.forEach((fn) => fn({ now: 4984, dt: 0, progress: 0, idle: 0, settle: 0 }));
+    frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 0.5, idle: 0, settle: 0 }));
     const expected = buildScene(0.5, 5000, 1, parseCurve(curve));
     const linear = buildScene(0.5, 5000, 1);
     expect(b.calls.arcs).toHaveLength(NODES.length);
@@ -484,6 +535,17 @@ describe("text over the graph", () => {
       const edge = mix(rgb(get("text")), bg, GRAPH_MAX_ALPHA);
       const node = (under: number[]) => mix(rgb(get("accent")), under, GRAPH_MAX_ALPHA);
       const pixels = { edge, node: node(bg), "node over edge": node(edge) };
+      // The lit part and the labels come at their own alpha. Each is judged over the graph's
+      // own coats and over each other; the labels are in the muted colour, which darkens least.
+      const lit = (under: number[]) => mix(rgb(get("accent")), under, GRAPH_STRONG_ALPHA);
+      const label = (under: number[]) => mix(rgb(get("muted")), under, GRAPH_STRONG_ALPHA);
+      Object.assign(pixels, {
+        "lit part": lit(bg),
+        "lit part over a node over an edge": lit(node(edge)),
+        label: label(bg),
+        "label over a node over an edge": label(node(edge)),
+        "label over a lit part": label(lit(bg)),
+      });
       for (const [where, pixel] of Object.entries(pixels)) {
         for (const text of ["text", "muted", "accent"]) {
           expect(contrast(rgb(get(text)), pixel), `${text} over ${where}`).toBeGreaterThanOrEqual(
@@ -493,4 +555,174 @@ describe("text over the graph", () => {
       }
     });
   }
+});
+
+// A frame at the given page progress, fed straight to the graph, for tests that judge one draw.
+function drawAt(
+  b: ReturnType<typeof fakeBrowser>,
+  progress: number,
+  { labels = LABELS, settle = 0, time = 5000, idle = 0 } = {},
+) {
+  const frames: ((frame: MotionFrame) => void)[] = [];
+  const motion: Motion = {
+    onFrame: (fn) => frames.push(fn),
+    onVariant: (fn) => fn("full"),
+    wake() {},
+  };
+  const graph = startGraph(b.canvas, motion, b.win, labels);
+  const frame = (now: number, p = progress) =>
+    frames.forEach((fn) => fn({ now, dt: 16, progress: p, idle, settle }));
+  frame(time - 16);
+  frame(time);
+  return { graph, frame };
+}
+
+describe("labels for the practice areas", () => {
+  it("draws no label on the loose graph and all of them once it is ordered", () => {
+    const top = fakeBrowser();
+    drawAt(top, 0);
+    expect(top.calls.labels).toEqual([]);
+    const end = fakeBrowser();
+    drawAt(end, 1);
+    expect(end.calls.labels).toEqual(LABELS.map((l) => l.label));
+  });
+
+  it("shows them on the reduced graph, which is drawn complete", () => {
+    const b = fakeBrowser({ reduced: true });
+    start(b);
+    expect(b.calls.labels).toEqual(LABELS.map((l) => l.label));
+  });
+
+  it("draws them no stronger than the strong alpha, so text over them keeps its contrast", () => {
+    const b = fakeBrowser();
+    let alpha = 0;
+    const fillText = b.ctx.fillText;
+    b.ctx.fillText = (text: string) => {
+      alpha = b.ctx.globalAlpha;
+      fillText(text);
+    };
+    drawAt(b, 1);
+    expect(alpha).toBeGreaterThan(0);
+    expect(alpha).toBeLessThanOrEqual(GRAPH_STRONG_ALPHA);
+  });
+});
+
+describe("access paths lighting up", () => {
+  it("draws a path in the making in ink and a granted one in the accent colour", () => {
+    const b = fakeBrowser();
+    drawAt(b, 0.55);
+    expect(new Set(b.calls.strokeColours)).toEqual(
+      new Set([baseTokens("--text"), baseTokens("--accent")]),
+    );
+  });
+
+  it("lights every path once all are granted", () => {
+    const b = fakeBrowser();
+    drawAt(b, 1);
+    expect(b.calls.strokeColours).toEqual([baseTokens("--accent")]);
+  });
+
+  it("goes back as the scroll does: the same position draws the same graph", () => {
+    const b = fakeBrowser();
+    const { frame } = drawAt(b, 0.55, { idle: 99_999 });
+    const down = [...b.calls.segments];
+    frame(5100, 1);
+    frame(5200, 0);
+    frame(5300, 0.55);
+    // Follow time is 220 ms: a few frames after, the path is where it was.
+    for (let t = 5316; t < 7000; t += 16) frame(t, 0.55);
+    expect(b.calls.segments).toHaveLength(down.length);
+    b.calls.segments.forEach((segment, i) => {
+      expect(segment.to[0]).toBeCloseTo(down[i].to[0], 1);
+      expect(segment.to[1]).toBeCloseTo(down[i].to[1], 1);
+    });
+  });
+});
+
+describe("lighting a part of the graph", () => {
+  it("lights the area's nodes and the paths between them, and puts them out again", () => {
+    const b = fakeBrowser({ reduced: true });
+    const graph = start(b);
+    const plain = b.calls.arcs.length;
+    const strokes = b.calls.strokes;
+    graph.highlight("governance");
+    expect(b.calls.arcs.length).toBe(plain + AREAS.governance.nodes.length);
+    expect(b.calls.strokes).toBe(strokes + 1);
+    graph.highlight(null);
+    expect(b.calls.arcs.length).toBe(plain);
+    expect(b.calls.strokes).toBe(strokes);
+  });
+
+  it("lights the same part whatever raised it: the light is the graph's, not the pointer's", () => {
+    const hovered = fakeBrowser({ reduced: true });
+    start(hovered).highlight("streaming");
+    const focused = fakeBrowser({ reduced: true });
+    start(focused).highlight("streaming");
+    expect(hovered.calls.arcs).toEqual(focused.calls.arcs);
+    expect(hovered.calls.segments).toEqual(focused.calls.segments);
+  });
+
+  it("comes on over the follow time in the full variant and wakes the loop", () => {
+    const b = fakeBrowser({ scroll: 2000 });
+    const graph = start(b);
+    runToRest(b);
+    const plain = b.calls.arcs.length;
+    graph.highlight("iac");
+    expect(b.pending()).toBe(true);
+    runToRest(b, 5000);
+    expect(b.calls.arcs.length).toBe(plain + AREAS.iac.nodes.length);
+  });
+
+  it("is drawn no stronger than the strong alpha", () => {
+    const b = fakeBrowser({ reduced: true });
+    start(b).highlight("iac");
+    expect(Math.max(...b.calls.strokeAlphas)).toBeLessThanOrEqual(GRAPH_STRONG_ALPHA);
+  });
+});
+
+describe("settling at the contact section", () => {
+  // The graph at the top of the page wanders over time; settled, it holds still.
+  const wander = (settle: number) => {
+    const b = fakeBrowser();
+    const { frame } = drawAt(b, 0, { settle, time: 1000 });
+    const first = [...b.calls.arcs];
+    frame(9000);
+    return { first, later: [...b.calls.arcs] };
+  };
+
+  it("wanders while the section is out of view", () => {
+    const { first, later } = wander(0);
+    expect(later).not.toEqual(first);
+  });
+
+  it("slows as the section comes into view and stops once all of it is", () => {
+    const moved = (settle: number) => {
+      const { first, later } = wander(settle);
+      return first.reduce(
+        (sum, [x, y], i) => sum + Math.hypot(later[i][0] - x, later[i][1] - y),
+        0,
+      );
+    };
+    expect(moved(0.5)).toBeLessThan(moved(0));
+    expect(moved(0.5)).toBeGreaterThan(0);
+    expect(moved(1)).toBe(0);
+  });
+
+  it("marks the page settled once the whole section is in view, and not before", () => {
+    const b = fakeBrowser({ closing: { top: 950, height: 100 } });
+    start(b);
+    expect(b.root.dataset.settled).toBeUndefined();
+    b.closingRect.top = 900;
+    b.fire("scroll");
+    expect(b.root.dataset.settled).toBe("true");
+    b.closingRect.top = 950;
+    b.fire("scroll");
+    expect(b.root.dataset.settled).toBeUndefined();
+  });
+
+  it("opens settled when loaded at the section's hash", () => {
+    const b = fakeBrowser({ closing: { top: 5000, height: 100 }, hash: "#contact" });
+    start(b);
+    expect(b.root.dataset.settled).toBe("true");
+  });
 });

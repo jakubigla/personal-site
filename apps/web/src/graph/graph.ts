@@ -1,7 +1,8 @@
 import type { Motion, MotionFrame } from "../motion/engine";
 import { IDLE_STOP_MS, type Variant } from "../motion/policy";
 import { parseCurve, parseDuration } from "./ease";
-import { buildScene } from "./scene";
+import { AREAS, type AreaId } from "./data";
+import { areaPart, buildScene } from "./scene";
 
 // Pointer parallax in pixels at the screen edge: the deepest layer moves exactly this much and
 // the others a share of it (LAYER_DEPTH), so no layer moves more than a few pixels.
@@ -9,8 +10,29 @@ export const PARALLAX_PX = 6;
 // Share of PARALLAX_PX each layer moves, from the first layer to the deepest.
 export const LAYER_DEPTH = [0.5, 0.75, 1];
 // Nothing is drawn more opaque than this, so text over the graph keeps its contrast (see the test).
-export const GRAPH_MAX_ALPHA = 0.06;
+export const GRAPH_MAX_ALPHA = 0.05;
+// A lit part of the graph and the practice-area labels are drawn at this alpha. It is the
+// ceiling the contrast test judges for them, stacked on the graph beneath them.
+export const GRAPH_STRONG_ALPHA = 0.05;
 const NODE_RADIUS = 3;
+const HIGHLIGHT_RADIUS = 4.5;
+// How far an edge's glow spreads, in pixels.
+const GLOW_PX = 4;
+const LABEL_PX = 12;
+const LABEL_GAP = 8;
+// The labels come in while the nodes sort themselves into layers.
+const LABELS_FROM = 0.3;
+const LABELS_SPAN = 0.2;
+
+export interface AreaLabel {
+  id: AreaId;
+  label: string;
+}
+
+export interface Graph {
+  // Lights the part of the graph an area stands for; null puts the lights out.
+  highlight(area: AreaId | null): void;
+}
 
 export type Host = Pick<
   Window & typeof globalThis,
@@ -21,14 +43,19 @@ export type Host = Pick<
   | "innerHeight"
   | "devicePixelRatio"
 > & {
-  document: { documentElement: HTMLElement };
+  document: { documentElement: HTMLElement; fonts?: { ready: Promise<unknown> } };
 };
 
 // The engine owns the frame loop, the idle rest, the hidden-tab stop and the variant (reduced
 // motion, low power, frame budget); the graph only draws what each frame and variant say.
-export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host = window) {
+export function startGraph(
+  canvas: HTMLCanvasElement,
+  motion: Motion,
+  win: Host = window,
+  labels: readonly AreaLabel[] = [],
+): Graph {
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return { highlight() {} };
   const root = win.document.documentElement;
   // Pointer parallax needs a fine pointer with hover, as NFR-009 says.
   const fineQuery = win.matchMedia("(pointer: fine) and (hover: hover)");
@@ -40,10 +67,18 @@ export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host 
   let pointer = { x: 0, y: 0 };
   let offset = { x: 0, y: 0 };
   let variant: Variant | undefined;
+  let started = false;
+  // The lit area and how far its light has come on, 0 to 1.
+  let target: AreaId | null = null;
+  let shownArea: AreaId | null = null;
+  let lit = 0;
+  let calm = 0;
 
   // Colours, follow time and easing all come from tokens.css; read again when the theme changes.
   let ink = "#888";
   let accent = "#888";
+  let muted = "#888";
+  let bodyFont = "sans-serif";
   let followMs = 0;
   let ease = parseCurve("");
   const readTokens = () => {
@@ -51,6 +86,8 @@ export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host 
     const get = (name: string) => style.getPropertyValue(name).trim();
     ink = get("--text") || ink;
     accent = get("--accent") || accent;
+    muted = get("--muted") || muted;
+    bodyFont = get("--font-body") || bodyFont;
     followMs = parseDuration(get("--duration-follow"));
     ease = parseCurve(get("--ease-standard"));
   };
@@ -68,8 +105,6 @@ export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host 
     const scene = buildScene(progress, time, drift, ease);
     ctx.clearRect(0, 0, width, height);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = ink;
-    ctx.globalAlpha = GRAPH_MAX_ALPHA;
     // Deeper layers move a little more, which reads as depth rather than a sliding sheet.
     const shift = (layer: number) => ({
       x: offset.x * LAYER_DEPTH[layer],
@@ -79,17 +114,33 @@ export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host 
       const s = shift(n.layer);
       return { x: n.x * width + s.x, y: n.y * height + s.y };
     };
-    // One path per layer, painted once: where edges meet at a hub their alpha does not compound,
-    // so the darkest pixel is one edge layer under one node layer, which the contrast test judges.
-    ctx.beginPath();
-    for (const edge of scene.edges) {
-      if (edge.drawn <= 0) continue;
-      const from = place(edge.a);
-      const to = place(edge.b);
-      ctx.moveTo(from.x, from.y);
-      ctx.lineTo(from.x + (to.x - from.x) * edge.drawn, from.y + (to.y - from.y) * edge.drawn);
-    }
-    ctx.stroke();
+    const trace = (
+      edges: typeof scene.edges,
+      reach: (edge: (typeof scene.edges)[number]) => number,
+    ) => {
+      ctx.beginPath();
+      for (const edge of edges) {
+        const from = place(edge.a);
+        const to = place(edge.b);
+        const share = reach(edge);
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(from.x + (to.x - from.x) * share, from.y + (to.y - from.y) * share);
+      }
+      ctx.stroke();
+    };
+    // One path per colour and layer, painted once: where edges meet at a hub their alpha does not
+    // compound, so the darkest pixel is a few faint coats, which the contrast test judges.
+    // A path in the making is ink; once drawn it lights up in the accent colour.
+    ctx.globalAlpha = GRAPH_MAX_ALPHA;
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = GLOW_PX;
+    const making = scene.edges.filter((edge) => edge.drawn > 0 && edge.drawn < 1);
+    const granted = scene.edges.filter((edge) => edge.drawn >= 1);
+    ctx.strokeStyle = ink;
+    if (making.length) trace(making, (edge) => edge.drawn);
+    ctx.strokeStyle = accent;
+    if (granted.length) trace(granted, () => 1);
+    ctx.shadowBlur = 0;
     ctx.fillStyle = accent;
     ctx.beginPath();
     for (const node of scene.nodes) {
@@ -99,23 +150,74 @@ export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host 
       ctx.arc(x, y, NODE_RADIUS, 0, Math.PI * 2);
     }
     ctx.fill();
+
+    if (shownArea && lit > 0) {
+      const part = areaPart(shownArea);
+      ctx.globalAlpha = GRAPH_STRONG_ALPHA * lit;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = accent;
+      // The related paths show in full, drawn yet or not: the light says where to look.
+      trace(
+        scene.edges.filter((edge) => part.edges.has(edge.index)),
+        () => 1,
+      );
+      ctx.beginPath();
+      for (const node of scene.nodes) {
+        if (!part.nodes.has(node.id)) continue;
+        const { x, y } = place(node);
+        ctx.moveTo(x + HIGHLIGHT_RADIUS, y);
+        ctx.arc(x, y, HIGHLIGHT_RADIUS, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+
+    const arrival = Math.min(1, Math.max(0, (progress - LABELS_FROM) / LABELS_SPAN));
+    if (labels.length && arrival > 0) {
+      ctx.globalAlpha = GRAPH_STRONG_ALPHA * arrival;
+      ctx.fillStyle = muted;
+      ctx.font = `${LABEL_PX}px ${bodyFont}`;
+      for (const { id, label } of labels) {
+        const node = scene.nodes.find((n) => n.id === AREAS[id].anchor);
+        if (!node) continue;
+        const { x, y } = place(node);
+        // A label on the right half reads leftwards, so it never runs off the screen.
+        const left = node.x > 0.6;
+        ctx.textAlign = left ? "right" : "left";
+        ctx.fillText(label, x + (left ? -LABEL_GAP : LABEL_GAP), y - LABEL_GAP);
+      }
+    }
   };
 
   const drawStatic = () => {
     offset = { x: 0, y: 0 };
+    lit = target ? 1 : 0;
+    shownArea = target;
     draw(0, 1, 0);
   };
 
-  const onFrame = ({ now, dt, progress, idle }: MotionFrame) => {
+  const onFrame = ({ now, dt, progress, idle, settle }: MotionFrame) => {
     if (variant !== "full") return;
     const resting = idle > IDLE_STOP_MS;
     const k = followMs > 0 ? 1 - Math.exp(-dt / followMs) : 1;
-    shown = resting ? progress : shown + (progress - shown) * k;
+    // The first frame starts where the page is, so a page opened part-way down is not drawn
+    // sorting itself out.
+    shown = resting || !started ? progress : shown + (progress - shown) * k;
+    started = true;
+    // The closer the contact section is to fully in view, the less the graph moves: wandering
+    // and the pointer's pull both fade to nothing, so it stops as the section settles.
+    calm = 1 - settle;
+    const pull = { x: pointer.x * calm, y: pointer.y * calm };
     offset = resting
       ? offset
-      : { x: offset.x + (pointer.x - offset.x) * k, y: offset.y + (pointer.y - offset.y) * k };
+      : { x: offset.x + (pull.x - offset.x) * k, y: offset.y + (pull.y - offset.y) * k };
+    if (target) shownArea = target;
+    lit += ((target ? 1 : 0) - lit) * k;
+    if (lit < 0.001 && !target) {
+      lit = 0;
+      shownArea = null;
+    }
     // The wandering fades out over the rest window, so the graph settles instead of freezing.
-    draw(now, shown, resting ? 0 : 1 - idle / IDLE_STOP_MS);
+    draw(now, shown, (resting ? 0 : 1 - idle / IDLE_STOP_MS) * calm);
   };
 
   const onPointer = (event: PointerEvent) => {
@@ -143,9 +245,21 @@ export function startGraph(canvas: HTMLCanvasElement, motion: Motion, win: Host 
   });
   readTokens();
   resize();
+  // The labels are set in the page's own font, which may arrive after a static draw.
+  void win.document.fonts?.ready.then(() => {
+    if (variant === "reduced") drawStatic();
+  });
   motion.onFrame(onFrame);
   motion.onVariant((next) => {
     variant = next;
     if (next === "reduced") drawStatic();
   });
+  return {
+    highlight(area) {
+      target = area;
+      // The reduced graph holds still: the light comes on at once and a redraw shows it.
+      if (variant === "reduced") drawStatic();
+      else motion.wake();
+    },
+  };
 }

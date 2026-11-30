@@ -8,6 +8,7 @@ import {
   chooseVariant,
   createFrameMonitor,
   pageProgress,
+  settleProgress,
 } from "./policy";
 
 const capable = { reducedMotion: false, cores: 8, memoryGb: 8 };
@@ -129,5 +130,18 @@ describe("pageProgress", () => {
 
   it("stays at 0 on a page that does not scroll", () => {
     expect(pageProgress(0, 800, 1000)).toBe(0);
+  });
+});
+
+describe("settleProgress", () => {
+  it("is 0 below the viewport, rises as the element comes in, and is 1 once all of it is in view", () => {
+    expect(settleProgress({ top: 1200, height: 100 }, 1000)).toBe(0);
+    expect(settleProgress({ top: 950, height: 100 }, 1000)).toBeCloseTo(0.5, 6);
+    expect(settleProgress({ top: 900, height: 100 }, 1000)).toBe(1);
+    expect(settleProgress({ top: 100, height: 100 }, 1000)).toBe(1);
+  });
+
+  it("is 0 for an element with no height", () => {
+    expect(settleProgress({ top: 0, height: 0 }, 1000)).toBe(0);
   });
 });

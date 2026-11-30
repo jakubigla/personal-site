@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { EDGES, LAYERS, NODES } from "./data";
-import { orderedPosition, buildScene } from "./scene";
+import { AREA_IDS, AREAS, EDGES, LAYERS, NODES } from "./data";
+import { areaPart, buildScene, edgeDirection, orderedPosition } from "./scene";
 
 describe("the data set", () => {
   it("names every node and layer once, and every edge joins two named nodes", () => {
@@ -55,5 +55,46 @@ describe("buildScene", () => {
   it("holds still when drift is zero, whatever the time", () => {
     expect(buildScene(0.3, 1000, 0)).toEqual(buildScene(0.3, 99999, 0));
     expect(buildScene(0.3, 1000, 1)).not.toEqual(buildScene(0.3, 99999, 1));
+  });
+});
+
+describe("the areas of the graph", () => {
+  it("ties each area to real nodes, a label anchor among them, and a path between two of them", () => {
+    const ids = NODES.map((n) => n.id);
+    for (const area of AREA_IDS) {
+      const { anchor, nodes, edge } = AREAS[area];
+      for (const id of nodes) expect(ids, `${area}: ${id}`).toContain(id);
+      expect(nodes, `${area} anchor`).toContain(anchor);
+      expect(nodes, `${area} edge from`).toContain(EDGES[edge].from);
+      expect(nodes, `${area} edge to`).toContain(EDGES[edge].to);
+    }
+  });
+
+  it("anchors each label on a node of its own, so no two labels pile up", () => {
+    const anchors = AREA_IDS.map((area) => AREAS[area].anchor);
+    expect(new Set(anchors).size).toBe(anchors.length);
+  });
+
+  it("names the paths between an area's nodes as the paths that light with it", () => {
+    const { nodes, edges } = areaPart("governance");
+    expect(nodes).toEqual(new Set(["Vega Circle", "Altair Guild", "Lyra", "Orion"]));
+    const joined = [...edges].map((i) => `${EDGES[i].from}>${EDGES[i].to}`).sort();
+    expect(joined).toEqual(["Altair Guild>Lyra", "Altair Guild>Orion", "Vega Circle>Lyra"]);
+  });
+});
+
+describe("the direction a path runs", () => {
+  it("is a unit vector that heads from the identity layer towards the data layers", () => {
+    for (let i = 0; i < EDGES.length; i++) {
+      const { x, y } = edgeDirection(i);
+      expect(Math.hypot(x, y)).toBeCloseTo(1, 6);
+      expect(y).toBeGreaterThan(0);
+    }
+  });
+
+  it("follows its own edge: the paths that lean differently give different directions", () => {
+    const first = edgeDirection(0);
+    const slanted = edgeDirection(3);
+    expect(Math.abs(first.x - slanted.x)).toBeGreaterThan(0.1);
   });
 });

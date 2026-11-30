@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AREA_IDS } from "../graph/data";
 
 // Strict objects: an unknown key (a mistyped section flag, say) must fail the build, not vanish.
 const text = z.string().trim().min(1);
@@ -55,6 +56,8 @@ const workCard = z.strictObject({
   problem: text,
   built: text,
   outcome: text,
+  // The part of the background graph the card relates to; hovering or focusing the card lights it.
+  graph_area: z.enum(AREA_IDS),
   // Every card shows a row of tech pills (AC8): at least one, each named by its source.
   tech: z.array(text).min(1),
 });
@@ -116,6 +119,19 @@ const contentFileSchema = z.strictObject({
     github: url,
     // The public repository of this site, linked from the footer's built note.
     repo: url,
+  }),
+  // Act 1's starting point: the plain page this site replaces.
+  opening: z.strictObject({ old_title: text }),
+  graph: z.strictObject({
+    // One label per area of the graph, in the order they appear.
+    practice_areas: z
+      .array(z.strictObject({ id: z.enum(AREA_IDS), label: text }))
+      .refine(
+        (areas) =>
+          areas.length === AREA_IDS.length &&
+          AREA_IDS.every((id) => areas.some((area) => area.id === id)),
+        { message: `must name each of ${AREA_IDS.join(", ")} exactly once` },
+      ),
   }),
   hero: z.strictObject({
     name: text,
@@ -215,6 +231,7 @@ const contentFileSchema = z.strictObject({
 // Layout code gets ready-to-render hrefs; resolving them here keeps the contact lookup in one spot.
 export const contentSchema = contentFileSchema.transform((file) => {
   const resolve = ({ label, to }: z.infer<typeof link>) => ({
+    to,
     label: label ?? file.contact.email,
     href:
       to === "email"

@@ -1,10 +1,18 @@
 ---
 import type { Content } from "../content/schema";
+import { AREAS } from "../graph/data";
+import { edgeDirection } from "../graph/scene";
 
 interface Props {
   section: Content["selected_work"];
 }
 const { section } = Astro.props;
+
+// A card slides in along the graph path of its area, coming from the path's identity end.
+const slide = (area: keyof typeof AREAS) => {
+  const { x, y } = edgeDirection(AREAS[area].edge);
+  return `--act-dx: ${(-x).toFixed(3)}; --act-dy: ${(-y).toFixed(3)}`;
+};
 ---
 
 <section class="section" id="work">
@@ -12,7 +20,13 @@ const { section } = Astro.props;
   <div class="cards">
     {
       section.cards.map((card) => (
-        <article class="card">
+        <article
+          class="card"
+          data-act
+          data-graph-area={card.graph_area}
+          tabindex="0"
+          style={slide(card.graph_area)}
+        >
           <header>
             <span class="tile" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -70,6 +84,22 @@ const { section } = Astro.props;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
     font-size: var(--text-sm);
+    transition: box-shadow var(--duration-base) var(--ease-standard);
+  }
+  /* The soft inner glow, the same for a hovering pointer and the keyboard. */
+  .card:is(:hover, :focus-visible) {
+    box-shadow:
+      var(--shadow-sm),
+      inset 0 0 var(--space-6) color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
   }
   .card header {
     display: flex;
