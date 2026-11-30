@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "PS-83",
+  "ticket": "PS-83",
+  "title": "PS-83 acceptance criteria",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/84/files",
+  "feature_label": "Contact section opens settled - PR #84 diff (not deployed)",
+  "frs": [],
+  "pr": 84,
+  "steps": [
+    {
+      "label": "Run the web build and open the production site at /#contact in a fresh tab."
+    },
+    {
+      "label": "Check the contact links and the background graph are already lit as the page appears, with no fade-in."
+    },
+    {
+      "label": "Scroll up and back down to the contact section and check the links still fade in normally."
+    }
+  ],
+  "generated_at": "2026-11-30T21:51:55Z"
+}
