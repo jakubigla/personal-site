@@ -31,6 +31,16 @@ const withoutNativeTimeline = (page: Page) =>
 
 const cards = (page: Page) => page.locator("#work .card");
 
+// The still graph is drawn again on the scroll event, which fires on the next frame after a
+// scroll: wait two frames so a picture taken now shows the graph where the page has scrolled to.
+const afterScroll = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+
 test("each work card slides in along the graph path of its area as the section enters", async ({
   page,
 }) => {
@@ -144,6 +154,7 @@ test.describe("lighting the graph from a card", () => {
   }) => {
     const card = cards(page).first();
     await card.scrollIntoViewIfNeeded();
+    await afterScroll(page);
     const plain = await snapshot(page);
     const glowBefore = await card.evaluate((el) => getComputedStyle(el).boxShadow);
     await card.hover();
@@ -159,6 +170,7 @@ test.describe("lighting the graph from a card", () => {
   }) => {
     const card = cards(page).first();
     await card.scrollIntoViewIfNeeded();
+    await afterScroll(page);
     await card.hover();
     await expect.poll(async () => (await snapshot(page)).length).toBeGreaterThan(0);
     const hovered = await snapshot(page);
