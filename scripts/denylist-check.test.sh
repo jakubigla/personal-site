@@ -118,6 +118,33 @@ expect "a denied term in the title fails" 1 "$code"
 case "$out" in *"$term"*) echo "FAIL the term was printed from the title"; fails=$((fails + 1)) ;; *) echo "ok   the title's term is never printed" ;; esac
 DENYLIST="$term" DENYLIST_TITLE="Add the case study" "$check" >/dev/null 2>&1; expect "a clean title passes" 0 $?
 
+# The PR description and the branch name are public on the PR page and the description is copied into
+# the squash commit, so they are read too. Both arrive as data in environment variables.
+for pair in "DENYLIST_BODY|description" "DENYLIST_BRANCH|branch name"; do
+  var="${pair%%|*}"; label="${pair#*|}"
+  new_repo
+  git add . && out="$(env DENYLIST="$term" "$var=Notes on the $term case study" "$check" 2>&1)"; code=$?
+  expect "a denied term in the $label fails" 1 "$code"
+  case "$out" in *"$term"*) echo "FAIL the term was printed from the $label"; fails=$((fails + 1)) ;; *) echo "ok   the $label's term is never printed" ;; esac
+  case "$out" in *"$var"*) echo "ok   the $label is named as the source" ;; *) echo "FAIL the $label is not named"; fails=$((fails + 1)) ;; esac
+  env DENYLIST="$term" "$var=A clean text" "$check" >/dev/null 2>&1; expect "a clean $label passes" 0 $?
+  env DENYLIST="$term" "$var=" "$check" >/dev/null 2>&1; expect "an empty $label passes" 0 $?
+done
+new_repo
+git add . && DENYLIST="$term" DENYLIST_BODY="$(printf 'first line\nthe %s\nlast' "$term")" "$check" >/dev/null 2>&1; expect "a denied term on a later line of the description fails" 1 $?
+git add . && DENYLIST="$term" DENYLIST_BODY="$(printf 'zzq-placeholder\n-client')" "$check" >/dev/null 2>&1; expect "a term only joined by a line break does not match as one word" 0 $?
+
+# A description or branch name is data: shell metacharacters in it never run, and a leading dash is
+# no option.
+new_repo
+git add .
+canary="$work/canary"
+nasty='$(touch '"$canary"'); `touch '"$canary"'`; touch '"$canary"' #'
+DENYLIST="$term" DENYLIST_BODY="$nasty" DENYLIST_BRANCH="$nasty" "$check" >/dev/null 2>&1; expect "metacharacters in the description and branch name pass as plain text" 0 $?
+[ ! -e "$canary" ] && echo "ok   metacharacters in the description and branch name never execute" || { echo "FAIL a metacharacter ran"; fails=$((fails + 1)); }
+DENYLIST="$term" DENYLIST_BODY="-e $term" "$check" >/dev/null 2>&1; expect "a description starting with a dash is read as text" 1 $?
+DENYLIST="$term" DENYLIST_BODY="--no-such-flag" "$check" >/dev/null 2>&1; expect "a description that looks like an option is read as text" 0 $?
+
 # A term pasted into the secret with stray spaces must still match: the padding is not part of the name.
 new_repo
 printf 'about %s.\n' "$term" >content.yaml

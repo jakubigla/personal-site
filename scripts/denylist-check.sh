@@ -8,7 +8,9 @@
 #
 # --optional lets a local hook skip when no list is on the machine; CI never passes it.
 # DENYLIST_COMMITS (a rev range such as base..head) adds those commits' messages, and
-# DENYLIST_TITLE (a PR title) adds that text: a squash merge copies both into main's history.
+# DENYLIST_TITLE, DENYLIST_BODY and DENYLIST_BRANCH (the PR title, description and branch name) add
+# that text: a squash merge copies the messages, title and description into main's history, and the
+# branch name is public on the PR page.
 #
 # Every text is read with its whitespace runs, line breaks included, folded to one space, and so is
 # every term: a two-word name that a PDF or a YAML file wraps onto two lines still matches.
@@ -115,10 +117,17 @@ if [ -n "${DENYLIST_COMMITS:-}" ]; then
   done
 fi
 
-if [ -n "${DENYLIST_TITLE:-}" ] && printf '%s\n' "$DENYLIST_TITLE" | flat | grep -qiFf "$terms"; then
-  echo "denylist-check: denied term in DENYLIST_TITLE (the pull request title)" >&2
-  bad=1
-fi
+# Free text a PR author writes. Each value arrives only through its environment variable and is
+# read as data: printf '%s' takes it as an argument, never as a format or a command, and grep's -f
+# reads the terms from a file, so nothing in a text can run or turn into an option.
+for var in DENYLIST_TITLE DENYLIST_BODY DENYLIST_BRANCH; do
+  text="${!var:-}"
+  [ -n "$text" ] || continue
+  if printf '%s\n' "$text" | flat | grep -qiFf "$terms"; then
+    echo "denylist-check: denied term in $var" >&2
+    bad=1
+  fi
+done
 
 if [ "$bad" = 1 ]; then
   echo "denylist-check: failed; terms are never printed" >&2
