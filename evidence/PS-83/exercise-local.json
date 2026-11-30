@@ -1,0 +1,60 @@
+{
+ "exerciser": "local",
+ "display_name": "Local tooling",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "`mise run web:lint`, `mise run web:test` and `mise run web:build` each exit 0 on the fixed branch (local surface, exit codes).",
+   "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-83 -- bash exercise-local.sh",
+   "paths": [
+    "apps/web/",
+    "mise.toml"
+   ],
+   "raw_artifact": "$ mise run web:lint\nChecking formatting...\nAll matched files use Prettier code style!\n[web:lint] $ npm run typecheck\n> web@0.0.0 typecheck\n> tsc --noEmit\n[web:lint] $ npm run lint\n> web@0.0.0 lint\n> eslint .\nEXIT web:lint = 0\n$ mise run web:test\n> web@0.0.0 test\n> vitest run\n RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-83/apps/web\n Test Files  21 passed (21)\n      Tests  296 passed | 1 skipped (297)\n   Start at  22:47:34\n   Duration  58.79s (tests 99%, import 1%)\nEXIT web:test = 0\n$ mise run web:build\n22:48:33 [build] Rearranging server assets...\n generating static routes\n22:48:33   \u251c\u2500 /404.html (+27ms)\n22:48:33   \u251c\u2500 /cv/index.html (+7ms)\n22:48:33   \u251c\u2500 /og/index.html (+5ms)\n22:48:33   \u251c\u2500 /index.html (+8ms)\n22:48:33 \u2713 Completed in 54ms.\n22:48:33 [build] \u2713 Completed in 199ms.\n22:48:35 [build] 4 page(s) built in 1.62s\n22:48:35 [build] Complete!\nEXIT web:build = 0",
+   "no_visual_reason": "exit codes",
+   "verdict_reason": "web:lint, web:test, web:build each print EXIT = 0 (296 tests passed)",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC2",
+   "text": "`mise run web:e2e` and `mise run web:lighthouse` each exit 0 against the production build on the fixed branch (web surface).",
+   "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-83 -- bash exercise-local.sh",
+   "paths": [
+    "apps/web/src/",
+    "apps/web/e2e/",
+    "mise.toml"
+   ],
+   "raw_artifact": "$ mise run web:e2e\n[91/101] e2e/third-party.spec.ts:96:3 \u203a a page that breaks the rule fails the check \u203a a reference to another origin fails even before it makes a request\n[92/101] e2e/third-party.spec.ts:103:3 \u203a a page that breaks the rule fails the check \u203a a cookie set by a header fails\n[93/101] e2e/third-party.spec.ts:108:3 \u203a a page that breaks the rule fails the check \u203a a cookie set by script fails\n[94/101] e2e/third-party.spec.ts:113:3 \u203a a page that breaks the rule fails the check \u203a a font from another origin fails even when this page never loads it\n[95/101] e2e/third-party.spec.ts:120:3 \u203a a page that breaks the rule fails the check \u203a an image candidate from another origin fails even when another one is picked\n[96/101] e2e/third-party.spec.ts:127:3 \u203a a page that breaks the rule fails the check \u203a a video poster from another origin fails\n[97/101] e2e/third-party.spec.ts:132:3 \u203a a page that breaks the rule fails the check \u203a a request a script makes after the network goes quiet fails\n[98/101] e2e/third-party.spec.ts:137:3 \u203a a page that breaks the rule fails the check \u203a a script that acts only on scroll fails\n[99/101] e2e/third-party.spec.ts:143:3 \u203a a page that breaks the rule fails the check \u203a a canonical link to another origin is metadata, not a resource\n[100/101] e2e/third-party.spec.ts:147:3 \u203a a page that breaks the rule fails the check \u203a a stylesheet link to another origin still fails\n[101/101] e2e/third-party.spec.ts:152:3 \u203a a page that breaks the rule fails the check \u203a a ping beacon to another origin fails\n  101 passed (1.1m)\nEXIT web:e2e = 0\n$ mise run web:lighthouse\nRun #2...done.\nRun #3...done.\nDone running Lighthouse!\nChecking assertions against 1 URL(s), 3 total run(s)\nAll results processed!\nDumping 3 reports to disk at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-83/apps/web/.lighthouseci...\nDone writing reports to disk.\nDone running autorun.\nEXIT web:lighthouse = 0",
+   "no_visual_reason": "exit codes",
+   "verdict_reason": "web:e2e EXIT 0 (101 passed) and web:lighthouse EXIT 0",
+   "verdict": "pass"
+  },
+  {
+   "id": "AC3",
+   "text": "The root cause of the red web job on 2c941b31388f is identified, and a test or check that fails without the fix and passes with it is added (or the failure is shown to be a CI-only flake with the evidence cited).",
+   "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-83 -- bash exercise-local.sh",
+   "paths": [
+    "apps/web/e2e/acts.spec.ts",
+    "apps/web/src/motion/engine.ts",
+    "apps/web/src/sections/Footer.astro",
+    "apps/web/src/graph/graph.css"
+   ],
+   "raw_artifact": "--- test added in 2cb9138, run before the fix (red):\nRunning 1 test using 1 worker\n[1/1] e2e/acts.spec.ts:266:3 \u203a settling at contact \u203a loading at the contact hash shows the links already lit, with no fade running\n  1) e2e/acts.spec.ts:266:3 \u203a settling at contact \u203a loading at the contact hash shows the links already lit, with no fade running\n    Error: expect(received).toBe(expected) // Object.is equality\n    Expected: 0\n    Received: 9\n      275 |         links.flatMap((el) => el.getAnimations().filter((a) => a instanceof CSSTransition)).length,\n      276 |     );\n    > 277 |     expect(fades).toBe(0);\n          |                   ^\n      278 |   });\n      279 |\n      280 |   test(\"leaving the section unsettles the page again\", async ({ page }) => {\n        at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-83/apps/web/e2e/acts.spec.ts:277:19\n--- fix commits:\n469d58d fix(web): open the graph settled too and give the build suites time to build\n6f1f4ef fix(web): open the page settled without playing the contact links fade\n2cb9138 test(web): reproduce the contact links fading in when the page opens settled\n6e5b492 docs(xpm): PS-83 acceptance criteria\n--- new test in the green e2e run:\n28:[20/101] e2e/acts.spec.ts:266:3 \u203a settling at contact \u203a loading at the contact hash shows the links already lit, with no fade running\n110:  101 passed (1.1m)",
+   "no_visual_reason": "exit codes",
+   "verdict_reason": "New acts.spec test reads 9 running fades (expected 0) without the fix, and is among the 101 passing e2e tests with the fix",
+   "verdict": "pass"
+  }
+ ],
+ "summary": {
+  "passed": 3,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 3
+ },
+ "branch": "feature/PS-83-main-regression-web-red-on-2c941b31388f",
+ "commit_sha": "469d58dd7adb8f8de8697988a94adaad8a2a280b",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

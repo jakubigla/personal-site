@@ -1,0 +1,25 @@
+
+Running 1 test using 1 worker
+
+[1/1] e2e/acts.spec.ts:266:3 › settling at contact › loading at the contact hash shows the links already lit, with no fade running
+  1) e2e/acts.spec.ts:266:3 › settling at contact › loading at the contact hash shows the links already lit, with no fade running 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 9
+
+      275 |         links.flatMap((el) => el.getAnimations().filter((a) => a instanceof CSSTransition)).length,
+      276 |     );
+    > 277 |     expect(fades).toBe(0);
+          |                   ^
+      278 |   });
+      279 |
+      280 |   test("leaving the section unsettles the page again", async ({ page }) => {
+        at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-83/apps/web/e2e/acts.spec.ts:277:19
+
+    Error Context: test-results/acts-settling-at-contact-l-6380a-dy-lit-with-no-fade-running/error-context.md
+
+
+  1 failed
+    e2e/acts.spec.ts:266:3 › settling at contact › loading at the contact hash shows the links already lit, with no fade running 

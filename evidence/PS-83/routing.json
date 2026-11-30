@@ -1,0 +1,16 @@
+{
+ "routing": [
+  {
+   "ac_id": "AC1",
+   "surface": "local"
+  },
+  {
+   "ac_id": "AC2",
+   "surface": "local"
+  },
+  {
+   "ac_id": "AC3",
+   "surface": "local"
+  }
+ ]
+}

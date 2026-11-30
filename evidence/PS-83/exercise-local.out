@@ -1,0 +1,102 @@
+::xpm-ac AC1::
+$ mise run web:lint
+Checking formatting...
+All matched files use Prettier code style!
+[web:lint] $ npm run typecheck
+
+> web@0.0.0 typecheck
+> tsc --noEmit
+
+[web:lint] $ npm run lint
+
+> web@0.0.0 lint
+> eslint .
+
+EXIT web:lint = 0
+$ mise run web:test
+> web@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-83/apps/web
+
+
+ Test Files  21 passed (21)
+      Tests  296 passed | 1 skipped (297)
+   Start at  22:47:34
+   Duration  58.79s (tests 99%, import 1%)
+
+EXIT web:test = 0
+$ mise run web:build
+22:48:33 [build] Rearranging server assets...
+
+ generating static routes
+22:48:33   ├─ /404.html (+27ms)
+22:48:33   ├─ /cv/index.html (+7ms)
+22:48:33   ├─ /og/index.html (+5ms)
+22:48:33   ├─ /index.html (+8ms)
+22:48:33 ✓ Completed in 54ms.
+
+22:48:33 [build] ✓ Completed in 199ms.
+22:48:35 [build] 4 page(s) built in 1.62s
+22:48:35 [build] Complete!
+EXIT web:build = 0
+::xpm-ac AC2::
+$ mise run web:e2e
+[91/101] e2e/third-party.spec.ts:96:3 › a page that breaks the rule fails the check › a reference to another origin fails even before it makes a request
+[92/101] e2e/third-party.spec.ts:103:3 › a page that breaks the rule fails the check › a cookie set by a header fails
+[93/101] e2e/third-party.spec.ts:108:3 › a page that breaks the rule fails the check › a cookie set by script fails
+[94/101] e2e/third-party.spec.ts:113:3 › a page that breaks the rule fails the check › a font from another origin fails even when this page never loads it
+[95/101] e2e/third-party.spec.ts:120:3 › a page that breaks the rule fails the check › an image candidate from another origin fails even when another one is picked
+[96/101] e2e/third-party.spec.ts:127:3 › a page that breaks the rule fails the check › a video poster from another origin fails
+[97/101] e2e/third-party.spec.ts:132:3 › a page that breaks the rule fails the check › a request a script makes after the network goes quiet fails
+[98/101] e2e/third-party.spec.ts:137:3 › a page that breaks the rule fails the check › a script that acts only on scroll fails
+[99/101] e2e/third-party.spec.ts:143:3 › a page that breaks the rule fails the check › a canonical link to another origin is metadata, not a resource
+[100/101] e2e/third-party.spec.ts:147:3 › a page that breaks the rule fails the check › a stylesheet link to another origin still fails
+[101/101] e2e/third-party.spec.ts:152:3 › a page that breaks the rule fails the check › a ping beacon to another origin fails
+  101 passed (1.1m)
+EXIT web:e2e = 0
+$ mise run web:lighthouse
+Run #2...done.
+Run #3...done.
+Done running Lighthouse!
+
+Checking assertions against 1 URL(s), 3 total run(s)
+
+All results processed!
+
+Dumping 3 reports to disk at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-83/apps/web/.lighthouseci...
+Done writing reports to disk.
+
+Done running autorun.
+EXIT web:lighthouse = 0
+::xpm-ac AC3::
+--- test added in 2cb9138, run before the fix (red):
+
+Running 1 test using 1 worker
+
+[1/1] e2e/acts.spec.ts:266:3 › settling at contact › loading at the contact hash shows the links already lit, with no fade running
+  1) e2e/acts.spec.ts:266:3 › settling at contact › loading at the contact hash shows the links already lit, with no fade running
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 9
+
+      275 |         links.flatMap((el) => el.getAnimations().filter((a) => a instanceof CSSTransition)).length,
+      276 |     );
+    > 277 |     expect(fades).toBe(0);
+          |                   ^
+      278 |   });
+      279 |
+      280 |   test("leaving the section unsettles the page again", async ({ page }) => {
+        at /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-83/apps/web/e2e/acts.spec.ts:277:19
+
+--- fix commits:
+469d58d fix(web): open the graph settled too and give the build suites time to build
+6f1f4ef fix(web): open the page settled without playing the contact links fade
+2cb9138 test(web): reproduce the contact links fading in when the page opens settled
+6e5b492 docs(xpm): PS-83 acceptance criteria
+--- new test in the green e2e run:
+28:[20/101] e2e/acts.spec.ts:266:3 › settling at contact › loading at the contact hash shows the links already lit, with no fade running
+110:  101 passed (1.1m)

@@ -1,0 +1,44 @@
+{
+  "evidence_id": "PS-83",
+  "files": [
+    {
+      "path": "media/local/AC1/terminal.cast",
+      "sha256": "aeec4df9c092c3ff1cd7cec7716e3faed7825b84e870809ff516f5cc2b8839ad",
+      "bytes": 1560,
+      "location": ".xpm/state/evidence/PS-83/media/local/AC1/terminal.cast",
+      "kind": "cast",
+      "ac": "AC1",
+      "duration_s": 64.9,
+      "recorder": "asciinema==2.4.0",
+      "head": "469d58dd7adb8f8de8697988a94adaad8a2a280b",
+      "sealed_at": "2026-11-30T21:50:24Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC2/terminal.cast",
+      "sha256": "aed23dcfe88f91678f988500e019920a9c745bfe0f58db62519742c0d142ac6f",
+      "bytes": 2474,
+      "location": ".xpm/state/evidence/PS-83/media/local/AC2/terminal.cast",
+      "kind": "cast",
+      "ac": "AC2",
+      "duration_s": 107.8,
+      "recorder": "asciinema==2.4.0",
+      "head": "469d58dd7adb8f8de8697988a94adaad8a2a280b",
+      "sealed_at": "2026-11-30T21:50:24Z",
+      "sealed": true
+    },
+    {
+      "path": "media/local/AC3/terminal.cast",
+      "sha256": "992caa75712fb1a84e84ab2617d1861e3f3b84cbbda4ea7132747c48a720db15",
+      "bytes": 1920,
+      "location": ".xpm/state/evidence/PS-83/media/local/AC3/terminal.cast",
+      "kind": "cast",
+      "ac": "AC3",
+      "duration_s": 0.0,
+      "recorder": "asciinema==2.4.0",
+      "head": "469d58dd7adb8f8de8697988a94adaad8a2a280b",
+      "sealed_at": "2026-11-30T21:50:24Z",
+      "sealed": true
+    }
+  ]
+}
