@@ -1,0 +1,30 @@
+{
+  "key": "PS-16",
+  "judge_model": "sonnet",
+  "screens_sha256": "aeb3f710793151812bfbd972802a3cf065289ae5f879e1846666b1ee5945e5c8",
+  "round": 1,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 0,
+    "unverified": 1
+  },
+  "screens": [
+    {
+      "name": "proof-breakout",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC5"
+      ],
+      "verdict": "unverified",
+      "differences": [],
+      "built": {},
+      "side_by_side": null,
+      "reason": "a reference mockup for later tickets to build: this ticket does not build it, so it is not judged"
+    }
+  ],
+  "at": "2026-11-30T04:50:04Z"
+}

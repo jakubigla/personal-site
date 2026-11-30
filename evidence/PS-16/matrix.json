@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-16",
   "branch": "feature/PS-16-a-proof-figure-grows-out-of-its-card",
-  "local_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+  "local_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba",
   "nonprd_sha": null,
-  "captured": "2026-11-29T21:29:14Z",
+  "captured": "2026-11-30T04:54:48Z",
   "exercisers_dispatched": [
     "web"
   ],
@@ -14,43 +14,43 @@
       "web": {
         "display_name": "Web",
         "text": "When the proof strip enters the viewport, the chosen figure's line or bar grows past the edge of its card. (FR-005 AC1)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/proof/",
           "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/src/proof/main.ts",
           ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
         ],
-        "raw_artifact": "before scroll bar transform: matrix(0, 0, 0, 1, 0, 0)\n\nbar right minus card right (px): 1.9013671875",
+        "raw_artifact": "::xpm-ac AC1::\n\nbefore scroll bar transform: matrix(0, 0, 0, 1, 0, 0)\n\nbar right minus card right (px): 15\n",
         "verdict": "pass",
-        "verdict_reason": "bar transform starts at scale 0 then bar right edge exceeds card right by 1.9px",
-        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
-        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "verdict_reason": "bar transform matrix(0,..) before scroll; bar right exceeds card right by 15px after entering",
+        "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run",
+        "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC1/video.webm",
-            "bytes": 155435,
-            "sha256": "8e29dbf3e7cea21badf843a4658047d809f147816ac2e678d1fc5f8c4d00ad12",
+            "bytes": 202055,
+            "sha256": "b8eb00b6c7e1394bd18e4a4a375447a302ba7ad99d7bfbfa6b5177615a1b998c",
             "status": "ok",
-            "duration_s": 1.9,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "duration_s": 4.0,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "trace",
             "path": "media/web/AC1/trace.zip",
-            "bytes": 2880571,
-            "sha256": "89a98be356cc699ebb573b3e92974cc62c6aac6cb6dc9b72444e50d891648ac2",
+            "bytes": 2763291,
+            "sha256": "92742d48c59f528347f3eb7b68a6b06f7137826a1e62c33db927705a58d590bf",
             "status": "ok",
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "har",
             "path": "media/web/AC1/http.har",
-            "bytes": 21206,
-            "sha256": "4b7b4836226f8a67f8f6e0591728a533c47f57888f055a70f29f169bc3d53ec9",
+            "bytes": 24073,
+            "sha256": "838ff60207a4986cd4edcd0963a9b6bff01b3608cfc557ef7e561d4d86ac453c",
             "status": "ok",
-            "requests": 7,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "requests": 8,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           }
         ],
         "crosscheck": "no-claims"
@@ -70,43 +70,43 @@
       "web": {
         "display_name": "Web",
         "text": "The card stacks a second and then a third panel to hold the growing figure, then the stack settles. (FR-005 AC2)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/proof/",
           "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/src/motion/",
           ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
         ],
-        "raw_artifact": "panel timings: [{\"n\":2,\"enterAt\":800,\"enterEnd\":1200.0000000000002,\"settleAt\":1500},{\"n\":1,\"enterAt\":400,\"enterEnd\":800,\"settleAt\":1500}]\n\nsettled panel x offsets: [8,4]",
+        "raw_artifact": "::xpm-ac AC2::\n\npanel timings: [{\"n\":2,\"enterAt\":300,\"enterEnd\":899.9999999999999,\"settleAt\":900},{\"n\":1,\"enterAt\":150,\"enterEnd\":750,\"settleAt\":900}]\n\nsettled panel x offsets: [8,4]\n",
         "verdict": "pass",
-        "verdict_reason": "panel enter delays 400 then 800, settle at 1500 >= third enterEnd, settled offsets 8,4",
-        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
-        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "verdict_reason": "panel 2 enters at 300ms, panel 1 at 150ms, both settle at 900ms after enter end; settled offsets 8,4",
+        "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run",
+        "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
-            "bytes": 204180,
-            "sha256": "4fcd8435d9be6cd4b9b42d99e79d4d0e62fa14bbc4165f8415ddcfcba373243f",
+            "bytes": 146835,
+            "sha256": "6a7c00a60a88b970a83a47378737933788cdb725a6593ef7e8485f915ab26b42",
             "status": "ok",
-            "duration_s": 3.6,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "duration_s": 2.7,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 3812799,
-            "sha256": "520f50cec1591e75969487e67bd35b602be7407cabb4b3f6b893d1ed797129c8",
+            "bytes": 2651544,
+            "sha256": "11ef287402b144ecf0ef5c152512ebd4eac3d42440c0a9b49c49b9303ee7ff24",
             "status": "ok",
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 21215,
-            "sha256": "0d1018714f9f0f8cfbfb94639c3f19fbd7b1a3d01df26adbb292c13cb55470f7",
+            "bytes": 24084,
+            "sha256": "d34b876b1c57ce74967f512fad148e5bd965f7507483858ec542042b1739b1f1",
             "status": "ok",
-            "requests": 7,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "requests": 8,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           }
         ],
         "crosscheck": "no-claims"
@@ -126,43 +126,78 @@
       "web": {
         "display_name": "Web",
         "text": "Every other numeric item counts up from zero to its final value exactly once per page view. (FR-005 AC3)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/src/proof/",
           "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/src/proof/",
+          "apps/web/src/motion/",
           ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
         ],
-        "raw_artifact": "aria snapshot before count: \"- listitem:\\n  - strong: 20 years\\n  - text: in technology\"\n\nobserved values: [\"0 years\",\"0 years\",\"1 years\",\"2 years\",\"3 years\",\"3 years\",\"4 years\",\"5 years\",\"5 years\",\"6 years\",\"7 years\",\"7 years\",\"8 years\",\"8 years\",\"9 years\",\"10 years\",\"10 years\",\"11 years\",\"11 years\",\"12 years\",\"12 years\",\"12 years\",\"13 years\",\"13 years\",\"14 years\",\"14 years\",\"14 years\",\"15 years\",\"15 years\",\"15 years\",\"16 years\",\"16 years\",\"16 years\",\"16 years\",\"17 years\",\"17 years\",\"17 years\",\"17 years\",\"17 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"18 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"20 years\"]\n\ncounted items final: [\"20 years\",\"6-7 years\",\"Former RSA\"]",
+        "raw_artifact": "::xpm-ac AC3::\n\naria snapshot before count: \"- listitem:\\n  - strong: 20 years\\n  - text: in technology\"\n\nobserved values: [...,\"20 years\"]\n\ncounted items final: [\"20 years\",\"6-7 years\",\"Former RSA\"]\n::xpm-ac AC3::\n\n#proof final state: {\"counted\":[\"20 years\",\"6-7 years\",\"Former RSA\"],\"hiddenCopies\":3,\"barTransform\":\"none\",\"barAnims\":0,\"panels\":[{\"t\":8,\"o\":\"1\",\"a\":0},{\"t\":4,\"o\":\"1\",\"a\":0}],\"barOver\":15,\"run\":false}\n::xpm-ac AC3::\n\n#timeline final state: {\"counted\":[\"20 years\",\"6-7 years\",\"Former RSA\"],\"hiddenCopies\":3,\"barTransform\":\"none\",\"barAnims\":0,\"panels\":[{\"t\":8,\"o\":\"1\",\"a\":0},{\"t\":4,\"o\":\"1\",\"a\":0}],\"barOver\":15,\"run\":false}\n",
         "verdict": "pass",
-        "verdict_reason": "observed counts rise monotonically from 0 to a single 20 years while aria snapshot keeps 20 years",
-        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
-        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "verdict_reason": "first value 0 years counting to a single final 20 years, monotonic; /#proof and /#timeline load with final counts, bar grown, panels settled, no animations",
+        "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run",
+        "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC3/video.webm",
-            "bytes": 241322,
-            "sha256": "686a10dafe54b2a19ca3cefb2a69909bd0e1fbc4d53708aa53659f98e133b5b0",
+            "bytes": 346477,
+            "sha256": "f3a678b9d16bcd27c72e1865bb4187afa23abd7d0d3c6de835f91efe3e8c3081",
             "status": "ok",
-            "duration_s": 2.3,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "duration_s": 4.5,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "trace",
             "path": "media/web/AC3/trace.zip",
-            "bytes": 2865902,
-            "sha256": "f14c828bca1d42c59c21ee5c8d55bba87f3a6d16075d68cfdef8ebeb9fd695f1",
+            "bytes": 3042248,
+            "sha256": "4a780d457ddd4c4063cab1cb8d5d19e792413ab513068a0468964829dd8e6208",
             "status": "ok",
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
+          },
+          {
+            "kind": "video",
+            "path": "media/web/AC3/video-2.webm",
+            "bytes": 102481,
+            "sha256": "58abf43317cdce191dcd7b35676b5f9aad5323252ca527cc0e434efc64887711",
+            "status": "ok",
+            "duration_s": 0.8,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC3/trace-2.zip",
+            "bytes": 1031825,
+            "sha256": "e5224a1d87031c66c43733b6581d2906e32bf65ee658ddb17c2a69a72ea21f38",
+            "status": "ok",
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
+          },
+          {
+            "kind": "video",
+            "path": "media/web/AC3/video-3.webm",
+            "bytes": 81133,
+            "sha256": "92db94e335f7f2c4c9a0bb2b44b349eb91fa38f15dcab64e058e72c0d33b3ace",
+            "status": "ok",
+            "duration_s": 0.8,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC3/trace-3.zip",
+            "bytes": 722013,
+            "sha256": "60ce401471ea6b65b8d021e1c2ba733cfb316adcf1bc09e06214e9a55735e8d7",
+            "status": "ok",
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "har",
             "path": "media/web/AC3/http.har",
-            "bytes": 21211,
-            "sha256": "41f5aa74a879819983af481292e2691c7c22cbf6e5398738037372540328cc4d",
+            "bytes": 71931,
+            "sha256": "4a45538724585e56a2fa8c20f97ce59d6aa691d9d0ec57983ac2622c0b111612",
             "status": "ok",
-            "requests": 7,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "requests": 24,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           }
         ],
         "crosscheck": "no-claims"
@@ -182,44 +217,44 @@
       "web": {
         "display_name": "Web",
         "text": "Which figure breaks out is set in the content file, not in layout code. (FR-005 AC4)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/content/en.yaml",
           "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/content/en.yaml",
           "apps/web/src/content/schema.ts",
           ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
         ],
-        "raw_artifact": "content file entry: - value: About 15\n      label: platform engineers led in my practice\n      # The one scale figure drawn as a bar that outgrows its card; the others count up.\n      breakout: true\n\nlayout hardcodes a figure: false | layout reads item.breakout: true\n\nrendered breakout figure: [\"About 15\"] count: 1",
+        "raw_artifact": "::xpm-ac AC4::\n\ncontent file entry: - value: About 15\n      label: platform engineers led in my practice\n      # The one scale figure drawn as a bar that outgrows its card; the others count up.\n      breakout: true\n\nlayout hardcodes a figure: false | layout reads item.breakout: true\n\nrendered breakout figure: [\"About 15\"] count: 1\n",
         "verdict": "pass",
-        "verdict_reason": "breakout: true sits on About 15 in en.yaml, layout hardcodes no figure and renders exactly one breakout",
-        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
-        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "verdict_reason": "content file en.yaml carries breakout: true on About 15; layout hardcodes no figure and reads item.breakout",
+        "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run",
+        "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC4/video.webm",
-            "bytes": 81299,
-            "sha256": "aa014ff8e6df2ca51e83ff0f16d6fa7034f18d33d98213739c1d6ea09edc035b",
+            "bytes": 83272,
+            "sha256": "e54d255cb3e286f19de9ef70c2e857559342ccb6fd40180deb079e8a6f5c2a65",
             "status": "ok",
-            "duration_s": 0.6,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "duration_s": 0.5,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "trace",
             "path": "media/web/AC4/trace.zip",
-            "bytes": 236406,
-            "sha256": "e4115b7c08c7589973821127b7a987207ffdd01d2d7b4c4c416ecb322dba8b15",
+            "bytes": 239671,
+            "sha256": "59aa23afd65bde008da6ec2c90aa5a1a7b3cad983fc1d9e6842e873c96c7c2ad",
             "status": "ok",
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "har",
             "path": "media/web/AC4/http.har",
-            "bytes": 15984,
-            "sha256": "4ca29e2448bb6eaf0f3adaa5885798639d6bc872d78dd9545d9f6ee79e885632",
+            "bytes": 18552,
+            "sha256": "18f006d8e1a79e069526d27fdd941cd7c4bcdf18c3e3e9e284a4d3b3c9d3ea13",
             "status": "ok",
-            "requests": 6,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "requests": 7,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           }
         ],
         "crosscheck": "no-claims"
@@ -239,43 +274,62 @@
       "web": {
         "display_name": "Web",
         "text": "The final value of every number is present in the HTML before any animation runs. (FR-005 AC5)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=61434 mise exec -- xpm evidence record --surface web -- node_modules/.bin/playwright test --config exercise-web.config.ts --reporter=line",
+        "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
         "paths": [
-          "apps/web/content/en.yaml",
           "apps/web/src/sections/ProofStrip.astro",
+          "apps/web/src/proof/main.ts",
+          "apps/web/src/design/tokens.css",
+          "apps/web/content/en.yaml",
           ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
         ],
-        "raw_artifact": "HTTP/ status: 200\n\nproof values from content: [\"20 years\",\"6-7 years\",\"Former RSA\",\"About 15\"]\n\nscript-off strip text: \"20 years\\nin technology\\n6-7 years\\nbuilding on Databricks\\nFormer RSA\\nResident Solutions Architect, Databricks Professional Services\\nAbout 15\\nplatform engineers led in my practice\"\n\n  5 passed (14.7s)",
+        "raw_artifact": "::xpm-ac AC5::\n\nHTTP/ status: 200\n\nproof values from content: [\"20 years\",\"6-7 years\",\"Former RSA\",\"About 15\"]\n\nscript-off strip text: \"20 years\\nin technology\\n6-7 years\\nbuilding on Databricks\\nFormer RSA\\nResident Solutions Architect, Databricks Professional Services\\nAbout 15\\nplatform engineers led in my practice\"\n::xpm-ac AC5::\n\ntokens (ms): {\"fast\":150,\"slow\":600,\"stage\":900}\n\nanimation timings: {\"bar\":[[{\"name\":\"bar-grow\",\"delay\":0,\"duration\":900}]],\"panels\":[[{\"name\":\"panel-in\",\"delay\":300,\"duration\":600},{\"name\":\"panel-settle\",\"delay\":900,\"duration\":600}],[{\"name\":\"panel-in\",\"delay\":150,\"duration\":600},{\"name\":\"panel-settle\",\"delay\":900,\"duration\":600}]]}\n\ncount mutation span (ms): 1105.1000000238419 mutations: 16384\n\nliteral timing in proof code: false | count reads --duration-stage: true\n\n  8 passed (21.1s)\n",
         "verdict": "pass",
-        "verdict_reason": "HTTP/ 200 and every proof value is present in the served HTML and script-off text",
-        "no_visual_reason": "DOM/animation timing and content assertions, proven by the recorded run",
-        "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360",
+        "verdict_reason": "HTTP/ 200 HTML and script-off text hold all final values; animation timings equal tokens (900/600/150ms) and no literal timings in proof code",
+        "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run",
+        "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC5/video.webm",
             "bytes": 81299,
-            "sha256": "c759268d24b72e35492b63ada3d8ad6d48cd5e196ad9ada6cf1120768a28c2b2",
+            "sha256": "ad8a087059d22859f4d898a803292edd8d6f1546fd4090d79616a188c3ba94f9",
             "status": "ok",
             "duration_s": 0.5,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "trace",
             "path": "media/web/AC5/trace.zip",
-            "bytes": 236347,
-            "sha256": "6f6b8f543d85d19b92bc69164a4ed83743bf0a592fa756425b56ee6c2ee47725",
+            "bytes": 238087,
+            "sha256": "15ef152066a1f08fd7051061ef542c0f3960a54d898ee7730300d27e0378216d",
             "status": "ok",
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
+          },
+          {
+            "kind": "video",
+            "path": "media/web/AC5/video-2.webm",
+            "bytes": 173963,
+            "sha256": "d25e5410798bfbb2a8073cbc1eefdb94c98e12734d03564fda4366c7a28dcca8",
+            "status": "ok",
+            "duration_s": 2.5,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC5/trace-2.zip",
+            "bytes": 2089529,
+            "sha256": "e9d8388ceca48215f8a13830d1ff24aa8900c2a966570751ff73dcdffb692a18",
+            "status": "ok",
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           },
           {
             "kind": "har",
             "path": "media/web/AC5/http.har",
-            "bytes": 15978,
-            "sha256": "618cbe53ed91c1f547f19492bbb3611410091ebbe512814264d7f92b2913c87f",
+            "bytes": 42462,
+            "sha256": "21d530a4c85510cce603e2b9ef2375ba7bf405a78199ac30895be39cf2ffb21b",
             "status": "ok",
-            "requests": 6,
-            "commit_sha": "34fcf63755bee4c24769d7c33d3d1963d6a2e360"
+            "requests": 15,
+            "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba"
           }
         ],
         "crosscheck": "no-claims"
