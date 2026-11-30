@@ -25,8 +25,9 @@ html[data-act1="on"] .opening {
 /* The page being edited: default browser styling, as the site it replaces looks. */
 .opening .sheet {
   display: grid;
-  place-content: center;
-  justify-items: center;
+  /* Default flow of an unstyled page: top-left, as the site it replaces looks. */
+  place-content: start;
+  justify-items: start;
   gap: 24px;
   width: 100%;
   height: 100%;
@@ -49,11 +50,9 @@ html[data-act1="on"] .opening {
 
 .opening .line {
   margin: 0;
-  max-width: 28ch;
   font-size: 2em;
   font-weight: 700;
   line-height: 1.2;
-  text-align: center;
 }
 
 .opening .selected {
