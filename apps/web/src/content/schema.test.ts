@@ -59,6 +59,15 @@ describe("content file", () => {
       expect(() => parseContent(withProof(7))).toThrow(/proof\.items/);
     });
 
+    it("names the breakout figure in the content file, at most one", () => {
+      const items = parseContent(valid).proof.items;
+      expect(items.filter((item) => item.breakout)).toHaveLength(1);
+      const none = valid.replace(/^ {6}breakout: true\n/m, "");
+      expect(parseContent(none).proof.items.some((item) => item.breakout)).toBe(false);
+      const two = valid.replace(/^( {4}- value: 20 years\n)/m, "$1      breakout: true\n");
+      expect(() => parseContent(two)).toThrow(/proof\.items/);
+    });
+
     it("gives every item a value and a label", () => {
       for (const { value, label } of parseContent(valid).proof.items) {
         expect(value.length).toBeGreaterThan(0);

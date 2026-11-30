@@ -130,9 +130,19 @@ const contentFileSchema = z.strictObject({
     label: text,
     // A strip reads as proof only at a glance: fewer than 4 looks thin, more than 6 stops being scannable.
     items: z
-      .array(z.strictObject({ value: text, label: text }))
+      .array(
+        z.strictObject({
+          value: text,
+          label: text,
+          // The one scale figure drawn as a bar that outgrows its card; the other numbers count up.
+          breakout: z.boolean().optional(),
+        }),
+      )
       .min(4)
-      .max(6),
+      .max(6)
+      .refine((items) => items.filter((item) => item.breakout).length <= 1, {
+        message: "at most one item can break out of its card",
+      }),
   }),
   // A card may carry only a label the content file allows: the repository is public, so a real
   // client name must be added there on purpose, never typed straight onto a card. The label text
