@@ -15,6 +15,9 @@ export interface Scene {
   nodes: SceneNode[];
   // Share of each access path drawn, 0 to 1, in EDGES order.
   edges: { index: number; a: SceneNode; b: SceneNode; drawn: number }[];
+  // How visible the loose web of thin edges is, 1 at the hero fading to 0 as the access paths
+  // start to draw (the edges join the same nodes, so the web becomes the paths).
+  loose: number;
 }
 
 // How far a drifting node wanders, as a share of the canvas.
@@ -78,7 +81,7 @@ export function buildScene(
     b: placed.get(edge.to) as SceneNode,
     drawn: clamp01((p - (EDGES_FROM + (0.5 * i) / EDGES.length)) / EDGES_SPAN),
   }));
-  return { nodes, edges };
+  return { nodes, edges, loose: 1 - clamp01(p / EDGES_FROM) };
 }
 
 // The part of the graph an area stands for: its nodes, and the access paths between two of them.

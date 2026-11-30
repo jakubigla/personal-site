@@ -259,11 +259,11 @@ describe("the frame loop", () => {
     expect(b.calls.fills).toBe(1);
   });
 
-  it("draws loose nodes and no paths at the top of the page", () => {
+  it("draws loose nodes joined by the thin loose edges at the top of the page", () => {
     const b = fakeBrowser({ scroll: 0 });
     start(b);
     runToRest(b);
-    expect(b.calls.lines).toBe(0);
+    expect(b.calls.lines).toBe(EDGES.length);
     expect(b.calls.arcs.length).toBeGreaterThan(0);
   });
 });
@@ -402,7 +402,8 @@ describe("the engine's progress", () => {
       fn({ now: 5000, dt: 16, progress: 0, idle: IDLE_STOP_MS + 1, settle: 0 }),
     );
     expect(b.calls.draws).toBe(1);
-    expect(b.calls.lines).toBe(0);
+    // The loose web: every edge as a thin line, before any access path is drawn.
+    expect(b.calls.lines).toBe(EDGES.length);
     frames.forEach((fn) =>
       fn({ now: 5016, dt: 16, progress: 1, idle: IDLE_STOP_MS + 1, settle: 0 }),
     );
@@ -426,15 +427,20 @@ describe("the motion tokens", () => {
     // The first frame lands where the page is; the one after it has to travel.
     frames.forEach((fn) => fn({ now: 4984, dt: 0, progress: 0, idle: 0, settle: 0 }));
     frames.forEach((fn) => fn({ now: 5000, dt: 16, progress: 1, idle: 0, settle: 0 }));
-    return b.calls.lines;
+    return { lines: b.calls.lines, colours: b.calls.strokeColours };
   };
 
   it("takes the follow time from --duration-follow: none means one frame lands on the target", () => {
-    expect(pathsAfterOneFrame({ "--duration-follow": "0ms" })).toBe(EDGES.length);
+    const frame = pathsAfterOneFrame({ "--duration-follow": "0ms" });
+    expect(frame.lines).toBe(EDGES.length);
+    // Every path is drawn and lit in the accent colour, with no loose web left.
+    expect(frame.colours).toEqual([baseTokens("--accent")]);
   });
 
   it("takes the follow time from --duration-follow: a long one barely moves in one frame", () => {
-    expect(pathsAfterOneFrame({ "--duration-follow": "100000ms" })).toBe(0);
+    // Still near the top: only the loose web in ink shows, no path is lit.
+    const frame = pathsAfterOneFrame({ "--duration-follow": "100000ms" });
+    expect(frame.colours).toEqual([baseTokens("--text")]);
   });
 
   it("passes the --ease-standard curve to the scene", () => {

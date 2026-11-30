@@ -134,6 +134,13 @@ export function startGraph(
     ctx.globalAlpha = GRAPH_MAX_ALPHA;
     ctx.shadowColor = accent;
     ctx.shadowBlur = GLOW_PX;
+    // Before the paths draw, every edge shows as a thin loose line, fading as they take over.
+    if (scene.loose > 0) {
+      ctx.globalAlpha = GRAPH_MAX_ALPHA * scene.loose;
+      ctx.strokeStyle = ink;
+      trace(scene.edges, () => 1);
+      ctx.globalAlpha = GRAPH_MAX_ALPHA;
+    }
     const making = scene.edges.filter((edge) => edge.drawn > 0 && edge.drawn < 1);
     const granted = scene.edges.filter((edge) => edge.drawn >= 1);
     ctx.strokeStyle = ink;

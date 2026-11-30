@@ -25,6 +25,13 @@ describe("the data set", () => {
 });
 
 describe("buildScene", () => {
+  it("shows a loose web of edges at the hero that fades as the paths start to draw", () => {
+    expect(buildScene(0, 0, 1).loose).toBe(1);
+    expect(buildScene(0.2, 0, 1).loose).toBeCloseTo(0.5);
+    expect(buildScene(0.4, 0, 1).loose).toBe(0);
+    expect(buildScene(1, 0, 0).loose).toBe(0);
+  });
+
   it("is loose at progress 0: nobody sits on a layer row and no path is drawn", () => {
     const scene = buildScene(0, 0, 1);
     const onRow = scene.nodes.filter((n) =>
