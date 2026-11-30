@@ -81,7 +81,8 @@ const { section } = Astro.props;
       transform var(--duration-base) var(--ease-standard);
   }
   /* While the page drives the line, a role is a dim ring until the line reaches it. A section
-     opened by its link, or any page with script off, rests with the line drawn and every node lit. */
+     opened by its link rests with the line drawn and every node lit until the scroll catches up
+     with it (timeline/main.ts hands it back); a page with script off always does. */
   :global(html[data-motion="full"]) ol[data-draw]:not([data-act-state="final"])::after {
     clip-path: inset(0 0 calc((1 - var(--draw, 0)) * 100%) 0);
   }

@@ -24,6 +24,13 @@ if (list) {
     const progress = drawProgress(rect, window.innerHeight);
     const positions = nodePositions(rect, centres);
     const lit = litNodes(progress, positions);
+    // A list opened by its link rests drawn (the stylesheet ignores --draw while it is final). It
+    // goes back to following the scroll once that changes nothing on screen: out of view, or with
+    // the scroll position caught up to a fully drawn line. Any sooner and the line would jump back.
+    const offScreen = rect.bottom <= 0 || rect.top >= window.innerHeight;
+    if (list.dataset.actState === "final" && (offScreen || progress >= 1)) {
+      delete list.dataset.actState;
+    }
     list.style.setProperty("--draw", String(progress));
     nodes.forEach((node, i) => {
       node.style.setProperty(
@@ -48,14 +55,7 @@ if (list) {
     }).observe(list);
   }
 
-  // A list opened by its link rests drawn whatever the scroll, so scrolling it changes nothing.
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (list.dataset.actState !== "final") schedule();
-    },
-    { passive: true },
-  );
+  window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule, { passive: true });
   motion.onVariant((variant) => {
     running = variant === "full";

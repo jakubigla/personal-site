@@ -179,6 +179,46 @@ test("opening at #timeline shows the line fully drawn with every node lit", asyn
   for (const colour of colours) expect(colour).not.toBe(surface);
 });
 
+const clipped = (page: Page) =>
+  page.locator("#timeline ol").evaluate((el) => getComputedStyle(el, "::after").clipPath);
+
+test("after landing at #timeline the line rests drawn, then follows the scroll once it catches up", async ({
+  page,
+}) => {
+  await page.goto("/#timeline");
+  const list = page.locator("#timeline ol");
+  await expect(list).toHaveAttribute("data-act-state", "final");
+  // A little scroll inside the section keeps the line drawn: no jump back to the scroll position.
+  await page.evaluate(() => window.scrollBy(0, 40));
+  await frames(page);
+  await expect(list).toHaveAttribute("data-act-state", "final");
+  // Past the list's end the scroll position has caught up with the drawn line: from here it
+  // follows the scroll again, backwards too.
+  await scrollListTo(page, 1.1);
+  await expect(list).not.toHaveAttribute("data-act-state", "final");
+  await scrollListTo(page, 0.3);
+  expect(await drawn(page)).toBeGreaterThan(0.2);
+  expect(await drawn(page)).toBeLessThan(0.4);
+  expect(await clipped(page)).not.toBe("none");
+  await scrollListTo(page, 0.7);
+  expect(await drawn(page)).toBeGreaterThan(0.6);
+});
+
+test("after landing past the timeline the line follows the scroll on the way back up", async ({
+  page,
+}) => {
+  await page.goto("/#contact");
+  const list = page.locator("#timeline ol");
+  await expect(list).not.toHaveAttribute("data-act-state", "final");
+  await scrollListTo(page, 0.7);
+  expect(await drawn(page)).toBeGreaterThan(0.6);
+  expect(await drawn(page)).toBeLessThan(0.8);
+  await scrollListTo(page, 0.3);
+  expect(await drawn(page)).toBeGreaterThan(0.2);
+  expect(await drawn(page)).toBeLessThan(0.4);
+  expect(await litCount(page)).toBeLessThan(5);
+});
+
 test("every main section has a stable id", async ({ page }) => {
   await page.goto("/");
   for (const id of ["hero", "work", "help", "timeline", "credentials", "contact"])
