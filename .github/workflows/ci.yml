@@ -53,6 +53,9 @@ jobs:
         # Only the deploy job may hold the OIDC token; actions are pinned; installs are locked;
         # the denylist secret reaches only jobs that install nothing.
         run: mise run repo:workflows
+      - name: Dependabot cooldown
+        # A hijacked release is usually pulled within days: every updates entry waits 7 first.
+        run: mise run repo:dependabot
 
   web:
     name: web

@@ -1,9 +1,14 @@
+# Every entry waits 7 days after a release before Dependabot proposes it, so a hijacked release is
+# usually pulled before it reaches a pull request (scripts/check-dependabot-cooldown.py enforces it).
+# The cooldown never applies to security updates: those still open at once.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /apps/web
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       web-minor-and-patch:
         update-types: [minor, patch]
@@ -11,19 +16,29 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: terraform
     directory: /infra/environments/prod
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: terraform
     directory: /infra/bootstrap
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: terraform
     directory: /foundation/github
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
   - package-ecosystem: pre-commit
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7

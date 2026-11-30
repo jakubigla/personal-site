@@ -104,9 +104,13 @@ run = "scripts/denylist-check.sh cv-text/cv.txt"
 description = "Fails on an em or en dash in the content file or source code"
 run = "scripts/dash-check.sh"
 
+[tasks."repo:dependabot"]
+description = "Every Dependabot updates entry waits at least 7 days before proposing a release"
+run = "scripts/check-dependabot-cooldown.py .github/dependabot.yml"
+
 [tasks."repo:test"]
 description = "Behaviour tests for the repo's own scripts"
-run = ["bash scripts/denylist-check.test.sh", "bash scripts/pdf-text.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh", "bash scripts/dash-check.test.sh"]
+run = ["bash scripts/denylist-check.test.sh", "bash scripts/pdf-text.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh", "bash scripts/dash-check.test.sh", "bash scripts/check-dependabot-cooldown.test.sh"]
 
 [tasks."repo:workflows"]
 description = "Only the deploy job holds the OIDC token, every action is SHA-pinned, installs are locked, the denylist secret never meets an install"
