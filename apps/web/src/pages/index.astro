@@ -3,6 +3,7 @@ import { loadContent } from "../content/load";
 import { MAIN_SECTIONS } from "../content/schema";
 import { buildSeo } from "../head/seo";
 import Base from "../layouts/Base.astro";
+import Opening from "../opening/Opening.astro";
 import Hero from "../sections/Hero.astro";
 import ProofStrip from "../sections/ProofStrip.astro";
 import Timeline from "../sections/Timeline.astro";
@@ -42,6 +43,7 @@ if (unrendered.length) {
 ---
 
 <Base seo={seo} areas={content.graph.practice_areas}>
+  {sections.hero && <Opening oldTitle={content.opening.old_title} headline={content.hero.headline} />}
   <main>
     {
       section_order

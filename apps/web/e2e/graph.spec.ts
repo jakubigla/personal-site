@@ -7,6 +7,8 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value: 8 });
     Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: 8 });
+    // The graph is judged on its own, not under the opening's cover.
+    sessionStorage.setItem("act1-seen", "1");
   });
 });
 

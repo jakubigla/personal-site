@@ -53,6 +53,9 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
   // Once the frame monitor trips the visit stays reduced (NFR-006), whatever the media query says.
   let slow = false;
   let frame = 0;
+  // True while the frame listeners run: one that wakes the loop (the opening does, every frame,
+  // for as long as it plays) must not start a second loop beside the one already running.
+  let ticking = false;
   // Measured in frame timestamps, not performance.now(), so one clock judges both ends of the gap.
   let activeSince: number | null = null;
   let woken = false;
@@ -110,8 +113,14 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
       settle: measureSettle(),
     };
     last = now;
-    frameListeners.forEach((fn) => fn(published));
-    if (idle > IDLE_STOP_MS) {
+    ticking = true;
+    try {
+      frameListeners.forEach((fn) => fn(published));
+    } finally {
+      ticking = false;
+    }
+    // A listener that woke the loop keeps it running: that is input as far as resting goes.
+    if (idle > IDLE_STOP_MS && !woken) {
       stopLoop();
       return;
     }
@@ -119,7 +128,8 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
   };
 
   const startLoop = () => {
-    if (!frame && variant === "full" && !doc.hidden) frame = win.requestAnimationFrame(tick);
+    if (!frame && !ticking && variant === "full" && !doc.hidden)
+      frame = win.requestAnimationFrame(tick);
   };
 
   // Any input that can move an act restarts the idle clock and, if it was resting, the loop.

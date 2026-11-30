@@ -142,27 +142,31 @@ test.describe("settling at contact", () => {
       .evaluate((el) => getComputedStyle(el).backgroundColor);
 
   test("the graph slows and stops as the contact section comes into view", async ({ page }) => {
+    // The page's clock is moved by hand, so "still" cannot be an accident of timing.
+    await page.clock.install({ time: 0 });
+    await page.clock.pauseAt(1000);
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+    await page.clock.runFor(300);
     // Away from contact it wanders.
     const first = await snapshot(page);
-    await expect.poll(() => snapshot(page), { timeout: 3000 }).not.toBe(first);
+    await page.clock.runFor(300);
+    expect(await snapshot(page)).not.toBe(first);
     await expect(page.locator("html")).not.toHaveAttribute("data-settled", /.*/);
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator("html")).toHaveAttribute("data-settled", "true");
-    // It first finishes sorting itself (the follow time), and then holds perfectly still while the
-    // frame loop is still running: no wandering is left.
-    await expect
-      .poll(
-        async () => {
-          const before = await snapshot(page);
-          await page.waitForTimeout(150);
-          return (await snapshot(page)) === before;
-        },
-        { timeout: 1900 },
-      )
-      .toBe(true);
+    // It first finishes sorting itself (the follow time); then, with the frame loop still
+    // running (it rests at 2 s), two pictures 100 ms apart are the same: nothing moves any more.
+    let stopped = false;
+    let previous = await snapshot(page);
+    for (let t = 0; t < 1800 && !stopped; t += 100) {
+      await page.clock.runFor(100);
+      const now = await snapshot(page);
+      stopped = now === previous;
+      previous = now;
+    }
+    expect(stopped).toBe(true);
   });
 
   test("the three contact links are the focus of the settled view", async ({ page }) => {

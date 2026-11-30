@@ -30,6 +30,20 @@
   --duration-slow: 600ms;
   --duration-stage: 900ms;
   --duration-follow: 220ms;
+  /* The opening sequence's phases, in the order they play; together about 4 s. They are the one
+     set of durations outside the 150-900 ms range of the shared tokens above (typing takes longer
+     than any shared move), so they carry their own names. */
+  --act1-hold: 700ms;
+  --act1-select: 300ms;
+  --act1-delete: 150ms;
+  --act1-type: 1000ms;
+  --act1-tilt: 650ms;
+  --act1-shrink: 700ms;
+  --act1-assemble: 500ms;
+  /* How long the opening may cover the page if its script never runs. */
+  --act1-failsafe: 6s;
+  /* The dark navy space the sheet floats in. */
+  --act1-space: #0b1530;
   --bg: #111014;
   --surface: #19171d;
   --text: #f3eee6;

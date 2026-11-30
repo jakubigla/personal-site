@@ -214,6 +214,22 @@ describe("the frame loop", () => {
     expect(b.calls.frames).toBe(frames);
   });
 
+  it("keeps running, one frame at a time, while a listener wakes it on every frame", () => {
+    const b = fakeBrowser();
+    const motion = startEngine(b.engineWin);
+    motion.onFrame(() => motion.wake());
+    let stepped = 0;
+    for (let t = 16; t < IDLE_STOP_MS * 2; t += 16) {
+      const before = b.calls.frames;
+      b.step(t);
+      stepped++;
+      // Exactly one frame is asked for after each one, or the loop would double every frame.
+      expect(b.calls.frames - before).toBe(1);
+    }
+    expect(b.pending()).toBe(true);
+    expect(stepped).toBeGreaterThan(IDLE_STOP_MS / 16);
+  });
+
   it("wakes on scroll and rests again", () => {
     const b = fakeBrowser();
     start(b);
