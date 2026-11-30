@@ -2,11 +2,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseCurve } from "../graph/ease";
 import { readTimings, stateAt, totalMs, type Timings } from "./timeline";
+import { cssToken } from "../design/css-token";
 
 // The real token file: the sequence's lengths are served from it, so the test reads what ships.
 const tokenCss = readFileSync(new URL("../design/tokens.css", import.meta.url), "utf8");
-const token = (name: string) =>
-  tokenCss.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim() ?? "";
+const token = (name: string) => cssToken(tokenCss, name);
 const timings = readTimings(token);
 
 const OLD = "JacOps - Cloud Native and Cyber Security";

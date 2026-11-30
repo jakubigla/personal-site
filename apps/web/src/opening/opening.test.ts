@@ -4,10 +4,10 @@ import type { Motion, MotionFrame } from "../motion/engine";
 import type { Variant } from "../motion/policy";
 import { SEEN_KEY, SKIP_EVENTS, startOpening, type OpeningHost } from "./opening";
 import { readTimings, totalMs } from "./timeline";
+import { cssToken } from "../design/css-token";
 
 const tokenCss = readFileSync(new URL("../design/tokens.css", import.meta.url), "utf8");
-const token = (name: string) =>
-  tokenCss.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim() ?? "";
+const token = (name: string) => cssToken(tokenCss, name);
 const TOTAL = totalMs(readTimings(token));
 
 const OLD = "JacOps - Cloud Native and Cyber Security";

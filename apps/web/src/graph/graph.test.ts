@@ -16,11 +16,11 @@ import {
 } from "./graph";
 import { parseCurve } from "./ease";
 import { buildScene, orderedPosition } from "./scene";
+import { cssToken } from "../design/css-token";
 
 // The real token file: the fake browser serves its values, so the graph reads what ships.
 const tokenCss = readFileSync(new URL("../design/tokens.css", import.meta.url), "utf8");
-const baseTokens = (name: string) =>
-  tokenCss.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim() ?? "";
+const baseTokens = (name: string) => cssToken(tokenCss, name);
 
 // A just-enough browser for the real motion engine and the graph: a frame queue the test steps
 // by hand, media queries it flips, and a canvas that records what is drawn. The page has no
@@ -563,7 +563,7 @@ const [dark, light] = [
   tokens.split("@media (prefers-color-scheme: light)")[1],
 ];
 const token = (block: string, name: string, fallback: string) =>
-  block.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1] ?? fallback;
+  /^#[0-9a-fA-F]{6}$/.exec(cssToken(block, `--${name}`))?.[0] ?? fallback;
 
 describe("text over the graph", () => {
   beforeEach(() => undefined);
