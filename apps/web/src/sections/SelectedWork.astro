@@ -8,10 +8,11 @@ interface Props {
 }
 const { section } = Astro.props;
 
-// A card slides in along the graph path of its area, coming from the path's identity end.
+// A card slides in along the graph path of its area, coming from the path's identity end. The
+// direction ships as data attributes, not a style attribute, which the site's CSP would block.
 const slide = (area: keyof typeof AREAS) => {
   const { x, y } = edgeDirection(AREAS[area].edge);
-  return `--act-dx: ${(-x).toFixed(3)}; --act-dy: ${(-y).toFixed(3)}`;
+  return { "data-act-dx": (-x).toFixed(3), "data-act-dy": (-y).toFixed(3) };
 };
 ---
 
@@ -25,7 +26,7 @@ const slide = (area: keyof typeof AREAS) => {
           data-act
           data-graph-area={card.graph_area}
           tabindex="0"
-          style={slide(card.graph_area)}
+          {...slide(card.graph_area)}
         >
           <header>
             <span class="tile" aria-hidden="true">

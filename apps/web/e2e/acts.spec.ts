@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 test.use({ javaScriptEnabled: true, viewport: { width: 1000, height: 700 } });
@@ -64,6 +65,55 @@ test("each work card slides in along the graph path of its area as the section e
     .poll(() => card.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).isIdentity))
     .toBe(true);
   expect(await card.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+});
+
+// The site's live Content-Security-Policy, read from the hosting module so the test follows it.
+const productionCsp = () => {
+  const tf = readFileSync(
+    new URL("../../../infra/modules/site-hosting/main.tf", import.meta.url),
+    "utf8",
+  );
+  const line = tf.split("\n").find((l) => l.trim().startsWith("content_security_policy = "));
+  return line ? line.slice(line.indexOf('"') + 1, line.lastIndexOf('"')) : "";
+};
+
+test("under the site's CSP each card still slides along its own path", async ({ page }) => {
+  const csp = productionCsp();
+  expect(csp).toContain("style-src 'self'");
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() !== "document") return route.continue();
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      headers: { ...response.headers(), "content-security-policy": csp },
+    });
+  });
+  // Style violations raised by a work card; other sections are not this test's.
+  await page.addInitScript(() => {
+    (window as unknown as { violations: string[] }).violations = [];
+    document.addEventListener("securitypolicyviolation", (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (el?.closest("#work"))
+        (window as unknown as { violations: string[] }).violations.push(e.violatedDirective);
+    });
+  });
+  await page.goto("/");
+  const set = await cards(page).evaluateAll((els) =>
+    els.map((el) => ({
+      wanted: (el as HTMLElement).dataset.actDx,
+      got: getComputedStyle(el).getPropertyValue("--act-dx").trim(),
+    })),
+  );
+  expect(set.length).toBeGreaterThan(0);
+  for (const { wanted, got } of set) {
+    expect(wanted).toBeDefined();
+    expect(Number(got)).toBeCloseTo(Number(wanted), 3);
+  }
+  expect(new Set(set.map(({ got }) => got)).size).toBeGreaterThan(1);
+  const violations = await page.evaluate(
+    () => (window as unknown as { violations: string[] }).violations,
+  );
+  expect(violations).toEqual([]);
 });
 
 test("with native scroll timelines the card enters by the same path", async ({ page }) => {

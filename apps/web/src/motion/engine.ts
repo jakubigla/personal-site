@@ -6,6 +6,7 @@ import {
   pageProgress,
   SETTLED_FROM,
   settleProgress,
+  slideVector,
   type Variant,
 } from "./policy";
 
@@ -43,6 +44,12 @@ export function startEngine(win: Window & typeof globalThis = window): Motion {
   const doc = win.document;
   const root = doc.documentElement;
   const acts = [...doc.querySelectorAll<HTMLElement>("[data-act]")];
+  // Each act's slide direction moves from its data attributes into CSS variables here, once.
+  for (const act of acts) {
+    const { dx, dy } = slideVector(act.dataset);
+    if (dx !== undefined) act.style.setProperty("--act-dx", dx);
+    if (dy !== undefined) act.style.setProperty("--act-dy", dy);
+  }
   const closing = doc.querySelector<HTMLElement>("[data-settle]");
 
   const native = win.CSS?.supports?.("animation-timeline: view()") ?? false;

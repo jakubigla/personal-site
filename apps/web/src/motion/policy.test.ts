@@ -9,6 +9,7 @@ import {
   createFrameMonitor,
   pageProgress,
   settleProgress,
+  slideVector,
 } from "./policy";
 
 const capable = { reducedMotion: false, cores: 8, memoryGb: 8 };
@@ -143,5 +144,23 @@ describe("settleProgress", () => {
 
   it("is 0 for an element with no height", () => {
     expect(settleProgress({ top: 0, height: 0 }, 1000)).toBe(0);
+  });
+});
+
+describe("slideVector", () => {
+  it("reads an act's slide direction from its data attributes", () => {
+    expect(slideVector({ actDx: "-0.196", actDy: "-0.981" })).toEqual({
+      dx: "-0.196",
+      dy: "-0.981",
+    });
+  });
+
+  it("leaves out a missing or non-numeric value, so the stylesheet's default applies", () => {
+    expect(slideVector({})).toEqual({ dx: undefined, dy: undefined });
+    expect(slideVector({ actDx: "", actDy: "1; color: red" })).toEqual({
+      dx: undefined,
+      dy: undefined,
+    });
+    expect(slideVector({ actDx: "Infinity", actDy: "0.5" })).toEqual({ dx: undefined, dy: "0.5" });
   });
 });
