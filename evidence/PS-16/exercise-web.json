@@ -5,76 +5,75 @@
   {
    "id": "AC1",
    "text": "When the proof strip enters the viewport, the chosen figure's line or bar grows past the edge of its card. (FR-005 AC1)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=54098 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
    "paths": [
     "apps/web/src/sections/ProofStrip.astro",
     "apps/web/src/proof/main.ts",
     ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC1::\n\nbefore scroll bar transform: matrix(0, 0, 0, 1, 0, 0)\n\nbar right minus card right (px): 15\n",
+   "raw_artifact": "::xpm-ac AC1::\nbefore scroll bar transform: matrix(0, 0, 0, 1, 0, 0)\nbar right minus card right (px): 15",
    "verdict": "pass",
-   "verdict_reason": "bar transform matrix(0,..) before scroll; bar right exceeds card right by 15px after entering",
-   "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run"
+   "verdict_reason": "bar starts at scaleX(0) and ends 15px past the card's right edge after entering the viewport",
+   "no_visual_reason": "behaviour asserted from computed styles, animation timings and HTML text in the recorded run"
   },
   {
    "id": "AC2",
    "text": "The card stacks a second and then a third panel to hold the growing figure, then the stack settles. (FR-005 AC2)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=54098 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
    "paths": [
     "apps/web/src/sections/ProofStrip.astro",
-    "apps/web/src/motion/",
+    "apps/web/src/proof/main.ts",
     ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC2::\n\npanel timings: [{\"n\":2,\"enterAt\":300,\"enterEnd\":899.9999999999999,\"settleAt\":900},{\"n\":1,\"enterAt\":150,\"enterEnd\":750,\"settleAt\":900}]\n\nsettled panel x offsets: [8,4]\n",
+   "raw_artifact": "::xpm-ac AC2::\npanel timings: [{\"n\":2,\"enterAt\":300,\"enterEnd\":899.9999999999999,\"settleAt\":900},{\"n\":1,\"enterAt\":150,\"enterEnd\":750,\"settleAt\":900}]\nsettled panel x offsets: [8,4]",
    "verdict": "pass",
-   "verdict_reason": "panel 2 enters at 300ms, panel 1 at 150ms, both settle at 900ms after enter end; settled offsets 8,4",
-   "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run"
+   "verdict_reason": "panel 1 enters at 150ms, panel 2 at 300ms, both settle at 900ms after enters end; settled offsets 8 and 4",
+   "no_visual_reason": "behaviour asserted from computed styles, animation timings and HTML text in the recorded run"
   },
   {
    "id": "AC3",
    "text": "Every other numeric item counts up from zero to its final value exactly once per page view. (FR-005 AC3)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=54098 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/sections/ProofStrip.astro",
     "apps/web/src/proof/",
+    "apps/web/src/sections/ProofStrip.astro",
     "apps/web/src/motion/",
     ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC3::\n\naria snapshot before count: \"- listitem:\\n  - strong: 20 years\\n  - text: in technology\"\n\nobserved values: [...,\"20 years\"]\n\ncounted items final: [\"20 years\",\"6-7 years\",\"Former RSA\"]\n::xpm-ac AC3::\n\n#proof final state: {\"counted\":[\"20 years\",\"6-7 years\",\"Former RSA\"],\"hiddenCopies\":3,\"barTransform\":\"none\",\"barAnims\":0,\"panels\":[{\"t\":8,\"o\":\"1\",\"a\":0},{\"t\":4,\"o\":\"1\",\"a\":0}],\"barOver\":15,\"run\":false}\n::xpm-ac AC3::\n\n#timeline final state: {\"counted\":[\"20 years\",\"6-7 years\",\"Former RSA\"],\"hiddenCopies\":3,\"barTransform\":\"none\",\"barAnims\":0,\"panels\":[{\"t\":8,\"o\":\"1\",\"a\":0},{\"t\":4,\"o\":\"1\",\"a\":0}],\"barOver\":15,\"run\":false}\n",
+   "raw_artifact": "::xpm-ac AC3::\naria snapshot before count: \"- listitem:\\n  - strong: 20 years\\n  - text: in technology\"\nobserved values: [\"0 years\",\"1 years\",\"1 years\",\"2 years\",\"2 years\",\"2 years\",\"2 years\",\"3 years\",\"3 years\",\"3 years\",\"3 years\",\"3 years\",\"3 years\",\"3 years\",\"3 years\",\"5 years\",\"5 years\",\"5 years\",\"5 years\",\"5 years\", ...[trimmed]... \"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"19 years\",\"20 years\"]\ncounted items final: [\"20 years\",\"6-7 years\",\"Former RSA\"]\n::xpm-ac AC3::\n#proof final state: {\"counted\":[\"20 years\",\"6-7 years\",\"Former RSA\"],\"hiddenCopies\":3,\"barTransform\":\"none\",\"barAnims\":0,\"panels\":[{\"t\":8,\"o\":\"1\",\"a\":0},{\"t\":4,\"o\":\"1\",\"a\":0}],\"barOver\":15,\"run\":false}\n::xpm-ac AC3::\n#timeline final state: {\"counted\":[\"20 years\",\"6-7 years\",\"Former RSA\"],\"hiddenCopies\":3,\"barTransform\":\"none\",\"barAnims\":0,\"panels\":[{\"t\":8,\"o\":\"1\",\"a\":0},{\"t\":4,\"o\":\"1\",\"a\":0}],\"barOver\":15,\"run\":false}",
    "verdict": "pass",
-   "verdict_reason": "first value 0 years counting to a single final 20 years, monotonic; /#proof and /#timeline load with final counts, bar grown, panels settled, no animations",
-   "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run"
+   "verdict_reason": "counter observed 0 up monotonically to 20 with a single final 20; hash loads show final state without counting",
+   "no_visual_reason": "behaviour asserted from computed styles, animation timings and HTML text in the recorded run"
   },
   {
    "id": "AC4",
    "text": "Which figure breaks out is set in the content file, not in layout code. (FR-005 AC4)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=54098 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/sections/ProofStrip.astro",
     "apps/web/content/en.yaml",
-    "apps/web/src/content/schema.ts",
+    "apps/web/src/sections/ProofStrip.astro",
+    "apps/web/src/content/",
     ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC4::\n\ncontent file entry: - value: About 15\n      label: platform engineers led in my practice\n      # The one scale figure drawn as a bar that outgrows its card; the others count up.\n      breakout: true\n\nlayout hardcodes a figure: false | layout reads item.breakout: true\n\nrendered breakout figure: [\"About 15\"] count: 1\n",
+   "raw_artifact": "::xpm-ac AC4::\ncontent file entry: - value: About 15\n      label: platform engineers led in my practice\n      # The one scale figure drawn as a bar that outgrows its card; the others count up.\n      breakout: true\nlayout hardcodes a figure: false | layout reads item.breakout: true\nrendered breakout figure: [\"About 15\"] count: 1",
    "verdict": "pass",
-   "verdict_reason": "content file en.yaml carries breakout: true on About 15; layout hardcodes no figure and reads item.breakout",
-   "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run"
+   "verdict_reason": "content file marks 'About 15' breakout: true, layout has no hardcoded figure and reads item.breakout",
+   "no_visual_reason": "behaviour asserted from computed styles, animation timings and HTML text in the recorded run"
   },
   {
    "id": "AC5",
    "text": "The final value of every number is present in the HTML before any animation runs. (FR-005 AC5)",
-   "command": "cd apps/web; XPM_EVIDENCE_DIR=<evidence_dir> PORT=63692 xpm evidence record --surface web -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
+   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence_dir> PORT=54098 mise exec -- xpm evidence record --surface web --evidence-dir <evidence_dir> -- node_modules/.bin/playwright test --config <evidence_dir>/exercise-web.config.ts --reporter=line",
    "paths": [
-    "apps/web/src/sections/ProofStrip.astro",
-    "apps/web/src/proof/main.ts",
-    "apps/web/src/design/tokens.css",
     "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro",
+    "apps/web/src/proof/",
     ".xpm/state/evidence/PS-16/exercise-web.spec.ts"
    ],
-   "raw_artifact": "::xpm-ac AC5::\n\nHTTP/ status: 200\n\nproof values from content: [\"20 years\",\"6-7 years\",\"Former RSA\",\"About 15\"]\n\nscript-off strip text: \"20 years\\nin technology\\n6-7 years\\nbuilding on Databricks\\nFormer RSA\\nResident Solutions Architect, Databricks Professional Services\\nAbout 15\\nplatform engineers led in my practice\"\n::xpm-ac AC5::\n\ntokens (ms): {\"fast\":150,\"slow\":600,\"stage\":900}\n\nanimation timings: {\"bar\":[[{\"name\":\"bar-grow\",\"delay\":0,\"duration\":900}]],\"panels\":[[{\"name\":\"panel-in\",\"delay\":300,\"duration\":600},{\"name\":\"panel-settle\",\"delay\":900,\"duration\":600}],[{\"name\":\"panel-in\",\"delay\":150,\"duration\":600},{\"name\":\"panel-settle\",\"delay\":900,\"duration\":600}]]}\n\ncount mutation span (ms): 1105.1000000238419 mutations: 16384\n\nliteral timing in proof code: false | count reads --duration-stage: true\n\n  8 passed (21.1s)\n",
+   "raw_artifact": "::xpm-ac AC5::\nHTTP/ status: 200\nproof values from content: [\"20 years\",\"6-7 years\",\"Former RSA\",\"About 15\"]\nscript-off strip text: \"20 years\\nin technology\\n6-7 years\\nbuilding on Databricks\\nFormer RSA\\nResident Solutions Architect, Databricks Professional Services\\nAbout 15\\nplatform engineers led in my practice\"\n::xpm-ac AC5::\ntokens (ms): {\"fast\":150,\"slow\":600,\"stage\":900}\nanimation timings: {\"bar\":[[{\"name\":\"bar-grow\",\"delay\":0,\"duration\":900}]],\"panels\":[[{\"name\":\"panel-in\",\"delay\":300,\"duration\":600},{\"name\":\"panel-settle\",\"delay\":900,\"duration\":600}],[{\"name\":\"panel-in\",\"delay\":150,\"duration\":600},{\"name\":\"panel-settle\",\"delay\":900,\"duration\":600}]]}\ncount mutation span (ms): 1146.6000000238419 mutations: 16384\nliteral timing in proof code: false | count reads --duration-stage: true\n  8 passed (21.8s)\n8 passed (21.8s)",
    "verdict": "pass",
-   "verdict_reason": "HTTP/ 200 HTML and script-off text hold all final values; animation timings equal tokens (900/600/150ms) and no literal timings in proof code",
-   "no_visual_reason": "measured DOM/animation timing and content-file claim, asserted in the Playwright run"
+   "verdict_reason": "HTTP 200 HTML contains 20 years, 6-7 years, Former RSA, About 15 with script off; durations read from tokens",
+   "no_visual_reason": "behaviour asserted from computed styles, animation timings and HTML text in the recorded run"
   }
  ],
  "summary": {
@@ -85,7 +84,7 @@
   "total": 5
  },
  "branch": "feature/PS-16-a-proof-figure-grows-out-of-its-card",
- "commit_sha": "71ed873f9b0cf35219f9262115a7b2b0e18d2bba",
+ "commit_sha": "325f4ce24b3c577fbd7a4caa16d9d9e67be9f765",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"
