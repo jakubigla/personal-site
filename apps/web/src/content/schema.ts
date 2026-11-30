@@ -22,8 +22,11 @@ const link = z
 export const MAIN_SECTIONS = [
   "hero",
   "proof_strip",
+  "selected_work",
+  "how_i_can_help",
   "how_i_deliver",
   "timeline",
+  "credentials",
   "motion_demo",
 ] as const;
 
@@ -44,6 +47,32 @@ const badge = z.strictObject({
     message: "must be a credentials.databricks.com URL",
   }),
   alt: text,
+});
+
+const workCard = z.strictObject({
+  label: text,
+  years: text,
+  problem: text,
+  built: text,
+  outcome: text,
+  // Every card shows a row of tech pills (AC8): at least one, each named by its source.
+  tech: z.array(text).min(1),
+});
+
+const offerItem = z.strictObject({
+  title: text,
+  for: text,
+  get: text,
+});
+
+// A public verification or event page; only items that have one carry it, and it renders as a link.
+const certification = z.strictObject({ name: text, url: url.optional() });
+const session = z.strictObject({
+  event: text,
+  place: text,
+  date: text,
+  talk: text,
+  url: url.optional(),
 });
 
 // The Polish NIP checksum: the first nine digits weighted 6,5,7,2,3,4,5,6,7, sum mod 11 is the tenth.
@@ -73,6 +102,9 @@ const contentFileSchema = z.strictObject({
   sections: z.strictObject({
     hero: z.boolean(),
     proof_strip: z.boolean(),
+    selected_work: z.boolean(),
+    how_i_can_help: z.boolean(),
+    credentials: z.boolean(),
     how_i_deliver: z.boolean(),
     timeline: z.boolean(),
     motion_demo: z.boolean(),
@@ -101,6 +133,37 @@ const contentFileSchema = z.strictObject({
       .array(z.strictObject({ value: text, label: text }))
       .min(4)
       .max(6),
+  }),
+  // A card may carry only a label the content file allows: the repository is public, so a real
+  // client name must be added there on purpose, never typed straight onto a card. The label text
+  // lives in the content file alone, so no script file repeats it.
+  selected_work: z
+    .strictObject({
+      title: text,
+      allowed_labels: z.array(text).min(1),
+      labels: z.strictObject({ problem: text, built: text, outcome: text }),
+      cards: z.array(workCard).min(4).max(6),
+    })
+    .superRefine((work, ctx) => {
+      work.cards.forEach((card, i) => {
+        if (!work.allowed_labels.includes(card.label)) {
+          ctx.addIssue({
+            code: "custom",
+            message: "is not one of selected_work.allowed_labels",
+            path: ["cards", i, "label"],
+          });
+        }
+      });
+    }),
+  how_i_can_help: z.strictObject({
+    title: text,
+    labels: z.strictObject({ for: text, get: text }),
+    items: z.array(offerItem).length(4),
+    result_line: text,
+  }),
+  credentials: z.strictObject({
+    certifications: z.strictObject({ title: text, items: z.array(certification).min(1) }),
+    speaking: z.strictObject({ title: text, sessions: z.array(session).min(1) }),
   }),
   how_i_deliver: z.strictObject({
     title: text,
