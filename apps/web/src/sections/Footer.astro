@@ -72,6 +72,9 @@ const { footer } = Astro.props;
     transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-standard);
   }
+  :global(html[data-arriving]) .contact-link {
+    transition: none;
+  }
   :global(html[data-settled]) .contact-link {
     background: var(--accent);
     color: var(--on-accent);
