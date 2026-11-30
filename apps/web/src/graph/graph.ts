@@ -14,6 +14,11 @@ export const GRAPH_MAX_ALPHA = 0.05;
 // A lit part of the graph and the practice-area labels are drawn at this alpha. It is the
 // ceiling the contrast test judges for them, stacked on the graph beneath them.
 export const GRAPH_STRONG_ALPHA = 0.05;
+// Where no text sits, a lit part and the labels are drawn again at this alpha, so a viewer can
+// see them: it brings both to the 3:1 WCAG sets for graphics against the page, in either theme.
+export const GRAPH_OPEN_ALPHA = 0.7;
+// How far past a text box the open drawing is cleared, so no anti-aliased edge reaches the text.
+const TEXT_CLEARANCE = 2;
 const NODE_RADIUS = 3;
 const HIGHLIGHT_RADIUS = 4.5;
 // How far an edge's glow spreads, in pixels.
@@ -28,6 +33,9 @@ export interface AreaLabel {
   id: AreaId;
   label: string;
 }
+
+// Where a piece of the page's text sits in the window, as getBoundingClientRect gives it.
+export type Box = Pick<DOMRectReadOnly, "left" | "top" | "width" | "height">;
 
 export interface Graph {
   // Lights the part of the graph an area stands for; null puts the lights out.
@@ -53,6 +61,8 @@ export function startGraph(
   motion: Motion,
   win: Host = window,
   labels: readonly AreaLabel[] = [],
+  // Where the page's text is now. Without it nothing is drawn above the strong alpha anywhere.
+  textBoxes?: () => readonly Box[],
 ): Graph {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { highlight() {} };
@@ -128,6 +138,71 @@ export function startGraph(
       }
       ctx.stroke();
     };
+    // The part of the graph the lit area stands for, at the given alpha.
+    const lightPart = (alpha: number) => {
+      if (!shownArea || lit <= 0) return;
+      const part = areaPart(shownArea);
+      ctx.globalAlpha = alpha * lit;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = accent;
+      ctx.fillStyle = accent;
+      // The related paths show in full, drawn yet or not: the light says where to look.
+      trace(
+        scene.edges.filter((edge) => part.edges.has(edge.index)),
+        () => 1,
+      );
+      ctx.beginPath();
+      for (const node of scene.nodes) {
+        if (!part.nodes.has(node.id)) continue;
+        const { x, y } = place(node);
+        ctx.moveTo(x + HIGHLIGHT_RADIUS, y);
+        ctx.arc(x, y, HIGHLIGHT_RADIUS, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.lineWidth = 1;
+    };
+    const arrival = Math.min(1, Math.max(0, (progress - LABELS_FROM) / LABELS_SPAN));
+    const writeLabels = (alpha: number) => {
+      if (!labels.length || arrival <= 0) return;
+      ctx.globalAlpha = alpha * arrival;
+      ctx.fillStyle = muted;
+      ctx.font = `${LABEL_PX}px ${bodyFont}`;
+      for (const { id, label } of labels) {
+        const node = scene.nodes.find((n) => n.id === AREAS[id].anchor);
+        if (!node) continue;
+        const { x, y } = place(node);
+        // A label on the right half reads leftwards, so it never runs off the screen.
+        const left = node.x > 0.6;
+        ctx.textAlign = left ? "right" : "left";
+        ctx.fillText(label, x + (left ? -LABEL_GAP : LABEL_GAP), y - LABEL_GAP);
+      }
+    };
+
+    // The open pass, first: the lit part and the labels strong enough to see, then every text box
+    // on screen cleared out of it, so under text only the faint pass below is ever drawn.
+    if (textBoxes && ((shownArea && lit > 0) || (labels.length && arrival > 0))) {
+      lightPart(GRAPH_OPEN_ALPHA);
+      writeLabels(GRAPH_OPEN_ALPHA);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#000";
+      for (const box of textBoxes()) {
+        const off =
+          box.left > width ||
+          box.top > height ||
+          box.left + box.width < 0 ||
+          box.top + box.height < 0;
+        if (off) continue;
+        ctx.fillRect(
+          box.left - TEXT_CLEARANCE,
+          box.top - TEXT_CLEARANCE,
+          box.width + TEXT_CLEARANCE * 2,
+          box.height + TEXT_CLEARANCE * 2,
+        );
+      }
+      ctx.globalCompositeOperation = "source-over";
+    }
+
     // One path per colour and layer, painted once: where edges meet at a hub their alpha does not
     // compound, so the darkest pixel is a few faint coats, which the contrast test judges.
     // A path in the making is ink; once drawn it lights up in the accent colour.
@@ -158,41 +233,9 @@ export function startGraph(
     }
     ctx.fill();
 
-    if (shownArea && lit > 0) {
-      const part = areaPart(shownArea);
-      ctx.globalAlpha = GRAPH_STRONG_ALPHA * lit;
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = accent;
-      // The related paths show in full, drawn yet or not: the light says where to look.
-      trace(
-        scene.edges.filter((edge) => part.edges.has(edge.index)),
-        () => 1,
-      );
-      ctx.beginPath();
-      for (const node of scene.nodes) {
-        if (!part.nodes.has(node.id)) continue;
-        const { x, y } = place(node);
-        ctx.moveTo(x + HIGHLIGHT_RADIUS, y);
-        ctx.arc(x, y, HIGHLIGHT_RADIUS, 0, Math.PI * 2);
-      }
-      ctx.fill();
-    }
-
-    const arrival = Math.min(1, Math.max(0, (progress - LABELS_FROM) / LABELS_SPAN));
-    if (labels.length && arrival > 0) {
-      ctx.globalAlpha = GRAPH_STRONG_ALPHA * arrival;
-      ctx.fillStyle = muted;
-      ctx.font = `${LABEL_PX}px ${bodyFont}`;
-      for (const { id, label } of labels) {
-        const node = scene.nodes.find((n) => n.id === AREAS[id].anchor);
-        if (!node) continue;
-        const { x, y } = place(node);
-        // A label on the right half reads leftwards, so it never runs off the screen.
-        const left = node.x > 0.6;
-        ctx.textAlign = left ? "right" : "left";
-        ctx.fillText(label, x + (left ? -LABEL_GAP : LABEL_GAP), y - LABEL_GAP);
-      }
-    }
+    // The faint pass of the lit part and the labels: this is all that sits under text.
+    lightPart(GRAPH_STRONG_ALPHA);
+    writeLabels(GRAPH_STRONG_ALPHA);
   };
 
   const drawStatic = () => {
@@ -243,6 +286,17 @@ export function startGraph(
     resize();
     if (variant === "reduced") drawStatic();
   });
+  // The reduced graph holds still, but the text scrolls over it: the open pass must be cleared
+  // where the text is now, so it is drawn again. The full variant's loop wakes on scroll anyway.
+  if (textBoxes) {
+    win.addEventListener(
+      "scroll",
+      () => {
+        if (variant === "reduced") drawStatic();
+      },
+      { passive: true },
+    );
+  }
   // A theme switch changes the ink: read it again and draw again (the engine's loop does it in
   // the full variant once woken; the static graph is drawn here).
   schemeQuery.addEventListener("change", () => {

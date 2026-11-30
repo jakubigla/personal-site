@@ -5,10 +5,13 @@ import { FRAME_WINDOW_MS, IDLE_STOP_MS, LOW_CORES } from "../motion/policy";
 import { AREAS, EDGES, NODES, type GraphNode } from "./data";
 import {
   GRAPH_MAX_ALPHA,
+  GRAPH_OPEN_ALPHA,
   GRAPH_STRONG_ALPHA,
   LAYER_DEPTH,
   PARALLAX_PX,
   startGraph,
+  type AreaLabel,
+  type Box,
   type Host,
 } from "./graph";
 import { parseCurve } from "./ease";
@@ -57,6 +60,9 @@ function fakeBrowser(
     draws: 0,
     strokes: 0,
     fills: 0,
+    // Every mark in the order it is made, with the alpha and compositing it is made with.
+    marks: [] as { mark: string; alpha: number; composite: string }[],
+    erased: [] as [number, number, number, number][],
   };
   let pen: [number, number] = [0, 0];
   const closingRect = opts.closing ?? { top: 5000, height: 100 };
@@ -78,6 +84,8 @@ function fakeBrowser(
       calls.strokeAlphas = [];
       calls.strokes = 0;
       calls.fills = 0;
+      calls.marks = [];
+      calls.erased = [];
       calls.draws++;
     },
     beginPath() {},
@@ -89,12 +97,18 @@ function fakeBrowser(
       calls.segments.push({ from: pen, to: [x, y] });
     },
     stroke() {
+      mark("stroke");
       calls.strokes++;
       calls.strokeColours.push(ctx.strokeStyle);
       calls.strokeAlphas.push(ctx.globalAlpha);
     },
     fill() {
+      mark("fill");
       calls.fills++;
+    },
+    fillRect(x: number, y: number, w: number, h: number) {
+      mark("rect");
+      calls.erased.push([x, y, w, h]);
     },
     arc(x: number, y: number) {
       calls.arcs.push([x, y]);
@@ -107,10 +121,18 @@ function fakeBrowser(
     textAlign: "",
     shadowColor: "",
     shadowBlur: 0,
+    globalCompositeOperation: "source-over",
     fillText(text: string) {
+      mark("text");
       calls.labels.push(text);
     },
   };
+  const mark = (name: string) =>
+    calls.marks.push({
+      mark: name,
+      alpha: ctx.globalAlpha,
+      composite: ctx.globalCompositeOperation,
+    });
   const canvas = { width: 0, height: 0, getContext: () => ctx } as unknown as HTMLCanvasElement;
   const root = {
     dataset: {} as Record<string, string>,
@@ -549,6 +571,19 @@ describe("text over the graph", () => {
     ["dark", dark],
     ["light", light],
   ] as const) {
+    it(`shows the labels and a lit part at 3:1 where no text sits, in the ${theme} theme`, () => {
+      const get = (n: string) => token(block, n, token(dark, n, "#000000"));
+      const bg = rgb(get("bg"));
+      for (const colour of ["muted", "accent"]) {
+        const open = mix(rgb(get(colour)), bg, GRAPH_OPEN_ALPHA);
+        expect(contrast(open, bg), `${colour} at the open alpha`).toBeGreaterThanOrEqual(3);
+      }
+    });
+  }
+  for (const [theme, block] of [
+    ["dark", dark],
+    ["light", light],
+  ] as const) {
     it(`keeps WCAG 2.2 AA contrast in the ${theme} theme`, () => {
       const get = (n: string) => token(block, n, token(dark, n, "#000000"));
       // Each layer is painted once, so a pixel takes at most one edge coat (text colour) under
@@ -583,7 +618,19 @@ describe("text over the graph", () => {
 function drawAt(
   b: ReturnType<typeof fakeBrowser>,
   progress: number,
-  { labels = LABELS, settle = 0, time = 5000, idle = 0 } = {},
+  {
+    labels = LABELS,
+    settle = 0,
+    time = 5000,
+    idle = 0,
+    boxes,
+  }: {
+    labels?: readonly AreaLabel[];
+    settle?: number;
+    time?: number;
+    idle?: number;
+    boxes?: () => Box[];
+  } = {},
 ) {
   const frames: ((frame: MotionFrame) => void)[] = [];
   const motion: Motion = {
@@ -591,7 +638,7 @@ function drawAt(
     onVariant: (fn) => fn("full"),
     wake() {},
   };
-  const graph = startGraph(b.canvas, motion, b.win, labels);
+  const graph = startGraph(b.canvas, motion, b.win, labels, boxes);
   const frame = (now: number, p = progress) =>
     frames.forEach((fn) => fn({ now, dt: 16, progress: p, idle, settle }));
   frame(time - 16);
@@ -699,6 +746,72 @@ describe("lighting a part of the graph", () => {
     const b = fakeBrowser({ reduced: true });
     start(b).highlight("iac");
     expect(Math.max(...b.calls.strokeAlphas)).toBeLessThanOrEqual(GRAPH_STRONG_ALPHA);
+  });
+});
+
+describe("where no text sits", () => {
+  const onScreen: Box = { left: 100, top: 200, width: 300, height: 40 };
+  const offScreen: Box = { left: 5000, top: 0, width: 10, height: 10 };
+  // The area lit and its light fully on, at the end of the page where every label has arrived.
+  const litAt = (progress: number, boxes?: () => Box[]) => {
+    const b = fakeBrowser();
+    const { graph, frame } = drawAt(b, progress, { boxes });
+    graph.highlight("iac");
+    for (let t = 5016; t < 8000; t += 16) frame(t);
+    return b;
+  };
+
+  it("draws the lit part and the labels strong, then clears every text box on screen", () => {
+    const b = litAt(1, () => [onScreen, offScreen]);
+    const marks = b.calls.marks;
+    const first = marks.findIndex((m) => m.mark === "rect");
+    const last = marks.findLastIndex((m) => m.mark === "rect");
+    const open = marks.slice(0, first);
+    expect(new Set(open.map((m) => m.mark))).toEqual(new Set(["stroke", "fill", "text"]));
+    expect(Math.min(...open.map((m) => m.alpha))).toBeGreaterThan(GRAPH_STRONG_ALPHA);
+    expect(Math.max(...open.map((m) => m.alpha))).toBeCloseTo(GRAPH_OPEN_ALPHA, 2);
+    // The clearing removes the open pass outright, with a margin, and only where text is on screen.
+    expect(marks.slice(first, last + 1)).toEqual([
+      { mark: "rect", alpha: 1, composite: "destination-out" },
+    ]);
+    expect(b.calls.erased).toEqual([[98, 198, 304, 44]]);
+    // Everything after it is the faint graph, which is all that ever sits under text.
+    const faint = marks.slice(last + 1);
+    expect(faint.length).toBeGreaterThan(0);
+    for (const m of faint) {
+      expect(m.composite).toBe("source-over");
+      expect(m.alpha).toBeLessThanOrEqual(GRAPH_STRONG_ALPHA);
+    }
+    expect(b.calls.labels).toEqual([...LABELS, ...LABELS].map((l) => l.label));
+  });
+
+  it("draws nothing above the strong alpha when it cannot tell where the text is", () => {
+    const b = litAt(1);
+    expect(b.calls.erased).toEqual([]);
+    expect(Math.max(...b.calls.marks.map((m) => m.alpha))).toBeLessThanOrEqual(GRAPH_STRONG_ALPHA);
+  });
+
+  it("draws no open pass while nothing is lit and no label has arrived", () => {
+    const b = fakeBrowser();
+    let asked = 0;
+    drawAt(b, 0, {
+      boxes: () => {
+        asked++;
+        return [onScreen];
+      },
+    });
+    expect(asked).toBe(0);
+    expect(Math.max(...b.calls.marks.map((m) => m.alpha))).toBeLessThanOrEqual(GRAPH_MAX_ALPHA);
+  });
+
+  it("draws the still graph again on scroll, so the clearing follows the text", () => {
+    const b = fakeBrowser({ reduced: true });
+    const box = { ...onScreen };
+    startGraph(b.canvas, startEngine(b.engineWin), b.win, LABELS, () => [box]);
+    expect(b.calls.erased).toEqual([[98, 198, 304, 44]]);
+    box.top = 600;
+    b.fire("scroll");
+    expect(b.calls.erased).toEqual([[98, 598, 304, 44]]);
   });
 });
 
