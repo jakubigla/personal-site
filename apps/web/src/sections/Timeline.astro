@@ -7,9 +7,9 @@ interface Props {
 const { section } = Astro.props;
 ---
 
-<section class="section" id="timeline">
+<section class="section" id="timeline" data-reveal>
   <h2>{section.title}</h2>
-  <ol>
+  <ol data-draw>
     {
       section.entries.map((entry) => (
         <li>
@@ -42,19 +42,56 @@ const { section } = Astro.props;
     width: 2px;
     background: var(--border);
   }
+  /* The drawn part of the line: the same box as the track, clipped from the bottom so the
+     gradient stays put and only its reach grows. The newest role is at the top, so the gradient
+     runs from the current colour down to the early-career one. */
+  ol::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--timeline-now), var(--timeline-early));
+  }
   li {
     position: relative;
     padding: 0 0 var(--space-5) var(--space-6);
   }
   .node {
     position: absolute;
+    /* The drawn line comes after the roles in paint order: lift the dots above it, so it runs
+       behind them as the track does. */
+    z-index: 1;
     top: var(--space-5);
     left: 0;
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--accent);
+    /* --node-mix is the node's place on the line, set by script: 0 at the newest role, 100 at
+       the oldest. Without it every node takes the current colour. */
+    background: color-mix(
+      in srgb,
+      var(--timeline-now) calc(100% - var(--node-mix, 0%)),
+      var(--timeline-early)
+    );
     box-shadow: 0 0 0 4px var(--bg);
+    transition:
+      background-color var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+  /* While the page drives the line, a role is a dim ring until the line reaches it. A section
+     opened by its link rests with the line drawn and every node lit until the scroll catches up
+     with it (timeline/main.ts hands it back); a page with script off always does. */
+  :global(html[data-motion="full"]) ol[data-draw]:not([data-act-state="final"])::after {
+    clip-path: inset(0 0 calc((1 - var(--draw, 0)) * 100%) 0);
+  }
+  :global(html[data-motion="full"]) ol[data-draw]:not([data-act-state="final"]) .node:not([data-lit]) {
+    background: var(--surface);
+    box-shadow:
+      0 0 0 4px var(--bg),
+      inset 0 0 0 2px var(--border);
+    transform: scale(0.8);
   }
   article {
     padding: var(--space-4) var(--space-5);
@@ -79,7 +116,8 @@ const { section } = Astro.props;
     font-size: var(--text-base);
   }
   @media (min-width: 48rem) {
-    ol::before {
+    ol::before,
+    ol::after {
       left: 50%;
       margin-left: -1px;
     }
@@ -98,6 +136,11 @@ const { section } = Astro.props;
     li:nth-child(even) .node {
       right: auto;
       left: -7px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .node {
+      transition: none;
     }
   }
 </style>

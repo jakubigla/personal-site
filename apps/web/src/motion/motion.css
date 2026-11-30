@@ -28,6 +28,28 @@
   }
 }
 
+/* A section waits just below its place until it first comes into view, then rises into it once;
+   scrolling back never replays it. A link that opens the page at a section marks the ones above it
+   final, so they show at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="full"] [data-reveal]:not([data-revealed], [data-act-state="final"]) {
+    opacity: 0;
+    transform: translateY(var(--space-6));
+  }
+  /* The closing section only fades: the graph keeps clear of the text it measures, and at contact
+     it must come to rest, so that text cannot be moving while the section settles. */
+  html[data-motion="full"]
+    [data-settle][data-reveal]:not([data-revealed], [data-act-state="final"]) {
+    transform: none;
+  }
+  /* Only the reveal itself transitions: the hidden state must apply at once, not fade out. */
+  html[data-motion="full"] [data-reveal][data-revealed] {
+    transition:
+      opacity var(--duration-slow) var(--ease-standard),
+      transform var(--duration-slow) var(--ease-standard);
+  }
+}
+
 @keyframes act-enter {
   from {
     opacity: 0;

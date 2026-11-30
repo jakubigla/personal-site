@@ -51,6 +51,16 @@
   --accent: #ff8a66;
   --on-accent: #1a1210;
   --border: #3a363f;
+  /* Section title accents and the timeline line: each is a graphic, so it keeps 3:1 against --bg
+     in both themes. The timeline runs from the current role's colour to the early-career one. */
+  --hue-coral: #ff8a66;
+  --hue-amber: #f2c14e;
+  --hue-teal: #4fd1b5;
+  --hue-blue: #7d9bff;
+  --hue-violet: #b48cff;
+  --hue-rose: #ff6f9c;
+  --timeline-now: var(--accent);
+  --timeline-early: var(--hue-blue);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 6px 16px rgb(0 0 0 / 0.45);
   --shadow-lg: 0 18px 40px rgb(0 0 0 / 0.5);
@@ -66,6 +76,12 @@
     --accent: #a63a1a;
     --on-accent: #ffffff;
     --border: #d2cabc;
+    --hue-coral: #a63a1a;
+    --hue-amber: #8a6100;
+    --hue-teal: #0e7c66;
+    --hue-blue: #3b5bb5;
+    --hue-violet: #7a46c8;
+    --hue-rose: #b3265c;
     --shadow-sm: 0 1px 2px rgb(26 23 20 / 0.12);
     --shadow-md: 0 6px 16px rgb(26 23 20 / 0.14);
     --shadow-lg: 0 18px 40px rgb(26 23 20 / 0.18);
@@ -130,4 +146,44 @@ a {
 
 .section {
   padding: var(--space-7) 0;
+}
+
+/* Each section's title carries its own gradient as a short bar under it. */
+.section h2::after {
+  content: "";
+  display: block;
+  width: var(--space-8);
+  height: 3px;
+  margin-top: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--title-from, var(--accent)),
+    var(--title-to, var(--accent))
+  );
+}
+
+#work {
+  --title-from: var(--hue-coral);
+  --title-to: var(--hue-amber);
+}
+#help {
+  --title-from: var(--hue-teal);
+  --title-to: var(--hue-blue);
+}
+#how-i-deliver {
+  --title-from: var(--hue-blue);
+  --title-to: var(--hue-violet);
+}
+#timeline {
+  --title-from: var(--timeline-now);
+  --title-to: var(--timeline-early);
+}
+#credentials {
+  --title-from: var(--hue-amber);
+  --title-to: var(--hue-rose);
+}
+#motion-demo {
+  --title-from: var(--hue-violet);
+  --title-to: var(--hue-rose);
 }
