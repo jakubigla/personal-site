@@ -1,0 +1,294 @@
+
+Running 20 tests using 1 worker
+
+[1/20] e2e/exercise-web.spec.ts:93:1 › AC1: a first visit plays the sequence once and it lasts about 4 s
+e2e/exercise-web.spec.ts:93:1 › AC1: a first visit plays the sequence once and it lasts about 4 s
+::xpm-ac AC1::
+
+done at t=4000 ms; samples=51; first sample state=on
+
+reload in same session: data-act1=null, overlay count=0
+
+shot act1-old-homepage@desktop.png ok
+
+shot act1-old-homepage@mobile.png ok
+
+[2/20] e2e/exercise-web.spec.ts:117:1 › AC2: the sequence starts from the old page: three icons, old title, default styling
+e2e/exercise-web.spec.ts:117:1 › AC2: the sequence starts from the old page: three icons, old title, default styling
+::xpm-ac AC2::
+
+icons=3 title="JacOps - Cloud Native and Cyber Security" sheet=rgb(255, 255, 255) font="Times New Roman", Times, serif caret=false
+
+[3/20] e2e/exercise-web.spec.ts:134:1 › AC3: a visible cursor selects the old title, deletes it and types the headline
+e2e/exercise-web.spec.ts:134:1 › AC3: a visible cursor selects the old title, deletes it and types the headline
+::xpm-ac AC3::
+
+phase sample indices: selecting=8 deleted=12 typing=14 typed=27
+
+selecting sample: {"present":true,"before":"","selected":"J","after":"acOps - Cloud Native and Cyber Security","caret":true,"tilt":0,"shrink":0,"background":"color(srgb 1 1 1)","sheet":"rgb(255, 255, 255)","state":"on","t":640}
+
+typing sample: {"present":true,"before":"Pr","selected":"","after":"","caret":true,"tilt":0,"shrink":0,"background":"color(srgb 1 1 1)","sheet":"rgb(255, 255, 255)","state":"on","t":1120}
+
+frozen at: {"present":true,"before":"Principal Da","selected":"","after":"","caret":true,"tilt":0,"shrink":0,"background":"color(srgb 1 1 1)","sheet":"rgb(255, 255, 255)","state":"on"}
+
+shot act1-rewrite@desktop.png ok
+
+shot act1-rewrite@mobile.png ok
+
+[4/20] e2e/exercise-web.spec.ts:165:1 › AC4: the page tilts back, shrinks into a sheet in dark navy space and the hero assembles
+e2e/exercise-web.spec.ts:165:1 › AC4: the page tilts back, shrinks into a sheet in dark navy space and the hero assembles
+::xpm-ac AC4::
+
+typed=27 tilting=27 tilted=35 shrinking=35
+
+background at tilted=color(srgb 0.0431373 0.0823529 0.188235); at start=color(srgb 1 1 1)
+
+hero h1 visible, stage transform is identity at the end
+
+frozen at: {"present":true,"before":"Principal Data Platform Architect. Databricks Partner Champion.","selected":"","after":"","caret":false,"tilt":1,"shrink":0.32478279032070045,"background":"color(srgb 0.0431373 0.0823529 0.188235)","sheet":"rgb(255, 255, 255)","state":"on"}
+
+shot act1-sheet@desktop.png ok
+
+shot act1-sheet@mobile.png ok
+
+[5/20] e2e/exercise-web.spec.ts:201:1 › AC5: a scroll, a key press and a tap each skip to the final hero
+e2e/exercise-web.spec.ts:201:1 › AC5: a scroll, a key press and a tap each skip to the final hero
+::xpm-ac AC5::
+
+scroll at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true
+
+key press at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true
+
+tap at 800 ms: act1=done, overlay gone
+
+[6/20] e2e/exercise-web.spec.ts:246:1 › AC6: a repeat visit in the same session opens in the final hero state
+e2e/exercise-web.spec.ts:246:1 › AC6: a repeat visit in the same session opens in the final hero state
+::xpm-ac AC6::
+
+repeat visit: data-act1=null overlay count=0 old title in body=false
+
+first-visit control: data-act1=on
+
+[7/20] e2e/exercise-web.spec.ts:269:1 › AC7: the old title shows for about a second at most and nowhere else outside the footer
+e2e/exercise-web.spec.ts:269:1 › AC7: the old title shows for about a second at most and nowhere else outside the footer
+::xpm-ac AC7::
+
+old title last seen at t=880 ms
+
+JacOps holders in footer: [true]
+
+[8/20] e2e/exercise-web.spec.ts:366:3 › graph › AC8: before scrolling past the hero, loose nodes joined by thin glowing edges
+e2e/exercise-web.spec.ts:366:3 › graph › AC8: before scrolling past the hero, loose nodes joined by thin glowing edges
+::xpm-ac AC8::
+
+scroll progress=0; hero top=48
+
+nodes drawn at loose positions: 12/12
+
+edge Vega Circle -> Lyra: alpha at 25/50/75% = 9/12/14
+
+edge Altair Guild -> Lyra: alpha at 25/50/75% = 14/14/11
+
+edge Altair Guild -> Orion: alpha at 25/50/75% = 12/12/14
+
+edge Rigel Crew -> Orion: alpha at 25/50/75% = 9/12/14
+
+edge Deneb Troupe -> Cygnus: alpha at 25/50/75% = 14/12/12
+
+edge Lyra -> Draco: alpha at 25/50/75% = 10/8/12
+
+edge Lyra -> Pavo: alpha at 25/50/75% = 13/12/11
+
+edge Orion -> Hydra: alpha at 25/50/75% = 13/14/12
+
+edge Orion -> Aquila: alpha at 25/50/75% = 11/8/11
+
+edge Cygnus -> Fornax: alpha at 25/50/75% = 14/12/13
+
+edge Cygnus -> Aquila: alpha at 25/50/75% = 14/13/14
+
+edges visible at the hero: 11/11
+
+control: 0/361 empty-space points carry ink
+
+shot graph-governed@desktop.png ok
+
+shot graph-governed@mobile.png ok
+
+[9/20] e2e/exercise-web.spec.ts:406:3 › graph › AC9: scrolling past the hero sorts nodes into three layers
+e2e/exercise-web.spec.ts:406:3 › graph › AC9: scrolling past the hero sorts nodes into three layers
+::xpm-ac AC9::
+
+distinct ordered rows: 0.16666666666666666,0.5,0.8333333333333334
+
+at the top, ordered slots with a node disc: 0/12
+
+after scrolling, ordered slots with a node disc: 12/12
+
+layer Principals: 4 nodes
+
+layer Catalogs: 3 nodes
+
+layer Datasets: 5 nodes
+
+[10/20] e2e/exercise-web.spec.ts:425:3 › graph › AC10: access paths draw one at a time and light up when drawn
+e2e/exercise-web.spec.ts:425:3 › graph › AC10: access paths draw one at a time and light up when drawn
+::xpm-ac AC10::
+
+progress 0.30: expected drawn=0 making=0 undrawn=11; measured lit=0 inked=11 undrawn-but-inked=11
+
+progress 0.45: expected drawn=0 making=2 undrawn=9; measured lit=0 inked=2 undrawn-but-inked=0
+
+edge 0 in the making (drawn=0.50) rgba=20,0,0,13
+
+progress 0.60: expected drawn=3 making=2 undrawn=6; measured lit=3 inked=5 undrawn-but-inked=0
+
+edge 3 in the making (drawn=0.64) rgba=20,0,0,13
+
+edge 0 drawn rgba=149,42,0,12
+
+progress 0.75: expected drawn=6 making=2 undrawn=3; measured lit=6 inked=8 undrawn-but-inked=0
+
+edge 6 in the making (drawn=0.77) rgba=21,0,0,12
+
+edge 0 drawn rgba=137,39,0,13
+
+progress 0.95: expected drawn=10 making=1 undrawn=0; measured lit=10 inked=11 undrawn-but-inked=0
+
+edge 10 in the making (drawn=0.95) rgba=18,0,0,14
+
+edge 0 drawn rgba=139,46,0,11
+
+progress 1.00: expected drawn=11 making=0 undrawn=0; measured lit=11 inked=11 undrawn-but-inked=0
+
+edge 0 drawn rgba=149,42,0,12
+
+per-edge pixel colour at the end: 0:149,42,0,12 | 1:157,39,0,13 | 2:157,39,0,13 | 3:157,39,0,13 | 4:149,42,0,12 | 5:137,39,0,13 | 6:137,39,0,13 | 7:146,36,0,7 | 8:157,39,0,13 | 9:157,39,0,13 | 10:139,46,0,11
+
+drawn (lit) edge counts by progress 0.3/0.45/0.6/0.75/0.95/1: 0,0,3,6,10,11
+
+partly drawn edge 0 (drawn=0.50): alpha mid-drawn=13, alpha beyond its tip=0
+
+[11/20] e2e/exercise-web.spec.ts:470:3 › graph › AC11: scrolling back up reverses the progress; the state matches the scroll position
+e2e/exercise-web.spec.ts:470:3 › graph › AC11: scrolling back up reverses the progress; the state matches the scroll position
+::xpm-ac AC11::
+
+mid down==mid up: true; top==top after return: true; top!=mid: true; mid!=low: true
+
+[12/20] e2e/exercise-web.spec.ts:489:3 › graph › AC12: the five practice areas from the content file appear as labels on the graph
+e2e/exercise-web.spec.ts:489:3 › graph › AC12: the five practice areas from the content file appear as labels on the graph
+::xpm-ac AC12::
+
+content file labels: ["Governance and Unity Catalog at scale","Self-service platforms from declarative config","Infrastructure as code","Streaming platforms","AI-assisted engineering and delivery"]
+
+labels drawn after scrolling: ["Governance and Unity Catalog at scale","Self-service platforms from declarative config","Infrastructure as code","Streaming platforms","AI-assisted engineering and delivery"]
+
+strongest alpha each label is drawn at: {"Governance and Unity Catalog at scale":0.7,"Self-service platforms from declarative config":0.7,"Infrastructure as code":0.7,"Streaming platforms":0.7,"AI-assisted engineering and delivery":0.7}
+
+strongest canvas pixel alpha (0-255) in each label's own box: [{"text":"Governance and Unity Catalog at scale","max":182},{"text":"Self-service platforms from declarative config","max":182},{"text":"Infrastructure as code","max":182},{"text":"Streaming platforms","max":182},{"text":"AI-assisted engineering and delivery","max":182}]
+
+[13/20] e2e/exercise-web.spec.ts:536:3 › graph › AC13: every node and label name comes from an invented list, none a real name
+e2e/exercise-web.spec.ts:536:3 › graph › AC13: every node and label name comes from an invented list, none a real name
+::xpm-ac AC13::
+
+graph node names: ["Vega Circle","Altair Guild","Rigel Crew","Deneb Troupe","Lyra","Orion","Cygnus","Draco","Pavo","Hydra","Aquila","Fornax"]
+
+node names that also occur in the content file: []
+
+denylist-check exit 0: denylist-check: no denylist on this machine, skipped (CI still checks)
+
+label names on the graph: ["Governance and Unity Catalog at scale","Self-service platforms from declarative config","Infrastructure as code","Streaming platforms","AI-assisted engineering and delivery"]
+
+[14/20] e2e/exercise-web.spec.ts:571:3 › graph › AC14: each card slides in along a graph edge as Selected work enters
+e2e/exercise-web.spec.ts:571:3 › graph › AC14: each card slides in along a graph edge as Selected work enters
+::xpm-ac AC14::
+
+card governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)
+
+card streaming (driver native): below fold top=929 opacity=0 offset=(6.3,-31.4) --act-d=(0.196,-0.981) edge dir=(-0.196,0.981)
+
+card governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)
+
+card self-service (driver native): below fold top=1317 opacity=0 offset=(16.4,-27.4) --act-d=(0.514,-0.857) edge dir=(-0.514,0.857)
+
+card iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)
+
+card iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)
+
+first card in view: opacity=1 offset=(0.0,0.0)
+
+shot work-card-hover@desktop.png ok
+
+shot work-card-hover@mobile.png ok
+
+[15/20] e2e/exercise-web.spec.ts:619:5 › graph › lighting the graph from a card › AC15: hovering a card lights its part of the graph and gives it an inner glow
+e2e/exercise-web.spec.ts:619:5 › graph › lighting the graph from a card › AC15: hovering a card lights its part of the graph and gives it an inner glow
+::xpm-ac AC15::
+
+box-shadow before="rgba(26, 23, 20, 0.12) 0px 1px 2px 0px" hovered="rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset"
+
+graph picture differs when hovered: true; enlarged nodes: ["Vega Circle","Altair Guild","Lyra","Orion"]
+
+area nodes expected: ["Vega Circle","Altair Guild","Lyra","Orion"]
+
+peak canvas alpha at the area's nodes: unlit=[19,18,22,24] hovered=[41,236,236,236]
+
+pointer leaves: lit nodes now []; pixels differing by more than 3/255 alpha from the unlit picture: 0
+
+[16/20] e2e/exercise-web.spec.ts:663:5 › graph › lighting the graph from a card › AC16: focusing a card with the keyboard gives the same graph highlight as hovering
+e2e/exercise-web.spec.ts:663:5 › graph › lighting the graph from a card › AC16: focusing a card with the keyboard gives the same graph highlight as hovering
+::xpm-ac AC16::
+
+focused card state: true rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset
+
+keyboard focus: enlarged nodes ["Vega Circle","Altair Guild","Lyra","Orion"]; hover lit the area's nodes ["Vega Circle","Altair Guild","Lyra","Orion"]
+
+focused picture != plain: true
+
+blur: graph returns to its unlit picture: true
+
+[17/20] e2e/exercise-web.spec.ts:689:5 › graph › lighting the graph from a card › AC17: which part of the graph a card relates to is defined in the content file
+e2e/exercise-web.spec.ts:689:5 › graph › lighting the graph from a card › AC17: which part of the graph a card relates to is defined in the content file
+::xpm-ac AC17::
+
+content file graph_area: ["governance","streaming","governance","self-service","iac","iac"]
+
+page data-graph-area:    ["governance","streaming","governance","self-service","iac","iac"]
+
+card governance: lit nodes ["Vega Circle","Altair Guild","Lyra","Orion"]; defined area nodes ["Vega Circle","Altair Guild","Lyra","Orion"]
+
+card self-service: lit nodes ["Altair Guild","Rigel Crew","Orion","Hydra","Aquila"]; defined area nodes ["Altair Guild","Rigel Crew","Orion","Hydra","Aquila"]
+
+areas governance vs self-service light different graph parts: true
+
+[18/20] e2e/exercise-web.spec.ts:725:3 › graph › AC18: with the contact section in view the constellation slows to a full stop
+e2e/exercise-web.spec.ts:725:3 › graph › AC18: with the contact section in view the constellation slows to a full stop
+::xpm-ac AC18::
+
+away from contact (top, just loaded): pixels changed in 150 ms = 48550
+
+contact in view: data-settled=true; pixels changed in 120 ms = 0, then 0
+
+shot contact-settled@desktop.png ok
+
+shot contact-settled@mobile.png ok
+
+[19/20] e2e/exercise-web.spec.ts:744:3 › graph › AC19: in the settled state the three contact links are the visual focus
+e2e/exercise-web.spec.ts:744:3 › graph › AC19: in the settled state the three contact links are the visual focus
+::xpm-ac AC19::
+
+link backgrounds before=["rgba(0, 0, 0, 0)","rgba(0, 0, 0, 0)","rgba(0, 0, 0, 0)"] settled=["rgb(166, 58, 26)","rgb(166, 58, 26)","rgb(166, 58, 26)"] accent=rgb(166, 58, 26)
+
+note opacity=1 canvas opacity=0.5 links within viewport=[true,true,true]
+
+non-contact footer links background=["rgba(0, 0, 0, 0)","rgba(0, 0, 0, 0)"]
+
+[20/20] e2e/exercise-web.spec.ts:778:3 › graph › AC20: loading at the contact hash shows the settled state directly
+e2e/exercise-web.spec.ts:778:3 › graph › AC20: loading at the contact hash shows the settled state directly
+::xpm-ac AC20::
+
+data-settled=true on load, contact link background=rgb(166, 58, 26); graph still across 400 ms: true
+
+without the hash: data-settled=null
+
+  20 passed (2.9m)

@@ -1,0 +1,181 @@
+{
+  "key": "PS-17",
+  "judge_model": "sonnet",
+  "screens_sha256": "0f55e774339d185733d31247e2e95bfce52acb316f5dc145b71a8758f61732d9",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 6,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "act1-old-homepage",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC7"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The mockup shows only the white page with three icons and the title. The build also shows the full new homepage under a white overlay: a beige background, 'Selected work', 'How I can help' with four cards, an RFP heading, an Experience timeline, Certifications, Speaking, a motion-engine demo sect...",
+        "desktop: The white Act 1 area in the build covers only the top part of a long scrolling page. In the mockup it fills the whole viewport.",
+        "desktop: The icons and title sit tight against the top-left corner in the build, at about x=10. The mockup has a margin of about 64px, so the left and top spacing differs.",
+        "desktop: The icons and title are smaller in the build, and the spacing between icons and between icons and title is tighter.",
+        "desktop: Parts of the new homepage text, such as the stats captions, peek out below the white area at its bottom edge.",
+        "mobile: The mockup is a plain white, default-styled page. The build has a beige, fully styled page.",
+        "mobile: The mockup shows only the three icons and the title. The build is a long page (about 7900px tall) with many extra sections: stats (20 years, 6-7 years, Former RSA, About 15), Selected work, How I can help, an RFP response heading, Experience, Certifications, Speaking, a motion engine demo and a f...",
+        "mobile: The build's title is in a different font and wraps differently ('JacOps - Cloud Native and Cyber Security' over three lines, against two lines in the mockup).",
+        "mobile: The build has a large clock or number graphic ('31') under the title that the mockup does not have.",
+        "mobile: The build's icons look smaller and are placed differently from the mockup's outlined cloud, shield and terminal icons."
+      ],
+      "built": {
+        "desktop": "design-shots/act1-old-homepage@desktop.png",
+        "mobile": "design-shots/act1-old-homepage@mobile.png"
+      },
+      "side_by_side": "design/act1-old-homepage@side-by-side.png"
+    },
+    {
+      "name": "act1-rewrite",
+      "acs": [
+        "AC3"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built page is a full-page capture. Below the white hero area it shows extra content that the mockup doesn't draw: a stats strip, Selected work, How I can help cards, an RFP heading, an Experience timeline, Certifications, Speaking, a Motion engine demo section and a footer. The mockup shows o...",
+        "desktop: The page background is different. The mockup is white throughout. In the built page only the top hero block is white, and the rest is a beige/cream colour.",
+        "desktop: The headline is typed only as far as 'Principal Da' in the built page, against the full 'Principal Data Platform Architect' in the mockup. This is a typing-animation timing difference, so I'm not counting it as a real difference.",
+        "desktop: The icons and headline are smaller and sit closer to the top-left corner in the built page. The mockup has larger icons, wider spacing between them and more left and top padding.",
+        "mobile: The built screen shows a full long page below the hero: a stats block, 'Selected work', 'How I can help', 'Experience', 'Certifications', 'Speaking', a motion-engine section and a footer. The mockup has only the icon row and the headline, with an empty page below.",
+        "mobile: The built page has a beige background. The mockup has a plain white background.",
+        "mobile: The built headline is mid-typing ('Principal Da') on a single line with the cursor. The mockup shows the full 'Principal Data Platform Architect' wrapped over two lines with the cursor at the end. This is probably only a different moment in the typing sequence.",
+        "mobile: The built hero shows a large number ('31') in a card directly under the headline, which the mockup does not have.",
+        "mobile: The headline styling differs. The built one looks smaller and lighter, in a different serif style, while the mockup's is a large bold serif."
+      ],
+      "built": {
+        "desktop": "design-shots/act1-rewrite@desktop.png",
+        "mobile": "design-shots/act1-rewrite@mobile.png"
+      },
+      "side_by_side": "design/act1-rewrite@side-by-side.png"
+    },
+    {
+      "name": "act1-sheet",
+      "acs": [
+        "AC4"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The mockup is one 1280x800 viewport. The build is a full scrolling page (1280x4654) with many extra sections: Selected work, How I can help, an RFP case study, Experience timeline, Certifications, Speaking, a motion-engine demo and a footer.",
+        "desktop: The hero name 'Jakub Igla' and the value statement 'I design data platforms on Databricks and lead the teams that run them.' are not visible in the build. Stats text is partly visible instead, clipped at the bottom of the navy area.",
+        "desktop: The sheet is a different shape and size. In the mockup it is a small floating tilted card with a margin around it and a soft shadow. In the build it is a very wide trapezoid that spans nearly the full width and is cut off by the section edge.",
+        "desktop: The sheet title copy differs. The mockup says 'Principal Data Platform Architect'. The build says 'Principal Data Platform Architect. Databricks Partner Champion.'",
+        "desktop: The sheet's icons are different. The mockup shows a circle and two rounded rectangles. The build shows smaller, different glyphs.",
+        "desktop: The mockup's translucent reflection or floor panel under the sheet is missing in the build.",
+        "desktop: The background differs. The mockup has a radial navy glow, while the build is flat navy that ends abruptly at a cream page background.",
+        "mobile: The built screenshot is a full-page capture (about 7900px tall) with the whole long page: stats, Selected work, How I can help, Experience, Certifications, Speaking and a footer. The mockup shows a single navy viewport and nothing else.",
+        "mobile: The hero name 'Jakub Igla' and the value statement 'I design data platforms on Databricks and lead the teams that run them.' are not visible below the sheet. The navy area ends right after the sheet and cream content starts.",
+        "mobile: The sheet is not tilted back as a floating card in open navy space. In the build it is a tall, mostly flat white panel that runs into the cream section below, with a large stat number partly visible beneath it.",
+        "mobile: The sheet copy differs. The build reads 'Principal Data Platform Architect, Databricks Partner Champion.' and the mockup reads 'Principal Data Platform Architect'. The build's text is also larger and bolder.",
+        "mobile: The mockup's three outline shapes (circle, square, rounded square) at the top of the sheet are not clearly present in the build; it shows a small row of icons that is hard to make out.",
+        "mobile: The navy space is much shorter in the build. The mockup has a radial navy gradient filling the viewport with a lot of empty space around the sheet."
+      ],
+      "built": {
+        "desktop": "design-shots/act1-sheet@desktop.png",
+        "mobile": "design-shots/act1-sheet@mobile.png"
+      },
+      "side_by_side": "design/act1-sheet@side-by-side.png"
+    },
+    {
+      "name": "graph-governed",
+      "acs": [
+        "AC8",
+        "AC9",
+        "AC10",
+        "AC11",
+        "AC12",
+        "AC13"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built screenshot is a full-page light-theme portfolio page. It shows a hero, stats, selected work, how I can help, experience, certifications, speaking and a footer. The mockup is a dark-background graph view.",
+        "desktop: The three-layer node graph is missing. There are no People and Groups, Catalogs or Datasets rows, no nodes, and no lit or dim access-path lines. The only faint line art is the crossed lines inside the JI hero tile.",
+        "desktop: The five practice-area label pills are missing: Governance and Unity Catalog at scale, Self-service platforms from declarative config, Infrastructure as code, Streaming platforms, and AI-assisted engineering and delivery.",
+        "desktop: The colour scheme differs. The mockup is dark (#111114) with coral highlights. The build is a cream/beige light theme with rust accents.",
+        "desktop: The built page has many extra elements that are not in the mockup: header, contact buttons, cards, timeline, lists and footer. The viewport framing also differs: the mockup is a 1280x800 view, the build is a 1280x4654 full page.",
+        "mobile: The built screenshot is a full-page capture of a light, cream-coloured portfolio page (hero, selected work, services, experience, certifications, speaking, footer). The mockup is a dark-background viewport showing only the graph section.",
+        "mobile: The built UI shows no layered node graph. The three layers (People and groups, Catalogs, Datasets), the nodes, and the six lit orange access paths with dim remaining edges are all missing.",
+        "mobile: The five practice-area pill labels are missing from the built UI: Governance and Unity Catalog at scale, Self-service platforms from declarative config, Infrastructure as code, Streaming platforms, AI-assisted engineering and delivery.",
+        "mobile: The colour scheme differs: the mockup is dark with orange accents, while the build is light cream with dark text and a rust accent.",
+        "mobile: The built UI shows the hero and many other sections, where the mockup is scrolled past the hero. The only section that might correspond to the graph is a 'One scroll position, one calm statement' motion-engine block near the bottom, and it contains no graph."
+      ],
+      "built": {
+        "desktop": "design-shots/graph-governed@desktop.png",
+        "mobile": "design-shots/graph-governed@mobile.png"
+      },
+      "side_by_side": "design/graph-governed@side-by-side.png"
+    },
+    {
+      "name": "work-card-hover",
+      "acs": [
+        "AC14",
+        "AC15",
+        "AC16",
+        "AC17"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The mockup shows only the 'Selected work' section on a dark background. The build is a full-page light cream page with a hero, stats, 'How I can help', experience, certifications, speaking and footer.",
+        "desktop: The mockup has a dark theme (near-black background, light text). The build has a light beige theme with dark text.",
+        "desktop: The mockup shows a graph of nodes and edges to the right of the cards, with the related nodes and edges lit orange. The build has no graph, only a faint X-line motif in the portrait tile.",
+        "desktop: The mockup shows a hovered first card with an orange border and inner glow, and the other cards dimmed. The build shows no hover or focus glow on the first card and no dimming of the others.",
+        "desktop: The mockup lays the cards out in a single column, with the second card collapsed to a title and date. The build uses a 3x2 grid of six cards, all fully expanded.",
+        "desktop: The build cards have icons that the mockup cards lack.",
+        "desktop: The mockup heading is a large serif 'Selected work'. In the build it is a smaller heading.",
+        "mobile: The mockup shows only the 'Selected work' section in a dark theme. The build is a full page with a light cream background, and it adds a hero with a name, headline and CTA buttons, a 'JI' monogram, a stats block, 'How I can help', Experience, Certifications, Speaking and a footer.",
+        "mobile: The mockup's colour scheme is dark (near-black background, light text, orange accent border). The build uses a light beige background with dark text and a red/brown accent.",
+        "mobile: The mockup shows the first card hovered, with an orange border and an inner glow. The second card is dimmed. In the build no card appears to have a hover or focus glow, and the cards are not dimmed.",
+        "mobile: The mockup shows graph nodes and edges (orange lines with circle endpoints) at the top right of the card, lit for the hovered card. The build shows none of these.",
+        "mobile: The mockup has a large gap between the two cards and only two cards. The build has a tight list of five or more cards (retailer, streaming, utility, data mesh, logistics, engineering firm).",
+        "mobile: The second card in the mockup is dimmed and collapsed to a date and a title only. In the build every card shows its full Problem/Built/Outcome text and tags."
+      ],
+      "built": {
+        "desktop": "design-shots/work-card-hover@desktop.png",
+        "mobile": "design-shots/work-card-hover@mobile.png"
+      },
+      "side_by_side": "design/work-card-hover@side-by-side.png"
+    },
+    {
+      "name": "contact-settled",
+      "acs": [
+        "AC18",
+        "AC19",
+        "AC20"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The mockup is a single dark viewport showing only the contact section. The build is a full-length light-themed page with hero, stats, selected work, how I can help, experience, certifications, speaking, a motion demo and a footer.",
+        "desktop: The constellation of faded nodes and lines on a dark background is missing from the build. The build has only a faint X-line motif inside the JI monogram tile.",
+        "desktop: The three contact links are not the focus in the build. They sit small in the hero, with the email as a dark rust-red button and LinkedIn and GitHub as light outlined buttons. In the mockup they are large and centred, with a coral email button and white-outlined LinkedIn and GitHub buttons on dark.",
+        "desktop: The colour scheme differs: the mockup is dark (near-black) and the build is cream or beige with rust-red accents.",
+        "desktop: The build has many extra elements that the mockup does not show: name heading, tagline, stats, cards, timeline, lists and footer.",
+        "mobile: The mockup shows only the contact section in view, on a dark background. The build is a full-length page (about 7900px tall) with a light beige background. It includes the hero, a JI monogram, stats, Selected work, How I can help, Experience, Certifications, Speaking and a motion demo section.",
+        "mobile: The constellation (faded nodes and lines) in the mockup is not visible in the build.",
+        "mobile: The three contact links (email, LinkedIn, GitHub) are not the focus in the build. They sit near the top under the hero, and the email button looks dark red or brown rather than the mockup's coral.",
+        "mobile: The mockup's contact buttons are large and fill the width, centred vertically. The build's are small and sit inside the hero.",
+        "mobile: The build has extra content: a footer, a floating button at the bottom right, and many sections that the mockup does not show."
+      ],
+      "built": {
+        "desktop": "design-shots/contact-settled@desktop.png",
+        "mobile": "design-shots/contact-settled@mobile.png"
+      },
+      "side_by_side": "design/contact-settled@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-30T09:33:14Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-30T10:05:06Z"
+  }
+}
