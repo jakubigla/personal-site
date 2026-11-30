@@ -1,0 +1,1 @@
+- Breakout figure set to 'About 15' via a new optional proof item flag 'breakout' in the content file (at most one); the content gives no dataset or stream counts, so the existing scale figure was flagged rather than inventing copy. Counting works on the digits in each other item's own text, so values stay plain strings and final values are in the HTML.

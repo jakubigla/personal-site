@@ -7,13 +7,26 @@ interface Props {
 const { proof } = Astro.props;
 ---
 
-<section class="section" id="proof" aria-label={proof.label}>
+<section class="section" id="proof" aria-label={proof.label} data-proof data-act>
   <ul>
     {
       proof.items.map((item) => (
-        <li>
-          <strong class="value">{item.value}</strong>
+        <li class:list={{ breakout: item.breakout }}>
+          {item.breakout && (
+            <>
+              <span class="panel" style="--n: 2" aria-hidden="true" />
+              <span class="panel" style="--n: 1" aria-hidden="true" />
+            </>
+          )}
+          <strong class="value" data-count={item.breakout ? undefined : ""}>
+            {item.value}
+          </strong>
           <span class="label">{item.label}</span>
+          {item.breakout && (
+            <span class="chart" aria-hidden="true">
+              <span class="bar" />
+            </span>
+          )}
         </li>
       ))
     }
@@ -42,9 +55,120 @@ const { proof } = Astro.props;
     font-weight: 400;
     line-height: 1.1;
     color: var(--accent);
+    /* Equal-width digits, so the count does not shift the line each frame. */
+    font-variant-numeric: tabular-nums;
+  }
+  /* The final value main.ts keeps for assistive tech while the visible copy counts up. */
+  .value :global([data-count-final]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .value :global([data-count-final] + [aria-hidden="true"]) {
+    user-select: none;
   }
   .label {
     font-size: var(--text-sm);
     color: var(--muted);
+  }
+
+  /* The breakout card: its bar outgrows the card, and two panels stack behind it to hold the bar.
+     This is also the resting state: with script off or reduced motion the stack is already settled. */
+  .breakout {
+    --settle: var(--space-1);
+    --lift: var(--space-3);
+    position: relative;
+    isolation: isolate;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transform: translate(calc(var(--n) * var(--settle)), calc(var(--n) * var(--settle)));
+  }
+  .chart {
+    position: relative;
+    height: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    /* Past the card's padding and border, and a step beyond its edge. */
+    width: calc(100% + var(--space-4) + var(--space-4));
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The strip is an act only so the engine settles it for a #hash and samples its frames; it keeps
+       its own choreography, so the engine's fade and lift never dim it (its text must stay legible). */
+    :global(html[data-motion="full"][data-driver]) :global([data-proof][data-act]:not([data-act-state="final"], [hidden])) {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Held at the start until the strip is counted; only the engine's full variant sets data-motion,
+       and the engine marks an act final when the page loads at or past it (a #hash). */
+    :global(html[data-motion="full"])
+      :global([data-proof]:not([data-proof-run], [data-act-state="final"])) .bar {
+      transform: scaleX(0);
+    }
+    :global(html[data-motion="full"])
+      :global([data-proof]:not([data-proof-run], [data-act-state="final"])) .panel {
+      opacity: 0;
+    }
+    :global(html[data-motion="full"])
+      :global([data-proof][data-proof-run]:not([data-act-state="final"])) .bar {
+      animation: bar-grow var(--duration-stage) var(--ease-standard) both;
+    }
+    /* Each panel appears in turn, then both settle together once the bar has grown. */
+    :global(html[data-motion="full"])
+      :global([data-proof][data-proof-run]:not([data-act-state="final"])) .panel {
+      animation:
+        panel-in var(--duration-slow) var(--ease-standard) calc(var(--n) * var(--duration-fast)) both,
+        panel-settle var(--duration-slow) var(--ease-stage) var(--duration-stage) forwards;
+    }
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate(calc(var(--n) * var(--lift)), calc(var(--n) * var(--lift)));
+    }
+  }
+  @keyframes panel-settle {
+    from {
+      transform: translate(calc(var(--n) * var(--lift)), calc(var(--n) * var(--lift)));
+    }
+    to {
+      transform: translate(calc(var(--n) * var(--settle)), calc(var(--n) * var(--settle)));
+    }
   }
 </style>
