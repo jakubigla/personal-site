@@ -1,0 +1,109 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "The drawn length of the centre line follows the scroll position through the timeline section, forwards and backwards.",
+   "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+   "paths": [
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "draw@0.3=0.3001908396946565 draw@0.7=0.7049987327051527 draw back@0.3=0.30418803673664124",
+   "verdict": "pass",
+   "verdict_reason": "draw 0.30 at 30%, 0.70 at 70%, 0.30 again scrolling back; asserts passed",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png"
+  },
+  {
+   "id": "AC2",
+   "text": "Each role node lights up when the drawn line reaches it.",
+   "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+   "paths": [
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "lit nodes at share -0.05,0.5,1,-0.05 = 0,3,5,0",
+   "verdict": "pass",
+   "verdict_reason": "lit nodes 0,3,5,0 across scroll positions forwards and back",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png"
+  },
+  {
+   "id": "AC3",
+   "text": "The line's gradient moves from the early-career colour at the oldest entry to the current colour at the newest.",
+   "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+   "paths": [
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "{\"now\":\"#a63a1a\",\"early\":\"#3b5bb5\",\"accent\":\"#a63a1a\",\"image\":\"linear-gradient(rgb(166, 58, 26), rgb(59, 91, 181))\"}\nnode colours newest->oldest in DOM order: [\"color(srgb 0.63 0.233922 0.132353)\",\"color(srgb 0.546078 0.259804 0.253922)\",\"color(srgb 0.462157 0.285686 0.37549)\",\"color(srgb 0.378235 0.311569 0.497059)\",\"color(srgb 0.294314 0.337451 0.618627)\"]",
+   "verdict": "pass",
+   "verdict_reason": "--timeline-now (accent) differs from --timeline-early; line is linear-gradient; five node colours all distinct from coral to blue",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png"
+  },
+  {
+   "id": "AC4",
+   "text": "Loading the page at #timeline shows the line fully drawn with every node lit.",
+   "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+   "paths": [
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "clip-path=none surface=rgb(236, 230, 218) nodes=[\"color(srgb 0.63 0.233922 0.132353)\",\"color(srgb 0.546078 0.259804 0.253922)\",\"color(srgb 0.462157 0.285686 0.37549)\",\"color(srgb 0.378235 0.311569 0.497059)\",\"color(srgb 0.294314 0.337451 0.618627)\"]",
+   "verdict": "pass",
+   "verdict_reason": "at /#timeline data-act-state=final, clip-path none, node colours not the surface colour",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png"
+  },
+  {
+   "id": "AC5",
+   "text": "Every main section has a stable id (for example #work, #timeline, #contact).",
+   "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+   "paths": [
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "#hero count=1\n#work count=1\n#help count=1\n#timeline count=1\n#credentials count=1\n#contact count=1",
+   "verdict": "pass",
+   "verdict_reason": "each of #hero #work #help #timeline #credentials #contact count=1",
+   "no_visual_reason": "DOM id count claim, no rendered state"
+  },
+  {
+   "id": "AC14",
+   "text": "Section content is present and readable in the HTML before its reveal plays.",
+   "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+   "paths": [
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "HTTP/ status 200\n#work raw html text length=1392: Selected work Large European retailer 2022-2026 Problem. Data access to govern a\n#help raw html text length=589: How I can help Platform audit and target architecture For. Teams on Databricks t\n#timeline raw html text length=118: Experience Xebia 2025-now GetInData 2021-2025 Zuhlke 2020-2021 Valtech London 20\n#credentials raw html text length=335: Certifications Databricks Data Engineer Associate Databricks Data Engineer Profe",
+   "verdict": "pass",
+   "verdict_reason": "JS-off raw HTML has section text (118-1392 chars) with opacity 1, HTTP/ status 200",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png"
+  },
+  {
+   "id": "AC15",
+   "text": "Each section title shows its own gradient accent.",
+   "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+   "paths": [
+    "apps/web/src/",
+    ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+   ],
+   "raw_artifact": "h2 #0: linear-gradient(90deg, rgb(166, 58, 26), rgb(138, 97, 0))\nh2 #1: linear-gradient(90deg, rgb(14, 124, 102), rgb(59, 91, 181))\nh2 #2: linear-gradient(90deg, rgb(166, 58, 26), rgb(59, 91, 181))\nh2 #3: linear-gradient(90deg, rgb(138, 97, 0), rgb(179, 38, 92))\nh2 #4: linear-gradient(90deg, rgb(122, 70, 200), rgb(179, 38, 92))",
+   "verdict": "pass",
+   "verdict_reason": "five h2 ::after linear-gradients, all distinct",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png"
+  }
+ ],
+ "summary": {
+  "passed": 7,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 7
+ },
+ "branch": "feature/PS-18-the-timeline-draws-on-scroll-sections",
+ "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

@@ -1,0 +1,762 @@
+{
+  "ticket_key": "PS-18",
+  "branch": "feature/PS-18-the-timeline-draws-on-scroll-sections",
+  "local_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+  "nonprd_sha": null,
+  "captured": "2026-11-30T15:34:41Z",
+  "exercisers_dispatched": [
+    "web"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "The drawn length of the centre line follows the scroll position through the timeline section, forwards and backwards.",
+        "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+        "paths": [
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "draw@0.3=0.3001908396946565 draw@0.7=0.7049987327051527 draw back@0.3=0.30418803673664124",
+        "verdict": "pass",
+        "verdict_reason": "draw 0.30 at 30%, 0.70 at 70%, 0.30 again scrolling back; asserts passed",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png",
+        "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC1/video.webm",
+            "bytes": 144558,
+            "sha256": "b79e3ca990838ec12102bc3d1a61f82f0022219be7b23c758fd9671ff88a5410",
+            "status": "ok",
+            "duration_s": 0.9,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC1/trace.zip",
+            "bytes": 1209374,
+            "sha256": "04c6610679850b83b1b2d85b2b37d2ee139caf7fdd24751b3fb50becd1a569eb",
+            "status": "ok",
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC1/http.har",
+            "bytes": 24118,
+            "sha256": "1388291b45289803345c3019c8faa3f0ec2ac20c496986e65d90ef164a56af0f",
+            "status": "ok",
+            "requests": 8,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The drawn length of the centre line follows the scroll position through the timeline section, forwards and backwards."
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "text": "Each role node lights up when the drawn line reaches it.",
+        "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+        "paths": [
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "lit nodes at share -0.05,0.5,1,-0.05 = 0,3,5,0",
+        "verdict": "pass",
+        "verdict_reason": "lit nodes 0,3,5,0 across scroll positions forwards and back",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png",
+        "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC2/video.webm",
+            "bytes": 176391,
+            "sha256": "ec88a6be6cb5a810fca36848721226b2d548a2bf6977f34d35ac277bc23d68e8",
+            "status": "ok",
+            "duration_s": 0.9,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC2/trace.zip",
+            "bytes": 1242317,
+            "sha256": "323d071ae85eb44c7110c52b714e95eb60f034362a254deccac38c4b66a1d94f",
+            "status": "ok",
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC2/http.har",
+            "bytes": 24116,
+            "sha256": "1b73f77833fe562c45b2d11d3a42773c064ae0ea67e89bd033ee4753648d8679",
+            "status": "ok",
+            "requests": 8,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Each role node lights up when the drawn line reaches it."
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "text": "The line's gradient moves from the early-career colour at the oldest entry to the current colour at the newest.",
+        "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+        "paths": [
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "{\"now\":\"#a63a1a\",\"early\":\"#3b5bb5\",\"accent\":\"#a63a1a\",\"image\":\"linear-gradient(rgb(166, 58, 26), rgb(59, 91, 181))\"}\nnode colours newest->oldest in DOM order: [\"color(srgb 0.63 0.233922 0.132353)\",\"color(srgb 0.546078 0.259804 0.253922)\",\"color(srgb 0.462157 0.285686 0.37549)\",\"color(srgb 0.378235 0.311569 0.497059)\",\"color(srgb 0.294314 0.337451 0.618627)\"]",
+        "verdict": "pass",
+        "verdict_reason": "--timeline-now (accent) differs from --timeline-early; line is linear-gradient; five node colours all distinct from coral to blue",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png",
+        "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC3/video.webm",
+            "bytes": 255057,
+            "sha256": "fbf1969c7b469a8fc50f1d37b6511bfc5e92d91e862613e49f23768a8e5a482d",
+            "status": "ok",
+            "duration_s": 2.5,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC3/trace.zip",
+            "bytes": 2525170,
+            "sha256": "d8cfc827fdbff161c98528d811cad9211700a2c7f87afe50820407f3f99f8cb5",
+            "status": "ok",
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC3/http.har",
+            "bytes": 24122,
+            "sha256": "a47e86433646e4a12a86f1125db29771944622199bd449286df94455f0d3d006",
+            "status": "ok",
+            "requests": 8,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The line's gradient moves from the early-career colour at the oldest entry to the current colour at the newest."
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "text": "Loading the page at #timeline shows the line fully drawn with every node lit.",
+        "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+        "paths": [
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "clip-path=none surface=rgb(236, 230, 218) nodes=[\"color(srgb 0.63 0.233922 0.132353)\",\"color(srgb 0.546078 0.259804 0.253922)\",\"color(srgb 0.462157 0.285686 0.37549)\",\"color(srgb 0.378235 0.311569 0.497059)\",\"color(srgb 0.294314 0.337451 0.618627)\"]",
+        "verdict": "pass",
+        "verdict_reason": "at /#timeline data-act-state=final, clip-path none, node colours not the surface colour",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/timeline-scroll-draw@desktop.png",
+        "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC4/video.webm",
+            "bytes": 68600,
+            "sha256": "df13b5df1f0f79007df6ce1fc6733962e7e64629885dd43b5bc69b62eaeeba28",
+            "status": "ok",
+            "duration_s": 0.7,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC4/trace.zip",
+            "bytes": 754000,
+            "sha256": "f94f21b4c2d9feed58ffa393f7f88773f2a8c56b4a9898918d1aed66a5ec9ce4",
+            "status": "ok",
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC4/http.har",
+            "bytes": 24119,
+            "sha256": "aa9f7611074e0100833c6a7fe7a498b33634e1fd310b768835d871b1ac40262f",
+            "status": "ok",
+            "requests": 8,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Loading the page at #timeline shows the line fully drawn with every node lit."
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "text": "Every main section has a stable id (for example #work, #timeline, #contact).",
+        "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+        "paths": [
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "#hero count=1\n#work count=1\n#help count=1\n#timeline count=1\n#credentials count=1\n#contact count=1",
+        "verdict": "pass",
+        "verdict_reason": "each of #hero #work #help #timeline #credentials #contact count=1",
+        "no_visual_reason": "DOM id count claim, no rendered state",
+        "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC5/video.webm",
+            "bytes": 17848,
+            "sha256": "e44ec37ee2f0209ff024100f507d6feab3fa70f9719a7cd55ad037bb0cd6b301",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC5/trace.zip",
+            "bytes": 346744,
+            "sha256": "4e73d77f4df04d2752b2b1fd72b826b74d27d361263a506aa8375c53cf604ce3",
+            "status": "ok",
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC5/http.har",
+            "bytes": 24123,
+            "sha256": "6c9676abb6a76d3a7c35d23ef18249b7d05922494ea7985a61bd5327c8620ecf",
+            "status": "ok",
+            "requests": 8,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Every main section has a stable id (for example #work, #timeline, #contact)."
+    },
+    {
+      "id": "AC6",
+      "web": {
+        "display_name": "Web",
+        "text": "Opening the page with a section hash scrolls to that section and shows its act in the final state, with no partial animation.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/motion/",
+          "apps/web/src/reveal/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "#work {\"opacity\":\"1\",\"transform\":\"none\"}\n#help {\"opacity\":\"1\",\"transform\":\"none\"}\n#timeline {\"opacity\":\"1\",\"transform\":\"none\"}\nscrollY=2452",
+        "verdict_reason": "#work,#help,#timeline have data-act-state final, opacity 1, transform none after loading #timeline",
+        "verdict": "pass",
+        "no_visual_reason": "behavioural check with no design screen",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Opening the page with a section hash scrolls to that section and shows its act in the final state, with no partial animation."
+    },
+    {
+      "id": "AC7",
+      "web": {
+        "display_name": "Web",
+        "text": "Opening a section hash skips Act 1.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/motion/gate.js",
+          "apps/web/src/opening/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "fresh visit at / data-act1=on\nfresh visit at /#timeline data-act1=absent",
+        "verdict_reason": "fresh visit at / has data-act1=on; at /#timeline it is absent",
+        "verdict": "pass",
+        "no_visual_reason": "behavioural check with no design screen",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Opening a section hash skips Act 1."
+    },
+    {
+      "id": "AC8",
+      "web": {
+        "display_name": "Web",
+        "text": "The browser back and forward buttons keep working with native scroll; no scroll is hijacked.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/motion/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "url=http://localhost:54640/#timeline prevented=[] scrollY=2452",
+        "verdict_reason": "back/forward reach #work then #timeline with prevented=[] for scroll-type events",
+        "verdict": "pass",
+        "no_visual_reason": "behavioural check with no design screen",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The browser back and forward buttons keep working with native scroll; no scroll is hijacked."
+    },
+    {
+      "id": "AC9",
+      "web": {
+        "display_name": "Web",
+        "text": "The constellation is visible behind every section.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/graph/",
+          "apps/web/src/layouts/Base.astro",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "{\"position\":\"fixed\",\"z\":\"-1\",\"w\":1000,\"h\":700,\"op\":\"1\"}\n#hero inked canvas pixels=26954\n#work inked canvas pixels=3801\n#help inked canvas pixels=5610\n#timeline inked canvas pixels=11347\n#credentials inked canvas pixels=16950\n#contact inked canvas pixels=21322",
+        "verdict_reason": "canvas fixed z-index -1 full viewport with inked pixels >0 at every section",
+        "verdict": "pass",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The constellation is visible behind every section."
+    },
+    {
+      "id": "AC10",
+      "web": {
+        "display_name": "Web",
+        "text": "The constellation drifts while the visitor scrolls or moves the pointer and eases to rest within about 2 s after input stops.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/graph/graph.ts",
+          "apps/web/src/motion/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "scroll: rest=-1642026424:27277 during=1967491355:22155 1030138563:18109 -1610620858:13403 -62200401:10014\npointer during=-1638209790:10145 -1204513854:10002 2060451820:10011 -196384384:10178\n2.6s after input stops: 187490280:10113 187490280:10113 187490280:10113",
+        "verdict_reason": "canvas changes during scroll and pointer input, identical hashes at 2.6s, 3.2s, 3.8s after input stops",
+        "verdict": "pass",
+        "no_visual_reason": "behavioural check with no design screen",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The constellation drifts while the visitor scrolls or moves the pointer and eases to rest within about 2 s after input stops."
+    },
+    {
+      "id": "AC11",
+      "web": {
+        "display_name": "Web",
+        "text": "On a desktop pointer device the constellation shifts by a few pixels with pointer movement.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/graph/graph.ts",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "fine pointer + hover=true\ncentroid px: top-left={\"x\":536.1058898847631,\"y\":303.2525821596244} bottom-right={\"x\":544.9166737730781,\"y\":312.4244872724172} top-left again={\"x\":536.1050789586001,\"y\":303.2537131882202}\nshift across screen=12.72px, return error=0.00px",
+        "verdict_reason": "canvas centroid shifts 12.72px between pointer corners and returns with 0.00px error",
+        "verdict": "pass",
+        "no_visual_reason": "behavioural check with no design screen",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "On a desktop pointer device the constellation shifts by a few pixels with pointer movement."
+    },
+    {
+      "id": "AC12",
+      "web": {
+        "display_name": "Web",
+        "text": "On a touch device there is no pointer parallax.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/graph/graph.ts",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "fine pointer + hover=false data-motion=full\ncanvas before=2057892319:15987 after pointer events=2057892319:15987",
+        "verdict_reason": "pointer:fine+hover false on touch context and canvas unchanged after pointer events (AC11 is the positive control)",
+        "verdict": "pass",
+        "no_visual_reason": "behavioural check with no design screen",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "On a touch device there is no pointer parallax."
+    },
+    {
+      "id": "AC13",
+      "web": {
+        "display_name": "Web",
+        "text": "Each section plays a fade-and-rise reveal the first time it enters the viewport.",
+        "command": "XPM_EVIDENCE_DIR=<evidence_dir> PORT=54640 xpm evidence record --surface web -- npx playwright test exercise-web.spec.ts --config exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/reveal/main.ts",
+          "apps/web/src/motion/motion.css",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "#help before view {\"op\":\"0\",\"tf\":\"matrix(1, 0, 0, 1, 0, 32)\",\"rev\":false}\n#help after reveal opacity=1 transform=none\n#timeline before view {\"op\":\"0\",\"tf\":\"matrix(1, 0, 0, 1, 0, 32)\",\"rev\":false}\n#timeline after reveal opacity=1 transform=none\n#credentials before view {\"op\":\"0\",\"tf\":\"matrix(1, 0, 0, 1, 0, 32)\",\"rev\":false}\n#credentials after reveal opacity=1 transform=none\ncredentials after scrolling away opacity=1",
+        "verdict_reason": "sections start opacity 0 translateY 32px unrevealed, then data-revealed with opacity 1 and no transform; stays after scrolling away",
+        "verdict": "pass",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png",
+        "commit_sha": "b32749c55b55a30b161de1e3d00819bbe672c203",
+        "media": [
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "trace",
+            "status": "unavailable",
+            "reason": "file missing"
+          },
+          {
+            "kind": "har",
+            "status": "unavailable",
+            "reason": "file missing"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Each section plays a fade-and-rise reveal the first time it enters the viewport."
+    },
+    {
+      "id": "AC14",
+      "web": {
+        "display_name": "Web",
+        "text": "Section content is present and readable in the HTML before its reveal plays.",
+        "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+        "paths": [
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "HTTP/ status 200\n#work raw html text length=1392: Selected work Large European retailer 2022-2026 Problem. Data access to govern a\n#help raw html text length=589: How I can help Platform audit and target architecture For. Teams on Databricks t\n#timeline raw html text length=118: Experience Xebia 2025-now GetInData 2021-2025 Zuhlke 2020-2021 Valtech London 20\n#credentials raw html text length=335: Certifications Databricks Data Engineer Associate Databricks Data Engineer Profe",
+        "verdict": "pass",
+        "verdict_reason": "JS-off raw HTML has section text (118-1392 chars) with opacity 1, HTTP/ status 200",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png",
+        "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+        "media": [
+          {
+            "kind": "trace",
+            "path": "media/web/AC14/trace.zip",
+            "bytes": 159350,
+            "sha256": "f5c12853ca03fefec540b4b779a21c46202fc7262a2dcef8b43e817c374c4c0d",
+            "status": "ok",
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC14/http.har",
+            "bytes": 16638,
+            "sha256": "bac883cd7b2616a37d14075e17ed6b97abe526665ad328b014d4365fdaf49ce1",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "video",
+            "status": "unavailable",
+            "reason": "no recording for this AC"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Section content is present and readable in the HTML before its reveal plays."
+    },
+    {
+      "id": "AC15",
+      "web": {
+        "display_name": "Web",
+        "text": "Each section title shows its own gradient accent.",
+        "command": "cd apps/web; PORT=55162 xpm evidence record --surface web -- mise exec -- node_modules/.bin/playwright test --config exercise-web.config.ts",
+        "paths": [
+          "apps/web/src/",
+          ".xpm/state/evidence/PS-18/exercise-web.spec.ts"
+        ],
+        "raw_artifact": "h2 #0: linear-gradient(90deg, rgb(166, 58, 26), rgb(138, 97, 0))\nh2 #1: linear-gradient(90deg, rgb(14, 124, 102), rgb(59, 91, 181))\nh2 #2: linear-gradient(90deg, rgb(166, 58, 26), rgb(59, 91, 181))\nh2 #3: linear-gradient(90deg, rgb(138, 97, 0), rgb(179, 38, 92))\nh2 #4: linear-gradient(90deg, rgb(122, 70, 200), rgb(179, 38, 92))",
+        "verdict": "pass",
+        "verdict_reason": "five h2 ::after linear-gradients, all distinct",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-18/.xpm/state/evidence/PS-18/design-shots/section-reveal@desktop.png",
+        "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC15/video.webm",
+            "bytes": 17821,
+            "sha256": "23356580c4e2ab08a834a8200cd5c6b8ebcb4be29470cf9201b7c0b56ab2ffb1",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC15/trace.zip",
+            "bytes": 323248,
+            "sha256": "35a1469ef1820db072ce80275f5869ef5343347109a628957f82ddec2e73d8b5",
+            "status": "ok",
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC15/http.har",
+            "bytes": 36547,
+            "sha256": "a1c95e2cfc7d83d2df441534e5c08b248a42ff1a8bdf097a07bd58b654fa3d6b",
+            "status": "ok",
+            "requests": 12,
+            "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Each section title shows its own gradient accent."
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "total": 15
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-18/acs.md",
+  "evidence_id": "PS-18"
+}

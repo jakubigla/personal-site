@@ -1,0 +1,84 @@
+{
+  "key": "PS-18",
+  "judge_model": "sonnet",
+  "screens_sha256": "a79bca8a303e1d101b4601a9747228a3219b07efda6215cd9035e4a6e1984ad9",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 2,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "timeline-scroll-draw",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built screenshot is a full-page capture of the whole portfolio (hero, stats, selected work, how I can help, and more). The mockup shows only the timeline section on its own.",
+        "desktop: The theme is light (cream background, dark text) in the build. The mockup is dark.",
+        "desktop: The section heading is 'Experience' in the build. The mockup says 'Career timeline'.",
+        "desktop: The build has five role cards and nodes. The mockup has four, and the oldest card there is dimmed.",
+        "desktop: The build's line is fully drawn with all nodes lit. The mockup is mid-scroll: the line is about 55% drawn and the oldest node is dim.",
+        "desktop: The build's line gradient runs from red through purple to blue. The mockup's runs from coral to blue-grey.",
+        "desktop: The build's cards have no description text, only a title and dates. The mockup cards have a description line.",
+        "desktop: The build has faint floating labels around the timeline (e.g. 'Infrastructure as code', 'Streaming platforms'). The mockup instead has a network graph of nodes and lines in the background.",
+        "mobile: The built screenshot is the full page (hero, selected work, how I can help and so on) rather than the timeline section drawn in the mockup.",
+        "mobile: The built UI uses a light, beige theme. The mockup is dark.",
+        "mobile: The section heading reads \"Experience\", not \"Career timeline\", and it has no coral accent on the second word.",
+        "mobile: The built timeline cards are beige with a different style. The mockup has dark cards with a serif title, a coral date and a description line.",
+        "mobile: The built cards have no description line under the date. The mockup shows one under each role.",
+        "mobile: In the built UI the centre line appears only as a short coral segment beside the first nodes. I can't see the coral-to-blue-grey gradient drawn about 55% of the way down.",
+        "mobile: I can't confirm a lit versus dim node distinction in the built UI. The nodes look uniformly small and coral.",
+        "mobile: The built UI lacks the mockup's faint network or constellation background lines."
+      ],
+      "built": {
+        "desktop": "design-shots/timeline-scroll-draw@desktop.png",
+        "mobile": "design-shots/timeline-scroll-draw@mobile.png"
+      },
+      "side_by_side": "design/timeline-scroll-draw@side-by-side.png"
+    },
+    {
+      "name": "section-reveal",
+      "acs": [
+        "AC9",
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The theme is different. The mockup is dark, and the build is a light cream theme.",
+        "desktop: The build is a full-page screenshot with a hero (name, headline, contact buttons, JI portrait) and a stats row above the work section. The mockup shows only the two sections.",
+        "desktop: The Selected work cards have different content. The mockup cards hold a title and a one-line caption. The build cards hold an icon, a date, Problem/Built/Outcome text and tag chips, and there are six cards in a 3x2 grid instead of three.",
+        "desktop: The Career timeline section is missing from the build. Its heading and the faded, rising cards (Fabrikam Systems, Northwind Data, Contoso Platforms) do not appear.",
+        "desktop: The constellation background (faint nodes and lines) is not visible in the build.",
+        "desktop: The section title styling is different. The mockup titles are large, with a per-section gradient accent. The build title is smaller, solid dark, with a short brown underline accent.",
+        "desktop: The spacing and proportions of the layout are different, as a consequence of the above.",
+        "mobile: The theme is different. The mockup is dark, and the build is a light cream/beige theme.",
+        "mobile: The build is a full page. It has a hero, a photo/monogram block, a stats block and a very long list of case-study cards. The mockup shows only two sections, cropped to the section-reveal state.",
+        "mobile: The build's section titles have no gradient accent. 'Selected work' is plain dark text, but the mockup's title has a gradient on 'work'.",
+        "mobile: The Selected work cards differ. The mockup has three simple cards with a title and the line 'Revealed: fully opaque, in place.' The build has detailed case-study cards with Problem/Built/Outcome text and tags.",
+        "mobile: The Career timeline section is missing or not visible in the build, so there is no mid fade-and-rise state.",
+        "mobile: The constellation background (faint lines and nodes) is not visible in the build.",
+        "mobile: The typography differs. The mockup uses a serif for titles on a dark background, and the build uses a different, smaller bold sans-serif/serif mix."
+      ],
+      "built": {
+        "desktop": "design-shots/section-reveal@desktop.png",
+        "mobile": "design-shots/section-reveal@mobile.png"
+      },
+      "side_by_side": "design/section-reveal@side-by-side.png"
+    }
+  ],
+  "at": "2026-11-30T13:52:35Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-11-30T15:06:04Z"
+  }
+}

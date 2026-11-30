@@ -1,0 +1,236 @@
+{
+ "surface": "web",
+ "planned": [
+  "video",
+  "trace",
+  "har"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC1": [
+   {
+    "kind": "video",
+    "path": "media/web/AC1/video.webm",
+    "bytes": 144558,
+    "sha256": "b79e3ca990838ec12102bc3d1a61f82f0022219be7b23c758fd9671ff88a5410",
+    "status": "ok",
+    "duration_s": 0.9,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC1/trace.zip",
+    "bytes": 1209374,
+    "sha256": "04c6610679850b83b1b2d85b2b37d2ee139caf7fdd24751b3fb50becd1a569eb",
+    "status": "ok",
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC1/http.har",
+    "bytes": 24118,
+    "sha256": "1388291b45289803345c3019c8faa3f0ec2ac20c496986e65d90ef164a56af0f",
+    "status": "ok",
+    "requests": 8,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   }
+  ],
+  "AC2": [
+   {
+    "kind": "video",
+    "path": "media/web/AC2/video.webm",
+    "bytes": 176391,
+    "sha256": "ec88a6be6cb5a810fca36848721226b2d548a2bf6977f34d35ac277bc23d68e8",
+    "status": "ok",
+    "duration_s": 0.9,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC2/trace.zip",
+    "bytes": 1242317,
+    "sha256": "323d071ae85eb44c7110c52b714e95eb60f034362a254deccac38c4b66a1d94f",
+    "status": "ok",
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC2/http.har",
+    "bytes": 24116,
+    "sha256": "1b73f77833fe562c45b2d11d3a42773c064ae0ea67e89bd033ee4753648d8679",
+    "status": "ok",
+    "requests": 8,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   }
+  ],
+  "AC3": [
+   {
+    "kind": "video",
+    "path": "media/web/AC3/video.webm",
+    "bytes": 255057,
+    "sha256": "fbf1969c7b469a8fc50f1d37b6511bfc5e92d91e862613e49f23768a8e5a482d",
+    "status": "ok",
+    "duration_s": 2.5,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC3/trace.zip",
+    "bytes": 2525170,
+    "sha256": "d8cfc827fdbff161c98528d811cad9211700a2c7f87afe50820407f3f99f8cb5",
+    "status": "ok",
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC3/http.har",
+    "bytes": 24122,
+    "sha256": "a47e86433646e4a12a86f1125db29771944622199bd449286df94455f0d3d006",
+    "status": "ok",
+    "requests": 8,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   }
+  ],
+  "AC4": [
+   {
+    "kind": "video",
+    "path": "media/web/AC4/video.webm",
+    "bytes": 68600,
+    "sha256": "df13b5df1f0f79007df6ce1fc6733962e7e64629885dd43b5bc69b62eaeeba28",
+    "status": "ok",
+    "duration_s": 0.7,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC4/trace.zip",
+    "bytes": 754000,
+    "sha256": "f94f21b4c2d9feed58ffa393f7f88773f2a8c56b4a9898918d1aed66a5ec9ce4",
+    "status": "ok",
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC4/http.har",
+    "bytes": 24119,
+    "sha256": "aa9f7611074e0100833c6a7fe7a498b33634e1fd310b768835d871b1ac40262f",
+    "status": "ok",
+    "requests": 8,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   }
+  ],
+  "AC5": [
+   {
+    "kind": "video",
+    "path": "media/web/AC5/video.webm",
+    "bytes": 17848,
+    "sha256": "e44ec37ee2f0209ff024100f507d6feab3fa70f9719a7cd55ad037bb0cd6b301",
+    "status": "ok",
+    "duration_s": 0.5,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC5/trace.zip",
+    "bytes": 346744,
+    "sha256": "4e73d77f4df04d2752b2b1fd72b826b74d27d361263a506aa8375c53cf604ce3",
+    "status": "ok",
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC5/http.har",
+    "bytes": 24123,
+    "sha256": "6c9676abb6a76d3a7c35d23ef18249b7d05922494ea7985a61bd5327c8620ecf",
+    "status": "ok",
+    "requests": 8,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   }
+  ],
+  "AC14": [
+   {
+    "kind": "trace",
+    "path": "media/web/AC14/trace.zip",
+    "bytes": 159350,
+    "sha256": "f5c12853ca03fefec540b4b779a21c46202fc7262a2dcef8b43e817c374c4c0d",
+    "status": "ok",
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC14/http.har",
+    "bytes": 16638,
+    "sha256": "bac883cd7b2616a37d14075e17ed6b97abe526665ad328b014d4365fdaf49ce1",
+    "status": "ok",
+    "requests": 6,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   }
+  ],
+  "AC15": [
+   {
+    "kind": "video",
+    "path": "media/web/AC15/video.webm",
+    "bytes": 17821,
+    "sha256": "23356580c4e2ab08a834a8200cd5c6b8ebcb4be29470cf9201b7c0b56ab2ffb1",
+    "status": "ok",
+    "duration_s": 0.5,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC15/trace.zip",
+    "bytes": 323248,
+    "sha256": "35a1469ef1820db072ce80275f5869ef5343347109a628957f82ddec2e73d8b5",
+    "status": "ok",
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC15/http.har",
+    "bytes": 36547,
+    "sha256": "a1c95e2cfc7d83d2df441534e5c08b248a42ff1a8bdf097a07bd58b654fa3d6b",
+    "status": "ok",
+    "requests": 12,
+    "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+   }
+  ]
+ },
+ "unassigned": [
+  {
+   "kind": "trace",
+   "path": "media/web/_surface/trace.zip",
+   "bytes": 4018,
+   "sha256": "3a09bf648d8285d3b924d5932215bb9d46587f9dd6ed4f4100d40f400767201c",
+   "status": "ok",
+   "ac": null,
+   "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+  },
+  {
+   "kind": "har",
+   "path": "media/web/_surface/http.har",
+   "bytes": 15287,
+   "sha256": "795e8e23e6da2c5f38cd9bac75cf6a1e9160766ad1884936c1fae20f630ce3d0",
+   "status": "ok",
+   "requests": 11,
+   "ac": null,
+   "commit_sha": "0d485a8e573613ccde2a4714aff092693c080c7d"
+  }
+ ],
+ "unavailable": {},
+ "warnings": [
+  "Playwright test 'design shots' has no AC id in its title - its media is kept under the surface"
+ ],
+ "run_acs": [
+  "AC1",
+  "AC14",
+  "AC15",
+  "AC2",
+  "AC3",
+  "AC4",
+  "AC5"
+ ],
+ "recorders": {
+  "playwright": "1.65.1",
+  "har": "mitmproxy==11.0.2"
+ }
+}
