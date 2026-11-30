@@ -36,6 +36,11 @@
     opacity: 0;
     transform: translateY(var(--space-6));
   }
+  /* The closing section only fades: the graph keeps clear of the text it measures, and at contact
+     it must come to rest, so that text cannot be moving while the section settles. */
+  html[data-motion="full"] [data-settle][data-reveal]:not([data-revealed], [data-act-state="final"]) {
+    transform: none;
+  }
   /* Only the reveal itself transitions: the hidden state must apply at once, not fade out. */
   html[data-motion="full"] [data-reveal][data-revealed] {
     transition:
