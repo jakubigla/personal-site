@@ -53,6 +53,9 @@ jobs:
         # Only the deploy job may hold the OIDC token; actions are pinned; installs are locked;
         # the denylist secret reaches only jobs that install nothing.
         run: mise run repo:workflows
+      - name: Dependabot cooldown
+        # A hijacked release is usually pulled within days: every updates entry waits 7 first.
+        run: mise run repo:dependabot
 
   web:
     name: web
@@ -114,13 +117,17 @@ jobs:
           fetch-depth: 0
       - name: Client-name denylist
         # Fails closed when the secret is unset (ADR-0013): a missing list must never pass silently.
-        # On a PR it also reads the branch's commit messages and the PR title: squash merges copy
-        # both into main's history.
+        # On a PR it also reads the branch's commit messages, the PR title and description, and the
+        # branch name: squash merges copy the first three into main's history, and the branch name
+        # is public on the PR page. The description and branch name are written by the PR's author,
+        # so they reach the script only through env, never inside the run line.
         run: scripts/denylist-check.sh
         env:
           DENYLIST: ${{ secrets.DENYLIST }}
           DENYLIST_COMMITS: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}
           DENYLIST_TITLE: ${{ github.event.pull_request.title }}
+          DENYLIST_BODY: ${{ github.event.pull_request.body }}
+          DENYLIST_BRANCH: ${{ github.head_ref }}
 
   denylist-pdf:
     name: denylist-pdf

@@ -73,6 +73,30 @@ reject deploy-mise "" "      - uses: jdx/mise-action@$sha" ""
 write deploy-no-token "" "" ""
 sed -i.bak '/id-token: write/d' "$work/deploy-no-token.yml"
 "$check" --require-deploy "$work/deploy-no-token.yml" >/dev/null 2>&1; expect "a deploy job without id-token is rejected" 1 $?
+# The deploy job holds the OIDC token, so it runs only on a fresh GitHub-hosted machine named by a
+# literal label: anything a repository variable or an expression can resolve could reach a runner
+# that earlier jobs left files on.
+deploy_runner() { # name, runs-on yaml value
+  write "$1" "" "" ""
+  sed -i.bak "/^  deploy:/,\$ s#runs-on: ubuntu-latest#runs-on: ${2//&/\\&}#" "$work/$1.yml"
+}
+deploy_runner runner-literal "ubuntu-24.04"
+"$check" --require-deploy "$work/runner-literal.yml" >/dev/null 2>&1; expect "a literal ubuntu-24.04 deploy runner passes" 0 $?
+for case in 'self-hosted|self-hosted' 'list|[self-hosted, linux]' 'variable|${{ vars.CI_RUNNER }}' 'fallback|${{ vars.CI_RUNNER || '"'"'ubuntu-latest'"'"' }}' 'ternary|${{ github.run_attempt != 1 && vars.CI_FALLBACK || '"'"'ubuntu-latest'"'"' }}' 'macos|macos-latest' 'group|ubuntu-latest-shared-runners' 'quoted-expr|"ubuntu-${{ vars.X }}"'; do
+  deploy_runner "runner-${case%%|*}" "${case#*|}"
+  "$check" --require-deploy "$work/runner-${case%%|*}.yml" >/dev/null 2>&1; expect "a deploy runs-on of ${case%%|*} is rejected" 1 $?
+done
+write runner-missing "" "" ""
+sed -i.bak '/^  deploy:/,$ {/runs-on: ubuntu-latest/d;}' "$work/runner-missing.yml"
+"$check" --require-deploy "$work/runner-missing.yml" >/dev/null 2>&1; expect "a deploy job without runs-on is rejected" 1 $?
+# The PR text and branch name are attacker-controlled: they reach a run step only through env.
+reject interpolated-body '' '      - run: echo "${{ github.event.pull_request.body }}"' ""
+reject interpolated-head-ref '' '      - run: echo "${{ github.head_ref }}"' ""
+reject interpolated-head-ref-event '' '      - run: echo "${{ github.event.pull_request.head.ref }}"' ""
+reject interpolated-title '' '      - run: echo "${{ github.event.pull_request.title }}"' ""
+write env-body "" "" ""
+printf '  scan:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo "$B"\n        env:\n          B: ${{ github.event.pull_request.body }}\n' >>"$work/env-body.yml"
+"$check" --require-deploy "$work/env-body.yml" >/dev/null 2>&1; expect "the PR body passed through env passes" 0 $?
 reject unpinned-tag "" '      - uses: actions/cache@v4' ""
 reject short-sha "" '      - uses: actions/cache@3d3c42e' ""
 write unlocked-install "" "" ""

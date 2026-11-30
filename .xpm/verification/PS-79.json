@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "PS-79",
+  "ticket": "PS-79",
+  "title": "PS-79 acceptance criteria",
+  "kind": "tooling",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/81/files",
+  "feature_label": "PR #81 diff",
+  "frs": [],
+  "pr": 81,
+  "steps": [
+    {
+      "label": "Run the workflow check and confirm it passes on this branch."
+    },
+    {
+      "label": "Change the deploy job's runs-on to a self-hosted label in a scratch copy and confirm the workflow check fails."
+    },
+    {
+      "label": "Run the Dependabot cooldown check and confirm it passes; delete one cooldown block in a scratch copy and confirm it fails."
+    },
+    {
+      "label": "Run the denylist tests and confirm a denylisted term in the branch name or description is rejected and shell metacharacters in the description do not execute."
+    }
+  ],
+  "generated_at": "2026-11-30T20:31:31Z"
+}
