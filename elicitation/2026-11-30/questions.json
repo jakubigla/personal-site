@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "Q1",
+      "topic": "nfr-gap",
+      "area": "security",
+      "text": "Where must the deploy job, the only job holding id-token: write, run so build code can never reach the OIDC token?",
+      "options": [
+        "Always a fresh GitHub-hosted runner, enforced by the workflow check",
+        "Its own self-hosted runner label, ephemeral, never shared with build jobs",
+        "GitHub-hosted, plus an AWS trust policy that refuses tokens minted on self-hosted runners"
+      ],
+      "recommended": "Always a fresh GitHub-hosted runner, enforced by the workflow check",
+      "why": "RQ-001 item 1 allows its own label or GitHub-hosted; research: GitHub-hosted runners are free for public repos and keep no state between jobs",
+      "touches": [
+        "NFR-033"
+      ],
+      "request": "RQ-001",
+      "picture": {
+        "type": "coverage",
+        "rows": [
+          {
+            "area": "Build and test jobs hold no id-token permission",
+            "covered": true,
+            "by": "NFR-033"
+          },
+          {
+            "area": "Deploy job downloads the artifact and installs no packages",
+            "covered": true,
+            "by": "NFR-033"
+          },
+          {
+            "area": "Deploy job runs on a machine no build job has touched",
+            "covered": false,
+            "risk": "a package left behind on the shared runner runs beside the deploy role and overwrites the live site"
+          }
+        ]
+      },
+      "answer": "Always a fresh GitHub-hosted runner, enforced by the workflow check"
+    },
+    {
+      "id": "Q2",
+      "topic": "nfr-gap",
+      "area": "security",
+      "text": "How long must a new package release age before Dependabot proposes it?",
+      "options": [
+        "7 days on every updates entry, enforced by a CI check",
+        "7 days on every updates entry, no CI check",
+        "GitHub's 3-day default only"
+      ],
+      "recommended": "7 days on every updates entry, enforced by a CI check",
+      "why": "RQ-001 item 2 asks for 7 days on every ecosystem; research: cooldown is set per updates entry, and a missing entry silently falls back to 3 days",
+      "touches": [
+        "NFR-new"
+      ],
+      "request": "RQ-001",
+      "picture": {
+        "type": "coverage",
+        "rows": [
+          {
+            "area": "Third-party actions pinned by commit SHA",
+            "covered": true,
+            "by": "NFR-033"
+          },
+          {
+            "area": "Installs from the lockfile with install scripts off",
+            "covered": true,
+            "by": "NFR-033"
+          },
+          {
+            "area": "A new release waits 7 days before a Dependabot PR",
+            "covered": false,
+            "risk": "a hijacked release is proposed and merged before anyone has spotted it"
+          }
+        ]
+      },
+      "answer": "7 days on every updates entry, enforced by a CI check"
+    },
+    {
+      "id": "Q3",
+      "topic": "nfr-gap",
+      "area": "privacy-and-compliance",
+      "text": "Which pull request texts must the client-name denylist read before a PR can pass?",
+      "options": [
+        "Tree, commit messages, title, PR description and branch name",
+        "Tree, commit messages, title and PR description only",
+        "Tree, commit messages and title, as today"
+      ],
+      "recommended": "Tree, commit messages, title, PR description and branch name",
+      "why": "RQ-001 item 3; research: both are attacker-controlled, so they reach the script only through environment variables and are read as data",
+      "touches": [
+        "NFR-015"
+      ],
+      "request": "RQ-001",
+      "picture": {
+        "type": "coverage",
+        "rows": [
+          {
+            "area": "Tracked files, commit messages and PR title",
+            "covered": true,
+            "by": "NFR-015"
+          },
+          {
+            "area": "PR description",
+            "covered": false,
+            "risk": "a client name in the description stays public on the PR page"
+          },
+          {
+            "area": "Branch name",
+            "covered": false,
+            "risk": "a client name in a branch name stays visible in the PR and its CI runs"
+          }
+        ]
+      },
+      "answer": "Tree, commit messages, title, PR description and branch name"
+    },
+    {
+      "id": "Q4",
+      "topic": "thin-fr",
+      "text": "FR-025 does not say the real deploy waits for this hardening. What holds it back until this lands?",
+      "options": [
+        "The ticket that turns on the real deploy is blocked by this one",
+        "A step in the attended first-apply runbook",
+        "Both"
+      ],
+      "recommended": "The ticket that turns on the real deploy is blocked by this one",
+      "why": "RQ-001: this must land before the hosting module turns on the real deploy; a ticket dependency states it without widening scope",
+      "touches": [
+        "FR-025"
+      ],
+      "request": "RQ-001",
+      "picture": {
+        "type": "timeline",
+        "steps": [
+          "PR merged to main",
+          "Every check passes and the deploy job is next (FR-025 AC3)",
+          "Deploy stays inert until DEPLOY_ROLE_ARN is set",
+          "The role is set before the hardening has merged"
+        ],
+        "gap": 3,
+        "outcomes": {
+          "The ticket that turns on the real deploy is blocked by this one": "the turn-on ticket cannot start, so the role is never set first",
+          "A step in the attended first-apply runbook": "Jakub checks the hardening has merged before he sets the role",
+          "Both": "the ticket order and the runbook both stop it"
+        }
+      },
+      "answer": "The ticket that turns on the real deploy is blocked by this one"
+    },
+    {
+      "id": "Q5",
+      "topic": "priority",
+      "text": "Recommended priorities for the items RQ-001 touches or creates:\n\n| Domain | ID | Item | Recommended |\n|---|---|---|---|\n| security | NFR-033 | Third-party build code never runs where the deploy credential exists (adds: deploy on its own runner) | must |\n| security | NFR-new | 7-day Dependabot cooldown on every updates entry | must |\n| privacy-and-compliance | NFR-015 | Client anonymity and the traceability rule (adds: denylist reads PR description and branch name) | must |\n| delivery | FR-025 | Publish site changes on merge to main (adds: real deploy waits for this hardening) | must |",
+      "options": [
+        "keep all as listed",
+        "change some (name the ids)"
+      ],
+      "recommended": "keep all as listed",
+      "why": "RQ-001 states all three asks and that they must land before the real deploy",
+      "touches": [
+        "NFR-033",
+        "NFR-new",
+        "NFR-015",
+        "FR-025"
+      ],
+      "request": "RQ-001",
+      "answer": "keep all as listed"
+    },
+    {
+      "id": "Q6",
+      "topic": "nfr-gap",
+      "areas": [
+        "performance",
+        "availability-and-recovery",
+        "scalability",
+        "data-retention-and-backup",
+        "observability",
+        "accessibility",
+        "internationalisation",
+        "maintainability",
+        "cost"
+      ],
+      "text": "Confirm these areas don't apply to this CI hardening: performance, availability and recovery, scalability, data retention and backup, observability, accessibility, internationalisation, maintainability, cost.",
+      "options": [
+        "Confirm none of them apply",
+        "Some apply (name them)"
+      ],
+      "recommended": "Confirm none of them apply",
+      "why": "Research checklist: CI-only change; rollback stays NFR-030, deploy alerts stay NFR-032, GitHub-hosted runners are free for public repos",
+      "touches": [
+        "NFR-new"
+      ],
+      "request": "RQ-001",
+      "answer": "Confirm none of them apply"
+    }
+  ]
+}
