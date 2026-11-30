@@ -8,7 +8,7 @@ const { footer } = Astro.props;
 // The build drops the whitespace between source lines, so the built note's spaces are explicit.
 ---
 
-<footer id="contact">
+<footer id="contact" data-settle>
   <div class="note">
     <p>{footer.entity}, {footer.nip_label} {footer.nip}. {footer.privacy_note}</p>
     <p>
@@ -21,7 +21,11 @@ const { footer } = Astro.props;
     {
       footer.links.map((link) => (
         <li>
-          <a href={link.href} rel={link.href.startsWith("https:") ? "noopener" : undefined}>
+          <a
+            class:list={{ "contact-link": link.to !== "cv" }}
+            href={link.href}
+            rel={link.href.startsWith("https:") ? "noopener" : undefined}
+          >
             {link.label}
           </a>
         </li>
@@ -53,5 +57,29 @@ const { footer } = Astro.props;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .contact-link {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+  }
+  /* Settled: the page has reached its end and the graph has come to rest. The three contact
+     links light up in the accent colour while the graph steps back, so they are what the eye
+     lands on. The note keeps its muted colour and is not faded: its small text is already near
+     the AA contrast floor. Colour and glow only: nothing may change the page's size, or the
+     footer would leave the view that settled it. */
+  .contact-link {
+    transition-property: background-color, color, box-shadow;
+    transition-duration: var(--duration-slow);
+    transition-timing-function: var(--ease-standard);
+  }
+  :global(html[data-settled]) .contact-link {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 0 var(--space-6) color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-link {
+      transition: none;
+    }
   }
 </style>

@@ -1,0 +1,89 @@
+/* Act 1. Nothing here applies unless the head gate set html[data-act1="on"], so with script off,
+   with reduced motion or on a repeat visit the cover is never shown. */
+.opening {
+  display: none;
+}
+
+html[data-act1="on"] .opening {
+  --tilt: 0;
+  --shrink: 0;
+  --assemble: 0;
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  perspective: 1400px;
+  /* White at first, the dark space once the page tilts away. */
+  background: color-mix(in srgb, var(--act1-space) calc(var(--tilt) * 100%), #fff);
+  opacity: calc(1 - var(--assemble, 0));
+  /* If the script never runs the cover must not hold the page: it gives way after a while. */
+  animation: opening-failsafe 1ms linear var(--act1-failsafe) forwards;
+}
+
+/* The page being edited: default browser styling, as the site it replaces looks. */
+.opening .sheet {
+  display: grid;
+  /* Default flow of an unstyled page: top-left, as the site it replaces looks. */
+  place-content: start;
+  justify-items: start;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  background: #fff;
+  color: #000;
+  color-scheme: light;
+  font-family: "Times New Roman", Times, serif;
+  transform-origin: 50% 60%;
+  transform: rotateX(calc(var(--tilt) * 58deg)) scale(calc(1 - var(--shrink) * 0.62));
+  border-radius: calc(var(--shrink) * 16px);
+  /* A fixed shadow: one that grew with the tilt would be painted again on every frame. */
+  box-shadow: 0 40px 80px rgb(0 0 0 / 0.5);
+}
+
+.opening .icons {
+  display: flex;
+  gap: 24px;
+}
+
+.opening .line {
+  margin: 0;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.opening .selected {
+  background: #b4d5fe;
+}
+
+.opening .caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin: 0 1px;
+  vertical-align: text-bottom;
+  background: #000;
+}
+.opening .caret[hidden] {
+  display: none;
+}
+
+/* The hero beneath settles into place as the cover gives way. */
+html[data-act1="on"] #hero .stage {
+  transform: scale(calc(0.94 + 0.06 * var(--act1-assemble, 0)));
+}
+
+/* A low-power device switches to the reduced variant after load; the cover goes with it. */
+html[data-motion="reduced"] .opening {
+  display: none;
+}
+
+@keyframes opening-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

@@ -8,3 +8,16 @@
   z-index: -1;
   pointer-events: none;
 }
+
+/* Settled at the contact section: the graph steps back so the three contact links are the focus. */
+.constellation {
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+html[data-settled] .constellation {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation {
+    transition: none;
+  }
+}

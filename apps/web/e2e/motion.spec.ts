@@ -9,6 +9,8 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, value: 8 });
     Object.defineProperty(navigator, "deviceMemory", { configurable: true, value: 8 });
+    // The opening keeps the frame loop awake for its 4 s; these specs judge the engine without it.
+    sessionStorage.setItem("act1-seen", "1");
   });
 });
 
@@ -209,6 +211,12 @@ test("the engine never prevents default scrolling", async ({ page }) => {
 test("the Act 1 gate runs before paint: on for a first visit, off for reduced motion or a seen session", async ({
   page,
 }) => {
+  // A first visit: undo the mark the other specs set, once, so the reload below finds it again.
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("gate-spec")) return;
+    sessionStorage.setItem("gate-spec", "1");
+    sessionStorage.removeItem("act1-seen");
+  });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-act1", "on");
 

@@ -1,6 +1,8 @@
 /* Every rule here hangs off html[data-motion="full"], which only the engine sets: with script off,
    with reduced motion, or on a low-power device the page keeps its final, fully visible state. */
 @media (prefers-reduced-motion: no-preference) {
+  /* An act enters from --act-shift away, along (--act-dx, --act-dy): straight below by default, or
+     along a graph path for the work cards. */
   html[data-motion="full"] [data-act]:not([data-act-state="final"]) {
     --act-shift: var(--space-6);
   }
@@ -19,14 +21,20 @@
 
   html[data-motion="full"][data-driver="js"] [data-act]:not([data-act-state="final"]) {
     opacity: var(--act-progress, 0);
-    transform: translateY(calc((1 - var(--act-progress, 0)) * var(--act-shift)));
+    transform: translate(
+      calc((1 - var(--act-progress, 0)) * var(--act-shift) * var(--act-dx, 0)),
+      calc((1 - var(--act-progress, 0)) * var(--act-shift) * var(--act-dy, 1))
+    );
   }
 }
 
 @keyframes act-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--act-shift));
+    transform: translate(
+      calc(var(--act-shift) * var(--act-dx, 0)),
+      calc(var(--act-shift) * var(--act-dy, 1))
+    );
   }
   to {
     opacity: 1;

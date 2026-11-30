@@ -73,3 +73,29 @@ export function pageProgress(scrollY: number, scrollHeight: number, viewportHeig
   const room = scrollHeight - viewportHeight;
   return room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0;
 }
+
+// 0 while the element is below the viewport, 1 once all of it is in view. The page's closing
+// section uses it, so a page that ends with it reaches 1 at the bottom.
+export function settleProgress(rect: { top: number; height: number }, viewportHeight: number) {
+  if (rect.height <= 0) return 0;
+  return Math.min(1, Math.max(0, (viewportHeight - rect.top) / rect.height));
+}
+
+// Below this the section counts as not yet settled: a rounding error at the page's end must not
+// leave the page one pixel short of calm.
+export const SETTLED_FROM = 0.999;
+
+// An act's slide direction, read from its data-act-dx / data-act-dy attributes. The CSP forbids
+// style attributes (ADR-0004), so the page carries the direction as data and the engine sets it
+// through the CSSOM, which the policy allows. Anything but a finite number is left out, so the
+// stylesheet's default (straight up) applies.
+export function slideVector(data: { actDx?: string; actDy?: string }): {
+  dx?: string;
+  dy?: string;
+} {
+  const finite = (value?: string) =>
+    value !== undefined && value.trim() !== "" && Number.isFinite(Number(value))
+      ? String(Number(value))
+      : undefined;
+  return { dx: finite(data.actDx), dy: finite(data.actDy) };
+}
