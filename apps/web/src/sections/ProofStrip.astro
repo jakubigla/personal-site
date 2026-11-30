@@ -112,6 +112,16 @@ const { proof } = Astro.props;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    /* The strip is an act only so the engine settles it for a #hash and samples its frames; it keeps
+       its own choreography, so the engine's fade and lift never dim it (its text must stay legible). */
+    :global(html[data-motion="full"][data-driver]) :global([data-proof][data-act]:not([data-act-state="final"], [hidden])) {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
     /* Held at the start until the strip is counted; only the engine's full variant sets data-motion,
        and the engine marks an act final when the page loads at or past it (a #hash). */
     :global(html[data-motion="full"])
