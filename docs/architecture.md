@@ -65,9 +65,14 @@ inputs. CI never holds credentials for these roots (ADR-0010).
 unit, build, Playwright, Lighthouse, budgets; uploads the release artifact), `infra` (fmt,
 validate, tflint, Checkov), `repo` (pre-commit, secret scan, action pins, dash check),
 `denylist` and `denylist-pdf` (the only jobs holding the denylist secret: a fresh GitHub-hosted
-machine, checkout and download-artifact only, no install; `denylist-pdf` reads the CV PDF text the
-`web` job extracts), `deploy` (main only, needs `web`, the only job with `id-token: write`, no install, inert until
-the deploy role variable is set), and `ci-ok`, the one required check.
+machine, checkout and download-artifact only, no install; `denylist` also reads the PR title,
+description and branch name, passed only as environment variables and read as data; `denylist-pdf`
+reads the CV PDF text the `web` job extracts), `deploy` (main only, needs `web`, the only job with
+`id-token: write`, no install, inert until the deploy role variable is set, always on a literal
+GitHub-hosted label, ADR-0017), and `ci-ok`, the one required check. `repo`, `web`, `infra` and
+`ci-ok` may run on the self-hosted runner; `repo:workflows` enforces the runner and token rules.
+Dependabot (`.github/dependabot.yml`) waits at least 7 days on every updates entry before a
+version-update PR (NFR-036), checked in the `repo` job; security updates stay immediate.
 
 ## Domain model
 
@@ -126,3 +131,4 @@ Locally, `mise run web:dev` serves the same page at http://localhost:4321.
 - [0014 - Check toolchain](adr/0014-automated-check-toolchain.md): Vitest, Playwright, axe, Lighthouse CI, tflint, Checkov.
 - [0015 - design-system tag](adr/0015-design-system-capability-tag.md): EN-005 provides it.
 - [0016 - Main regression job](adr/0016-main-regression-job-ci-web.md): the `web` job of ci.yml.
+- [0017 - Deploy on a fresh GitHub-hosted runner](adr/0017-deploy-job-on-fresh-github-hosted-runner.md): never self-hosted.
