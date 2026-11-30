@@ -1,9 +1,9 @@
 {
   "ticket_key": "PS-17",
   "branch": "feature/PS-17-the-opening-sequence-and-the-governed",
-  "local_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+  "local_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
   "nonprd_sha": null,
-  "captured": "2026-11-30T11:18:39Z",
+  "captured": "2026-11-30T11:30:37Z",
   "exercisers_dispatched": [
     "web"
   ],
@@ -14,43 +14,43 @@
       "web": {
         "display_name": "Web",
         "text": "On a first visit in a browser session, the sequence plays once and lasts about 4 s. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC1)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/opening/",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/sections/Hero.astro"
         ],
-        "raw_artifact": "::xpm-ac AC1::\ndone at t=4000 ms; samples=51; first sample state=on\nreload in same session: data-act1=null, overlay count=0\nshot act1-old-homepage@desktop.png ok\nshot act1-old-homepage@mobile.png ok",
         "verdict": "pass",
-        "verdict_reason": "Sequence completes at t=4000 ms and a same-session reload does not replay it.",
+        "raw_artifact": "::xpm-ac AC1::\ndone at t=4000 ms; samples=51; first sample state=on\nreload in same session: data-act1=null, overlay count=0\nshot act1-old-homepage@desktop.png ok\nshot act1-old-homepage@mobile.png ok\n[2/20] e2e/exercise-web.spec.ts:117:1 \u203a AC2: the sequence starts from the old page: three icons, old title, default styling\ne2e/exercise-web.spec.ts:117:1 \u203a AC2: the sequence starts from the old page: three icons, old title, default styling\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC1/video.webm",
-            "bytes": 322451,
-            "sha256": "6d8d9e42f14d20f829c79688f0bd8a9c80ba72be7467e12f0a1a5889f2a3f742",
+            "bytes": 292467,
+            "sha256": "63f1c7718ef9bc6952141755a2b61b072b089382b76e02fb9eb8e8abe9789509",
             "status": "ok",
-            "duration_s": 6.5,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 5.9,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC1/trace.zip",
-            "bytes": 1170748,
-            "sha256": "ed85b21766a00533171968ebdb0044601df8a3b0c5519804babd00434a091986",
+            "bytes": 1116361,
+            "sha256": "60083b4067b4fcd05df457328f2df6e7ffddd067a5c36004eaecd8ae6e00c2d4",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC1/http.har",
-            "bytes": 96986,
-            "sha256": "d949701bb17aca76aba152a86b2078238dffc71fb1beca5987e54696e5c326c2",
+            "bytes": 96993,
+            "sha256": "55b986220fa39490b5106e3456e2794e8817dbd4357c108d0754db0b1cb4c760",
             "status": "ok",
             "requests": 36,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -70,43 +70,43 @@
       "web": {
         "display_name": "Web",
         "text": "The sequence starts from a recreation of the current page: three icons and the title \"JacOps - Cloud Native and Cyber Security\" in default styling. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC2)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/opening/",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/sections/Hero.astro"
         ],
-        "raw_artifact": "::xpm-ac AC2::\nicons=3 title=\"JacOps - Cloud Native and Cyber Security\" sheet=rgb(255, 255, 255) font=\"Times New Roman\", Times, serif caret=false",
         "verdict": "pass",
-        "verdict_reason": "Three icons, exact old title, white sheet and Times default font at start.",
+        "raw_artifact": "::xpm-ac AC2::\nicons=3 title=\"JacOps - Cloud Native and Cyber Security\" sheet=rgb(255, 255, 255) font=\"Times New Roman\", Times, serif caret=false\n[3/20] e2e/exercise-web.spec.ts:134:1 \u203a AC3: a visible cursor selects the old title, deletes it and types the headline\ne2e/exercise-web.spec.ts:134:1 \u203a AC3: a visible cursor selects the old title, deletes it and types the headline\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC2/video.webm",
-            "bytes": 17848,
-            "sha256": "5a0cfd3d85854705887bc3196dfe8a29174410b8c71254678cb8b8d531d76a20",
+            "bytes": 17956,
+            "sha256": "c035ff4fd0590dc5c37f7da51c0b223d6ae33d8324496299a1bc873f1f6a8b95",
             "status": "ok",
-            "duration_s": 0.6,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 0.5,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC2/trace.zip",
-            "bytes": 171846,
-            "sha256": "a2a75c37190f994f603d8da691772117aa1f517303312650e9ab782846733276",
+            "bytes": 160321,
+            "sha256": "ae02b43393200e681810d801499bcb47a5fdd51acaff9ab59cb42eee5a492bd4",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC2/http.har",
-            "bytes": 24164,
-            "sha256": "65333639c7ccb6039e88086252db786555afb2da8a9188493ecf3a938d323b86",
+            "bytes": 24174,
+            "sha256": "5626b854f67c91172bff7b6e155a92026da1afcfa069e5b674874d0b66ad3b0f",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -126,43 +126,43 @@
       "web": {
         "display_name": "Web",
         "text": "A visible editor cursor selects the old title, deletes it and types the new headline. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC3)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/opening/",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/sections/Hero.astro"
         ],
-        "raw_artifact": "::xpm-ac AC3::\nphase sample indices: selecting=8 deleted=12 typing=14 typed=27\nselecting sample: {\"present\":true,\"before\":\"\",\"selected\":\"J\",\"after\":\"acOps - Cloud Native and Cyber Security\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":640}\ntyping sample: {\"present\":true,\"before\":\"Pr\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":1120}\nfrozen at: {\"present\":true,\"before\":\"Principal Da\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-rewrite@desktop.png ok\nshot act1-rewrite@mobile.png ok",
         "verdict": "pass",
-        "verdict_reason": "Samples show selection of the title, deletion, then headline typed with caret visible.",
+        "raw_artifact": "::xpm-ac AC3::\nphase sample indices: selecting=8 deleted=12 typing=14 typed=27\nselecting sample: {\"present\":true,\"before\":\"\",\"selected\":\"J\",\"after\":\"acOps - Cloud Native and Cyber Security\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":640}\ntyping sample: {\"present\":true,\"before\":\"Pr\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":1120}\nfrozen at: {\"present\":true,\"before\":\"Principal Da\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-rewrite@desktop.png ok\nshot act1-rewrite@mobile.png ok\n[4/20] e2e/exercise-web.spec.ts:165:1 \u203a AC4: the page tilts back, shrinks into a sheet in dark navy space and the hero assembles\ne2e/exercise-web.spec.ts:165:1 \u203a AC4: the page tilts back, shrinks into a sheet in dark navy space and the hero assembles\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-rewrite@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC3/video.webm",
-            "bytes": 320231,
-            "sha256": "1133648919d7b4d2118728a66e5a77d76c8d9089a41a6de76c52c6f8be33ab9a",
+            "bytes": 254553,
+            "sha256": "1465def286d0e76deed74814bb54c61eec944bf1f2c92d36f5b1145be1b40c2d",
             "status": "ok",
-            "duration_s": 5.7,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 5.1,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC3/trace.zip",
-            "bytes": 1186876,
-            "sha256": "e76aeafb5487c30bd1216c6fd3145886ea5d4693b97a7dff9c3dbe528c2a883c",
+            "bytes": 1075633,
+            "sha256": "5c86b24bd9b5770eacc6af10437c5cdb61254675d779effd4c01c3328ba16b85",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC3/http.har",
             "bytes": 75168,
-            "sha256": "259dc656a5627c06e214d2ddd882e1438f97ad9cf7ba8fc2818a67e91acc68a5",
+            "sha256": "46710116982253acb9ee3375fbc500709557f2b3ccfc662eb01f922ec8395a43",
             "status": "ok",
             "requests": 28,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -182,43 +182,43 @@
       "web": {
         "display_name": "Web",
         "text": "After the headline is typed, the page tilts back in 3D, shrinks into a single sheet in a dark navy space and the final hero assembles around it. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC4)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/opening/",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/sections/Hero.astro"
         ],
-        "raw_artifact": "::xpm-ac AC4::\ntyped=27 tilting=27 tilted=35 shrinking=35\nbackground at tilted=color(srgb 0.0431373 0.0823529 0.188235); at start=color(srgb 1 1 1)\nhero h1 visible, stage transform is identity at the end\nfrozen at: {\"present\":true,\"before\":\"Principal Data Platform Architect. Databricks Partner Champion.\",\"selected\":\"\",\"after\":\"\",\"caret\":false,\"tilt\":1,\"shrink\":0.32478279032070045,\"background\":\"color(srgb 0.0431373 0.0823529 0.188235)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-sheet@desktop.png ok\nshot act1-sheet@mobile.png ok",
         "verdict": "pass",
-        "verdict_reason": "Tilt reaches 1, shrink grows, background goes white to navy, hero h1 visible at end.",
+        "raw_artifact": "::xpm-ac AC4::\ntyped=27 tilting=27 tilted=35 shrinking=35\nbackground at tilted=color(srgb 0.0431373 0.0823529 0.188235); at start=color(srgb 1 1 1)\nhero h1 visible, stage transform is identity at the end\nfrozen at: {\"present\":true,\"before\":\"Principal Data Platform Architect. Databricks Partner Champion.\",\"selected\":\"\",\"after\":\"\",\"caret\":false,\"tilt\":1,\"shrink\":0.32478279032070045,\"background\":\"color(srgb 0.0431373 0.0823529 0.188235)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-sheet@desktop.png ok\nshot act1-sheet@mobile.png ok\n[5/20] e2e/exercise-web.spec.ts:201:1 \u203a AC5: a scroll, a key press and a tap each skip to the final hero\ne2e/exercise-web.spec.ts:201:1 \u203a AC5: a scroll, a key press and a tap each skip to the final hero\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-sheet@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC4/video.webm",
-            "bytes": 260664,
-            "sha256": "81a982c5c53e83b1c0691c862c240688d98e4fedde2369774b044c111a7eca50",
+            "bytes": 253659,
+            "sha256": "fae1464bec8904cee0049ae1077fc857ddbb1868756adb84a40492bec5d5109d",
             "status": "ok",
-            "duration_s": 5.6,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 5.4,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC4/trace.zip",
-            "bytes": 1235801,
-            "sha256": "d769506db93dcf8ca02f6f014191a8c279534048929ca0b6638ac539bcaa1b16",
+            "bytes": 1236804,
+            "sha256": "07839deb4c90735f54d89aa1d4f0f60690b5e03917b7efd9631970d53924ace2",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC4/http.har",
-            "bytes": 75194,
-            "sha256": "988847abb7d18d3b030dd9888d43333e58dd7ec825d835ba1a14ffc6a17bb4db",
+            "bytes": 75166,
+            "sha256": "1dfe239973c31a972a97d084aa6ccc2a37011f80c439de90c98e4bbb199a2647",
             "status": "ok",
             "requests": 28,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -238,43 +238,43 @@
       "web": {
         "display_name": "Web",
         "text": "Any scroll, key press or tap during the sequence skips it straight to the final hero state. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC5)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/opening/",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/sections/Hero.astro"
         ],
-        "raw_artifact": "::xpm-ac AC5::\nscroll at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\nkey press at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\ntap at 800 ms: act1=done, overlay gone",
         "verdict": "pass",
-        "verdict_reason": "Scroll, key and tap each set act1=done with overlay gone and hero in place.",
-        "no_visual_reason": "Handler/content-contract claim proven by assertions on computed values, not a rendered state.",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "raw_artifact": "::xpm-ac AC5::\nscroll at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\nkey press at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\ntap at 800 ms: act1=done, overlay gone\n[6/20] e2e/exercise-web.spec.ts:246:1 \u203a AC6: a repeat visit in the same session opens in the final hero state\ne2e/exercise-web.spec.ts:246:1 \u203a AC6: a repeat visit in the same session opens in the final hero state\n(run: 20 passed)",
+        "no_visual_reason": "behavioural claim proven by measured state in the transcript",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC5/video.webm",
-            "bytes": 1416,
-            "sha256": "114d6b0aff2e049deeeef6b60df86cac2c9244ec87c0643b77359c8bfdcb5221",
+            "bytes": 2466,
+            "sha256": "b9416b983e9c23793625e418cc802e2a751e51451faa01b62b55a2003ff8f688",
             "status": "ok",
-            "duration_s": 3.1,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 2.7,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC5/trace.zip",
-            "bytes": 1113007,
-            "sha256": "d05430d9429e5304755e856494c34de24212d0273c9bf52e16b8051a79229f94",
+            "bytes": 1156028,
+            "sha256": "dbbe821ec0c7c876562441d0311cd8d6b204d349867d60367122da8c4be457be",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC5/http.har",
-            "bytes": 72196,
-            "sha256": "1bfbcc906dfa4221550e40fb55de3ea88bc313d9ec2acf656cdc3985cbe0cbc1",
+            "bytes": 72190,
+            "sha256": "0534436075a29df3257c4e34e9013f47d298ec22201b453d8eca9b8957ec36c1",
             "status": "ok",
             "requests": 24,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -294,43 +294,43 @@
       "web": {
         "display_name": "Web",
         "text": "On a repeat visit in the same browser session the sequence does not play and the page opens in the final hero state. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC6)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/opening/",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/sections/Hero.astro"
         ],
-        "raw_artifact": "::xpm-ac AC6::\nrepeat visit: data-act1=null overlay count=0 old title in body=false\nfirst-visit control: data-act1=on",
         "verdict": "pass",
-        "verdict_reason": "Repeat visit has no overlay and no old title; first-visit control plays.",
-        "no_visual_reason": "Handler/content-contract claim proven by assertions on computed values, not a rendered state.",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "raw_artifact": "::xpm-ac AC6::\nrepeat visit: data-act1=null overlay count=0 old title in body=false\nfirst-visit control: data-act1=on\n[7/20] e2e/exercise-web.spec.ts:269:1 \u203a AC7: the old title shows for about a second at most and nowhere else outside the footer\ne2e/exercise-web.spec.ts:269:1 \u203a AC7: the old title shows for about a second at most and nowhere else outside the footer\n(run: 20 passed)",
+        "no_visual_reason": "behavioural claim proven by measured state in the transcript",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC6/video.webm",
-            "bytes": 136548,
-            "sha256": "d05de79a325deeff6022cdc8ba1bfa6123e8ad1168da60844c5b5cf365f662c3",
+            "bytes": 133168,
+            "sha256": "11f945dae088d311cacba548b58947784e72dff3e512b0f1e3e1e268dec8e68d",
             "status": "ok",
-            "duration_s": 1.3,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 1.0,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC6/trace.zip",
-            "bytes": 2535439,
-            "sha256": "3a2736c4638034fc320e6e949d4ffb4274178f56cc3d27729e3be6adb17925ba",
+            "bytes": 2414748,
+            "sha256": "58d1deb647fff3f1b4aa146050ff0ca0c53816f4ded8fa505f2219352ae22c66",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC6/http.har",
-            "bytes": 48164,
-            "sha256": "3d965fa80e31f0a69f4878ce52a71ddb475dabab5968db0cb2209b69078ae9a8",
+            "bytes": 48167,
+            "sha256": "9f9c249fa61eb5916d7f045e30f6e3750de4d582240a50aa41f58cf3e911a14e",
             "status": "ok",
             "requests": 16,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -350,43 +350,43 @@
       "web": {
         "display_name": "Web",
         "text": "The old \"JacOps\" title is visible for no more than about a second before it is rewritten and appears nowhere else outside the footer. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC7)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/opening/",
+          "apps/web/src/layouts/Base.astro",
+          "apps/web/src/sections/Hero.astro"
         ],
-        "raw_artifact": "::xpm-ac AC7::\nold title last seen at t=880 ms\nJacOps holders in footer: [true]",
         "verdict": "pass",
-        "verdict_reason": "Old title last seen at 880 ms and only the footer holds it.",
+        "raw_artifact": "::xpm-ac AC7::\nold title last seen at t=880 ms\nJacOps holders in footer: [true]\n[8/20] e2e/exercise-web.spec.ts:366:3 \u203a graph \u203a AC8: before scrolling past the hero, loose nodes joined by thin glowing edges\ne2e/exercise-web.spec.ts:366:3 \u203a graph \u203a AC8: before scrolling past the hero, loose nodes joined by thin glowing edges\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC7/video.webm",
-            "bytes": 188994,
-            "sha256": "ca1474dedc582b2a1b0c3575de3f2a262fd7416be9f638c215a45f002cfd25f5",
+            "bytes": 174331,
+            "sha256": "1bac1c3e66abbd959df398eed7e42b7b1e91d36ae5ad62b8514f6bd727c20d25",
             "status": "ok",
-            "duration_s": 1.5,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 1.2,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC7/trace.zip",
-            "bytes": 928271,
-            "sha256": "eff9f53e9bfdcf5f61b61fcc66c738c55ba99f704abeb38bb1b52ed70cf5b87c",
+            "bytes": 825727,
+            "sha256": "08b3a585e4493603b06a63f39a107f90c971a7f0e580a44877fe64c2f0c45ffd",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC7/http.har",
-            "bytes": 24171,
-            "sha256": "be2d946215028ec9cced53efc4bb458473e087f1275d9b0ae5c4f31473c609f6",
+            "bytes": 24168,
+            "sha256": "d42915ff464c69402e50b9dbe6efc65b7cfdc1262127eee1b03a51b55ba6d91c",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -406,43 +406,42 @@
       "web": {
         "display_name": "Web",
         "text": "Before the visitor scrolls past the hero, the background shows a loose constellation of nodes joined by thin glowing edges. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC1)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC8::\nscroll progress=0; hero top=48\nnodes drawn at loose positions: 12/12\nedge Vega Circle -> Lyra: alpha at 25/50/75% = 9/12/14\nedge Altair Guild -> Lyra: alpha at 25/50/75% = 14/14/11\nedge Altair Guild -> Orion: alpha at 25/50/75% = 12/12/14\nedge Rigel Crew -> Orion: alpha at 25/50/75% = 9/12/14\nedge Deneb Troupe -> Cygnus: alpha at 25/50/75% = 14/12/12\nedge Lyra -> Draco: alpha at 25/50/75% = 10/8/12\nedge Lyra -> Pavo: alpha at 25/50/75% = 13/12/11\nedge Orion -> Hydra: alpha at 25/50/75% = 13/14/12\nedge Orion -> Aquila: alpha at 25/50/75% = 11/8/11\nedge Cygnus -> Fornax: alpha at 25/50/75% = 14/12/13\nedge Cygnus -> Aquila: alpha at 25/50/75% = 14/13/14\nedges visible at the hero: 11/11\ncontrol: 0/361 empty-space points carry ink\nshot graph-governed@desktop.png ok\nshot graph-governed@mobile.png ok",
         "verdict": "pass",
-        "verdict_reason": "12/12 nodes and 11/11 edges drawn at progress 0 with a negative control of empty space.",
+        "raw_artifact": "::xpm-ac AC8::\nscroll progress=0; hero top=48\nnodes drawn at loose positions: 12/12\nedge Vega Circle -> Lyra: alpha at 25/50/75% = 9/12/14\nedge Altair Guild -> Lyra: alpha at 25/50/75% = 14/14/11\nedge Altair Guild -> Orion: alpha at 25/50/75% = 12/12/14\nedge Rigel Crew -> Orion: alpha at 25/50/75% = 9/12/14\nedge Deneb Troupe -> Cygnus: alpha at 25/50/75% = 14/12/12\nedge Lyra -> Draco: alpha at 25/50/75% = 10/8/12\nedge Lyra -> Pavo: alpha at 25/50/75% = 13/12/11\nedge Orion -> Hydra: alpha at 25/50/75% = 13/14/12\nedge Orion -> Aquila: alpha at 25/50/75% = 11/8/11\nedge Cygnus -> Fornax: alpha at 25/50/75% = 14/12/13\nedge Cygnus -> Aquila: alpha at 25/50/75% = 14/13/14\nedges visible at the hero: 11/11\ncontrol: 0/361 empty-space points carry ink\nshot graph-governed@desktop.png ok\nshot graph-governed@mobile.png ok\n[9/20] e2e/exercise-web.spec.ts:406:3 \u203a graph \u203a AC9: scrolling past the hero sorts nodes into three layers\ne2e/exercise-web.spec.ts:406:3 \u203a graph \u203a AC9: scrolling past the hero sorts nodes into three layers\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC8/video.webm",
-            "bytes": 475744,
-            "sha256": "5ab087361cdaafa54d2c6c81fd48c6039f6e4f1f1268092a881feccf1140f4a4",
+            "bytes": 281502,
+            "sha256": "aa747971ab08d88f1d314da1bc3935e17db4da16c10c98dfc7f0a53202e9dbbb",
             "status": "ok",
-            "duration_s": 14.7,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 6.2,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC8/trace.zip",
-            "bytes": 2735727,
-            "sha256": "deb4ace1a860b2ff8d939ca4bc0c079c6a39f0de2c207d4dab2e69a7607cc6e8",
+            "bytes": 2505118,
+            "sha256": "06ae84feb82e3a1566b7b4e7adf9dfffab1648e81cfa969ca1c81bcfb62785d5",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC8/http.har",
-            "bytes": 30381,
-            "sha256": "7961fa2c00b9d70bf7c42045bf4b5defac36404e5c03f05a96a0a6b3ad68340e",
+            "bytes": 30380,
+            "sha256": "cef1add1f972852eed565dd74b8b69500d554e01f8f07b8d7597f003b9dbcebc",
             "status": "ok",
             "requests": 10,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -462,43 +461,42 @@
       "web": {
         "display_name": "Web",
         "text": "Scrolling past the hero sorts the nodes into three visible layers: people and groups, catalogs, datasets. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC2)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC9::\ndistinct ordered rows: 0.16666666666666666,0.5,0.8333333333333334\nat the top, ordered slots with a node disc: 0/12\nafter scrolling, ordered slots with a node disc: 12/12\nlayer Principals: 4 nodes\nlayer Catalogs: 3 nodes\nlayer Datasets: 5 nodes",
         "verdict": "pass",
-        "verdict_reason": "Nodes at 3 distinct rows, 12/12 on ordered slots after scroll vs 0/12 at top.",
+        "raw_artifact": "::xpm-ac AC9::\ndistinct ordered rows: 0.16666666666666666,0.5,0.8333333333333334\nat the top, ordered slots with a node disc: 0/12\nafter scrolling, ordered slots with a node disc: 12/12\nlayer Principals: 4 nodes\nlayer Catalogs: 3 nodes\nlayer Datasets: 5 nodes\n[10/20] e2e/exercise-web.spec.ts:425:3 \u203a graph \u203a AC10: access paths draw one at a time and light up when drawn\ne2e/exercise-web.spec.ts:425:3 \u203a graph \u203a AC10: access paths draw one at a time and light up when drawn\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC9/video.webm",
-            "bytes": 400087,
-            "sha256": "0e48dcddc34878ccca3aeb683e665a99899358915d3c0b06e0dd0ec8fcfac6b6",
+            "bytes": 404728,
+            "sha256": "4677e3752c9061eeaca7ccc6a2b185820bbbe6dff816be3e81fb57b69838bc52",
             "status": "ok",
-            "duration_s": 6.0,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 5.8,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC9/trace.zip",
-            "bytes": 4103960,
-            "sha256": "678b803cc645f6e4034d73f72bb8cbc9e316cddd2fa33a5c0432ebc0d148d3f8",
+            "bytes": 4104978,
+            "sha256": "2c1de9eea0c689c7f12c2f8689d8844c8c0b289b9ce6db3fc8dfbf9bb163f265",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC9/http.har",
-            "bytes": 24158,
-            "sha256": "2ff44d183dfae95ba45bbc13c07ae934682f9aa3140059bf50894f1c3025b401",
+            "bytes": 24164,
+            "sha256": "f64adb58c2c1d95095549457df2f9e833daad2411af39d53e56a84d4b5100051",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -518,43 +516,42 @@
       "web": {
         "display_name": "Web",
         "text": "Access paths draw from identity nodes to data nodes one at a time as scroll progresses, and each path lights up when it is drawn. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC3)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC10::\nprogress 0.30: expected drawn=0 making=0 undrawn=11; measured lit=0 inked=11 undrawn-but-inked=11\nprogress 0.45: expected drawn=0 making=2 undrawn=9; measured lit=0 inked=2 undrawn-but-inked=0\nedge 0 in the making (drawn=0.50) rgba=20,0,0,13\nprogress 0.60: expected drawn=3 making=2 undrawn=6; measured lit=3 inked=5 undrawn-but-inked=0\nedge 3 in the making (drawn=0.64) rgba=20,0,0,13\nedge 0 drawn rgba=149,42,0,12\nprogress 0.75: expected drawn=6 making=2 undrawn=3; measured lit=6 inked=8 undrawn-but-inked=0\nedge 6 in the making (drawn=0.77) rgba=21,0,0,12\nedge 0 drawn rgba=137,39,0,13\nprogress 0.95: expected drawn=10 making=1 undrawn=0; measured lit=10 inked=11 undrawn-but-inked=0\nedge 10 in the making (drawn=0.95) rgba=18,0,0,14\nedge 0 drawn rgba=139,46,0,11\nprogress 1.00: expected drawn=11 making=0 undrawn=0; measured lit=11 inked=11 undrawn-but-inked=0\nedge 0 drawn rgba=149,42,0,12\nper-edge pixel colour at the end: 0:149,42,0,12 | 1:157,39,0,13 | 2:157,39,0,13 | 3:157,39,0,13 | 4:149,42,0,12 | 5:137,39,0,13 | 6:137,39,0,13 | 7:146,36,0,7 | 8:157,39,0,13 | 9:157,39,0,13 | 10:139,46,0,11\ndrawn (lit) edge counts by progress 0.3/0.45/0.6/0.75/0.95/1: 0,0,3,6,10,11\npartly drawn edge 0 (drawn=0.50): alpha mid-drawn=13, alpha beyond its tip=0",
         "verdict": "pass",
-        "verdict_reason": "Lit-edge count grows 0,0,3,6,10,11 with progress and undrawn edges carry no ink.",
+        "raw_artifact": "::xpm-ac AC10::\nprogress 0.30: expected drawn=0 making=0 undrawn=11; measured lit=0 inked=11 undrawn-but-inked=11\nprogress 0.45: expected drawn=0 making=2 undrawn=9; measured lit=0 inked=2 undrawn-but-inked=0\nedge 0 in the making (drawn=0.50) rgba=20,0,0,13\nprogress 0.60: expected drawn=3 making=2 undrawn=6; measured lit=3 inked=5 undrawn-but-inked=0\nedge 3 in the making (drawn=0.64) rgba=20,0,0,13\nedge 0 drawn rgba=149,42,0,12\nprogress 0.75: expected drawn=6 making=2 undrawn=3; measured lit=6 inked=8 undrawn-but-inked=0\nedge 6 in the making (drawn=0.77) rgba=21,0,0,12\nedge 0 drawn rgba=137,39,0,13\nprogress 0.95: expected drawn=10 making=1 undrawn=0; measured lit=10 inked=11 undrawn-but-inked=0\nedge 10 in the making (drawn=0.95) rgba=18,0,0,14\nedge 0 drawn rgba=139,46,0,11\nprogress 1.00: expected drawn=11 making=0 undrawn=0; measured lit=11 inked=11 undrawn-but-inked=0\nedge 0 drawn rgba=149,42,0,12\nper-edge pixel colour at the end: 0:149,42,0,12 | 1:157,39,0,13 | 2:157,39,0,13 | 3:157,39,0,13 | 4:149,42,0,12 | 5:137,39,0,13 | 6:137,39,0,13 | 7:146,36,0,7 | 8:157,39,0,13 | 9:157,39,0,13 | 10:139,46,0,11\ndrawn (lit) edge counts by progress 0.3/0.45/0.6/0.75/0.95/1: 0,0,3,6,10,11\npartly drawn edge 0 (drawn=0.50): alpha mid-drawn=13, alpha beyond its tip=0\n[11/20] e2e/exercise-web.spec.ts:470:3 \u203a graph \u203a AC11: scrolling back up reverses the progress; the state matches the scroll position\ne2e/exercise-web.spec.ts:470:3 \u203a graph \u203a AC11: scrolling back up reverses the progress; the state matches the scroll position\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC10/video.webm",
-            "bytes": 1243211,
-            "sha256": "52ee28920fe50e2d032c120f75cbaba59e54cf452fe231420a9e131a201881e4",
+            "bytes": 1246425,
+            "sha256": "a17fec44984764eaeb71fb042a3bf2435ccdf1a6e7cd2ee78565e880f2712a50",
             "status": "ok",
-            "duration_s": 19.5,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 19.1,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC10/trace.zip",
-            "bytes": 12620507,
-            "sha256": "3844d825f8ee9089320a497675683c6ed9ae460eb1321790affb238763d893c3",
+            "bytes": 12629996,
+            "sha256": "f1214dcad5d298f9b85d1e9818b917fb251a7cbb41dc019720071e69a35ccc42",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC10/http.har",
-            "bytes": 24163,
-            "sha256": "84ea8693f0c7c2e455b1709ae01120d91b566395de6a14ee62dd7c36ccdad44b",
+            "bytes": 24172,
+            "sha256": "66a59b76d86a13a18df86ede4e38f8c8db19b6031d2085fb39ca41970aafbbb6",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -574,43 +571,42 @@
       "web": {
         "display_name": "Web",
         "text": "Scrolling back up reverses the progress; the state always matches the scroll position. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC4)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC11::\nmid down==mid up: true; top==top after return: true; top!=mid: true; mid!=low: true",
         "verdict": "pass",
-        "verdict_reason": "Mid-down equals mid-up and top equals top after return while mid differs from top.",
+        "raw_artifact": "::xpm-ac AC11::\nmid down==mid up: true; top==top after return: true; top!=mid: true; mid!=low: true\n[12/20] e2e/exercise-web.spec.ts:489:3 \u203a graph \u203a AC12: the five practice areas from the content file appear as labels on the graph\ne2e/exercise-web.spec.ts:489:3 \u203a graph \u203a AC12: the five practice areas from the content file appear as labels on the graph\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC11/video.webm",
-            "bytes": 906827,
-            "sha256": "bd88a58be2d777d0b02522b3f836f32def19146e2664c9d8ff90d4e8d4d65ee1",
+            "bytes": 902295,
+            "sha256": "e1a9975c143ca5c661da15bf0a48dafdc9dd937335b92bc052e99776b59f1268",
             "status": "ok",
-            "duration_s": 14.5,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 13.8,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC11/trace.zip",
-            "bytes": 8813758,
-            "sha256": "147ba5f5fe4cb02c3d218f1d046a7be5ecf33b3b6f30cbfe34daf65a958768f4",
+            "bytes": 8740787,
+            "sha256": "86e4ad24eba1f4f519582a96dccc52260a96ddc42864bd38cb8d7809891e446c",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC11/http.har",
-            "bytes": 24166,
-            "sha256": "e972dd8dd6f58e48c65ea5c348475bfdf57b4deebc50e7b1785542366d8fa600",
+            "bytes": 24167,
+            "sha256": "50a568ebfd7b24f65f4276b4b05860df14633fda773a2a9b654bf475fb6089a7",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -630,43 +626,42 @@
       "web": {
         "display_name": "Web",
         "text": "The five practice areas from the content file appear as labels on the graph. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC5)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC12::\ncontent file labels: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nlabels drawn after scrolling: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nstrongest alpha each label is drawn at: {\"Governance and Unity Catalog at scale\":0.7,\"Self-service platforms from declarative config\":0.7,\"Infrastructure as code\":0.7,\"Streaming platforms\":0.7,\"AI-assisted engineering and delivery\":0.7}\nstrongest canvas pixel alpha (0-255) in each label's own box: [{\"text\":\"Governance and Unity Catalog at scale\",\"max\":182},{\"text\":\"Self-service platforms from declarative config\",\"max\":182},{\"text\":\"Infrastructure as code\",\"max\":182},{\"text\":\"Streaming platforms\",\"max\":182},{\"text\":\"AI-assisted engineering and delivery\",\"max\":182}]",
         "verdict": "pass",
-        "verdict_reason": "All five content-file labels are drawn with non-zero pixel alpha.",
+        "raw_artifact": "::xpm-ac AC12::\ncontent file labels: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nlabels drawn after scrolling: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nstrongest alpha each label is drawn at: {\"Governance and Unity Catalog at scale\":0.7,\"Self-service platforms from declarative config\":0.7,\"Infrastructure as code\":0.7,\"Streaming platforms\":0.7,\"AI-assisted engineering and delivery\":0.7}\nstrongest canvas pixel alpha (0-255) in each label's own box: [{\"text\":\"Governance and Unity Catalog at scale\",\"max\":182},{\"text\":\"Self-service platforms from declarative config\",\"max\":182},{\"text\":\"Infrastructure as code\",\"max\":182},{\"text\":\"Streaming platforms\",\"max\":182},{\"text\":\"AI-assisted engineering and delivery\",\"max\":182}]\n[13/20] e2e/exercise-web.spec.ts:536:3 \u203a graph \u203a AC13: every node and label name comes from an invented list, none a real name\ne2e/exercise-web.spec.ts:536:3 \u203a graph \u203a AC13: every node and label name comes from an invented list, none a real name\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC12/video.webm",
-            "bytes": 398027,
-            "sha256": "827e6a171fa8f3c243ba6b24069929b8f3a4656ec6291d4a2fc8a6b7a293c6cc",
+            "bytes": 402038,
+            "sha256": "421bbab7bcbf97f150e3a4d8bf1eac484b40e0b8147594ea6145168120ce275e",
             "status": "ok",
-            "duration_s": 5.5,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 5.1,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC12/trace.zip",
-            "bytes": 5059574,
-            "sha256": "e099f84fb16c9ad0a00ba699ad4217dc0c16147ab6c55c72aba7d56096a5d6dc",
+            "bytes": 5023002,
+            "sha256": "4895d7311fc8882550a923fdef6316d9880b76e27756d53482b3ffd25f87b11f",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC12/http.har",
-            "bytes": 24163,
-            "sha256": "1313f429855876861bb88f37bd876d242c944898d91926c4a3b9d5fba337042d",
+            "bytes": 24170,
+            "sha256": "b6deaeeab2983ac812ae1399df528b0c4010457629243682dad8a44cfc053918",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -686,43 +681,42 @@
       "web": {
         "display_name": "Web",
         "text": "Every node or label name on the graph comes from an invented list; none is a real catalog, domain, team or client name. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC6)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC13::\ngraph node names: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\"]\nnode names that also occur in the content file: []\ndenylist-check exit 0: denylist-check: no denylist on this machine, skipped (CI still checks)\nlabel names on the graph: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]",
         "verdict": "pass",
-        "verdict_reason": "Node names are invented stars and none overlap the content file.",
+        "raw_artifact": "::xpm-ac AC13::\ngraph node names: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\"]\nnode names that also occur in the content file: []\ndenylist-check exit 0: denylist-check: no denylist on this machine, skipped (CI still checks)\nlabel names on the graph: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\n[14/20] e2e/exercise-web.spec.ts:571:3 \u203a graph \u203a AC14: each card slides in along a graph edge as Selected work enters\ne2e/exercise-web.spec.ts:571:3 \u203a graph \u203a AC14: each card slides in along a graph edge as Selected work enters\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC13/video.webm",
-            "bytes": 105154,
-            "sha256": "32651a4e6d1c3178dbadabc7f094278ebf96640ad2b047aa9c8fcfc67fb0f3ff",
+            "bytes": 73929,
+            "sha256": "1872f0a281d9292447027af08acdc0b491f13285dbec6f511f7b7d0a60bea267",
             "status": "ok",
-            "duration_s": 0.9,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 0.6,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC13/trace.zip",
-            "bytes": 972991,
-            "sha256": "6cc6f33352d0e469093ae1361a2d2ec7e4220253711812765e2e5fda20ca5a27",
+            "bytes": 944911,
+            "sha256": "136c5db3609b34d14eed900068fd268c3d1b5c3c465d342f29224f05bc8ae160",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC13/http.har",
-            "bytes": 24167,
-            "sha256": "398516749c292c665657533ac4fe10c732a35cc0b3d2cc774a71cd81c5bf8f1e",
+            "bytes": 24165,
+            "sha256": "56e799f657b16545e94c9742301185053e9dc89eb080d4448e3dbea19c4d826b",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -742,43 +736,44 @@
       "web": {
         "display_name": "Web",
         "text": "As the Selected work section enters the viewport, each card slides in along a graph edge. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC1)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/motion/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC14::\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard streaming (driver native): below fold top=929 opacity=0 offset=(6.3,-31.4) --act-d=(0.196,-0.981) edge dir=(-0.196,0.981)\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard self-service (driver native): below fold top=1317 opacity=0 offset=(16.4,-27.4) --act-d=(0.514,-0.857) edge dir=(-0.514,0.857)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\nfirst card in view: opacity=1 offset=(0.0,0.0)\nshot work-card-hover@desktop.png ok\nshot work-card-hover@mobile.png ok",
         "verdict": "pass",
-        "verdict_reason": "Cards start hidden with offsets along edge directions and settle to opacity 1 offset 0.",
+        "raw_artifact": "::xpm-ac AC14::\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard streaming (driver native): below fold top=929 opacity=0 offset=(6.3,-31.4) --act-d=(0.196,-0.981) edge dir=(-0.196,0.981)\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard self-service (driver native): below fold top=1317 opacity=0 offset=(16.4,-27.4) --act-d=(0.514,-0.857) edge dir=(-0.514,0.857)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\nfirst card in view: opacity=1 offset=(0.0,0.0)\nshot work-card-hover@desktop.png ok\nshot work-card-hover@mobile.png ok\n[15/20] e2e/exercise-web.spec.ts:619:5 \u203a graph \u203a lighting the graph from a card \u203a AC15: hovering a card lights its part of the graph and gives it an inner glow\ne2e/exercise-web.spec.ts:619:5 \u203a graph \u203a lighting the graph from a card \u203a AC15: hovering a card lights its part of the graph and gives it an inner glow\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC14/video.webm",
-            "bytes": 254874,
-            "sha256": "5ac0a0d4e3e27fcc452b5f68585a466d7c195585d307ca0775d3e912284b1ed5",
+            "bytes": 254476,
+            "sha256": "a1fccb7602f1c8293bac929fe52ad1f839c48e98203d2114cdb3a326c76395d5",
             "status": "ok",
-            "duration_s": 6.3,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 4.7,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC14/trace.zip",
-            "bytes": 4289977,
-            "sha256": "5a960ef617ccf7fd99b1b222f4f6e205a99aa3326afc603815e8db294bfde67d",
+            "bytes": 4264470,
+            "sha256": "23a5645df253075dbd2337c91460393351cf2a2c45a79dafb1c68519bb4b28d2",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC14/http.har",
-            "bytes": 30379,
-            "sha256": "e7a0d7480714384721fb7b733ae0e1fd60c911416a03ae44fa0fe75be6426c49",
+            "bytes": 30392,
+            "sha256": "6c1741fe58f1581c4931860f1f0fd99e9baaf1f19c8315b705f0ce0d07b54718",
             "status": "ok",
             "requests": 10,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -798,43 +793,44 @@
       "web": {
         "display_name": "Web",
         "text": "Hovering a card highlights the related nodes and edges of the background graph and shows a soft inner glow on the card. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC2)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/motion/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC15::\nbox-shadow before=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px\" hovered=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\"\ngraph picture differs when hovered: true; enlarged nodes: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\narea nodes expected: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\npeak canvas alpha at the area's nodes: unlit=[19,18,22,24] hovered=[41,236,236,236]\npointer leaves: lit nodes now []; pixels differing by more than 3/255 alpha from the unlit picture: 0",
         "verdict": "pass",
-        "verdict_reason": "Hover adds an inset glow and lights the area nodes; leaving restores the picture.",
+        "raw_artifact": "::xpm-ac AC15::\nbox-shadow before=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px\" hovered=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\"\ngraph picture differs when hovered: true; enlarged nodes: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\narea nodes expected: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\npeak canvas alpha at the area's nodes: unlit=[19,18,22,24] hovered=[41,236,236,236]\npointer leaves: lit nodes now []; pixels differing by more than 3/255 alpha from the unlit picture: 0\n[16/20] e2e/exercise-web.spec.ts:663:5 \u203a graph \u203a lighting the graph from a card \u203a AC16: focusing a card with the keyboard gives the same graph highlight as hovering\ne2e/exercise-web.spec.ts:663:5 \u203a graph \u203a lighting the graph from a card \u203a AC16: focusing a card with the keyboard gives the same graph highlight as hovering\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC15/video.webm",
-            "bytes": 639789,
-            "sha256": "0a76c1fe68c5c3098feaf7d659269fc6ee10ecf069ff1c29b46c269dfde8cefa",
+            "bytes": 565890,
+            "sha256": "41a61f3a548d5f40942ec1703798bc2f56e85735726990cb81911a66ccf3bb4b",
             "status": "ok",
-            "duration_s": 11.1,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 10.2,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC15/trace.zip",
-            "bytes": 12737880,
-            "sha256": "4bce52af1ba5891c7a20a58e86deae6870b3209a5e7389e15e484fc4b9a38ebe",
+            "bytes": 12650879,
+            "sha256": "e27bba5b9c9c757b8e8f52a3760cac03ace76a857d21dc9a7f918fa6fec01cf0",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC15/http.har",
-            "bytes": 24169,
-            "sha256": "00db3a3f75f4bbc146fa7847b94745d55dbd7b416408638642783f0b5025b498",
+            "bytes": 24171,
+            "sha256": "9172808da63e0cb59c6a37482e954249f01b6b15a3755b191b906282b4950d36",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -854,43 +850,44 @@
       "web": {
         "display_name": "Web",
         "text": "Focusing a card with the keyboard produces the same graph highlight as hovering it. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC3)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/motion/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC16::\nfocused card state: true rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\nkeyboard focus: enlarged nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; hover lit the area's nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\nfocused picture != plain: true\nblur: graph returns to its unlit picture: true",
         "verdict": "pass",
-        "verdict_reason": "Keyboard focus yields the same lit nodes as hover and blur restores.",
+        "raw_artifact": "::xpm-ac AC16::\nfocused card state: true rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\nkeyboard focus: enlarged nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; hover lit the area's nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\nfocused picture != plain: true\nblur: graph returns to its unlit picture: true\n[17/20] e2e/exercise-web.spec.ts:689:5 \u203a graph \u203a lighting the graph from a card \u203a AC17: which part of the graph a card relates to is defined in the content file\ne2e/exercise-web.spec.ts:689:5 \u203a graph \u203a lighting the graph from a card \u203a AC17: which part of the graph a card relates to is defined in the content file\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC16/video.webm",
-            "bytes": 700668,
-            "sha256": "f0db51931f4355e59c6cee9b2eeaf9bee5fd425fe594f0352808ed9c4c8cac54",
+            "bytes": 764557,
+            "sha256": "f4fcabf01ec775b5954bf8f47c30cda627f3d70640f68af776bd3ff247f834b6",
             "status": "ok",
-            "duration_s": 10.6,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 9.9,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC16/trace.zip",
-            "bytes": 11529732,
-            "sha256": "8c517564532787071354e4b4033fac4ec1e9622128a538968e4ed748ccec911f",
+            "bytes": 11694748,
+            "sha256": "e6113bdd0228d11627bcedcf52d320a6fdf96ced2900ce1a55091551fcf097c6",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC16/http.har",
-            "bytes": 24168,
-            "sha256": "90bc40a4b95c5da4128087ad312729da9db1a597c2bda4950a5557c14e07725b",
+            "bytes": 24171,
+            "sha256": "960de4133c1a80cae1b420d05c751fd78aa8a6b32f8cf8951795bc500ce7fdc8",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -910,43 +907,44 @@
       "web": {
         "display_name": "Web",
         "text": "Which part of the graph a card relates to is defined in the content file. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC4)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/src/sections/SelectedWork.astro",
+          "apps/web/src/motion/",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC17::\ncontent file graph_area: [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\npage data-graph-area:    [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\ncard governance: lit nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; defined area nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\ncard self-service: lit nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]; defined area nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]\nareas governance vs self-service light different graph parts: true",
         "verdict": "pass",
-        "verdict_reason": "Lit nodes per card match the content-file graph_area definitions, differing between areas.",
+        "raw_artifact": "::xpm-ac AC17::\ncontent file graph_area: [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\npage data-graph-area:    [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\ncard governance: lit nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; defined area nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\ncard self-service: lit nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]; defined area nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]\nareas governance vs self-service light different graph parts: true\n[18/20] e2e/exercise-web.spec.ts:725:3 \u203a graph \u203a AC18: with the contact section in view the constellation slows to a full stop\ne2e/exercise-web.spec.ts:725:3 \u203a graph \u203a AC18: with the contact section in view the constellation slows to a full stop\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC17/video.webm",
-            "bytes": 953813,
-            "sha256": "351cbabf7dce58643a82e7fdfe26c2dbbd27258b71d009ca55e5bc1a8a97c806",
+            "bytes": 872603,
+            "sha256": "f58efa1b653c2ff71fdf614b477c1838598b921cf86c66923d64c60283e00dd1",
             "status": "ok",
-            "duration_s": 15.0,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 13.6,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC17/trace.zip",
-            "bytes": 14910120,
-            "sha256": "53b6d59cc8631acb9dd6b5ed2d38c0d8e36436cee8cb7b43587931f7c9b3623c",
+            "bytes": 14823155,
+            "sha256": "d2da6a1720fdb6f6e391adf17303d216cbe974a5475f833beac9c0f04059e049",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC17/http.har",
-            "bytes": 24163,
-            "sha256": "ad20c0b84d6556ae9d0faa81eca8fdf422a9cd022b5863a5d86974e7138534eb",
+            "bytes": 24168,
+            "sha256": "f7b9a17a2c104a0666b1b7389f2a883019b89fd34b25c54df47dd53438c5ae35",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -966,43 +964,44 @@
       "web": {
         "display_name": "Web",
         "text": "When the contact section is in view, the constellation's motion slows and comes to a full stop. ([FR-016](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-016.md) AC1)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/src/motion/",
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC18::\naway from contact (top, just loaded): pixels changed in 150 ms = 48456\ncontact in view: data-settled=true; pixels changed in 120 ms = 0, then 0\nshot contact-settled@desktop.png ok\nshot contact-settled@mobile.png ok",
         "verdict": "pass",
-        "verdict_reason": "Pixels change 48456 away from contact and 0 with contact in view.",
+        "raw_artifact": "::xpm-ac AC18::\naway from contact (top, just loaded): pixels changed in 150 ms = 48543\ncontact in view: data-settled=true; pixels changed in 120 ms = 0, then 0\nshot contact-settled@desktop.png ok\nshot contact-settled@mobile.png ok\n[19/20] e2e/exercise-web.spec.ts:744:3 \u203a graph \u203a AC19: in the settled state the three contact links are the visual focus\ne2e/exercise-web.spec.ts:744:3 \u203a graph \u203a AC19: in the settled state the three contact links are the visual focus\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC18/video.webm",
-            "bytes": 2099279,
-            "sha256": "7f9261cd6830e934625858560b9364477dbadeb9c8c86df88d2f6ab161bef6f6",
+            "bytes": 1249461,
+            "sha256": "80fce15785870655048ef1f4204b96596f442c89298d2bdaca3398874fd0d6c0",
             "status": "ok",
-            "duration_s": 78.3,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 42.6,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC18/trace.zip",
-            "bytes": 5484319,
-            "sha256": "5e926db17347491613a567e11014ce5ad6773d574cc152d935d9ddc41c4ae921",
+            "bytes": 4538516,
+            "sha256": "1b6bc00151592fa498cb122cbbd8581d77874e088b09d01a5652f9c261385638",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC18/http.har",
-            "bytes": 30373,
-            "sha256": "3959f90d5d4d8963ce871ad71be2ca01781b6a0d908b87127b5c93265000a9e8",
+            "bytes": 30379,
+            "sha256": "caed93b0005a526c0887042303e21434ea879e3d4d4dffa865a14d611d8bf021",
             "status": "ok",
             "requests": 10,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -1022,43 +1021,44 @@
       "web": {
         "display_name": "Web",
         "text": "In the settled state the three contact links are the visual focus of the viewport. ([FR-016](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-016.md) AC2)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/src/motion/",
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC19::\nlink backgrounds before=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"] settled=[\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\"] accent=rgb(166, 58, 26)\nnote opacity=1 canvas opacity=0.5 links within viewport=[true,true,true]\nnon-contact footer links background=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"]",
         "verdict": "pass",
-        "verdict_reason": "Contact links take accent background and viewport placement while others stay transparent.",
+        "raw_artifact": "::xpm-ac AC19::\nlink backgrounds before=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"] settled=[\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\"] accent=rgb(166, 58, 26)\nnote opacity=1 canvas opacity=0.5 links within viewport=[true,true,true]\nnon-contact footer links background=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"]\n[20/20] e2e/exercise-web.spec.ts:778:3 \u203a graph \u203a AC20: loading at the contact hash shows the settled state directly\ne2e/exercise-web.spec.ts:778:3 \u203a graph \u203a AC20: loading at the contact hash shows the settled state directly\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC19/video.webm",
-            "bytes": 203849,
-            "sha256": "445a2e1c2b6db0d9ed31ee1a747512bf499c4bae987aba17bef871c446879f3d",
+            "bytes": 182844,
+            "sha256": "9a2065e8b2babf73674087beba95c2f98e4cff3ad51565f7cd61d7c2e1e44fb7",
             "status": "ok",
             "duration_s": 2.2,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC19/trace.zip",
-            "bytes": 2475322,
-            "sha256": "c1a1052988958cca08ff5fec244b6f5d797f586ae4afb8282231daf20a7c6ba1",
+            "bytes": 2498318,
+            "sha256": "8bfa307c5e254421d7daabd69f5a5fb7abce23b200b4a7ee6388ee34cdd4d471",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC19/http.har",
-            "bytes": 24165,
-            "sha256": "d08dec3200402276bd7c0da087beb305d0a5f62e9b4829c381b4296ca76dc0bf",
+            "bytes": 24170,
+            "sha256": "5eecefa4e5a9dc69fb6463ae0531854cb191ad1d62f7f5b94ff65a87654821e7",
             "status": "ok",
             "requests": 8,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"
@@ -1078,43 +1078,44 @@
       "web": {
         "display_name": "Web",
         "text": "Loading the page at the contact section's hash shows the settled state directly. ([FR-016](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-016.md) AC3)",
-        "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
         "paths": [
-          "apps/web/src/",
-          "apps/web/content/en.yaml",
-          ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+          "apps/web/src/graph/",
+          "apps/web/src/motion/",
+          "apps/web/src/sections/Footer.astro",
+          "apps/web/content/en.yaml"
         ],
-        "raw_artifact": "::xpm-ac AC20::\ndata-settled=true on load, contact link background=rgb(166, 58, 26); graph still across 400 ms: true\nwithout the hash: data-settled=null\n  20 passed (3.7m)",
         "verdict": "pass",
-        "verdict_reason": "Loading with the hash gives data-settled=true; without it null.",
+        "raw_artifact": "::xpm-ac AC20::\ndata-settled=true on load, contact link background=rgb(166, 58, 26); graph still across 400 ms: true\nwithout the hash: data-settled=null\n  20 passed (2.8m)\n(run: 20 passed)",
         "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png",
-        "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+        "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked.",
+        "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
         "media": [
           {
             "kind": "video",
             "path": "media/web/AC20/video.webm",
-            "bytes": 168241,
-            "sha256": "e0bf3e6cad46082bc922c9b66e187c1ca54be7167af835c08772a2bf7efd2a07",
+            "bytes": 202485,
+            "sha256": "7cecae401f7cdad794ea0724c8a8f1610d92f0d76b3b27f628de46c640a3c5c6",
             "status": "ok",
-            "duration_s": 2.9,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "duration_s": 2.7,
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "trace",
             "path": "media/web/AC20/trace.zip",
-            "bytes": 4708753,
-            "sha256": "0e92a401f4d9b61d24b28af6f1d2eea1c4796f2ed0d238b763afc370e0048079",
+            "bytes": 4775686,
+            "sha256": "137294811890193686f72ea6280969ffe0e00c54ae540b8fec9634f9ef458668",
             "status": "ok",
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           },
           {
             "kind": "har",
             "path": "media/web/AC20/http.har",
-            "bytes": 48172,
-            "sha256": "98bda9a4b34be13ede97271ee115828e7d161a2469318af09069cdf848c97a10",
+            "bytes": 48177,
+            "sha256": "6ecb614db90807646a33eebba5d760a2a1ee010d5bbef8f01c9addbc0af75b76",
             "status": "ok",
             "requests": 16,
-            "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800"
+            "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436"
           }
         ],
         "crosscheck": "no-claims"

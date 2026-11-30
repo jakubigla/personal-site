@@ -5,282 +5,283 @@
   {
    "id": "AC1",
    "text": "On a first visit in a browser session, the sequence plays once and lasts about 4 s. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC1)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/opening/",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/sections/Hero.astro"
    ],
-   "raw_artifact": "::xpm-ac AC1::\ndone at t=4000 ms; samples=51; first sample state=on\nreload in same session: data-act1=null, overlay count=0\nshot act1-old-homepage@desktop.png ok\nshot act1-old-homepage@mobile.png ok",
    "verdict": "pass",
-   "verdict_reason": "Sequence completes at t=4000 ms and a same-session reload does not replay it.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png"
+   "raw_artifact": "::xpm-ac AC1::\ndone at t=4000 ms; samples=51; first sample state=on\nreload in same session: data-act1=null, overlay count=0\nshot act1-old-homepage@desktop.png ok\nshot act1-old-homepage@mobile.png ok\n[2/20] e2e/exercise-web.spec.ts:117:1 \u203a AC2: the sequence starts from the old page: three icons, old title, default styling\ne2e/exercise-web.spec.ts:117:1 \u203a AC2: the sequence starts from the old page: three icons, old title, default styling\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC2",
    "text": "The sequence starts from a recreation of the current page: three icons and the title \"JacOps - Cloud Native and Cyber Security\" in default styling. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC2)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/opening/",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/sections/Hero.astro"
    ],
-   "raw_artifact": "::xpm-ac AC2::\nicons=3 title=\"JacOps - Cloud Native and Cyber Security\" sheet=rgb(255, 255, 255) font=\"Times New Roman\", Times, serif caret=false",
    "verdict": "pass",
-   "verdict_reason": "Three icons, exact old title, white sheet and Times default font at start.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png"
+   "raw_artifact": "::xpm-ac AC2::\nicons=3 title=\"JacOps - Cloud Native and Cyber Security\" sheet=rgb(255, 255, 255) font=\"Times New Roman\", Times, serif caret=false\n[3/20] e2e/exercise-web.spec.ts:134:1 \u203a AC3: a visible cursor selects the old title, deletes it and types the headline\ne2e/exercise-web.spec.ts:134:1 \u203a AC3: a visible cursor selects the old title, deletes it and types the headline\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC3",
    "text": "A visible editor cursor selects the old title, deletes it and types the new headline. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC3)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/opening/",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/sections/Hero.astro"
    ],
-   "raw_artifact": "::xpm-ac AC3::\nphase sample indices: selecting=8 deleted=12 typing=14 typed=27\nselecting sample: {\"present\":true,\"before\":\"\",\"selected\":\"J\",\"after\":\"acOps - Cloud Native and Cyber Security\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":640}\ntyping sample: {\"present\":true,\"before\":\"Pr\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":1120}\nfrozen at: {\"present\":true,\"before\":\"Principal Da\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-rewrite@desktop.png ok\nshot act1-rewrite@mobile.png ok",
    "verdict": "pass",
-   "verdict_reason": "Samples show selection of the title, deletion, then headline typed with caret visible.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-rewrite@desktop.png"
+   "raw_artifact": "::xpm-ac AC3::\nphase sample indices: selecting=8 deleted=12 typing=14 typed=27\nselecting sample: {\"present\":true,\"before\":\"\",\"selected\":\"J\",\"after\":\"acOps - Cloud Native and Cyber Security\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":640}\ntyping sample: {\"present\":true,\"before\":\"Pr\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\",\"t\":1120}\nfrozen at: {\"present\":true,\"before\":\"Principal Da\",\"selected\":\"\",\"after\":\"\",\"caret\":true,\"tilt\":0,\"shrink\":0,\"background\":\"color(srgb 1 1 1)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-rewrite@desktop.png ok\nshot act1-rewrite@mobile.png ok\n[4/20] e2e/exercise-web.spec.ts:165:1 \u203a AC4: the page tilts back, shrinks into a sheet in dark navy space and the hero assembles\ne2e/exercise-web.spec.ts:165:1 \u203a AC4: the page tilts back, shrinks into a sheet in dark navy space and the hero assembles\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-rewrite@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC4",
    "text": "After the headline is typed, the page tilts back in 3D, shrinks into a single sheet in a dark navy space and the final hero assembles around it. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC4)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/opening/",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/sections/Hero.astro"
    ],
-   "raw_artifact": "::xpm-ac AC4::\ntyped=27 tilting=27 tilted=35 shrinking=35\nbackground at tilted=color(srgb 0.0431373 0.0823529 0.188235); at start=color(srgb 1 1 1)\nhero h1 visible, stage transform is identity at the end\nfrozen at: {\"present\":true,\"before\":\"Principal Data Platform Architect. Databricks Partner Champion.\",\"selected\":\"\",\"after\":\"\",\"caret\":false,\"tilt\":1,\"shrink\":0.32478279032070045,\"background\":\"color(srgb 0.0431373 0.0823529 0.188235)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-sheet@desktop.png ok\nshot act1-sheet@mobile.png ok",
    "verdict": "pass",
-   "verdict_reason": "Tilt reaches 1, shrink grows, background goes white to navy, hero h1 visible at end.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-sheet@desktop.png"
+   "raw_artifact": "::xpm-ac AC4::\ntyped=27 tilting=27 tilted=35 shrinking=35\nbackground at tilted=color(srgb 0.0431373 0.0823529 0.188235); at start=color(srgb 1 1 1)\nhero h1 visible, stage transform is identity at the end\nfrozen at: {\"present\":true,\"before\":\"Principal Data Platform Architect. Databricks Partner Champion.\",\"selected\":\"\",\"after\":\"\",\"caret\":false,\"tilt\":1,\"shrink\":0.32478279032070045,\"background\":\"color(srgb 0.0431373 0.0823529 0.188235)\",\"sheet\":\"rgb(255, 255, 255)\",\"state\":\"on\"}\nshot act1-sheet@desktop.png ok\nshot act1-sheet@mobile.png ok\n[5/20] e2e/exercise-web.spec.ts:201:1 \u203a AC5: a scroll, a key press and a tap each skip to the final hero\ne2e/exercise-web.spec.ts:201:1 \u203a AC5: a scroll, a key press and a tap each skip to the final hero\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-sheet@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC5",
    "text": "Any scroll, key press or tap during the sequence skips it straight to the final hero state. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC5)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/opening/",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/sections/Hero.astro"
    ],
-   "raw_artifact": "::xpm-ac AC5::\nscroll at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\nkey press at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\ntap at 800 ms: act1=done, overlay gone",
    "verdict": "pass",
-   "verdict_reason": "Scroll, key and tap each set act1=done with overlay gone and hero in place.",
-   "no_visual_reason": "Handler/content-contract claim proven by assertions on computed values, not a rendered state."
+   "raw_artifact": "::xpm-ac AC5::\nscroll at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\nkey press at 800 ms (overlay present before=true): act1=done, overlay gone, hero in place=true\ntap at 800 ms: act1=done, overlay gone\n[6/20] e2e/exercise-web.spec.ts:246:1 \u203a AC6: a repeat visit in the same session opens in the final hero state\ne2e/exercise-web.spec.ts:246:1 \u203a AC6: a repeat visit in the same session opens in the final hero state\n(run: 20 passed)",
+   "no_visual_reason": "behavioural claim proven by measured state in the transcript",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC6",
    "text": "On a repeat visit in the same browser session the sequence does not play and the page opens in the final hero state. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC6)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/opening/",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/sections/Hero.astro"
    ],
-   "raw_artifact": "::xpm-ac AC6::\nrepeat visit: data-act1=null overlay count=0 old title in body=false\nfirst-visit control: data-act1=on",
    "verdict": "pass",
-   "verdict_reason": "Repeat visit has no overlay and no old title; first-visit control plays.",
-   "no_visual_reason": "Handler/content-contract claim proven by assertions on computed values, not a rendered state."
+   "raw_artifact": "::xpm-ac AC6::\nrepeat visit: data-act1=null overlay count=0 old title in body=false\nfirst-visit control: data-act1=on\n[7/20] e2e/exercise-web.spec.ts:269:1 \u203a AC7: the old title shows for about a second at most and nowhere else outside the footer\ne2e/exercise-web.spec.ts:269:1 \u203a AC7: the old title shows for about a second at most and nowhere else outside the footer\n(run: 20 passed)",
+   "no_visual_reason": "behavioural claim proven by measured state in the transcript",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC7",
    "text": "The old \"JacOps\" title is visible for no more than about a second before it is rewritten and appears nowhere else outside the footer. ([FR-002](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-002.md) AC7)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/opening/",
+    "apps/web/src/layouts/Base.astro",
+    "apps/web/src/sections/Hero.astro"
    ],
-   "raw_artifact": "::xpm-ac AC7::\nold title last seen at t=880 ms\nJacOps holders in footer: [true]",
    "verdict": "pass",
-   "verdict_reason": "Old title last seen at 880 ms and only the footer holds it.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png"
+   "raw_artifact": "::xpm-ac AC7::\nold title last seen at t=880 ms\nJacOps holders in footer: [true]\n[8/20] e2e/exercise-web.spec.ts:366:3 \u203a graph \u203a AC8: before scrolling past the hero, loose nodes joined by thin glowing edges\ne2e/exercise-web.spec.ts:366:3 \u203a graph \u203a AC8: before scrolling past the hero, loose nodes joined by thin glowing edges\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/act1-old-homepage@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC8",
    "text": "Before the visitor scrolls past the hero, the background shows a loose constellation of nodes joined by thin glowing edges. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC1)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC8::\nscroll progress=0; hero top=48\nnodes drawn at loose positions: 12/12\nedge Vega Circle -> Lyra: alpha at 25/50/75% = 9/12/14\nedge Altair Guild -> Lyra: alpha at 25/50/75% = 14/14/11\nedge Altair Guild -> Orion: alpha at 25/50/75% = 12/12/14\nedge Rigel Crew -> Orion: alpha at 25/50/75% = 9/12/14\nedge Deneb Troupe -> Cygnus: alpha at 25/50/75% = 14/12/12\nedge Lyra -> Draco: alpha at 25/50/75% = 10/8/12\nedge Lyra -> Pavo: alpha at 25/50/75% = 13/12/11\nedge Orion -> Hydra: alpha at 25/50/75% = 13/14/12\nedge Orion -> Aquila: alpha at 25/50/75% = 11/8/11\nedge Cygnus -> Fornax: alpha at 25/50/75% = 14/12/13\nedge Cygnus -> Aquila: alpha at 25/50/75% = 14/13/14\nedges visible at the hero: 11/11\ncontrol: 0/361 empty-space points carry ink\nshot graph-governed@desktop.png ok\nshot graph-governed@mobile.png ok",
    "verdict": "pass",
-   "verdict_reason": "12/12 nodes and 11/11 edges drawn at progress 0 with a negative control of empty space.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png"
+   "raw_artifact": "::xpm-ac AC8::\nscroll progress=0; hero top=48\nnodes drawn at loose positions: 12/12\nedge Vega Circle -> Lyra: alpha at 25/50/75% = 9/12/14\nedge Altair Guild -> Lyra: alpha at 25/50/75% = 14/14/11\nedge Altair Guild -> Orion: alpha at 25/50/75% = 12/12/14\nedge Rigel Crew -> Orion: alpha at 25/50/75% = 9/12/14\nedge Deneb Troupe -> Cygnus: alpha at 25/50/75% = 14/12/12\nedge Lyra -> Draco: alpha at 25/50/75% = 10/8/12\nedge Lyra -> Pavo: alpha at 25/50/75% = 13/12/11\nedge Orion -> Hydra: alpha at 25/50/75% = 13/14/12\nedge Orion -> Aquila: alpha at 25/50/75% = 11/8/11\nedge Cygnus -> Fornax: alpha at 25/50/75% = 14/12/13\nedge Cygnus -> Aquila: alpha at 25/50/75% = 14/13/14\nedges visible at the hero: 11/11\ncontrol: 0/361 empty-space points carry ink\nshot graph-governed@desktop.png ok\nshot graph-governed@mobile.png ok\n[9/20] e2e/exercise-web.spec.ts:406:3 \u203a graph \u203a AC9: scrolling past the hero sorts nodes into three layers\ne2e/exercise-web.spec.ts:406:3 \u203a graph \u203a AC9: scrolling past the hero sorts nodes into three layers\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC9",
    "text": "Scrolling past the hero sorts the nodes into three visible layers: people and groups, catalogs, datasets. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC2)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC9::\ndistinct ordered rows: 0.16666666666666666,0.5,0.8333333333333334\nat the top, ordered slots with a node disc: 0/12\nafter scrolling, ordered slots with a node disc: 12/12\nlayer Principals: 4 nodes\nlayer Catalogs: 3 nodes\nlayer Datasets: 5 nodes",
    "verdict": "pass",
-   "verdict_reason": "Nodes at 3 distinct rows, 12/12 on ordered slots after scroll vs 0/12 at top.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png"
+   "raw_artifact": "::xpm-ac AC9::\ndistinct ordered rows: 0.16666666666666666,0.5,0.8333333333333334\nat the top, ordered slots with a node disc: 0/12\nafter scrolling, ordered slots with a node disc: 12/12\nlayer Principals: 4 nodes\nlayer Catalogs: 3 nodes\nlayer Datasets: 5 nodes\n[10/20] e2e/exercise-web.spec.ts:425:3 \u203a graph \u203a AC10: access paths draw one at a time and light up when drawn\ne2e/exercise-web.spec.ts:425:3 \u203a graph \u203a AC10: access paths draw one at a time and light up when drawn\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC10",
    "text": "Access paths draw from identity nodes to data nodes one at a time as scroll progresses, and each path lights up when it is drawn. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC3)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC10::\nprogress 0.30: expected drawn=0 making=0 undrawn=11; measured lit=0 inked=11 undrawn-but-inked=11\nprogress 0.45: expected drawn=0 making=2 undrawn=9; measured lit=0 inked=2 undrawn-but-inked=0\nedge 0 in the making (drawn=0.50) rgba=20,0,0,13\nprogress 0.60: expected drawn=3 making=2 undrawn=6; measured lit=3 inked=5 undrawn-but-inked=0\nedge 3 in the making (drawn=0.64) rgba=20,0,0,13\nedge 0 drawn rgba=149,42,0,12\nprogress 0.75: expected drawn=6 making=2 undrawn=3; measured lit=6 inked=8 undrawn-but-inked=0\nedge 6 in the making (drawn=0.77) rgba=21,0,0,12\nedge 0 drawn rgba=137,39,0,13\nprogress 0.95: expected drawn=10 making=1 undrawn=0; measured lit=10 inked=11 undrawn-but-inked=0\nedge 10 in the making (drawn=0.95) rgba=18,0,0,14\nedge 0 drawn rgba=139,46,0,11\nprogress 1.00: expected drawn=11 making=0 undrawn=0; measured lit=11 inked=11 undrawn-but-inked=0\nedge 0 drawn rgba=149,42,0,12\nper-edge pixel colour at the end: 0:149,42,0,12 | 1:157,39,0,13 | 2:157,39,0,13 | 3:157,39,0,13 | 4:149,42,0,12 | 5:137,39,0,13 | 6:137,39,0,13 | 7:146,36,0,7 | 8:157,39,0,13 | 9:157,39,0,13 | 10:139,46,0,11\ndrawn (lit) edge counts by progress 0.3/0.45/0.6/0.75/0.95/1: 0,0,3,6,10,11\npartly drawn edge 0 (drawn=0.50): alpha mid-drawn=13, alpha beyond its tip=0",
    "verdict": "pass",
-   "verdict_reason": "Lit-edge count grows 0,0,3,6,10,11 with progress and undrawn edges carry no ink.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png"
+   "raw_artifact": "::xpm-ac AC10::\nprogress 0.30: expected drawn=0 making=0 undrawn=11; measured lit=0 inked=11 undrawn-but-inked=11\nprogress 0.45: expected drawn=0 making=2 undrawn=9; measured lit=0 inked=2 undrawn-but-inked=0\nedge 0 in the making (drawn=0.50) rgba=20,0,0,13\nprogress 0.60: expected drawn=3 making=2 undrawn=6; measured lit=3 inked=5 undrawn-but-inked=0\nedge 3 in the making (drawn=0.64) rgba=20,0,0,13\nedge 0 drawn rgba=149,42,0,12\nprogress 0.75: expected drawn=6 making=2 undrawn=3; measured lit=6 inked=8 undrawn-but-inked=0\nedge 6 in the making (drawn=0.77) rgba=21,0,0,12\nedge 0 drawn rgba=137,39,0,13\nprogress 0.95: expected drawn=10 making=1 undrawn=0; measured lit=10 inked=11 undrawn-but-inked=0\nedge 10 in the making (drawn=0.95) rgba=18,0,0,14\nedge 0 drawn rgba=139,46,0,11\nprogress 1.00: expected drawn=11 making=0 undrawn=0; measured lit=11 inked=11 undrawn-but-inked=0\nedge 0 drawn rgba=149,42,0,12\nper-edge pixel colour at the end: 0:149,42,0,12 | 1:157,39,0,13 | 2:157,39,0,13 | 3:157,39,0,13 | 4:149,42,0,12 | 5:137,39,0,13 | 6:137,39,0,13 | 7:146,36,0,7 | 8:157,39,0,13 | 9:157,39,0,13 | 10:139,46,0,11\ndrawn (lit) edge counts by progress 0.3/0.45/0.6/0.75/0.95/1: 0,0,3,6,10,11\npartly drawn edge 0 (drawn=0.50): alpha mid-drawn=13, alpha beyond its tip=0\n[11/20] e2e/exercise-web.spec.ts:470:3 \u203a graph \u203a AC11: scrolling back up reverses the progress; the state matches the scroll position\ne2e/exercise-web.spec.ts:470:3 \u203a graph \u203a AC11: scrolling back up reverses the progress; the state matches the scroll position\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC11",
    "text": "Scrolling back up reverses the progress; the state always matches the scroll position. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC4)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC11::\nmid down==mid up: true; top==top after return: true; top!=mid: true; mid!=low: true",
    "verdict": "pass",
-   "verdict_reason": "Mid-down equals mid-up and top equals top after return while mid differs from top.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png"
+   "raw_artifact": "::xpm-ac AC11::\nmid down==mid up: true; top==top after return: true; top!=mid: true; mid!=low: true\n[12/20] e2e/exercise-web.spec.ts:489:3 \u203a graph \u203a AC12: the five practice areas from the content file appear as labels on the graph\ne2e/exercise-web.spec.ts:489:3 \u203a graph \u203a AC12: the five practice areas from the content file appear as labels on the graph\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC12",
    "text": "The five practice areas from the content file appear as labels on the graph. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC5)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC12::\ncontent file labels: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nlabels drawn after scrolling: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nstrongest alpha each label is drawn at: {\"Governance and Unity Catalog at scale\":0.7,\"Self-service platforms from declarative config\":0.7,\"Infrastructure as code\":0.7,\"Streaming platforms\":0.7,\"AI-assisted engineering and delivery\":0.7}\nstrongest canvas pixel alpha (0-255) in each label's own box: [{\"text\":\"Governance and Unity Catalog at scale\",\"max\":182},{\"text\":\"Self-service platforms from declarative config\",\"max\":182},{\"text\":\"Infrastructure as code\",\"max\":182},{\"text\":\"Streaming platforms\",\"max\":182},{\"text\":\"AI-assisted engineering and delivery\",\"max\":182}]",
    "verdict": "pass",
-   "verdict_reason": "All five content-file labels are drawn with non-zero pixel alpha.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png"
+   "raw_artifact": "::xpm-ac AC12::\ncontent file labels: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nlabels drawn after scrolling: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\nstrongest alpha each label is drawn at: {\"Governance and Unity Catalog at scale\":0.7,\"Self-service platforms from declarative config\":0.7,\"Infrastructure as code\":0.7,\"Streaming platforms\":0.7,\"AI-assisted engineering and delivery\":0.7}\nstrongest canvas pixel alpha (0-255) in each label's own box: [{\"text\":\"Governance and Unity Catalog at scale\",\"max\":182},{\"text\":\"Self-service platforms from declarative config\",\"max\":182},{\"text\":\"Infrastructure as code\",\"max\":182},{\"text\":\"Streaming platforms\",\"max\":182},{\"text\":\"AI-assisted engineering and delivery\",\"max\":182}]\n[13/20] e2e/exercise-web.spec.ts:536:3 \u203a graph \u203a AC13: every node and label name comes from an invented list, none a real name\ne2e/exercise-web.spec.ts:536:3 \u203a graph \u203a AC13: every node and label name comes from an invented list, none a real name\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC13",
    "text": "Every node or label name on the graph comes from an invented list; none is a real catalog, domain, team or client name. ([FR-003](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-003.md) AC6)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC13::\ngraph node names: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\"]\nnode names that also occur in the content file: []\ndenylist-check exit 0: denylist-check: no denylist on this machine, skipped (CI still checks)\nlabel names on the graph: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]",
    "verdict": "pass",
-   "verdict_reason": "Node names are invented stars and none overlap the content file.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png"
+   "raw_artifact": "::xpm-ac AC13::\ngraph node names: [\"Vega Circle\",\"Altair Guild\",\"Rigel Crew\",\"Deneb Troupe\",\"Lyra\",\"Orion\",\"Cygnus\",\"Draco\",\"Pavo\",\"Hydra\",\"Aquila\",\"Fornax\"]\nnode names that also occur in the content file: []\ndenylist-check exit 0: denylist-check: no denylist on this machine, skipped (CI still checks)\nlabel names on the graph: [\"Governance and Unity Catalog at scale\",\"Self-service platforms from declarative config\",\"Infrastructure as code\",\"Streaming platforms\",\"AI-assisted engineering and delivery\"]\n[14/20] e2e/exercise-web.spec.ts:571:3 \u203a graph \u203a AC14: each card slides in along a graph edge as Selected work enters\ne2e/exercise-web.spec.ts:571:3 \u203a graph \u203a AC14: each card slides in along a graph edge as Selected work enters\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/graph-governed@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC14",
    "text": "As the Selected work section enters the viewport, each card slides in along a graph edge. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC1)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/src/sections/SelectedWork.astro",
+    "apps/web/src/motion/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC14::\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard streaming (driver native): below fold top=929 opacity=0 offset=(6.3,-31.4) --act-d=(0.196,-0.981) edge dir=(-0.196,0.981)\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard self-service (driver native): below fold top=1317 opacity=0 offset=(16.4,-27.4) --act-d=(0.514,-0.857) edge dir=(-0.514,0.857)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\nfirst card in view: opacity=1 offset=(0.0,0.0)\nshot work-card-hover@desktop.png ok\nshot work-card-hover@mobile.png ok",
    "verdict": "pass",
-   "verdict_reason": "Cards start hidden with offsets along edge directions and settle to opacity 1 offset 0.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png"
+   "raw_artifact": "::xpm-ac AC14::\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard streaming (driver native): below fold top=929 opacity=0 offset=(6.3,-31.4) --act-d=(0.196,-0.981) edge dir=(-0.196,0.981)\ncard governance (driver native): below fold top=929 opacity=0 offset=(-6.3,-31.4) --act-d=(-0.196,-0.981) edge dir=(0.196,0.981)\ncard self-service (driver native): below fold top=1317 opacity=0 offset=(16.4,-27.4) --act-d=(0.514,-0.857) edge dir=(-0.514,0.857)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\ncard iac (driver native): below fold top=1314 opacity=0 offset=(9.8,-30.5) --act-d=(0.305,-0.952) edge dir=(-0.305,0.952)\nfirst card in view: opacity=1 offset=(0.0,0.0)\nshot work-card-hover@desktop.png ok\nshot work-card-hover@mobile.png ok\n[15/20] e2e/exercise-web.spec.ts:619:5 \u203a graph \u203a lighting the graph from a card \u203a AC15: hovering a card lights its part of the graph and gives it an inner glow\ne2e/exercise-web.spec.ts:619:5 \u203a graph \u203a lighting the graph from a card \u203a AC15: hovering a card lights its part of the graph and gives it an inner glow\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC15",
    "text": "Hovering a card highlights the related nodes and edges of the background graph and shows a soft inner glow on the card. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC2)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/src/sections/SelectedWork.astro",
+    "apps/web/src/motion/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC15::\nbox-shadow before=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px\" hovered=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\"\ngraph picture differs when hovered: true; enlarged nodes: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\narea nodes expected: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\npeak canvas alpha at the area's nodes: unlit=[19,18,22,24] hovered=[41,236,236,236]\npointer leaves: lit nodes now []; pixels differing by more than 3/255 alpha from the unlit picture: 0",
    "verdict": "pass",
-   "verdict_reason": "Hover adds an inset glow and lights the area nodes; leaving restores the picture.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png"
+   "raw_artifact": "::xpm-ac AC15::\nbox-shadow before=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px\" hovered=\"rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\"\ngraph picture differs when hovered: true; enlarged nodes: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\narea nodes expected: [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\npeak canvas alpha at the area's nodes: unlit=[19,18,22,24] hovered=[41,236,236,236]\npointer leaves: lit nodes now []; pixels differing by more than 3/255 alpha from the unlit picture: 0\n[16/20] e2e/exercise-web.spec.ts:663:5 \u203a graph \u203a lighting the graph from a card \u203a AC16: focusing a card with the keyboard gives the same graph highlight as hovering\ne2e/exercise-web.spec.ts:663:5 \u203a graph \u203a lighting the graph from a card \u203a AC16: focusing a card with the keyboard gives the same graph highlight as hovering\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC16",
    "text": "Focusing a card with the keyboard produces the same graph highlight as hovering it. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC3)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/src/sections/SelectedWork.astro",
+    "apps/web/src/motion/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC16::\nfocused card state: true rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\nkeyboard focus: enlarged nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; hover lit the area's nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\nfocused picture != plain: true\nblur: graph returns to its unlit picture: true",
    "verdict": "pass",
-   "verdict_reason": "Keyboard focus yields the same lit nodes as hover and blur restores.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png"
+   "raw_artifact": "::xpm-ac AC16::\nfocused card state: true rgba(26, 23, 20, 0.12) 0px 1px 2px 0px, color(srgb 0.65098 0.227451 0.101961 / 0.22) 0px 0px 32px 0px inset\nkeyboard focus: enlarged nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; hover lit the area's nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\nfocused picture != plain: true\nblur: graph returns to its unlit picture: true\n[17/20] e2e/exercise-web.spec.ts:689:5 \u203a graph \u203a lighting the graph from a card \u203a AC17: which part of the graph a card relates to is defined in the content file\ne2e/exercise-web.spec.ts:689:5 \u203a graph \u203a lighting the graph from a card \u203a AC17: which part of the graph a card relates to is defined in the content file\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC17",
    "text": "Which part of the graph a card relates to is defined in the content file. ([FR-007](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-007.md) AC4)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/src/sections/SelectedWork.astro",
+    "apps/web/src/motion/",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC17::\ncontent file graph_area: [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\npage data-graph-area:    [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\ncard governance: lit nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; defined area nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\ncard self-service: lit nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]; defined area nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]\nareas governance vs self-service light different graph parts: true",
    "verdict": "pass",
-   "verdict_reason": "Lit nodes per card match the content-file graph_area definitions, differing between areas.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png"
+   "raw_artifact": "::xpm-ac AC17::\ncontent file graph_area: [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\npage data-graph-area:    [\"governance\",\"streaming\",\"governance\",\"self-service\",\"iac\",\"iac\"]\ncard governance: lit nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]; defined area nodes [\"Vega Circle\",\"Altair Guild\",\"Lyra\",\"Orion\"]\ncard self-service: lit nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]; defined area nodes [\"Altair Guild\",\"Rigel Crew\",\"Orion\",\"Hydra\",\"Aquila\"]\nareas governance vs self-service light different graph parts: true\n[18/20] e2e/exercise-web.spec.ts:725:3 \u203a graph \u203a AC18: with the contact section in view the constellation slows to a full stop\ne2e/exercise-web.spec.ts:725:3 \u203a graph \u203a AC18: with the contact section in view the constellation slows to a full stop\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/work-card-hover@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC18",
    "text": "When the contact section is in view, the constellation's motion slows and comes to a full stop. ([FR-016](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-016.md) AC1)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/src/motion/",
+    "apps/web/src/sections/Footer.astro",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC18::\naway from contact (top, just loaded): pixels changed in 150 ms = 48456\ncontact in view: data-settled=true; pixels changed in 120 ms = 0, then 0\nshot contact-settled@desktop.png ok\nshot contact-settled@mobile.png ok",
    "verdict": "pass",
-   "verdict_reason": "Pixels change 48456 away from contact and 0 with contact in view.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png"
+   "raw_artifact": "::xpm-ac AC18::\naway from contact (top, just loaded): pixels changed in 150 ms = 48543\ncontact in view: data-settled=true; pixels changed in 120 ms = 0, then 0\nshot contact-settled@desktop.png ok\nshot contact-settled@mobile.png ok\n[19/20] e2e/exercise-web.spec.ts:744:3 \u203a graph \u203a AC19: in the settled state the three contact links are the visual focus\ne2e/exercise-web.spec.ts:744:3 \u203a graph \u203a AC19: in the settled state the three contact links are the visual focus\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC19",
    "text": "In the settled state the three contact links are the visual focus of the viewport. ([FR-016](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-016.md) AC2)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/src/motion/",
+    "apps/web/src/sections/Footer.astro",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC19::\nlink backgrounds before=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"] settled=[\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\"] accent=rgb(166, 58, 26)\nnote opacity=1 canvas opacity=0.5 links within viewport=[true,true,true]\nnon-contact footer links background=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"]",
    "verdict": "pass",
-   "verdict_reason": "Contact links take accent background and viewport placement while others stay transparent.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png"
+   "raw_artifact": "::xpm-ac AC19::\nlink backgrounds before=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"] settled=[\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\",\"rgb(166, 58, 26)\"] accent=rgb(166, 58, 26)\nnote opacity=1 canvas opacity=0.5 links within viewport=[true,true,true]\nnon-contact footer links background=[\"rgba(0, 0, 0, 0)\",\"rgba(0, 0, 0, 0)\"]\n[20/20] e2e/exercise-web.spec.ts:778:3 \u203a graph \u203a AC20: loading at the contact hash shows the settled state directly\ne2e/exercise-web.spec.ts:778:3 \u203a graph \u203a AC20: loading at the contact hash shows the settled state directly\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   },
   {
    "id": "AC20",
    "text": "Loading the page at the contact section's hash shows the settled state directly. ([FR-016](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-016.md) AC3)",
-   "command": "cd apps/web && XPM_EVIDENCE_DIR=<evidence> PORT=52560 xpm evidence record --surface web -- /usr/bin/env NODE_USE_ENV_PROXY=0 node_modules/.bin/playwright test e2e/exercise-web.spec.ts --reporter=line",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/ PORT=54285 mise -C apps/web exec -- xpm evidence record --surface web -- npx playwright test -c playwright.exercise.config.ts e2e/exercise-web.spec.ts --reporter=line",
    "paths": [
-    "apps/web/src/",
-    "apps/web/content/en.yaml",
-    ".xpm/state/evidence/PS-17/exercise-web.spec.ts"
+    "apps/web/src/graph/",
+    "apps/web/src/motion/",
+    "apps/web/src/sections/Footer.astro",
+    "apps/web/content/en.yaml"
    ],
-   "raw_artifact": "::xpm-ac AC20::\ndata-settled=true on load, contact link background=rgb(166, 58, 26); graph still across 400 ms: true\nwithout the hash: data-settled=null\n  20 passed (3.7m)",
    "verdict": "pass",
-   "verdict_reason": "Loading with the hash gives data-settled=true; without it null.",
-   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png"
+   "raw_artifact": "::xpm-ac AC20::\ndata-settled=true on load, contact link background=rgb(166, 58, 26); graph still across 400 ms: true\nwithout the hash: data-settled=null\n  20 passed (2.8m)\n(run: 20 passed)",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-17/.xpm/state/evidence/PS-17/design-shots/contact-settled@desktop.png",
+   "verdict_reason": "Playwright test for this AC passed (20 passed, 0 failed) and its transcript slice shows the measured values the assertion checked."
   }
  ],
  "summary": {
@@ -291,7 +292,7 @@
   "total": 20
  },
  "branch": "feature/PS-17-the-opening-sequence-and-the-governed",
- "commit_sha": "0893cb5035919908ab6c3e817650eb16f1b79800",
+ "commit_sha": "514c95b8ec2277b0f4abbf79a12b09b064c56436",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"
