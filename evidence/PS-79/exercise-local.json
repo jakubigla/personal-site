@@ -1,0 +1,109 @@
+{
+ "exerciser": "local",
+ "display_name": "Local tooling",
+ "acs": [
+  {
+   "id": "AC3",
+   "text": "Every updates entry in .github/dependabot.yml declares cooldown.default-days of 7 or more, for every package-ecosystem and directory listed (today: npm /apps/web, github-actions /, terraform /infra/environments/prod, /infra/bootstrap and /foundation/github, pre-commit /). (NFR-036 AC1)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79/exercise-local.sh",
+   "paths": [
+    ".github/dependabot.yml",
+    "scripts/check-dependabot-cooldown.py",
+    "scripts/check-dependabot-cooldown.test.sh",
+    "mise.toml",
+    ".xpm/state/evidence/PS-79/exercise-local.sh"
+   ],
+   "raw_artifact": "$ mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79 run repo:dependabot\n[repo:dependabot] $ scripts/check-dependabot-cooldown.py .github/dependabot.yml\n.github/dependabot.yml: every updates entry waits at least 7 days\nexit=0\n6:  - package-ecosystem: npm\n7:    directory: /apps/web\n11:      default-days: 7\n15:  - package-ecosystem: github-actions\n16:    directory: /\n20:      default-days: 7\n21:  - package-ecosystem: terraform\n22:    directory: /infra/environments/prod\n26:      default-days: 7\n27:  - package-ecosystem: terraform\n28:    directory: /infra/bootstrap\n32:      default-days: 7\n33:  - package-ecosystem: terraform\n34:    directory: /foundation/github\n38:      default-days: 7\n39:  - package-ecosystem: pre-commit\n40:    directory: /\n44:      default-days: 7",
+   "verdict": "pass",
+   "verdict_reason": "repo:dependabot exit=0 and all six entries list default-days: 7",
+   "no_visual_reason": "CLI and config check, no rendered state"
+  },
+  {
+   "id": "AC4",
+   "text": "A CI check runs on every pull request and fails when any updates entry lacks a cooldown block or sets default-days below 7. (NFR-036 AC2)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79/exercise-local.sh",
+   "paths": [
+    ".github/dependabot.yml",
+    "scripts/check-dependabot-cooldown.py",
+    "scripts/check-dependabot-cooldown.test.sh",
+    "mise.toml",
+    ".xpm/state/evidence/PS-79/exercise-local.sh",
+    ".github/workflows/ci.yml"
+   ],
+   "raw_artifact": "5:on:\n6:  pull_request:\n10:    types: [opened, synchronize, reopened, edited]\n19:  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n29:    runs-on: &runner ${{ github.run_attempt != 1 && vars.CI_FALLBACK || vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(vars.CI_RUNNER) || 'ubuntu-latest' }}\n55-        run: mise run repo:workflows\n56:      - name: Dependabot cooldown\n57-        # A hijacked release is usually pulled within days: every updates entry waits 7 first.\n58-        run: mise run repo:dependabot\n59-\n$ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/check-dependabot-cooldown.test.sh\nok   an entry with a seven-day cooldown passes\nok   a longer cooldown passes\nok   an entry without a cooldown is rejected\nok   the failing entry is named\nok   default-days of 3 is rejected\nok   default-days of 6 is rejected\nok   default-days of 0 is rejected\nok   a non-numeric default-days is rejected\nok   a boolean default-days is rejected\nok   a cooldown with no default-days is rejected\nok   semver-major-days of 1 is rejected\nok   the short semver-major-days is named\nok   semver-major-days of 30 passes\nok   semver-minor-days of 1 is rejected\nok   the short semver-minor-days is named\nok   semver-minor-days of 30 passes\nok   semver-patch-days of 1 is rejected\nok   the short semver-patch-days is named\nok   semver-patch-days of 30 passes\nok   a non-numeric semver-patch-days is rejected\nok   a cooldown that excludes dependencies is rejected\nok   a cooldown that excludes one dependency is rejected\nok   a cooldown limited to some dependencies is rejected\nok   a cooldown that includes every dependency passes\nok   a new entry without a cooldown beside a good one is rejected\nok   an entry with several directories and a cooldown passes\nok   a config with no updates is rejected\nok   a missing file fails closed\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/../.github/dependabot.yml: every updates entry waits at least 7 days\nok   dependabot.yml passes\nexit=0",
+   "verdict": "pass",
+   "verdict_reason": "ci.yml triggers on pull_request and runs repo:dependabot; test script rejects missing and short cooldowns, all ok",
+   "no_visual_reason": "CLI and config check, no rendered state"
+  },
+  {
+   "id": "AC5",
+   "text": "Negative: a pull request that adds a new updates entry without cooldown, or lowers default-days to 3, fails the check. (NFR-036 AC3)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79/exercise-local.sh",
+   "paths": [
+    ".github/dependabot.yml",
+    "scripts/check-dependabot-cooldown.py",
+    "scripts/check-dependabot-cooldown.test.sh",
+    "mise.toml",
+    ".xpm/state/evidence/PS-79/exercise-local.sh"
+   ],
+   "raw_artifact": "ok   an entry with a seven-day cooldown passes\nok   a longer cooldown passes\nok   an entry without a cooldown is rejected\nok   the failing entry is named\nok   default-days of 3 is rejected\nok   default-days of 6 is rejected\nok   default-days of 0 is rejected\nok   a non-numeric default-days is rejected\nok   a boolean default-days is rejected\nok   a cooldown with no default-days is rejected\nok   semver-major-days of 1 is rejected\nok   the short semver-major-days is named\nok   semver-major-days of 30 passes\nok   semver-minor-days of 1 is rejected\nok   the short semver-minor-days is named\nok   semver-minor-days of 30 passes\nok   semver-patch-days of 1 is rejected\nok   the short semver-patch-days is named\nok   semver-patch-days of 30 passes\nok   a non-numeric semver-patch-days is rejected\nok   a cooldown that excludes dependencies is rejected\nok   a cooldown that excludes one dependency is rejected\nok   a cooldown limited to some dependencies is rejected\nok   a cooldown that includes every dependency passes\nok   a new entry without a cooldown beside a good one is rejected\nok   an entry with several directories and a cooldown passes\nok   a config with no updates is rejected\nok   a missing file fails closed\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/../.github/dependabot.yml: every updates entry waits at least 7 days\nok   dependabot.yml passes\n$ /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/check-dependabot-cooldown.py /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/nocool.yml\ndependabot cooldown failures in /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/nocool.yml:\n  npm /new (entry 1): no cooldown.default-days\nexit=1\n$ /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/check-dependabot-cooldown.py /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/three.yml\ndependabot cooldown failures in /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/three.yml:\n  npm /apps/web (entry 1): cooldown.default-days is 3, below 7\n  github-actions / (entry 2): cooldown.default-days is 3, below 7\n  terraform /infra/environments/prod (entry 3): cooldown.default-days is 3, below 7\n  terraform /infra/bootstrap (entry 4): cooldown.default-days is 3, below 7\n  terraform /foundation/github (entry 5): cooldown.default-days is 3, below 7\n  pre-commit / (entry 6): cooldown.default-days is 3, below 7\nexit=1",
+   "verdict": "pass",
+   "verdict_reason": "new entry without cooldown exit=1 and default-days 3 exit=1, both naming entries; test cases ok",
+   "no_visual_reason": "CLI and config check, no rendered state"
+  },
+  {
+   "id": "AC6",
+   "text": "Dependabot security updates are not delayed by the cooldown and still open at once. (NFR-036 AC4)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79/exercise-local.sh",
+   "paths": [
+    ".github/dependabot.yml"
+   ],
+   "raw_artifact": "# Every entry waits 7 days after a release before Dependabot proposes it, so a hijacked release is\n# usually pulled before it reaches a pull request (scripts/check-dependabot-cooldown.py enforces it).\n# The cooldown never applies to security updates: those still open at once.\nversion: 2\nno setting that suppresses or ignores updates\n-- cooldown keys per entry:\n6",
+   "verdict": "pass",
+   "verdict_reason": "config sets cooldown only on version-update entries with no ignore or limit setting suppressing updates; GitHub's live security-update behaviour is not exercisable locally, so this rests on the config declaring nothing that delays or blocks them",
+   "no_visual_reason": "CLI and config check, no rendered state"
+  },
+  {
+   "id": "AC7",
+   "text": "The client-name denylist check also reads the pull request description and the branch name, besides the tracked files, commit messages and PR title, and fails the pull request when either holds a denylisted term. (NFR-015 AC7)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79/exercise-local.sh",
+   "paths": [
+    "scripts/denylist-check.sh",
+    "scripts/denylist-check.test.sh",
+    ".github/workflows/ci.yml",
+    ".xpm/state/evidence/PS-79/exercise-local.sh"
+   ],
+   "raw_artifact": "$ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/denylist-check.test.sh\nok   a denied term fails the check\nok   the term is never printed\nok   the offending file is named\nok   matching ignores case\nok   a proof item's value holding a term fails\nok   a proof item's value term is never printed\nok   the content file is named\nok   a proof item's label holding a term fails\nok   a proof item's label term is never printed\nok   the content file is named\nok   a denied term in a file name fails\nok   a file name holding a term is not echoed\nok   a denied term in a content outcome fails\nok   a content outcome's term is never printed\nok   a denied term in a content result_line fails\nok   a content result_line's term is never printed\nok   a clean tree passes\nok   a missing denylist fails closed\nok   an empty denylist fails closed\nok   a blank-only denylist fails closed\nok   the local file feeds the check\nok   the hook may skip when no list exists\nok   only the named files are scanned\nok   a named file holding a term fails\nok   a non-ASCII file name is still scanned\nok   a denied term in a non-ASCII file name fails\nok   a non-ASCII file name holding a term is not echoed\nok   a denied term in a commit message fails\nok   a message's term is never printed\nok   the offending commit is named\nok   commits outside the range are not read\nok   messages are read only when a range is given\nok   an unreadable range fails closed\nok   a denied term in the title fails\nok   the title's term is never printed\nok   a clean title passes\nok   a denied term in the description fails\nok   the description's term is never printed\nok   the description is named as the source\nok   a clean description passes\nok   an empty description passes\nok   a denied term in the branch name fails\nok   the branch name's term is never printed\nok   the branch name is named as the source\nok   a clean branch name passes\nok   an empty branch name passes\nok   a two-word term joined by separators in the branch name feature/zzq-alpha-zzq-beta-site fails\nok   a joined term is never printed\nok   a two-word term joined by separators in the branch name feature/zzq-alpha_zzq-beta fails\nok   a joined term is never printed\nok   a two-word term joined by separators in the branch name zzq-alpha/zzq-beta fails\nok   a joined term is never printed\nok   a two-word term joined by separators in the branch name fix/ZZQ-ALPHA.ZZQ-BETA fails\nok   a joined term is never printed\nok   a hyphenated term written with other separators in the branch name fails\nok   the two words apart in the branch name pass\nok   a term made only of separators does not match every branch\nok   a denied term on a later line of the description fails\nok   a term only joined by a line break does not match as one word\nok   metacharacters in the description and branch name pass as plain text\nok   metacharacters in the description and branch name never execute\nok   a description starting with a dash is read as text\nok   a description that looks like an option is read as text\nok   a padded term still matches\nok   a padded term is never printed\nok   a whitespace-only line is dropped, the term still counts\nok   a Polish term matches its upper-case form\nok   an unreadable file fails the check\nok   a term inside a binary file fails\nok   a binary's term is never printed\nok   a two-word term split by a line break fails\nok   a wrapped term is never printed\nok   any whitespace run between the words still matches\nok   a term with extra inner spaces still matches\nok   the two words apart in the text pass\nok   a term wrapped in a commit message fails\nok   a named file that does not exist fails closed\nall passed\nexit=0\n37:ok   a denied term in the description fails\n38:ok   the description's term is never printed\n39:ok   the description is named as the source\n40:ok   a clean description passes\n41:ok   an empty description passes\n42:ok   a denied term in the branch name fails\n43:ok   the branch name's term is never printed\n44:ok   the branch name is named as the source\n45:ok   a clean branch name passes\n46:ok   an empty branch name passes\n47:ok   a two-word term joined by separators in the branch name feature/zzq-alpha-zzq-beta-site fails\n49:ok   a two-word term joined by separators in the branch name feature/zzq-alpha_zzq-beta fails\n51:ok   a two-word term joined by separators in the branch name zzq-alpha/zzq-beta fails\n53:ok   a two-word term joined by separators in the branch name fix/ZZQ-ALPHA.ZZQ-BETA fails\n55:ok   a hyphenated term written with other separators in the branch name fails\n56:ok   the two words apart in the branch name pass\n57:ok   a term made only of separators does not match every branch\n58:ok   a denied term on a later line of the description fails\n60:ok   metacharacters in the description and branch name pass as plain text\n61:ok   metacharacters in the description and branch name never execute\n62:ok   a description starting with a dash is read as text\n63:ok   a description that looks like an option is read as text\n129:          DENYLIST_BODY: ${{ github.event.pull_request.body }}\n130:          DENYLIST_BRANCH: ${{ github.head_ref }}\n-- direct: clean text, then denied term in body, then in branch\ndenylist-check: clean (1 files)\nexit=0\ndenylist-check: denied term in DENYLIST_BODY\ndenylist-check: failed; terms are never printed\nexit(body)=1\ndenylist-check: denied term in DENYLIST_BRANCH\ndenylist-check: failed; terms are never printed\nexit(branch)=1",
+   "verdict": "pass",
+   "verdict_reason": "denylist test cases for description and branch pass; direct run exits 1 naming DENYLIST_BODY and DENYLIST_BRANCH for a denied term, 0 for clean text; ci.yml wires both",
+   "no_visual_reason": "CLI and config check, no rendered state"
+  },
+  {
+   "id": "AC8",
+   "text": "Negative: the PR description and the branch name reach the check script only through environment variables, quoted and read as data, never interpolated into a run step or evaluated; a description or branch name containing shell metacharacters does not execute. (NFR-015 AC8)",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/.xpm/state/evidence/PS-79/exercise-local.sh",
+   "paths": [
+    "scripts/denylist-check.sh",
+    "scripts/denylist-check.test.sh",
+    ".github/workflows/ci.yml",
+    ".xpm/state/evidence/PS-79/exercise-local.sh"
+   ],
+   "raw_artifact": "60:ok   metacharacters in the description and branch name pass as plain text\n61:ok   metacharacters in the description and branch name never execute\n62:ok   a description starting with a dash is read as text\n63:ok   a description that looks like an option is read as text\n129:          DENYLIST_BODY: ${{ github.event.pull_request.body }}\n130:          DENYLIST_BRANCH: ${{ github.head_ref }}\n-- any run step interpolating PR text? (expect only env: lines above)\nnone\ndenylist-check: clean (1 files)\nexit=0\nnot executed: marker file absent\ndenylist-check: denied term in DENYLIST_BODY\ndenylist-check: failed; terms are never printed\nexit(denied+meta)=1\nnot executed: marker file absent",
+   "verdict": "pass",
+   "verdict_reason": "ci.yml passes body/branch only in env, no run line interpolates them; metacharacter body/branch ran with marker file absent and a denied term still failed closed",
+   "no_visual_reason": "CLI and config check, no rendered state"
+  }
+ ],
+ "summary": {
+  "passed": 6,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 6
+ },
+ "branch": "feature/PS-79-ci-is-hardened-before-the-real-deploy",
+ "commit_sha": "c5a7df806ea61bba61d0c21c0b7d17e431e84973",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

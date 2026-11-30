@@ -1,0 +1,248 @@
+::xpm-ac AC3::
+$ mise -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79 run repo:dependabot
+[repo:dependabot] $ scripts/check-dependabot-cooldown.py .github/dependabot.yml
+.github/dependabot.yml: every updates entry waits at least 7 days
+exit=0
+6:  - package-ecosystem: npm
+7:    directory: /apps/web
+11:      default-days: 7
+15:  - package-ecosystem: github-actions
+16:    directory: /
+20:      default-days: 7
+21:  - package-ecosystem: terraform
+22:    directory: /infra/environments/prod
+26:      default-days: 7
+27:  - package-ecosystem: terraform
+28:    directory: /infra/bootstrap
+32:      default-days: 7
+33:  - package-ecosystem: terraform
+34:    directory: /foundation/github
+38:      default-days: 7
+39:  - package-ecosystem: pre-commit
+40:    directory: /
+44:      default-days: 7
+::xpm-ac AC4::
+5:on:
+6:  pull_request:
+10:    types: [opened, synchronize, reopened, edited]
+19:  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+29:    runs-on: &runner ${{ github.run_attempt != 1 && vars.CI_FALLBACK || vars.CI_RUNNER && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(vars.CI_RUNNER) || 'ubuntu-latest' }}
+55-        run: mise run repo:workflows
+56:      - name: Dependabot cooldown
+57-        # A hijacked release is usually pulled within days: every updates entry waits 7 first.
+58-        run: mise run repo:dependabot
+59-
+$ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/check-dependabot-cooldown.test.sh
+ok   an entry with a seven-day cooldown passes
+ok   a longer cooldown passes
+ok   an entry without a cooldown is rejected
+ok   the failing entry is named
+ok   default-days of 3 is rejected
+ok   default-days of 6 is rejected
+ok   default-days of 0 is rejected
+ok   a non-numeric default-days is rejected
+ok   a boolean default-days is rejected
+ok   a cooldown with no default-days is rejected
+ok   semver-major-days of 1 is rejected
+ok   the short semver-major-days is named
+ok   semver-major-days of 30 passes
+ok   semver-minor-days of 1 is rejected
+ok   the short semver-minor-days is named
+ok   semver-minor-days of 30 passes
+ok   semver-patch-days of 1 is rejected
+ok   the short semver-patch-days is named
+ok   semver-patch-days of 30 passes
+ok   a non-numeric semver-patch-days is rejected
+ok   a cooldown that excludes dependencies is rejected
+ok   a cooldown that excludes one dependency is rejected
+ok   a cooldown limited to some dependencies is rejected
+ok   a cooldown that includes every dependency passes
+ok   a new entry without a cooldown beside a good one is rejected
+ok   an entry with several directories and a cooldown passes
+ok   a config with no updates is rejected
+ok   a missing file fails closed
+/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/../.github/dependabot.yml: every updates entry waits at least 7 days
+ok   dependabot.yml passes
+exit=0
+::xpm-ac AC5::
+ok   an entry with a seven-day cooldown passes
+ok   a longer cooldown passes
+ok   an entry without a cooldown is rejected
+ok   the failing entry is named
+ok   default-days of 3 is rejected
+ok   default-days of 6 is rejected
+ok   default-days of 0 is rejected
+ok   a non-numeric default-days is rejected
+ok   a boolean default-days is rejected
+ok   a cooldown with no default-days is rejected
+ok   semver-major-days of 1 is rejected
+ok   the short semver-major-days is named
+ok   semver-major-days of 30 passes
+ok   semver-minor-days of 1 is rejected
+ok   the short semver-minor-days is named
+ok   semver-minor-days of 30 passes
+ok   semver-patch-days of 1 is rejected
+ok   the short semver-patch-days is named
+ok   semver-patch-days of 30 passes
+ok   a non-numeric semver-patch-days is rejected
+ok   a cooldown that excludes dependencies is rejected
+ok   a cooldown that excludes one dependency is rejected
+ok   a cooldown limited to some dependencies is rejected
+ok   a cooldown that includes every dependency passes
+ok   a new entry without a cooldown beside a good one is rejected
+ok   an entry with several directories and a cooldown passes
+ok   a config with no updates is rejected
+ok   a missing file fails closed
+/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/../.github/dependabot.yml: every updates entry waits at least 7 days
+ok   dependabot.yml passes
+$ /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/check-dependabot-cooldown.py /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/nocool.yml
+dependabot cooldown failures in /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/nocool.yml:
+  npm /new (entry 1): no cooldown.default-days
+exit=1
+$ /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/check-dependabot-cooldown.py /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/three.yml
+dependabot cooldown failures in /var/folders/2s/16ndp1y154s9sh0l1b6t3gnm0000gn/T/tmp.lS19C5NEFD/three.yml:
+  npm /apps/web (entry 1): cooldown.default-days is 3, below 7
+  github-actions / (entry 2): cooldown.default-days is 3, below 7
+  terraform /infra/environments/prod (entry 3): cooldown.default-days is 3, below 7
+  terraform /infra/bootstrap (entry 4): cooldown.default-days is 3, below 7
+  terraform /foundation/github (entry 5): cooldown.default-days is 3, below 7
+  pre-commit / (entry 6): cooldown.default-days is 3, below 7
+exit=1
+::xpm-ac AC6::
+# Every entry waits 7 days after a release before Dependabot proposes it, so a hijacked release is
+# usually pulled before it reaches a pull request (scripts/check-dependabot-cooldown.py enforces it).
+# The cooldown never applies to security updates: those still open at once.
+version: 2
+no setting that suppresses or ignores updates
+-- cooldown keys per entry:
+6
+::xpm-ac AC7::
+$ bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-79/scripts/denylist-check.test.sh
+ok   a denied term fails the check
+ok   the term is never printed
+ok   the offending file is named
+ok   matching ignores case
+ok   a proof item's value holding a term fails
+ok   a proof item's value term is never printed
+ok   the content file is named
+ok   a proof item's label holding a term fails
+ok   a proof item's label term is never printed
+ok   the content file is named
+ok   a denied term in a file name fails
+ok   a file name holding a term is not echoed
+ok   a denied term in a content outcome fails
+ok   a content outcome's term is never printed
+ok   a denied term in a content result_line fails
+ok   a content result_line's term is never printed
+ok   a clean tree passes
+ok   a missing denylist fails closed
+ok   an empty denylist fails closed
+ok   a blank-only denylist fails closed
+ok   the local file feeds the check
+ok   the hook may skip when no list exists
+ok   only the named files are scanned
+ok   a named file holding a term fails
+ok   a non-ASCII file name is still scanned
+ok   a denied term in a non-ASCII file name fails
+ok   a non-ASCII file name holding a term is not echoed
+ok   a denied term in a commit message fails
+ok   a message's term is never printed
+ok   the offending commit is named
+ok   commits outside the range are not read
+ok   messages are read only when a range is given
+ok   an unreadable range fails closed
+ok   a denied term in the title fails
+ok   the title's term is never printed
+ok   a clean title passes
+ok   a denied term in the description fails
+ok   the description's term is never printed
+ok   the description is named as the source
+ok   a clean description passes
+ok   an empty description passes
+ok   a denied term in the branch name fails
+ok   the branch name's term is never printed
+ok   the branch name is named as the source
+ok   a clean branch name passes
+ok   an empty branch name passes
+ok   a two-word term joined by separators in the branch name feature/zzq-alpha-zzq-beta-site fails
+ok   a joined term is never printed
+ok   a two-word term joined by separators in the branch name feature/zzq-alpha_zzq-beta fails
+ok   a joined term is never printed
+ok   a two-word term joined by separators in the branch name zzq-alpha/zzq-beta fails
+ok   a joined term is never printed
+ok   a two-word term joined by separators in the branch name fix/ZZQ-ALPHA.ZZQ-BETA fails
+ok   a joined term is never printed
+ok   a hyphenated term written with other separators in the branch name fails
+ok   the two words apart in the branch name pass
+ok   a term made only of separators does not match every branch
+ok   a denied term on a later line of the description fails
+ok   a term only joined by a line break does not match as one word
+ok   metacharacters in the description and branch name pass as plain text
+ok   metacharacters in the description and branch name never execute
+ok   a description starting with a dash is read as text
+ok   a description that looks like an option is read as text
+ok   a padded term still matches
+ok   a padded term is never printed
+ok   a whitespace-only line is dropped, the term still counts
+ok   a Polish term matches its upper-case form
+ok   an unreadable file fails the check
+ok   a term inside a binary file fails
+ok   a binary's term is never printed
+ok   a two-word term split by a line break fails
+ok   a wrapped term is never printed
+ok   any whitespace run between the words still matches
+ok   a term with extra inner spaces still matches
+ok   the two words apart in the text pass
+ok   a term wrapped in a commit message fails
+ok   a named file that does not exist fails closed
+all passed
+exit=0
+37:ok   a denied term in the description fails
+38:ok   the description's term is never printed
+39:ok   the description is named as the source
+40:ok   a clean description passes
+41:ok   an empty description passes
+42:ok   a denied term in the branch name fails
+43:ok   the branch name's term is never printed
+44:ok   the branch name is named as the source
+45:ok   a clean branch name passes
+46:ok   an empty branch name passes
+47:ok   a two-word term joined by separators in the branch name feature/zzq-alpha-zzq-beta-site fails
+49:ok   a two-word term joined by separators in the branch name feature/zzq-alpha_zzq-beta fails
+51:ok   a two-word term joined by separators in the branch name zzq-alpha/zzq-beta fails
+53:ok   a two-word term joined by separators in the branch name fix/ZZQ-ALPHA.ZZQ-BETA fails
+55:ok   a hyphenated term written with other separators in the branch name fails
+56:ok   the two words apart in the branch name pass
+57:ok   a term made only of separators does not match every branch
+58:ok   a denied term on a later line of the description fails
+60:ok   metacharacters in the description and branch name pass as plain text
+61:ok   metacharacters in the description and branch name never execute
+62:ok   a description starting with a dash is read as text
+63:ok   a description that looks like an option is read as text
+129:          DENYLIST_BODY: ${{ github.event.pull_request.body }}
+130:          DENYLIST_BRANCH: ${{ github.head_ref }}
+-- direct: clean text, then denied term in body, then in branch
+denylist-check: clean (1 files)
+exit=0
+denylist-check: denied term in DENYLIST_BODY
+denylist-check: failed; terms are never printed
+exit(body)=1
+denylist-check: denied term in DENYLIST_BRANCH
+denylist-check: failed; terms are never printed
+exit(branch)=1
+::xpm-ac AC8::
+60:ok   metacharacters in the description and branch name pass as plain text
+61:ok   metacharacters in the description and branch name never execute
+62:ok   a description starting with a dash is read as text
+63:ok   a description that looks like an option is read as text
+129:          DENYLIST_BODY: ${{ github.event.pull_request.body }}
+130:          DENYLIST_BRANCH: ${{ github.head_ref }}
+-- any run step interpolating PR text? (expect only env: lines above)
+none
+denylist-check: clean (1 files)
+exit=0
+not executed: marker file absent
+denylist-check: denied term in DENYLIST_BODY
+denylist-check: failed; terms are never printed
+exit(denied+meta)=1
+not executed: marker file absent
