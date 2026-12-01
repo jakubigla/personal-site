@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "PS-91",
+  "ticket": "PS-91",
+  "title": "PS-91 acceptance criteria",
+  "kind": "tooling",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/94/files",
+  "feature_label": "PR #94 diff",
+  "frs": [],
+  "pr": 94,
+  "steps": [
+    {
+      "label": "Apply the merged edge router by hand, following docs/runbooks/infra-change-apply.md steps 1 to 4."
+    },
+    {
+      "label": "Run scripts/restamp-hashed-assets.sh once against the site bucket with your own credentials."
+    },
+    {
+      "label": "Run mise run live:check and confirm it exits 0 with the two 2020 CV paths answering 301 to https://jacops.pl/cv.pdf."
+    },
+    {
+      "label": "Open the latest deploy run's log on main and confirm the invalidation status Completed is printed before the live check step passes."
+    }
+  ],
+  "generated_at": "2026-12-01T08:18:09Z"
+}
