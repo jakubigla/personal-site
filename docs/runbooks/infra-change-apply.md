@@ -71,6 +71,14 @@ scripts/restamp-hashed-assets.sh "$(terraform -chdir=infra/environments/prod out
 
 Run it from the repository root. It prints how many objects it changed. A second run prints 0.
 
+CloudFront keeps serving its edge copies with the old header for up to 24 h, so invalidate them
+before the live check (attended, with your own credentials), and wait for it to reach `Completed`:
+
+```bash
+aws cloudfront create-invalidation --distribution-id "$(terraform -chdir=infra/environments/prod output -raw distribution_id)" --paths '/_astro/*'
+aws cloudfront wait invalidation-completed --distribution-id <same id> --id <invalidation id printed above>
+```
+
 ## 6. Run the live check
 
 From the repository root:

@@ -42,7 +42,7 @@ put() { # key, content type, cache control
   echo "body of $1" >"$work/body"
   aws s3api put-object --bucket "$bucket" --key "$1" --body "$work/body" --content-type "$2" ${3:+--cache-control "$3"} >/dev/null 2>&1
 }
-head() { aws s3api head-object --bucket "$bucket" --key "$1" --query "$2" --output text 2>/dev/null; }
+head_object() { aws s3api head-object --bucket "$bucket" --key "$1" --query "$2" --output text 2>/dev/null; }
 
 put _astro/old.AAA111.js text/javascript "public, max-age=60"
 put _astro/older.BBB222.css text/css ""
@@ -52,12 +52,12 @@ put index.html text/html "public, max-age=300"
 
 "$script" "$bucket" >"$work/out" 2>&1; expect "the re-stamp runs" $?
 for key in _astro/old.AAA111.js _astro/older.BBB222.css _astro/new.CCC333.js _astro/deep/font.DDD444.woff2; do
-  [ "$(head "$key" CacheControl)" = "$immutable" ]; expect "$key carries the immutable header" $?
+  [ "$(head_object "$key" CacheControl)" = "$immutable" ]; expect "$key carries the immutable header" $?
 done
-[ "$(head _astro/old.AAA111.js ContentType)" = "text/javascript" ]; expect "a script keeps its content type" $?
-[ "$(head _astro/older.BBB222.css ContentType)" = "text/css" ]; expect "a stylesheet keeps its content type" $?
-[ "$(head _astro/deep/font.DDD444.woff2 ContentType)" = "font/woff2" ]; expect "a font under a subfolder keeps its content type" $?
-[ "$(head index.html CacheControl)" = "public, max-age=300" ]; expect "a page outside _astro/ is left alone" $?
+[ "$(head_object _astro/old.AAA111.js ContentType)" = "text/javascript" ]; expect "a script keeps its content type" $?
+[ "$(head_object _astro/older.BBB222.css ContentType)" = "text/css" ]; expect "a stylesheet keeps its content type" $?
+[ "$(head_object _astro/deep/font.DDD444.woff2 ContentType)" = "font/woff2" ]; expect "a font under a subfolder keeps its content type" $?
+[ "$(head_object index.html CacheControl)" = "public, max-age=300" ]; expect "a page outside _astro/ is left alone" $?
 [ "$(aws s3 cp "s3://$bucket/_astro/old.AAA111.js" - 2>/dev/null)" = "body of _astro/old.AAA111.js" ]; expect "the content is unchanged" $?
 grep -q "re-stamped 3" "$work/out"; expect "it reports the three it changed" $?
 "$script" "$bucket" >"$work/out2" 2>&1; grep -q "re-stamped 0" "$work/out2"; expect "a second run changes nothing" $?

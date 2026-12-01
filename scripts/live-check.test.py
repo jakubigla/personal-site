@@ -46,8 +46,7 @@ def run(site, **kwargs):
 
 
 class LiveCheck(unittest.TestCase):
-    def failing(self, site, **kwargs):
-        return run(site, **kwargs)
+    failing = staticmethod(run)
 
     def test_conforming_site_passes(self):
         self.assertEqual(run(conforming()), [])
@@ -57,6 +56,27 @@ class LiveCheck(unittest.TestCase):
             site = conforming()
             site["https://jacops.pl/files/jakub_igla_cv.pdf"] = answer
             self.assertTrue(self.failing(site), answer)
+
+    def test_a_301_without_a_location_or_landing_on_www_fails(self):
+        site = conforming()
+        site["https://jacops.pl/files/jakubigla_cv.pdf"] = live.Response(301, {}, b"")
+        self.assertTrue(self.failing(site))
+        site = conforming()
+        site["https://www.jacops.pl/files/jakub_igla_cv.pdf"] = redirect("/cv.pdf")
+        self.assertTrue(self.failing(site))
+        site = conforming()
+        site["https://www.jacops.pl/cv.pdf"] = live.Response(301, {}, b"")
+        self.assertTrue(self.failing(site))
+        site["https://www.jacops.pl/cv.pdf"] = redirect("/cv.pdf")
+        self.assertTrue(self.failing(site))
+        site = conforming()
+        site["https://jacops.pl/files/Old-CV.PDF"] = redirect("/cv.pdf")
+        self.assertEqual(run(site), [])
+
+    def test_current_pdf_must_be_served_as_a_pdf(self):
+        site = conforming()
+        site[CV] = live.Response(200, {"content-type": "text/html"}, b"")
+        self.assertTrue(self.failing(site))
 
     def test_every_pdf_path_on_both_hosts_is_checked(self):
         for url in ("https://jacops.pl/files/jakubigla_cv.pdf", "https://www.jacops.pl/files/jakub_igla_cv.pdf", "https://jacops.pl/files/Old-CV.PDF"):

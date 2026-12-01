@@ -66,8 +66,10 @@ def hashed_assets(page_url, html):
     return {u for u in urls if urlsplit(u).path.startswith("/_astro/")}
 
 
-def _moves_to(response, target):
-    return response.status == 301 and urljoin(target, response.headers.get("location", "")) == target
+def _moves_to(response, url, target):
+    """A 301 whose Location, resolved against the URL that was requested, is exactly the target."""
+    location = response.headers.get("location")
+    return response.status == 301 and bool(location) and urljoin(url, location) == target
 
 
 def run_checks(fetch, domain="jacops.pl", expected_html=None):
@@ -85,15 +87,15 @@ def run_checks(fetch, domain="jacops.pl", expected_html=None):
     for host in (apex, www):
         for path in LEGACY_PATHS:
             answer = get(host + path)
-            if answer and not _moves_to(answer, cv):
+            if answer and not _moves_to(answer, host + path, cv):
                 failures.append(f"{host + path} answered {answer.status} (location {answer.headers.get('location')!r}), want 301 to {cv}")
 
     answer = get(cv)
-    if answer and answer.status != 200:
-        failures.append(f"{cv} answered {answer.status}, want 200 with no redirect")
+    if answer and (answer.status != 200 or not answer.headers.get("content-type", "").startswith("application/pdf")):
+        failures.append(f"{cv} answered {answer.status} with Content-Type {answer.headers.get('content-type')!r}, want 200 application/pdf with no redirect")
 
     answer = get(f"{www}/cv.pdf")
-    if answer and not _moves_to(answer, cv):
+    if answer and not _moves_to(answer, f"{www}/cv.pdf", cv):
         failures.append(f"{www}/cv.pdf answered {answer.status} (location {answer.headers.get('location')!r}), want one 301 to {cv}")
 
     url = f"http://www.{domain}/cv.pdf"
