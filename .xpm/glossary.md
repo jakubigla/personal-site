@@ -82,3 +82,8 @@ _Avoid_: deployment, version, build
 An infrastructure change Jakub runs himself (every Terraform apply and the DNS cut-over); no
 automation performs it.
 _Avoid_: manual deploy, ops step
+
+**Live check**:
+The fixed set of expectations about what the live domain answers (redirects, their hops and cache
+headers), checked at the end of every deploy and by hand after an attended step; a mismatch fails.
+_Avoid_: smoke test, health check, synthetic probe
