@@ -13,8 +13,9 @@ it could read it; package installs come from the lockfile with lifecycle scripts
 release artifact the deploy job publishes is uploaded by a job it needs; and the deploy job's
 post-deploy live check runs after the invalidation wait, directly after a SHA-pinned sparse checkout
 of the run's own commit into a folder of its own, as exactly one command that clears every AWS and
-OIDC credential and runs that folder's script, and no step of the job fetches code, sets later
-steps' environment or unpacks the artifact over that folder (ADR-0018). The role's trust policy
+OIDC credential and runs that folder's script, and no step of the job fetches code, runs a local
+action, sets later steps' environment or unpacks the artifact over that folder, nor do the job's or
+the workflow's env set any key but the few allowed (ADR-0018). The role's trust policy
 gates only on the repository and the main branch, not on a workflow or job, so every workflow file
 is checked: the one that deploys with --require-deploy, every other with --forbid-deploy.
 
@@ -96,6 +97,10 @@ CHECKOUT_STEP_KEYS = {"name", "id", "uses", "with"}
 CHECKOUT_WITH_KEYS = {"persist-credentials", "path", "sparse-checkout", "sparse-checkout-cone-mode", "ref"}
 # A step that writes these files sets the environment or PATH of every later step, the check's included.
 RUNNER_FILES = re.compile(r"\bGITHUB_(ENV|PATH)\b")
+# The env keys the deploy job and the workflow may set for every step: none on the job, and on the
+# workflow only the pinned mise version the build jobs read.
+JOB_ENV_KEYS = frozenset()
+WORKFLOW_ENV_KEYS = frozenset({"MISE_VERSION"})
 NODE_INSTALL = re.compile(r"\bnpm\s+(ci|install|i|add)\b[^\n;&|]*")
 
 
@@ -198,9 +203,20 @@ def live_check_failures(job, workflow=None):
     waited = any("invalidation-completed" in str(s.get("run", "")) for s in steps[:first])
     if not waited:
         bad.append(f"job {DEPLOY!r} runs the live check before the CloudFront invalidation wait")
-    held = [k for k in (job.get("env") or {}) if str(k).upper().startswith("AWS_")]
-    if held:
-        bad.append(f"job {DEPLOY!r} sets {held[0]} for every step, so the live check would hold an AWS credential")
+    # Job and workflow env reach the live check step's shell, where PATH or BASH_ENV would run the
+    # artifact's code before the script; only the keys named here may be set there.
+    for where, node, allowed in ((f"job {DEPLOY!r}", job, JOB_ENV_KEYS), ("the workflow", workflow, WORKFLOW_ENV_KEYS)):
+        env = (node or {}).get("env") if isinstance(node, dict) else None
+        if env is None:
+            continue
+        if not isinstance(env, dict):
+            bad.append(f"{where} sets env from an expression ({env!r}), which could set PATH or BASH_ENV for the live check")
+            continue
+        for key in env:
+            if str(key).upper().startswith("AWS_"):
+                bad.append(f"{where} sets {key} for every step, so the live check would hold an AWS credential")
+            elif key not in allowed:
+                bad.append(f"{where} sets env {key} for every step, the live check's included; " + (f"only {', '.join(sorted(allowed))} may" if allowed else "no key may") + " be set there")
     # A default working directory or shell reaches the live check step without it naming one.
     for where, node in ((f"job {DEPLOY!r}", job), ("the workflow", workflow)):
         for key in ("working-directory", "shell"):
@@ -254,6 +270,10 @@ def live_check_failures(job, workflow=None):
     for i, step in enumerate(steps):
         if i not in live and "run" in step and LIVE_FETCH.search(str(step["run"])):
             bad.append(f"job {DEPLOY!r} fetches code beside the live check script: {str(step['run']).strip().splitlines()[0]}")
+        # A local action is a file of the workspace, which the artifact can supply, and it can write
+        # $GITHUB_ENV or $GITHUB_PATH out of this check's sight.
+        if str(step.get("uses", "")).strip().startswith("./"):
+            bad.append(f"job {DEPLOY!r} uses the local action {step['uses']}, which runs workspace code and can set the live check's environment")
         if "run" in step and RUNNER_FILES.search(str(step["run"])):
             bad.append(f"job {DEPLOY!r} writes $GITHUB_ENV or $GITHUB_PATH, which would set the live check's environment or PATH: {str(step['run']).strip().splitlines()[0]}")
         if str(step.get("uses", "")).startswith("actions/download-artifact@"):

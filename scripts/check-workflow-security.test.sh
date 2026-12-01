@@ -254,6 +254,30 @@ sed -i.bak '/path: site/d' "$work/artifact-no-path.yml"
 write live-job-env "" "" ""
 awk '{print} /^  deploy:/{print "    env:"; print "      AWS_SESSION_TOKEN: x"}' "$work/live-job-env.yml" >"$work/live-job-env2.yml"
 "$check" --require-deploy "$work/live-job-env2.yml" >/dev/null 2>&1; expect "AWS credential in the deploy job env is rejected" 1 $?
+# Job and workflow env reach the live check's shell: BASH_ENV or PATH there would run the artifact's
+# code before the script, so only the allowed keys may be set.
+for case in 'bash|BASH_ENV: site/x.sh' 'path|PATH: site/bin' 'other|SITE_BUCKET: b'; do
+  write "live-job-env-${case%%|*}" "" "" ""
+  awk -v k="${case#*|}" '{print} /^  deploy:/{print "    env:"; print "      " k}' "$work/live-job-env-${case%%|*}.yml" >"$work/live-job-env2-${case%%|*}.yml"
+  "$check" --require-deploy "$work/live-job-env2-${case%%|*}.yml" >/dev/null 2>&1; expect "deploy job env ${case#*|} is rejected" 1 $?
+done
+write live-job-env-expr "" "" ""
+awk '{print} /^  deploy:/{print "    env: ${{ fromJSON(vars.ENV) }}"}' "$work/live-job-env-expr.yml" >"$work/live-job-env2-expr.yml"
+"$check" --require-deploy "$work/live-job-env2-expr.yml" >/dev/null 2>&1; expect "deploy job env from an expression is rejected" 1 $?
+for case in 'path|PATH: site/bin' 'bash|BASH_ENV: site/x.sh' 'aws|AWS_PROFILE: x'; do
+  reject "live-top-env-${case%%|*}" "" "" "env:
+  ${case#*|}"
+done
+write live-top-env-mise "" "" "env:
+  MISE_VERSION: 2026.11.14"
+"$check" --require-deploy "$work/live-top-env-mise.yml" >/dev/null 2>&1; expect "a workflow env of MISE_VERSION passes" 0 $?
+# A local action runs workspace code, the artifact's included, and can write GITHUB_ENV unchecked.
+for case in 'site|./site/act' 'repo|./.github/actions/x'; do
+  reject_live "live-local-action-${case%%|*}" "$inval
+      - uses: ${case#*|}
+$checkout
+$livestep"
+done
 own_sha='          ref: ${{ github.sha }}'
 live_case live-sha-ref "$inval
 $checkout
