@@ -33,7 +33,7 @@ exit=0
 test_live_html_must_be_the_html_the_run_uploaded (__main__.LiveCheck.test_live_html_must_be_the_html_the_run_uploaded) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.000s
+Ran 1 test in 0.001s
 
 OK
 exit=0
@@ -43,7 +43,7 @@ test_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_
 test_a_redirect_is_returned_not_followed (__main__.RealFetch.test_a_redirect_is_returned_not_followed) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.507s
+Ran 3 tests in 0.006s
 
 OK
 exit=0
@@ -52,7 +52,7 @@ test_current_pdf_is_served_without_redirect (__main__.LiveCheck.test_current_pdf
 test_conforming_site_passes (__main__.LiveCheck.test_conforming_site_passes) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 2 tests in 0.001s
 
 OK
 exit=0

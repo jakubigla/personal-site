@@ -20,44 +20,44 @@
    {
     "kind": "cast",
     "path": "media/local/AC1/terminal.cast",
-    "bytes": 1689,
-    "sha256": "8d3d67c49ff4ac191d2cd3f0c623a2e38f978b6e57c74da4749bff1246683942",
+    "bytes": 1696,
+    "sha256": "7fbbccd93b5812cc05a6414e4c0a816d7f59ac5cec5d8d4be05f0e4b15d3806b",
     "status": "ok",
-    "duration_s": 10.3,
-    "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+    "duration_s": 14.6,
+    "commit_sha": "213000b79521f3577333c66c8caafc64ae1b4f1c"
    }
   ],
   "AC2": [
    {
     "kind": "cast",
     "path": "media/local/AC2/terminal.cast",
-    "bytes": 887,
-    "sha256": "134148ff297d6449d19003dcd400176bab7edaa1389dac6f6c0a922e11150798",
+    "bytes": 888,
+    "sha256": "c42f714796f6972dccd3dc220c796859f5acc5a4540b94261caa528fc4d3e0e4",
     "status": "ok",
     "duration_s": 0.5,
-    "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+    "commit_sha": "213000b79521f3577333c66c8caafc64ae1b4f1c"
    }
   ],
   "AC3": [
    {
     "kind": "cast",
     "path": "media/local/AC3/terminal.cast",
-    "bytes": 776,
-    "sha256": "74ee388491c7bc5589fd12fad7e5a48cf7e8b2cdacbebcc01e85e99efac99cb8",
+    "bytes": 800,
+    "sha256": "d000d2cb5328ce9b987abea057e5fcb967c34553da3b770d5ee14555f3885eef",
     "status": "ok",
-    "duration_s": 0.6,
-    "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+    "duration_s": 0.1,
+    "commit_sha": "213000b79521f3577333c66c8caafc64ae1b4f1c"
    }
   ],
   "AC4": [
    {
     "kind": "cast",
     "path": "media/local/AC4/terminal.cast",
-    "bytes": 605,
-    "sha256": "723fd9139620da8bb403c3eb82392813c5708f9a8389dc4ef4c588477f8ba5da",
+    "bytes": 565,
+    "sha256": "c322c8f5e0f2f386c877705a4e43de69fa5522971e5a9037ae49cff5c45d82c6",
     "status": "ok",
     "duration_s": 0.1,
-    "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+    "commit_sha": "213000b79521f3577333c66c8caafc64ae1b4f1c"
    }
   ],
   "AC5": [
@@ -65,10 +65,10 @@
     "kind": "cast",
     "path": "media/local/AC5/terminal.cast",
     "bytes": 629,
-    "sha256": "83aa1c7c3eba2e3e14963222d31626f27106ebb5e0bbebc4e2ac46621bd52598",
+    "sha256": "e8d6d0e942a86106e33b9abbe9ca5971056d53ea4b07ab8039f92f83b9cb9b05",
     "status": "ok",
     "duration_s": 0.1,
-    "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+    "commit_sha": "213000b79521f3577333c66c8caafc64ae1b4f1c"
    }
   ]
  },

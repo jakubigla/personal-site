@@ -5,7 +5,7 @@
   {
    "id": "AC1",
    "text": "Every content-hashed asset served from the live domain carries Cache-Control \"public, max-age=31536000, immutable\", including the hashed assets kept from earlier releases. Hashed assets uploaded before this header was set are re-stamped once with a metadata-replacing copy, so a sample of any hashed asset the live HTML references shows the header. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC10)",
-   "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/ -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/exercise-local.sh",
    "paths": [
     "scripts/restamp-hashed-assets.sh",
     "scripts/restamp-hashed-assets.test.sh",
@@ -13,64 +13,64 @@
     "scripts/live-check.test.py"
    ],
    "raw_artifact": "ok   the S3 stand-in starts\nok   the test bucket is created\nok   the re-stamp runs\nok   _astro/old.AAA111.js carries the immutable header\nok   _astro/older.BBB222.css carries the immutable header\nok   _astro/new.CCC333.js carries the immutable header\nok   _astro/deep/font.DDD444.woff2 carries the immutable header\nok   a script keeps its content type\nok   a stylesheet keeps its content type\nok   a font under a subfolder keeps its content type\nok   a page outside _astro/ is left alone\nok   the content is unchanged\nok   it reports the three it changed\nok   a second run changes nothing\nok   no bucket is a usage error\nexit=0\ntest_every_hashed_asset_the_page_references_is_immutable (__main__.LiveCheck.test_every_hashed_asset_the_page_references_is_immutable) ... ok\ntest_a_page_with_no_hashed_assets_fails_rather_than_passing_empty (__main__.LiveCheck.test_a_page_with_no_hashed_assets_fails_rather_than_passing_empty) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\nexit=0",
-   "no_visual_reason": "script test output, no rendered state",
-   "verdict_reason": "Re-stamp test shows immutable header on old hashed assets with content types kept; live check test requires every referenced hashed asset immutable.",
-   "verdict": "pass"
+   "verdict": "pass",
+   "verdict_reason": "Re-stamp test shows immutable header on old and new hashed assets, content types kept; live check requires every referenced hashed asset immutable.",
+   "no_visual_reason": "script test output, no rendered state"
   },
   {
    "id": "AC2",
    "text": "The deploy run's log shows the CloudFront invalidation reached status Completed before the run reported success. A request to the live domain made right after the run returns the HTML that run uploaded, not the previous release's HTML. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC11)",
-   "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/ -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/exercise-local.sh",
    "paths": [
     "scripts/deploy-invalidate.test.sh",
     ".github/workflows/ci.yml",
     "scripts/live-check.py",
     "scripts/live-check.test.py"
    ],
-   "raw_artifact": "ok   the deploy job has an invalidation step\nok   a completed invalidation passes the step\nok   the log shows the invalidation reached Completed\nok   the status is read after the wait\nok   an invalidation still in progress fails the run\nexit=0\ntest_live_html_must_be_the_html_the_run_uploaded (__main__.LiveCheck.test_live_html_must_be_the_html_the_run_uploaded) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nexit=0",
-   "no_visual_reason": "script test output, no rendered state",
-   "verdict_reason": "Invalidation step test: log shows Completed, in-progress status fails the run; live HTML must match uploaded HTML test ok.",
-   "verdict": "pass"
+   "raw_artifact": "ok   the deploy job has an invalidation step\nok   a completed invalidation passes the step\nok   the log shows the invalidation reached Completed\nok   the status is read after the wait\nok   an invalidation still in progress fails the run\nexit=0\ntest_live_html_must_be_the_html_the_run_uploaded (__main__.LiveCheck.test_live_html_must_be_the_html_the_run_uploaded) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\nexit=0",
+   "verdict": "pass",
+   "verdict_reason": "Invalidation step test shows Completed in log before success, in-progress fails; live-check test requires live HTML equal uploaded HTML.",
+   "no_visual_reason": "script test output, no rendered state"
   },
   {
    "id": "AC3",
    "text": "On the live site, each named 2020 CV path (https://jacops.pl/files/jakub_igla_cv.pdf and https://jacops.pl/files/jakubigla_cv.pdf) and any other request path ending in .pdf (any letter case), apart from /cv.pdf, returns HTTP 301 with Location https://jacops.pl/cv.pdf. This holds for the same paths on www.jacops.pl. A 403 or 404 on any of these paths fails this check. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC6)",
-   "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/ -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/exercise-local.sh",
    "paths": [
     "scripts/live-check.py",
     "scripts/live-check.test.py"
    ],
-   "raw_artifact": "test_every_pdf_path_on_both_hosts_is_checked (__main__.LiveCheck.test_every_pdf_path_on_both_hosts_is_checked) ... ok\ntest_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok\ntest_a_redirect_is_returned_not_followed (__main__.RealFetch.test_a_redirect_is_returned_not_followed) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.507s\n\nOK\nexit=0",
-   "no_visual_reason": "script test output, no rendered state",
-   "verdict_reason": "Live-check tests cover every pdf path on both hosts requiring 301 to /cv.pdf, and redirects are not followed (403/404 fail).",
-   "verdict": "pass"
+   "raw_artifact": "test_every_pdf_path_on_both_hosts_is_checked (__main__.LiveCheck.test_every_pdf_path_on_both_hosts_is_checked) ... ok\ntest_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok\ntest_a_redirect_is_returned_not_followed (__main__.RealFetch.test_a_redirect_is_returned_not_followed) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\nexit=0",
+   "verdict": "pass",
+   "verdict_reason": "Tests show every .pdf path on both hosts checked and non-301 fails; real fetch returns the redirect unfollowed.",
+   "no_visual_reason": "script test output, no rendered state"
   },
   {
    "id": "AC4",
    "text": "A request to https://jacops.pl/cv.pdf returns HTTP 200 with the current CV PDF and no redirect. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC7)",
-   "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/ -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/exercise-local.sh",
    "paths": [
     "scripts/live-check.py",
     "scripts/live-check.test.py"
    ],
-   "raw_artifact": "test_current_pdf_is_served_without_redirect (__main__.LiveCheck.test_current_pdf_is_served_without_redirect) ... ok\ntest_conforming_site_passes (__main__.LiveCheck.test_conforming_site_passes) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\nexit=0",
-   "no_visual_reason": "script test output, no rendered state",
-   "verdict_reason": "Test asserts /cv.pdf is served 200 without redirect; conforming site passes.",
-   "verdict": "pass"
+   "raw_artifact": "test_current_pdf_is_served_without_redirect (__main__.LiveCheck.test_current_pdf_is_served_without_redirect) ... ok\ntest_conforming_site_passes (__main__.LiveCheck.test_conforming_site_passes) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\nexit=0",
+   "verdict": "pass",
+   "verdict_reason": "Tests show /cv.pdf must be 200 with no redirect and a conforming site passes.",
+   "no_visual_reason": "script test output, no rendered state"
   },
   {
    "id": "AC5",
    "text": "The post-deploy live check requests https://jacops.pl/files/jakub_igla_cv.pdf after every deploy and fails the deploy run when the answer is not a 301 to https://jacops.pl/cv.pdf. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC8)",
-   "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+   "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/ -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.xpm/state/evidence/PS-91/exercise-local.sh",
    "paths": [
     "scripts/live-check.py",
     "scripts/live-check.test.py",
     ".github/workflows/ci.yml"
    ],
    "raw_artifact": "test_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok\ntest_a_network_error_is_a_failure_not_a_crash (__main__.LiveCheck.test_a_network_error_is_a_failure_not_a_crash) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\nexit=0",
-   "no_visual_reason": "script test output, no rendered state",
-   "verdict_reason": "Test asserts legacy CV path must be a 301 to the current PDF else the check fails; network error is a failure.",
-   "verdict": "pass"
+   "verdict": "pass",
+   "verdict_reason": "Test shows the legacy CV path must be a 301 to /cv.pdf and a network error fails the check.",
+   "no_visual_reason": "script test output, no rendered state"
   }
  ],
  "summary": {
@@ -81,7 +81,7 @@
   "total": 5
  },
  "branch": "feature/PS-91-every-deploy-live-checks-the-cv",
- "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+ "commit_sha": "213000b79521f3577333c66c8caafc64ae1b4f1c",
  "deployed_sha": null,
  "deploy_run_id": null,
  "run_state": "complete"
