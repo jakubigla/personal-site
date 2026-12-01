@@ -1,0 +1,1 @@
+- Live behaviour already met AC1 (probed: http www -> https www -> apex, 301 each, path kept); the gap was that the deploy live-check proved it only for /cv.pdf, so it now also probes a non-PDF path with a query.
