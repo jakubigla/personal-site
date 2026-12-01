@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "Q1",
+      "topic": "thin-fr",
+      "text": "FR-026 AC5 fails live: https://jacops.pl/files/jakub_igla_cv.pdf answers 403, though main has the edge redirect to /cv.pdf (the merged function and error mapping look not yet applied to the live distribution). What should AC5 require so this cannot pass review again?",
+      "options": [
+        "301 to /cv.pdf on the live site, applied now and checked live after every deploy",
+        "301 to /cv.pdf on the live site, checked once after the fix",
+        "The 404 page is enough for the old URL"
+      ],
+      "recommended": "301 to /cv.pdf on the live site, applied now and checked live after every deploy",
+      "why": "FR-026 AC5 and elicitation 2026-11-27 Q12 (old links reach the current CV); research: a 403 means no edge redirect ran",
+      "touches": [
+        "FR-026"
+      ],
+      "request": "RQ-002",
+      "picture": {
+        "type": "timeline",
+        "steps": [
+          "Edge redirect for the 2020 CV path merged to main (PS-13)",
+          "Old LinkedIn link to /files/jakub_igla_cv.pdf is opened",
+          "Live edge answers 403, not 301",
+          "Nothing checks the live answer, so the gap goes unnoticed"
+        ],
+        "gap": 2,
+        "outcomes": {
+          "301 to /cv.pdf on the live site, applied now and checked live after every deploy": "Jakub applies the router change; a post-deploy check fails the run if the old URL stops answering 301",
+          "301 to /cv.pdf on the live site, checked once after the fix": "Fixed now; a later drift would again go unnoticed until someone clicks the link",
+          "The 404 page is enough for the old URL": "AC5 is rewritten to a 404; old shared links stop reaching the CV"
+        }
+      },
+      "answer": "301 to /cv.pdf on the live site, applied now and checked live after every deploy"
+    },
+    {
+      "id": "Q2",
+      "topic": "nfr-gap",
+      "area": "portability-and-deployment",
+      "text": "Site files deploy on merge, but edge function and distribution changes merged after the first attended apply have no stated path to the live edge, so live drifted from main (the CV redirect). How should an infra change reach live?",
+      "options": [
+        "Jakub applies each merged infra change by hand; its ticket is done only after the apply and a live check pass",
+        "Attended apply as above, plus a CI check that flags main infra not yet applied",
+        "CI applies infra changes on merge to main"
+      ],
+      "recommended": "Jakub applies each merged infra change by hand; its ticket is done only after the apply and a live check pass",
+      "why": "ADR-0010 keeps every apply attended and CI without infra credentials; NFR-022; research: function changes do nothing until applied and published",
+      "touches": [
+        "NFR-new"
+      ],
+      "request": "RQ-002",
+      "picture": {
+        "type": "coverage",
+        "rows": [
+          {
+            "area": "Site files build and deploy on merge to main",
+            "covered": true,
+            "by": "NFR-021"
+          },
+          {
+            "area": "All hosting infrastructure defined in Terraform",
+            "covered": true,
+            "by": "NFR-020"
+          },
+          {
+            "area": "First apply and DNS cut-over attended",
+            "covered": true,
+            "by": "NFR-022"
+          },
+          {
+            "area": "Infra changes merged after the first apply reach the live edge",
+            "covered": false,
+            "risk": "merged redirects and headers never go live, as with the old CV URL answering 403"
+          }
+        ]
+      },
+      "answer": "Jakub applies each merged infra change by hand; its ticket is done only after the apply and a live check pass"
+    },
+    {
+      "id": "Q3",
+      "topic": "nfr-gap",
+      "area": "observability",
+      "text": "Nothing checks the live edge after a deploy: legacy CV redirect, www redirect hops and the HTML and hashed-asset cache headers were found by hand. Should a check run after each deploy?",
+      "options": [
+        "A post-deploy step in the deploy job requests those URLs and fails the run, emailing Jakub, on a mismatch",
+        "A manual checklist in the runbook after each deploy or apply",
+        "No live check; rely on noticing"
+      ],
+      "recommended": "A post-deploy step in the deploy job requests those URLs and fails the run, emailing Jakub, on a mismatch",
+      "why": "research NFR checklist marks observability a gap; NFR-032 AC2 already emails a failed deploy run, and a one-off post-deploy step is not the scheduled probe NFR-032 AC3 forbids",
+      "touches": [
+        "NFR-new",
+        "NFR-032"
+      ],
+      "request": "RQ-002",
+      "picture": {
+        "type": "coverage",
+        "rows": [
+          {
+            "area": "Email when a deploy run fails",
+            "covered": true,
+            "by": "NFR-032"
+          },
+          {
+            "area": "Availability read from CloudFront 5xx metrics",
+            "covered": true,
+            "by": "NFR-030"
+          },
+          {
+            "area": "Live check of legacy redirects, redirect hops and cache headers after a deploy",
+            "covered": false,
+            "risk": "a broken redirect or cache header stays live until a visitor or the PO finds it"
+          }
+        ]
+      },
+      "answer": "A post-deploy step in the deploy job requests those URLs and fails the run, emailing Jakub, on a mismatch"
+    },
+    {
+      "id": "Q4",
+      "topic": "thin-fr",
+      "text": "FR-025 AC7 (the request's hashed-asset cache header check): the deploy sync sets Cache-Control only on files it uploads, so hashed assets kept from earlier releases may carry an older header. Which assets must AC7 hold for?",
+      "options": [
+        "Every hashed asset served live, with older ones re-stamped once",
+        "Only the hashed assets uploaded by the latest deploy"
+      ],
+      "recommended": "Every hashed asset served live, with older ones re-stamped once",
+      "why": "research: a CLI sync only applies --cache-control to objects it transfers; ADR-0011 keeps every earlier release's hashed assets",
+      "touches": [
+        "FR-025"
+      ],
+      "request": "RQ-002",
+      "picture": {
+        "type": "timeline",
+        "steps": [
+          "An early release uploads hashed assets",
+          "Later deploys sync; unchanged assets are not re-copied",
+          "Old assets keep whatever Cache-Control they were uploaded with",
+          "A live AC7 check samples one of those old assets"
+        ],
+        "gap": 2,
+        "outcomes": {
+          "Every hashed asset served live, with older ones re-stamped once": "One metadata re-copy of the old assets, then every live sample shows immutable",
+          "Only the hashed assets uploaded by the latest deploy": "No change; the check samples only files from the newest release"
+        }
+      },
+      "answer": "Every hashed asset served live, with older ones re-stamped once"
+    },
+    {
+      "id": "Q5",
+      "topic": "thin-fr",
+      "text": "FR-025 AC6 (the request's awaited invalidation check): what evidence shows it is met on the live site?",
+      "options": [
+        "The deploy run shows the invalidation completed before it reported success, and the new HTML is served right after the run",
+        "The deploy run log alone"
+      ],
+      "recommended": "The deploy run shows the invalidation completed before it reported success, and the new HTML is served right after the run",
+      "why": "FR-025 AC6 and AC5 (live within 10 min); the request reports the 12:45 deploy was served",
+      "touches": [
+        "FR-025"
+      ],
+      "request": "RQ-002",
+      "answer": "The deploy run shows the invalidation completed before it reported success, and the new HTML is served right after the run"
+    },
+    {
+      "id": "Q6",
+      "topic": "thin-fr",
+      "text": "FR-029 AC3: http://www.jacops.pl/ takes two 301 hops (HTTPS first, then the apex). AC3 sets no hop limit. What should it say?",
+      "options": [
+        "At most two 301 hops, ending on https://jacops.pl/ with the path kept",
+        "Exactly one 301 straight to https://jacops.pl/"
+      ],
+      "recommended": "At most two 301 hops, ending on https://jacops.pl/ with the path kept",
+      "why": "RQ-002: the PO says two hops are fine if it ends on the https apex; research: one hop needs an edge function to replace the HTTPS redirect",
+      "touches": [
+        "FR-029"
+      ],
+      "request": "RQ-002",
+      "picture": {
+        "type": "timeline",
+        "steps": [
+          "Visitor opens http://www.jacops.pl/cv.pdf",
+          "Edge 301 to https://www.jacops.pl/cv.pdf (HTTPS policy)",
+          "Router 301 to https://jacops.pl/cv.pdf",
+          "AC3 names no hop limit"
+        ],
+        "gap": 3,
+        "outcomes": {
+          "At most two 301 hops, ending on https://jacops.pl/ with the path kept": "Passes as live today; no infra change",
+          "Exactly one 301 straight to https://jacops.pl/": "An edge function rewrites scheme and host in one 301, with a test that HTTPS stays enforced"
+        }
+      },
+      "answer": "At most two 301 hops, ending on https://jacops.pl/ with the path kept"
+    },
+    {
+      "id": "Q7",
+      "topic": "thin-fr",
+      "text": "FR-026 AC5 names only the 2020 CV PDF's old URL. Main redirects the named 2020 paths and also any other .pdf path to /cv.pdf. Which old URLs should AC5 cover?",
+      "options": [
+        "The named 2020 paths plus any other .pdf path, as built",
+        "Only the named 2020 paths; other .pdf paths get the 404 page"
+      ],
+      "recommended": "The named 2020 paths plus any other .pdf path, as built",
+      "why": "FR-026 notes (Jakub confirms the 2020 path); the hosting module's legacy_cv_paths list and catch-all .pdf rule",
+      "touches": [
+        "FR-026"
+      ],
+      "request": "RQ-002",
+      "answer": "The named 2020 paths plus any other .pdf path, as built"
+    },
+    {
+      "id": "Q8",
+      "topic": "nfr-gap",
+      "areas": [
+        "privacy-and-compliance",
+        "scalability",
+        "data-retention-and-backup",
+        "accessibility",
+        "internationalisation"
+      ],
+      "text": "Confirm these areas do not apply to this request (redirects, cache headers and the live deploy path): privacy and compliance, scalability, data retention and backup, accessibility, internationalisation.",
+      "options": [
+        "Confirm none apply",
+        "Some apply (name them)"
+      ],
+      "recommended": "Confirm none apply",
+      "why": "research NFR checklist: no personal data, no load change, no stored data, no page content or locale change",
+      "touches": [
+        "NFR-new"
+      ],
+      "request": "RQ-002",
+      "answer": "Confirm none apply"
+    }
+  ]
+}

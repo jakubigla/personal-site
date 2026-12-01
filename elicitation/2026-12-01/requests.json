@@ -1,0 +1,12 @@
+{
+  "requests": [
+    "RQ-002"
+  ],
+  "involve": false,
+  "someday_only": false,
+  "about": [
+    "FR-025",
+    "FR-026",
+    "FR-029"
+  ]
+}
