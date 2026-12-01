@@ -10,7 +10,9 @@ pinned by commit SHA; the client-name denylist secret (DENYLIST) reaches only jo
 nothing, run on a fresh GitHub-hosted machine, use no action but checkout and download-artifact,
 run only bash or sh scripts and hold no OIDC token, since anything installed or left behind beside
 it could read it; package installs come from the lockfile with lifecycle scripts off; and the
-release artifact the deploy job publishes is uploaded by a job it needs. The role's trust policy
+release artifact the deploy job publishes is uploaded by a job it needs; and the deploy job's
+post-deploy live check runs after the invalidation wait, from a SHA-pinned sparse checkout of the
+run's own commit, with every AWS and OIDC credential cleared and nothing installed (ADR-0018). The role's trust policy
 gates only on the repository and the main branch, not on a workflow or job, so every workflow file
 is checked: the one that deploys with --require-deploy, every other with --forbid-deploy.
 
@@ -55,6 +57,21 @@ HOSTED_LABEL = re.compile(r"^ubuntu-(latest|\d{2}\.\d{2}(-arm)?)$")
 # runner expands `${{ }}` before the shell parses it, so these must reach a step through env only.
 UNTRUSTED = re.compile(
     r"\$\{\{[^}]*\b(github\.event\.pull_request\.(title|body|head\.ref)|github\.head_ref)\b[^}]*\}\}"
+)
+# The deploy job's live check: a script of this repo, run after the invalidation wait.
+LIVE_CHECK = "scripts/live-check.py"
+# What a step running beside the deploy role could use or fetch the script with. Cleared with
+# `env -u` so the check sees plain unauthenticated requests only.
+LIVE_CLEARED = (
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_SESSION_TOKEN",
+    "AWS_PROFILE",
+    "ACTIONS_ID_TOKEN_REQUEST_TOKEN",
+    "ACTIONS_ID_TOKEN_REQUEST_URL",
+)
+LIVE_FETCH = re.compile(
+    r"\b(curl|wget|gh|uvx?|pipx?|pip3|npm|npx|pnpm|yarn|apt|apt-get|brew|gem|cargo|mise)\b|\bgit\s+(clone|fetch|pull|archive)\b"
 )
 NODE_INSTALL = re.compile(r"\bnpm\s+(ci|install|i|add)\b[^\n;&|]*")
 
@@ -124,6 +141,51 @@ def foreign_scripts(run, base):
             yield cmd
 
 
+def live_check_failures(job):
+    """The live check step runs the checked-out script after the invalidation wait, with the AWS and
+    OIDC credentials cleared, and installs or fetches nothing."""
+    bad = []
+    steps = steps_of(job)
+    live = [i for i, s in enumerate(steps) if LIVE_CHECK in str(s.get("run", ""))]
+    if not live:
+        return [f"job {DEPLOY!r} has no step running {LIVE_CHECK}, so nothing checks the live site after a deploy"]
+    first = live[0]
+    waited = any("invalidation-completed" in str(s.get("run", "")) for s in steps[:first])
+    if not waited:
+        bad.append(f"job {DEPLOY!r} runs the live check before the CloudFront invalidation wait")
+    held = [k for k in (job.get("env") or {}) if str(k).upper().startswith("AWS_")]
+    if held:
+        bad.append(f"job {DEPLOY!r} sets {held[0]} for every step, so the live check would hold an AWS credential")
+    for i in live:
+        step = steps[i]
+        run = str(step["run"])
+        if any(str(k).upper().startswith("AWS_") for k in (step.get("env") or {})):
+            bad.append("the live check step has an AWS credential in its environment")
+        if str(step.get("continue-on-error", "")).lower() == "true":
+            bad.append("the live check step has continue-on-error, so a mismatch would not fail the run")
+        if not re.search(r"\benv\b", run):
+            bad.append("the live check step does not clear its credentials with env -u")
+        for name in LIVE_CLEARED:
+            if not re.search(rf"\s-u\s+{name}\b", run):
+                bad.append(f"the live check step does not clear {name} (env -u {name})")
+        if LIVE_FETCH.search(run) or INSTALL.search(run):
+            bad.append(f"the live check step installs or fetches code: {run.strip().splitlines()[0]}")
+    checkouts = [s for s in steps[:first] if str(s.get("uses", "")).startswith("actions/checkout@")]
+    if not checkouts:
+        bad.append(f"job {DEPLOY!r} does not check out the script the live check runs; it must be a sparse checkout of the run's own commit")
+    for step in checkouts:
+        with_ = step.get("with") or {}
+        if LIVE_CHECK not in str(with_.get("sparse-checkout", "")).split():
+            bad.append(f"the checkout before the live check is not a sparse checkout of {LIVE_CHECK}")
+        if str(with_.get("ref", "${{ github.sha }}")).strip() != "${{ github.sha }}":
+            bad.append(f"the checkout before the live check fetches {with_.get('ref')!r}, not the run's own commit")
+        if with_.get("repository"):
+            bad.append(f"the checkout before the live check fetches another repository ({with_['repository']})")
+        if with_.get("persist-credentials") is not False:
+            bad.append("the checkout before the live check leaves its token in the workspace (persist-credentials must be false)")
+    return bad
+
+
 def denylist_failures(workflow, tasks, base="."):
     """The DENYLIST secret may sit only in a job that installs nothing, runs on a fresh
     GitHub-hosted machine, uses no action but checkout and download-artifact, runs only shell
@@ -183,6 +245,8 @@ def check(workflow, tasks, require_deploy, forbid_deploy=False, base="."):
                 bad.append(f"job {DEPLOY!r} deletes from the bucket, which would remove hashed assets: {run.strip().splitlines()[0]}")
             if re.search(r"--delete\b", run) and not SCOPED.search(run):
                 bad.append(f"job {DEPLOY!r} syncs with --delete without excluding _astro/*, which would remove hashed assets: {run.strip().splitlines()[0]}")
+        if require_deploy or any(LIVE_CHECK in r for r in runs_of(deploy)):
+            bad += live_check_failures(deploy)
         needs = deploy.get("needs", [])
         needs = [needs] if isinstance(needs, str) else needs
         wanted = {str(s.get("with", {}).get("name")) for s in steps_of(deploy) if str(s.get("uses", "")).startswith("actions/download-artifact@")}
