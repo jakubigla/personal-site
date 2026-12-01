@@ -30,6 +30,8 @@ def conforming():
     site[CV] = live.Response(200, {"content-type": "application/pdf"}, b"")
     site["https://www.jacops.pl/cv.pdf"] = redirect(CV)
     site["http://www.jacops.pl/cv.pdf"] = redirect("https://www.jacops.pl/cv.pdf")
+    site["http://www.jacops.pl/about?ref=live"] = redirect("https://www.jacops.pl/about?ref=live")
+    site["https://www.jacops.pl/about?ref=live"] = redirect("https://jacops.pl/about?ref=live")
     site["https://jacops.pl/"] = live.Response(200, {"cache-control": "public, max-age=300"}, HOME)
     for name in ("app.AAA111.css", "app.BBB222.js", "pic.CCC333.webp"):
         site[f"https://jacops.pl/_astro/{name}"] = live.Response(200, {"cache-control": IMMUTABLE}, b"")
@@ -100,6 +102,20 @@ class LiveCheck(unittest.TestCase):
         site["http://jacops.pl/cv.pdf"] = redirect("https://jacops.pl/cv.pdf")
         self.assertEqual(run(site), [])
         site["http://jacops.pl/cv.pdf"] = redirect("https://www.jacops.pl/cv.pdf")
+        self.assertTrue(self.failing(site))
+
+    def test_plain_http_www_link_keeps_its_path_and_query_to_the_apex(self):
+        site = conforming()
+        site["https://www.jacops.pl/about?ref=live"] = redirect("https://jacops.pl/about")
+        self.assertTrue(self.failing(site))
+        site = conforming()
+        site["https://www.jacops.pl/about?ref=live"] = redirect("https://jacops.pl/")
+        self.assertTrue(self.failing(site))
+        site = conforming()
+        site["http://www.jacops.pl/about?ref=live"] = redirect("https://jacops.pl/about?ref=live")
+        self.assertEqual(run(site), [])
+        site["http://www.jacops.pl/about?ref=live"] = redirect("https://www.jacops.pl/about?ref=live")
+        site["https://www.jacops.pl/about?ref=live"] = redirect("https://www.jacops.pl/about?ref=live")
         self.assertTrue(self.failing(site))
 
     def test_home_page_is_cached_for_at_most_five_minutes(self):

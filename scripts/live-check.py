@@ -21,6 +21,8 @@ IMMUTABLE = "public, max-age=31536000, immutable"
 # The two known 2020 paths, and an unlisted one in capitals: any other path ending in .pdf redirects.
 LEGACY_PATHS = ("/files/jakub_igla_cv.pdf", "/files/jakubigla_cv.pdf", "/files/Old-CV.PDF")
 TIMEOUT_SECONDS = 20
+# A non-PDF path with a query: the router must keep both when it sends www to the apex.
+PROBE = "/about?ref=live"
 
 
 class Response(NamedTuple):
@@ -98,19 +100,21 @@ def run_checks(fetch, domain="jacops.pl", expected_html=None):
     if answer and not _moves_to(answer, f"{www}/cv.pdf", cv):
         failures.append(f"{www}/cv.pdf answered {answer.status} (location {answer.headers.get('location')!r}), want one 301 to {cv}")
 
-    url = f"http://www.{domain}/cv.pdf"
-    for _ in range(2):
-        answer = get(url)
-        if answer is None:
-            break
-        if answer.status != 301:
-            failures.append(f"{url} answered {answer.status}, want a 301 on the way to {cv}")
-            break
-        url = urljoin(url, answer.headers.get("location", ""))
-        if url == cv:
-            break
-    else:
-        failures.append(f"http://www.{domain}/cv.pdf did not reach {cv} in two 301 hops (stopped at {url})")
+    # A plain-http www link goes HTTPS first, then the apex; the path and query survive both hops.
+    for tail, target in (("/cv.pdf", cv), (PROBE, f"{apex}{PROBE}")):
+        url = f"http://www.{domain}{tail}"
+        for _ in range(2):
+            answer = get(url)
+            if answer is None:
+                break
+            if answer.status != 301:
+                failures.append(f"{url} answered {answer.status}, want a 301 on the way to {target}")
+                break
+            url = urljoin(url, answer.headers.get("location", ""))
+            if url == target:
+                break
+        else:
+            failures.append(f"http://www.{domain}{tail} did not reach {target} in two 301 hops (stopped at {url})")
 
     home = get(f"{apex}/", "GET")
     if home:
