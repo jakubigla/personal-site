@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "surface": "local",
+ "head": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+ "sealed_at": "2026-12-01T08:17:25Z",
+ "files": [
+  {
+   "path": "media/local/AC6/terminal.cast",
+   "kind": "cast",
+   "ac": "AC6",
+   "sha256": "970b66f3c5902cadf3fc106a82a2e7da3ab3981ed1fd1174c1ab14c4c5fde27f",
+   "bytes": 8597,
+   "recorder": "asciinema==2.4.0",
+   "head": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+   "sealed_at": "2026-12-01T08:11:11Z",
+   "duration_s": 8.6
+  },
+  {
+   "path": "media/local/AC1/terminal.cast",
+   "kind": "cast",
+   "ac": "AC1",
+   "sha256": "8d3d67c49ff4ac191d2cd3f0c623a2e38f978b6e57c74da4749bff1246683942",
+   "bytes": 1689,
+   "recorder": "asciinema==2.4.0",
+   "head": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+   "sealed_at": "2026-12-01T08:17:25Z",
+   "duration_s": 10.3
+  },
+  {
+   "path": "media/local/AC2/terminal.cast",
+   "kind": "cast",
+   "ac": "AC2",
+   "sha256": "134148ff297d6449d19003dcd400176bab7edaa1389dac6f6c0a922e11150798",
+   "bytes": 887,
+   "recorder": "asciinema==2.4.0",
+   "head": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+   "sealed_at": "2026-12-01T08:17:25Z",
+   "duration_s": 0.5
+  },
+  {
+   "path": "media/local/AC3/terminal.cast",
+   "kind": "cast",
+   "ac": "AC3",
+   "sha256": "74ee388491c7bc5589fd12fad7e5a48cf7e8b2cdacbebcc01e85e99efac99cb8",
+   "bytes": 776,
+   "recorder": "asciinema==2.4.0",
+   "head": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+   "sealed_at": "2026-12-01T08:17:25Z",
+   "duration_s": 0.6
+  },
+  {
+   "path": "media/local/AC4/terminal.cast",
+   "kind": "cast",
+   "ac": "AC4",
+   "sha256": "723fd9139620da8bb403c3eb82392813c5708f9a8389dc4ef4c588477f8ba5da",
+   "bytes": 605,
+   "recorder": "asciinema==2.4.0",
+   "head": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+   "sealed_at": "2026-12-01T08:17:25Z",
+   "duration_s": 0.1
+  },
+  {
+   "path": "media/local/AC5/terminal.cast",
+   "kind": "cast",
+   "ac": "AC5",
+   "sha256": "83aa1c7c3eba2e3e14963222d31626f27106ebb5e0bbebc4e2ac46621bd52598",
+   "bytes": 629,
+   "recorder": "asciinema==2.4.0",
+   "head": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+   "sealed_at": "2026-12-01T08:17:25Z",
+   "duration_s": 0.1
+  }
+ ],
+ "not_recorded": []
+}

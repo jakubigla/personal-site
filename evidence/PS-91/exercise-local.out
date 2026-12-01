@@ -1,0 +1,67 @@
+::xpm-ac AC1::
+ok   the S3 stand-in starts
+ok   the test bucket is created
+ok   the re-stamp runs
+ok   _astro/old.AAA111.js carries the immutable header
+ok   _astro/older.BBB222.css carries the immutable header
+ok   _astro/new.CCC333.js carries the immutable header
+ok   _astro/deep/font.DDD444.woff2 carries the immutable header
+ok   a script keeps its content type
+ok   a stylesheet keeps its content type
+ok   a font under a subfolder keeps its content type
+ok   a page outside _astro/ is left alone
+ok   the content is unchanged
+ok   it reports the three it changed
+ok   a second run changes nothing
+ok   no bucket is a usage error
+exit=0
+test_every_hashed_asset_the_page_references_is_immutable (__main__.LiveCheck.test_every_hashed_asset_the_page_references_is_immutable) ... ok
+test_a_page_with_no_hashed_assets_fails_rather_than_passing_empty (__main__.LiveCheck.test_a_page_with_no_hashed_assets_fails_rather_than_passing_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+exit=0
+::xpm-ac AC2::
+ok   the deploy job has an invalidation step
+ok   a completed invalidation passes the step
+ok   the log shows the invalidation reached Completed
+ok   the status is read after the wait
+ok   an invalidation still in progress fails the run
+exit=0
+test_live_html_must_be_the_html_the_run_uploaded (__main__.LiveCheck.test_live_html_must_be_the_html_the_run_uploaded) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0
+::xpm-ac AC3::
+test_every_pdf_path_on_both_hosts_is_checked (__main__.LiveCheck.test_every_pdf_path_on_both_hosts_is_checked) ... ok
+test_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok
+test_a_redirect_is_returned_not_followed (__main__.RealFetch.test_a_redirect_is_returned_not_followed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.507s
+
+OK
+exit=0
+::xpm-ac AC4::
+test_current_pdf_is_served_without_redirect (__main__.LiveCheck.test_current_pdf_is_served_without_redirect) ... ok
+test_conforming_site_passes (__main__.LiveCheck.test_conforming_site_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+exit=0
+::xpm-ac AC5::
+test_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok
+test_a_network_error_is_a_failure_not_a_crash (__main__.LiveCheck.test_a_network_error_is_a_failure_not_a_crash) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+exit=0

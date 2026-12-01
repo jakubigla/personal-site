@@ -1,0 +1,258 @@
+{
+  "ticket_key": "PS-91",
+  "branch": "feature/PS-91-every-deploy-live-checks-the-cv",
+  "local_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+  "nonprd_sha": null,
+  "captured": "2026-12-01T08:17:39Z",
+  "exercisers_dispatched": [
+    "local"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "verdict": "not_run"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "Every content-hashed asset served from the live domain carries Cache-Control \"public, max-age=31536000, immutable\", including the hashed assets kept from earlier releases. Hashed assets uploaded before this header was set are re-stamped once with a metadata-replacing copy, so a sample of any hashed asset the live HTML references shows the header. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC10)",
+        "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+        "paths": [
+          "scripts/restamp-hashed-assets.sh",
+          "scripts/restamp-hashed-assets.test.sh",
+          "scripts/live-check.py",
+          "scripts/live-check.test.py"
+        ],
+        "raw_artifact": "ok   the S3 stand-in starts\nok   the test bucket is created\nok   the re-stamp runs\nok   _astro/old.AAA111.js carries the immutable header\nok   _astro/older.BBB222.css carries the immutable header\nok   _astro/new.CCC333.js carries the immutable header\nok   _astro/deep/font.DDD444.woff2 carries the immutable header\nok   a script keeps its content type\nok   a stylesheet keeps its content type\nok   a font under a subfolder keeps its content type\nok   a page outside _astro/ is left alone\nok   the content is unchanged\nok   it reports the three it changed\nok   a second run changes nothing\nok   no bucket is a usage error\nexit=0\ntest_every_hashed_asset_the_page_references_is_immutable (__main__.LiveCheck.test_every_hashed_asset_the_page_references_is_immutable) ... ok\ntest_a_page_with_no_hashed_assets_fails_rather_than_passing_empty (__main__.LiveCheck.test_a_page_with_no_hashed_assets_fails_rather_than_passing_empty) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\nexit=0",
+        "no_visual_reason": "script test output, no rendered state",
+        "verdict_reason": "Re-stamp test shows immutable header on old hashed assets with content types kept; live check test requires every referenced hashed asset immutable.",
+        "verdict": "pass",
+        "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC1/terminal.cast",
+            "bytes": 1689,
+            "sha256": "8d3d67c49ff4ac191d2cd3f0c623a2e38f978b6e57c74da4749bff1246683942",
+            "status": "ok",
+            "duration_s": 10.3,
+            "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Every content-hashed asset served from the live domain carries Cache-Control \"public, max-age=31536000, immutable\", including the hashed assets kept from earlier releases. Hashed assets uploaded before this header was set are re-stamped once with a metadata-replacing copy, so a sample of any hashed asset the live HTML references shows the header. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC10)"
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "verdict": "not_run"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "The deploy run's log shows the CloudFront invalidation reached status Completed before the run reported success. A request to the live domain made right after the run returns the HTML that run uploaded, not the previous release's HTML. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC11)",
+        "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+        "paths": [
+          "scripts/deploy-invalidate.test.sh",
+          ".github/workflows/ci.yml",
+          "scripts/live-check.py",
+          "scripts/live-check.test.py"
+        ],
+        "raw_artifact": "ok   the deploy job has an invalidation step\nok   a completed invalidation passes the step\nok   the log shows the invalidation reached Completed\nok   the status is read after the wait\nok   an invalidation still in progress fails the run\nexit=0\ntest_live_html_must_be_the_html_the_run_uploaded (__main__.LiveCheck.test_live_html_must_be_the_html_the_run_uploaded) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\nexit=0",
+        "no_visual_reason": "script test output, no rendered state",
+        "verdict_reason": "Invalidation step test: log shows Completed, in-progress status fails the run; live HTML must match uploaded HTML test ok.",
+        "verdict": "pass",
+        "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC2/terminal.cast",
+            "bytes": 887,
+            "sha256": "134148ff297d6449d19003dcd400176bab7edaa1389dac6f6c0a922e11150798",
+            "status": "ok",
+            "duration_s": 0.5,
+            "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The deploy run's log shows the CloudFront invalidation reached status Completed before the run reported success. A request to the live domain made right after the run returns the HTML that run uploaded, not the previous release's HTML. ([FR-025](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-025.md) AC11)"
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "verdict": "not_run"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "On the live site, each named 2020 CV path (https://jacops.pl/files/jakub_igla_cv.pdf and https://jacops.pl/files/jakubigla_cv.pdf) and any other request path ending in .pdf (any letter case), apart from /cv.pdf, returns HTTP 301 with Location https://jacops.pl/cv.pdf. This holds for the same paths on www.jacops.pl. A 403 or 404 on any of these paths fails this check. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC6)",
+        "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+        "paths": [
+          "scripts/live-check.py",
+          "scripts/live-check.test.py"
+        ],
+        "raw_artifact": "test_every_pdf_path_on_both_hosts_is_checked (__main__.LiveCheck.test_every_pdf_path_on_both_hosts_is_checked) ... ok\ntest_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok\ntest_a_redirect_is_returned_not_followed (__main__.RealFetch.test_a_redirect_is_returned_not_followed) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.507s\n\nOK\nexit=0",
+        "no_visual_reason": "script test output, no rendered state",
+        "verdict_reason": "Live-check tests cover every pdf path on both hosts requiring 301 to /cv.pdf, and redirects are not followed (403/404 fail).",
+        "verdict": "pass",
+        "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC3/terminal.cast",
+            "bytes": 776,
+            "sha256": "74ee388491c7bc5589fd12fad7e5a48cf7e8b2cdacbebcc01e85e99efac99cb8",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "On the live site, each named 2020 CV path (https://jacops.pl/files/jakub_igla_cv.pdf and https://jacops.pl/files/jakubigla_cv.pdf) and any other request path ending in .pdf (any letter case), apart from /cv.pdf, returns HTTP 301 with Location https://jacops.pl/cv.pdf. This holds for the same paths on www.jacops.pl. A 403 or 404 on any of these paths fails this check. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC6)"
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "verdict": "not_run"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "A request to https://jacops.pl/cv.pdf returns HTTP 200 with the current CV PDF and no redirect. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC7)",
+        "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+        "paths": [
+          "scripts/live-check.py",
+          "scripts/live-check.test.py"
+        ],
+        "raw_artifact": "test_current_pdf_is_served_without_redirect (__main__.LiveCheck.test_current_pdf_is_served_without_redirect) ... ok\ntest_conforming_site_passes (__main__.LiveCheck.test_conforming_site_passes) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\nexit=0",
+        "no_visual_reason": "script test output, no rendered state",
+        "verdict_reason": "Test asserts /cv.pdf is served 200 without redirect; conforming site passes.",
+        "verdict": "pass",
+        "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC4/terminal.cast",
+            "bytes": 605,
+            "sha256": "723fd9139620da8bb403c3eb82392813c5708f9a8389dc4ef4c588477f8ba5da",
+            "status": "ok",
+            "duration_s": 0.1,
+            "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A request to https://jacops.pl/cv.pdf returns HTTP 200 with the current CV PDF and no redirect. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC7)"
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "verdict": "not_run"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "The post-deploy live check requests https://jacops.pl/files/jakub_igla_cv.pdf after every deploy and fails the deploy run when the answer is not a 301 to https://jacops.pl/cv.pdf. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC8)",
+        "command": "xpm evidence record --surface local -- bash exercise-local.sh",
+        "paths": [
+          "scripts/live-check.py",
+          "scripts/live-check.test.py",
+          ".github/workflows/ci.yml"
+        ],
+        "raw_artifact": "test_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok\ntest_a_network_error_is_a_failure_not_a_crash (__main__.LiveCheck.test_a_network_error_is_a_failure_not_a_crash) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\nexit=0",
+        "no_visual_reason": "script test output, no rendered state",
+        "verdict_reason": "Test asserts legacy CV path must be a 301 to the current PDF else the check fails; network error is a failure.",
+        "verdict": "pass",
+        "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC5/terminal.cast",
+            "bytes": 629,
+            "sha256": "83aa1c7c3eba2e3e14963222d31626f27106ebb5e0bbebc4e2ac46621bd52598",
+            "status": "ok",
+            "duration_s": 0.1,
+            "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The post-deploy live check requests https://jacops.pl/files/jakub_igla_cv.pdf after every deploy and fails the deploy run when the answer is not a 301 to https://jacops.pl/cv.pdf. ([FR-026](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-026.md) AC8)"
+    },
+    {
+      "id": "AC6",
+      "web": {
+        "display_name": "Web",
+        "verdict": "not_run"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "Negative: the live check step in the deploy job runs with the AWS credentials cleared and installs nothing; a deploy job that runs the live check with an AWS credential in its environment, installs a package, or fetches the script from anything but a SHA-pinned sparse checkout of its own commit is refused by the workflow security check in CI. (NFR-033 AC2)",
+        "command": "xpm evidence record --surface local --evidence-dir .xpm/state/evidence/PS-91/ -- bash .xpm/state/evidence/PS-91/exercise-local.sh",
+        "paths": [
+          "scripts/check-workflow-security.py",
+          "scripts/check-workflow-security.test.sh",
+          ".github/workflows/ci.yml"
+        ],
+        "raw_artifact": "::xpm-ac AC6::\n--- real workflow passes the checker\n/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-91/.github/workflows/ci.yml: only deploy holds the OIDC token, actions are pinned, installs are locked, DENYLIST meets no install and runs only on a fresh machine\nexit=0\n--- negative-case behaviour tests\nexit=0\nok   a conforming workflow passes\nok   build-id-token is rejected\nok   build-write-all is rejected\nok   live-missing is rejected\nok   live-keeps-AWS_ACCESS_KEY_ID is rejected\nok   live-keeps-AWS_SECRET_ACCESS_KEY is rejected\nok   live-keeps-AWS_SESSION_TOKEN is rejected\nok   live-keeps-AWS_PROFILE is rejected\nok   live-keeps-ACTIONS_ID_TOKEN_REQUEST_TOKEN is rejected\nok   live-keeps-ACTIONS_ID_TOKEN_REQUEST_URL is rejected\nok   live-no-env is rejected\nok   live-step-env is rejected\nok   live-step-env-session is rejected\nok   live-continue-on-error is rejected\nok   live-installs is rejected\nok   live-npm is rejected\nok   live-curl-script is rejected\nok   live-curl-with-checkout is rejected\nok   live-no-checkout is rejected\nok   live-before-wait is rejected\nok   live-checkout-unpinned is rejected\nok   live-checkout-full is rejected\nok   live-checkout-ref is rejected\nok   live-checkout-other-repo is rejected\nok   live-checkout-token is rejected\nok   live-gap-untar is rejected\nok   live-gap-copy is rejected\nok   live-gap-untar-root is rejected\nok   live-gap-echo is rejected\nok   live-checkout-no-path is rejected\nok   live-checkout-root is rejected\nok   live-checkout-parent is rejected\nok   live-runs-other-copy is rejected\nok   live-runs-artifact-copy is rejected\nok   live-copies-first is rejected\nok   live-tail-then is rejected\nok   live-tail-and is rejected\nok   live-tail-subshell is rejected\nok   live-tail-redirect is rejected\nok   a folded live check run with its options passes\nok   live-step-working-directory is rejected\nok   live-step-shell is rejected\nok   live-step-if is rejected\nok   live-step-env-path is rejected\nok   live-step-env-bash is rejected\nok   live-top-defaults-working-directory is rejected\nok   live-top-defaults-shell is rejected\nok   live-checkout-with-token is rejected\nok   live-checkout-with-ssh-key is rejected\nok   live-checkout-with-submodules is rejected\nok   live-checkout-with-server is rejected\nok   live-checkout-step-if is rejected\nok   live-checkout-step-continue-on-error is rejected\nok   live-writes-github-env is rejected\nok   live-writes-github-path is rejected\nok   live-earlier-fetch is rejected\nok   live-earlier-git-fetch is rejected\nok   live-top-env-path is rejected\nok   live-top-env-bash is rejected\nok   live-top-env-aws is rejected\nok   live-local-action-site is rejected\nok   live-local-action-repo is rejected\nok   ci.yml passes\n... (145 ok, 0 FAIL in full run; exit=0)",
+        "verdict": "pass",
+        "no_visual_reason": "tooling check; terminal output only",
+        "verdict_reason": "Real ci.yml passes the checker (exit=0) and 145 behaviour cases pass, incl. rejection of AWS credential kept, installs, curl/unpinned/non-sparse checkout; 0 FAIL.",
+        "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC6/terminal.cast",
+            "bytes": 8597,
+            "sha256": "970b66f3c5902cadf3fc106a82a2e7da3ab3981ed1fd1174c1ab14c4c5fde27f",
+            "status": "ok",
+            "duration_s": 8.6,
+            "commit_sha": "7b6b8cb5a2c25e0c5f696030e89876a172ab2367"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Negative: the live check step in the deploy job runs with the AWS credentials cleared and installs nothing; a deploy job that runs the live check with an AWS credential in its environment, installs a package, or fetches the script from anything but a SHA-pinned sparse checkout of its own commit is refused by the workflow security check in CI. (NFR-033 AC2)"
+    }
+  ],
+  "summary": {
+    "local": {
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "total": 6
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-91/acs.md",
+  "evidence_id": "PS-91"
+}
