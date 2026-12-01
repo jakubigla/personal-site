@@ -1,0 +1,349 @@
+{
+  "schema_version": 4,
+  "usage_dedupe": "message-id",
+  "id": "PS-92",
+  "ticket": "PS-92",
+  "branch": "feature/PS-92-plain-http-www-links-reach-the-apex-in",
+  "generated_at": "2026-12-01T15:28:30Z",
+  "coverage": "parent-and-subagents",
+  "subagents": {
+    "xpm:xpm-exerciser": {
+      "count": 6,
+      "output_tokens": 1819,
+      "input_tokens": 12,
+      "cache_read": 64514,
+      "cache_create": 17326,
+      "cache_write_5m": 17326,
+      "cache_write_1h": 0,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "xpm:xpm-reviewer": {
+      "count": 14,
+      "output_tokens": 8511,
+      "input_tokens": 28,
+      "cache_read": 325906,
+      "cache_create": 35959,
+      "cache_write_5m": 35959,
+      "cache_write_1h": 0,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    "xpm:xpm-step": {
+      "count": 47,
+      "output_tokens": 14570,
+      "input_tokens": 94,
+      "cache_read": 1428684,
+      "cache_create": 146465,
+      "cache_write_5m": 146465,
+      "cache_write_1h": 0,
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "opus",
+        "sonnet"
+      ]
+    }
+  },
+  "cost": {
+    "tokens": {
+      "output": 32710,
+      "input": 210,
+      "cache_read": 4460011,
+      "cache_create": 284661,
+      "cache_write_5m": 199750,
+      "cache_write_1h": 84911
+    },
+    "usd": null,
+    "usd_source": null
+  },
+  "stages_source": "ledger",
+  "stages": [
+    {
+      "stage": "executing",
+      "at": "2026-12-01T15:16:31.831Z",
+      "output_tokens": 2995,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "execution-complete",
+      "at": "2026-12-01T15:19:31Z",
+      "output_tokens": 0,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "acs-exercised",
+      "at": "2026-12-01T15:21:21Z",
+      "output_tokens": 498,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "correctness-review",
+      "at": "2026-12-01T15:22:42Z",
+      "output_tokens": 603,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "evidence-published",
+      "at": "2026-12-01T15:25:51Z",
+      "output_tokens": 2751,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "quality-gate-review",
+      "at": "2026-12-01T15:27:17Z",
+      "output_tokens": 792,
+      "cost_usd": null,
+      "trailing": false
+    },
+    {
+      "stage": "after-quality-gate-review",
+      "at": "2026-12-01T15:27:53Z",
+      "output_tokens": 171,
+      "cost_usd": null,
+      "trailing": true
+    }
+  ],
+  "diff": {
+    "files": 5,
+    "insertions": 67,
+    "deletions": 13,
+    "code": {
+      "files": 2,
+      "insertions": 33,
+      "deletions": 13
+    },
+    "docs": {
+      "files": 3,
+      "insertions": 34,
+      "deletions": 0
+    },
+    "measured_from": "merge-base",
+    "unavailable": false,
+    "plan_tasks": null
+  },
+  "impl_model": {
+    "configured": "sonnet",
+    "observed": [
+      "claude-opus-5-5",
+      "claude-sonnet-5-5",
+      "opus",
+      "sonnet"
+    ]
+  },
+  "attribution": {
+    "cwd": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-92",
+    "matched_head_entries": 29
+  },
+  "sessions": 1,
+  "wall_clock": {
+    "first": "2026-12-01T15:16:31.831Z",
+    "last": "2026-12-01T15:28:24.774Z"
+  },
+  "per_session": [
+    {
+      "sessionId": "6101b806-b064-4906-b2b7-681f98baffbd",
+      "entries": 89,
+      "output_tokens": 7810,
+      "first": "2026-12-01T15:16:35.329Z",
+      "last": "2026-12-01T15:28:24.774Z"
+    }
+  ],
+  "output_tokens": 7810,
+  "models": {
+    "claude-sonnet-5-5": {
+      "calls": 31,
+      "output_tokens": 7810,
+      "input_tokens": 76,
+      "cache_read": 2640907,
+      "cache_create": 84911,
+      "cache_write_5m": 0,
+      "cache_write_1h": 84911
+    }
+  },
+  "skills": {
+    "xpm:xpm-finalize-branch": 1,
+    "xpm:xpm-publish-evidence": 1,
+    "xpm:xpm-start": 1
+  },
+  "dispatches": {
+    "xpm:xpm-step": 4
+  },
+  "dispatches_reported": {
+    "exercise": 1,
+    "gate": 3
+  },
+  "dispatches_reported_source": "evidence-dir",
+  "tools": {
+    "Agent": 4,
+    "Bash": 18,
+    "Read": 4,
+    "Skill": 3,
+    "Write": 3
+  },
+  "profile": {
+    "skills": {
+      "xpm:xpm-finalize-branch": {
+        "count": 1
+      },
+      "xpm:xpm-publish-evidence": {
+        "count": 1
+      },
+      "xpm:xpm-start": {
+        "count": 1
+      }
+    },
+    "tools": {
+      "Agent": {
+        "count": 4,
+        "total_seconds": 3,
+        "median_seconds": 1
+      },
+      "Bash": {
+        "count": 17,
+        "total_seconds": 208,
+        "median_seconds": 5
+      },
+      "Read": {
+        "count": 4,
+        "total_seconds": 17,
+        "median_seconds": 5
+      },
+      "Skill": {
+        "count": 3,
+        "total_seconds": 3,
+        "median_seconds": 1
+      },
+      "Write": {
+        "count": 3,
+        "total_seconds": 3,
+        "median_seconds": 1
+      }
+    },
+    "hooks": {
+      "fires": 12,
+      "errors": 0,
+      "by_command": {
+        "\"${CLAUDE_PLUGIN_ROOT}/hooks/autonomous-keepalive.sh\"": {
+          "fires": 4,
+          "total_ms": 523
+        },
+        "\"${CLAUDE_PLUGIN_ROOT}/hooks/stage-keepalive.sh\"": {
+          "fires": 4,
+          "total_ms": 93
+        },
+        "\"/Users/jakubigla/.config/iterm2/it2\" handle-agent-hook": {
+          "fires": 4,
+          "total_ms": 581
+        }
+      }
+    },
+    "turns": {
+      "count": 4,
+      "total_seconds": 130
+    },
+    "subagent_runs": [
+      {
+        "name": "agent-a31ee3f7a3a0e4ece",
+        "agent_type": "xpm:xpm-step",
+        "first": "2026-12-01T15:22:53.979Z",
+        "last": "2026-12-01T15:25:46.729Z",
+        "seconds": 173
+      },
+      {
+        "name": "agent-afdb0d29593c3c650",
+        "agent_type": "xpm:xpm-step",
+        "first": "2026-12-01T15:17:47.700Z",
+        "last": "2026-12-01T15:18:45.921Z",
+        "seconds": 58
+      },
+      {
+        "name": "agent-a08f1ab454d342a81",
+        "agent_type": "xpm:xpm-step",
+        "first": "2026-12-01T15:21:49.355Z",
+        "last": "2026-12-01T15:22:47.178Z",
+        "seconds": 58
+      },
+      {
+        "name": "agent-a9e1f81e95e81e001",
+        "agent_type": "xpm:xpm-step",
+        "first": "2026-12-01T15:19:20.009Z",
+        "last": "2026-12-01T15:21:41.718Z",
+        "seconds": 141
+      },
+      {
+        "name": "agent-ac27b7bd5d08ab12a",
+        "agent_type": "xpm:xpm-reviewer",
+        "first": "2026-12-01T15:23:41.366Z",
+        "last": "2026-12-01T15:25:17.356Z",
+        "seconds": 96
+      },
+      {
+        "name": "ex-local",
+        "agent_type": "xpm:xpm-exerciser",
+        "first": "2026-12-01T15:22:14.378Z",
+        "last": "2026-12-01T15:22:36.048Z",
+        "seconds": 22
+      }
+    ]
+  },
+  "spend": {
+    "usd": 2.0359922,
+    "coverage": "exact",
+    "coverage_tokens": {
+      "exact": 4777592
+    },
+    "unpriced": [],
+    "table_date": "2026-11-09",
+    "tokens": 4777592,
+    "tokens_by_model": {
+      "claude-sonnet-5-5": {
+        "input": 146,
+        "output": 18717,
+        "cache_write_1h": 84911,
+        "cache_read": 3597145,
+        "cache_write_5m": 120907
+      },
+      "claude-opus-5-5": {
+        "input": 64,
+        "output": 13993,
+        "cache_write_5m": 78843,
+        "cache_read": 862866
+      }
+    },
+    "sessions": 1
+  },
+  "friction": "unmeasured",
+  "quality": {
+    "evidence": {
+      "fail": 2,
+      "pass": 1,
+      "repins": 0
+    },
+    "po_outcome": null,
+    "review": {
+      "head": {
+        "asked": 0,
+        "blocker_kinds": {},
+        "blockers": 0,
+        "fixed": 0,
+        "majors": 0,
+        "minors": 1,
+        "passes": 1,
+        "recorded": 1
+      }
+    },
+    "rework": {
+      "ci_autofix": 0,
+      "fix_rounds": 0,
+      "redispatches": 0
+    }
+  }
+}
