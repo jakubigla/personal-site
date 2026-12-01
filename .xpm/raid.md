@@ -1,6 +1,6 @@
 # RAID Log
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Risks
 | ID | Date | Title | Likelihood | Impact | Mitigation | Owner | Status |
@@ -15,6 +15,12 @@ Last updated: 2026-11-30
 ## Assumptions
 | ID | Date | Title | Validation | Owner | Status |
 |---|---|---|---|---|---|
+| A-036 | 2026-12-01 | Any request path ending in .pdf (any case), other than /cv.pdf, gets a 301 to the CV instead of the 404 page; FR-028 AC1 carves these paths out | Decided in e2e (autopilot decisions batch Q1): the catch-all .pdf redirect (FR-026 AC6, elicitation 2026-12-01 Q7) wins over the 404 rule; checked by the live check's .pdf redirect request | Jakub | confirmed (PO, Q1) |
+| A-035 | 2026-12-01 | PO waived internationalisation, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
+| A-034 | 2026-12-01 | PO waived accessibility, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
+| A-033 | 2026-12-01 | PO waived data-retention-and-backup, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
+| A-032 | 2026-12-01 | PO waived scalability, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
+| A-031 | 2026-12-01 | PO waived privacy-and-compliance, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
 | A-030 | 2026-11-30 | PO waived cost, Q6 | elicitation 2026-11-30 Q6 | PO | confirmed |
 | A-029 | 2026-11-30 | PO waived maintainability, Q6 | elicitation 2026-11-30 Q6 | PO | confirmed |
 | A-028 | 2026-11-30 | PO waived internationalisation, Q6 | elicitation 2026-11-30 Q6 | PO | confirmed |
@@ -49,6 +55,7 @@ Last updated: 2026-11-30
 ## Issues
 | ID | Date | Title | Severity | Resolution | Owner | Status |
 |---|---|---|---|---|---|---|
+| I-001 | 2026-12-01 | Something's off in PS-13: AC17 fails live: https://jacops.pl/files/jakub_igla_cv.pdf returns 403, not a 301 to the current CV PDF (AC16 old PDF is gone, fine). Also AC20: http://www.jac… [frs: FR-025, FR-026, FR-029, NFR-037, NFR-038] [request: RQ-002] | medium | change run for RQ-002; closes when the PO signs the fix off | autopilot | open |
 
 ## Dependencies
 | ID | Date | Title | On | Needed by | Owner | Status |

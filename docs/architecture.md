@@ -17,6 +17,7 @@ flowchart LR
   GH --> GA[GitHub Actions]
   GA -->|OIDC, deploy role only| S3
   GA -->|invalidate| CF
+  GA -->|live check, no credential| CF
   J -->|attended apply| TF[Terraform] --> S3 & CF & R53[Route 53 zone] & B[AWS Budgets]
   B -->|email| J
 ```
@@ -24,7 +25,8 @@ flowchart LR
 The trust boundary is the merge to main: only merged commits become a release. The page makes
 no request to another origin at runtime; outbound links (email, LinkedIn, GitHub, credential
 issuer) are plain navigation. Nothing is scheduled; the only alerts are the budget email and
-GitHub's failed-run email.
+GitHub's failed-run email. Each deploy ends with the live check: plain unauthenticated requests to
+the live domain, once per run, never a scheduled probe (ADR-0018).
 
 ## Module map
 
@@ -69,10 +71,20 @@ machine, checkout and download-artifact only, no install; `denylist` also reads 
 description and branch name, passed only as environment variables and read as data; `denylist-pdf`
 reads the CV PDF text the `web` job extracts), `deploy` (main only, needs `web`, the only job with
 `id-token: write`, no install, inert until the deploy role variable is set, always on a literal
-GitHub-hosted label, ADR-0017), and `ci-ok`, the one required check. `repo`, `web`, `infra` and
+GitHub-hosted label, ADR-0017; after the invalidation wait it runs the live check from a pinned
+sparse checkout of its own commit with the AWS credentials cleared, ADR-0018), and `ci-ok`, the one
+required check. `repo`, `web`, `infra` and
 `ci-ok` may run on the self-hosted runner; `repo:workflows` enforces the runner and token rules.
 Dependabot (`.github/dependabot.yml`) waits at least 7 days on every updates entry before a
 version-update PR (NFR-036), checked in the `repo` job; security updates stay immediate.
+
+**scripts** - the repo's standard-library checks. The live check script asserts every redirect hop
+(not followed) and cache header the live domain serves, reading the hashed assets from the live
+home page; a mise task runs the same script by hand after an attended apply.
+
+Path to live: site files deploy on merge; every infra change (redirects, functions, headers,
+distribution, DNS) reaches the edge only through Jakub's attended apply, which publishes changed
+functions to LIVE, leaves `terraform plan` clean and is followed by the live check (ADR-0010).
 
 ## Domain model
 
@@ -132,3 +144,4 @@ Locally, `mise run web:dev` serves the same page at http://localhost:4321.
 - [0015 - design-system tag](adr/0015-design-system-capability-tag.md): EN-005 provides it.
 - [0016 - Main regression job](adr/0016-main-regression-job-ci-web.md): the `web` job of ci.yml.
 - [0017 - Deploy on a fresh GitHub-hosted runner](adr/0017-deploy-job-on-fresh-github-hosted-runner.md): never self-hosted.
+- [0018 - Post-deploy live check](adr/0018-post-deploy-live-check-stdlib-python-script.md): a standard-library Python script.
