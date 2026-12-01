@@ -12,9 +12,9 @@ run only bash or sh scripts and hold no OIDC token, since anything installed or 
 it could read it; package installs come from the lockfile with lifecycle scripts off; and the
 release artifact the deploy job publishes is uploaded by a job it needs; and the deploy job's
 post-deploy live check runs after the invalidation wait, directly after a SHA-pinned sparse checkout
-of the run's own commit into a folder of its own, with every AWS and OIDC credential cleared and
-nothing installed, and no step of the job fetches code or unpacks the artifact over that folder
-(ADR-0018). The role's trust policy
+of the run's own commit into a folder of its own, as exactly one command that clears every AWS and
+OIDC credential and runs that folder's script, and no step of the job fetches code, sets later
+steps' environment or unpacks the artifact over that folder (ADR-0018). The role's trust policy
 gates only on the repository and the main branch, not on a workflow or job, so every workflow file
 is checked: the one that deploys with --require-deploy, every other with --forbid-deploy.
 
@@ -75,6 +75,27 @@ LIVE_CLEARED = (
 LIVE_FETCH = re.compile(
     r"\b(curl|wget|gh|uvx?|pipx?|pip3|npm|npx|pnpm|yarn|apt|apt-get|brew|gem|cargo|mise)\b|\bgit\s+(clone|fetch|pull|archive)\b"
 )
+# The whole live check run: block, once line continuations and spacing are folded: env clearing
+# variables, then the isolated interpreter on one script path, then only the script's own options.
+# Anything before, after or between (a copy over the script, a second command, a redirect) is refused.
+LIVE_VALUE = r"[A-Za-z0-9_./-]+"
+LIVE_RUN = re.compile(
+    rf"env(?P<cleared>(?: -u [A-Z_]+)+) python3 -I (?P<script>{LIVE_VALUE})(?: --(?:expect-html|domain) {LIVE_VALUE})*"
+)
+# Keys the live check step may carry. Each other one changes what the step runs or whether it counts.
+LIVE_STEP_KEYS = {"name", "id", "run", "timeout-minutes"}
+LIVE_STEP_WHY = {
+    "working-directory": "resolves the script path inside another folder, the artifact's included",
+    "shell": "runs the step through an interpreter of its choosing",
+    "env": "can set PATH, BASH_ENV or a credential for the check",
+    "continue-on-error": "lets a mismatch pass the run",
+    "if": "can skip the check",
+}
+# Keys the checkout before it may carry: the run's own commit, no token, a folder of its own.
+CHECKOUT_STEP_KEYS = {"name", "id", "uses", "with"}
+CHECKOUT_WITH_KEYS = {"persist-credentials", "path", "sparse-checkout", "sparse-checkout-cone-mode", "ref"}
+# A step that writes these files sets the environment or PATH of every later step, the check's included.
+RUNNER_FILES = re.compile(r"\bGITHUB_(ENV|PATH)\b")
 NODE_INSTALL = re.compile(r"\bnpm\s+(ci|install|i|add)\b[^\n;&|]*")
 
 
@@ -157,10 +178,17 @@ def overlaps(a, b):
     return a == b or a.startswith(b + "/") or b.startswith(a + "/")
 
 
-def live_check_failures(job):
+def run_defaults(node):
+    """The keys a workflow's or job's defaults.run sets."""
+    defaults = node.get("defaults") if isinstance(node, dict) else None
+    run = defaults.get("run") if isinstance(defaults, dict) else None
+    return run if isinstance(run, dict) else {}
+
+
+def live_check_failures(job, workflow=None):
     """The live check step runs the script a sparse checkout of the run's own commit put in a folder
     of its own in the step directly before, so no step can replace it in between; it runs after the
-    invalidation wait, with the AWS and OIDC credentials cleared, and installs or fetches nothing."""
+    invalidation wait, with the AWS and OIDC credentials cleared, and is exactly that one command."""
     bad = []
     steps = steps_of(job)
     live = [i for i, s in enumerate(steps) if LIVE_CHECK in str(s.get("run", ""))]
@@ -173,26 +201,39 @@ def live_check_failures(job):
     held = [k for k in (job.get("env") or {}) if str(k).upper().startswith("AWS_")]
     if held:
         bad.append(f"job {DEPLOY!r} sets {held[0]} for every step, so the live check would hold an AWS credential")
+    # A default working directory or shell reaches the live check step without it naming one.
+    for where, node in ((f"job {DEPLOY!r}", job), ("the workflow", workflow)):
+        for key in ("working-directory", "shell"):
+            if key in run_defaults(node):
+                bad.append(f"{where} sets defaults.run.{key}, which the live check step would inherit")
     folders = set()
     for i in live:
         step = steps[i]
         run = str(step["run"])
-        if any(str(k).upper().startswith("AWS_") for k in (step.get("env") or {})):
-            bad.append("the live check step has an AWS credential in its environment")
-        if str(step.get("continue-on-error", "")).lower() == "true":
-            bad.append("the live check step has continue-on-error, so a mismatch would not fail the run")
-        if not re.search(r"\benv\b", run):
-            bad.append("the live check step does not clear its credentials with env -u")
-        for name in LIVE_CLEARED:
-            if not re.search(rf"\s-u\s+{name}\b", run):
-                bad.append(f"the live check step does not clear {name} (env -u {name})")
-        if LIVE_FETCH.search(run) or INSTALL.search(run):
-            bad.append(f"the live check step installs or fetches code: {run.strip().splitlines()[0]}")
+        for key in step:
+            if key not in LIVE_STEP_KEYS:
+                why = LIVE_STEP_WHY.get(key, "is not one of " + ", ".join(sorted(LIVE_STEP_KEYS)))
+                bad.append(f"the live check step sets {key}, which {why}")
+        line = " ".join(run.replace("\\\n", " ").split())
+        command = LIVE_RUN.fullmatch(line)
+        if command is None:
+            bad.append(f"the live check step must be exactly `env -u <each credential> python3 -I <checkout folder>/{LIVE_CHECK}` and its options, nothing more: {line}")
+        else:
+            cleared = command["cleared"].split()[1::2]
+            for name in LIVE_CLEARED:
+                if name not in cleared:
+                    bad.append(f"the live check step does not clear {name} (env -u {name})")
         before = steps[i - 1] if i > 0 else {}
         if not str(before.get("uses", "")).startswith("actions/checkout@"):
             bad.append(f"the live check step does not come directly after the sparse checkout of {LIVE_CHECK}, so a step in between could replace the script")
             continue
+        for key in before:
+            if key not in CHECKOUT_STEP_KEYS:
+                bad.append(f"the checkout before the live check sets {key}, so it could be skipped or fail and leave the folder as an earlier step filled it")
         with_ = before.get("with") or {}
+        for key in with_:
+            if key not in CHECKOUT_WITH_KEYS:
+                bad.append(f"the checkout before the live check sets with: {key}; only " + ", ".join(sorted(CHECKOUT_WITH_KEYS)) + " are allowed")
         if LIVE_CHECK not in str(with_.get("sparse-checkout", "")).split():
             bad.append(f"the checkout before the live check is not a sparse checkout of {LIVE_CHECK}")
         if str(with_.get("ref", "${{ github.sha }}")).strip() != "${{ github.sha }}":
@@ -206,12 +247,15 @@ def live_check_failures(job):
             bad.append(f"the checkout before the live check writes to {with_.get('path') or 'the workspace root'!r}, not a folder of its own")
             continue
         folders.add(folder)
-        if f"{folder}/{LIVE_CHECK}" not in run:
-            bad.append(f"the live check step does not run {folder}/{LIVE_CHECK}, the script the checkout before it fetched")
-    # Defence in depth: no step fetches code, and the artifact lands in a folder of its own.
+        if command is not None and command["script"] != f"{folder}/{LIVE_CHECK}":
+            bad.append(f"the live check step runs {command['script']}, not {folder}/{LIVE_CHECK}, the script the checkout before it fetched")
+    # Defence in depth: no step fetches code or sets later steps' environment, and the artifact
+    # lands in a folder of its own.
     for i, step in enumerate(steps):
         if i not in live and "run" in step and LIVE_FETCH.search(str(step["run"])):
             bad.append(f"job {DEPLOY!r} fetches code beside the live check script: {str(step['run']).strip().splitlines()[0]}")
+        if "run" in step and RUNNER_FILES.search(str(step["run"])):
+            bad.append(f"job {DEPLOY!r} writes $GITHUB_ENV or $GITHUB_PATH, which would set the live check's environment or PATH: {str(step['run']).strip().splitlines()[0]}")
         if str(step.get("uses", "")).startswith("actions/download-artifact@"):
             path = (step.get("with") or {}).get("path")
             folder = own_folder(path)
@@ -280,7 +324,7 @@ def check(workflow, tasks, require_deploy, forbid_deploy=False, base="."):
             if re.search(r"--delete\b", run) and not SCOPED.search(run):
                 bad.append(f"job {DEPLOY!r} syncs with --delete without excluding _astro/*, which would remove hashed assets: {run.strip().splitlines()[0]}")
         if require_deploy or any(LIVE_CHECK in r for r in runs_of(deploy)):
-            bad += live_check_failures(deploy)
+            bad += live_check_failures(deploy, workflow)
         needs = deploy.get("needs", [])
         needs = [needs] if isinstance(needs, str) else needs
         wanted = {str(s.get("with", {}).get("name")) for s in steps_of(deploy) if str(s.get("uses", "")).startswith("actions/download-artifact@")}

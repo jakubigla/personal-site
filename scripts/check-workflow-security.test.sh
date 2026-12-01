@@ -174,6 +174,65 @@ $livestep"
 reject_live live-runs-other-copy "$inval
 $checkout
       - run: $cleared python3 -I scripts/live-check.py"
+# The step is that one command and nothing else: the path is the checkout's own, not one that merely
+# ends in it, and no command runs before or after it in the same step.
+reject_live live-runs-artifact-copy "$inval
+$checkout
+      - run: $cleared python3 -I site/live-check/scripts/live-check.py"
+reject_live live-copies-first "$inval
+$checkout
+      - run: |
+          cp site/x.py live-check/scripts/live-check.py
+          $cleared python3 -I live-check/scripts/live-check.py"
+for case in 'then|; sh site/x.sh' 'and|&& sh site/x.sh' 'subshell|$(sh site/x.sh)' 'redirect|> live-check/scripts/live-check.py'; do
+  reject_live "live-tail-${case%%|*}" "$inval
+$checkout
+      - run: '$cleared python3 -I live-check/scripts/live-check.py ${case#*|}'"
+done
+# The check's own options are allowed, in a folded run: block like the deploy job's.
+live_case live-folded "$inval
+$checkout
+      - run: |
+          env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_PROFILE \\
+            -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL \\
+            python3 -I live-check/scripts/live-check.py --expect-html site/index.html --domain example.test"
+"$check" --require-deploy "$work/live-folded.yml" >/dev/null 2>&1; expect "a folded live check run with its options passes" 0 $?
+# Keys on the step that change where or how it runs, or whether it counts.
+for case in 'working-directory|working-directory: site' 'shell|shell: python {0}' 'if|if: false' 'env-path|env:
+          PATH: site/bin' 'env-bash|env:
+          BASH_ENV: site/x.sh'; do
+  reject_live "live-step-${case%%|*}" "$inval
+$checkout
+$livestep
+        ${case#*|}"
+done
+# A default working directory or shell, on the deploy job or the workflow, reaches the step too.
+for key in 'working-directory: site' 'shell: python {0}'; do
+  write "live-job-defaults-${key%%:*}" "" "" ""
+  awk -v k="$key" '{print} /^  deploy:/{print "    defaults:"; print "      run:"; print "        " k}' "$work/live-job-defaults-${key%%:*}.yml" >"$work/live-job-defaults2-${key%%:*}.yml"
+  "$check" --require-deploy "$work/live-job-defaults2-${key%%:*}.yml" >/dev/null 2>&1; expect "a deploy job defaults.run ${key%%:*} is rejected" 1 $?
+  reject "live-top-defaults-${key%%:*}" "" "" "defaults:
+  run:
+    $key"
+done
+# The checkout carries only the keys that pin it to the run's commit, without a token, in its folder.
+for case in 'token|token: x' 'ssh-key|ssh-key: x' 'submodules|submodules: true' 'server|github-server-url: https://example.test'; do
+  reject_live "live-checkout-with-${case%%|*}" "$inval
+${checkout/persist-credentials: false/persist-credentials: false
+          ${case#*|}}
+$livestep"
+done
+for case in 'if|if: false' 'continue-on-error|continue-on-error: true'; do
+  reject_live "live-checkout-step-${case%%|*}" "$inval
+$checkout
+        ${case#*|}
+$livestep"
+done
+# No step sets the environment or PATH later steps run with.
+for case in 'env|echo BASH_ENV=site/x.sh >> $GITHUB_ENV' 'path|echo site/bin >> $GITHUB_PATH'; do
+  reject_live "live-writes-github-${case%%|*}" "      - run: ${case#*|}
+$live"
+done
 # Defence in depth: no step of the deploy job fetches code, even before the checkout.
 reject_live live-earlier-fetch "$inval
       - run: wget -q -O- https://example.test/lc.tar | tar -x -C live-check
