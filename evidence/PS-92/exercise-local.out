@@ -1,0 +1,22 @@
+::xpm-ac AC1::
+test_a_301_without_a_location_or_landing_on_www_fails (__main__.LiveCheck.test_a_301_without_a_location_or_landing_on_www_fails) ... ok
+test_a_network_error_is_a_failure_not_a_crash (__main__.LiveCheck.test_a_network_error_is_a_failure_not_a_crash) ... ok
+test_a_page_with_no_hashed_assets_fails_rather_than_passing_empty (__main__.LiveCheck.test_a_page_with_no_hashed_assets_fails_rather_than_passing_empty) ... ok
+test_asset_parser_reads_hashed_assets_only (__main__.LiveCheck.test_asset_parser_reads_hashed_assets_only) ... ok
+test_conforming_site_passes (__main__.LiveCheck.test_conforming_site_passes) ... ok
+test_current_pdf_is_served_without_redirect (__main__.LiveCheck.test_current_pdf_is_served_without_redirect) ... ok
+test_current_pdf_must_be_served_as_a_pdf (__main__.LiveCheck.test_current_pdf_must_be_served_as_a_pdf) ... ok
+test_every_hashed_asset_the_page_references_is_immutable (__main__.LiveCheck.test_every_hashed_asset_the_page_references_is_immutable) ... ok
+test_every_pdf_path_on_both_hosts_is_checked (__main__.LiveCheck.test_every_pdf_path_on_both_hosts_is_checked) ... ok
+test_home_page_is_cached_for_at_most_five_minutes (__main__.LiveCheck.test_home_page_is_cached_for_at_most_five_minutes) ... ok
+test_legacy_cv_must_be_a_301_to_the_current_pdf (__main__.LiveCheck.test_legacy_cv_must_be_a_301_to_the_current_pdf) ... ok
+test_live_html_must_be_the_html_the_run_uploaded (__main__.LiveCheck.test_live_html_must_be_the_html_the_run_uploaded) ... ok
+test_plain_http_www_link_keeps_its_path_and_query_to_the_apex (__main__.LiveCheck.test_plain_http_www_link_keeps_its_path_and_query_to_the_apex) ... ok
+test_www_is_one_hop_and_http_at_most_two (__main__.LiveCheck.test_www_is_one_hop_and_http_at_most_two) ... ok
+test_a_redirect_is_returned_not_followed (__main__.RealFetch.test_a_redirect_is_returned_not_followed) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.511s
+
+OK
+EXIT=0

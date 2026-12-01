@@ -1,0 +1,62 @@
+{
+  "ticket_key": "PS-92",
+  "branch": "feature/PS-92-plain-http-www-links-reach-the-apex-in",
+  "local_sha": "011a2ee95dbb6d171ff031bc6c4d8a3c0380375e",
+  "nonprd_sha": null,
+  "captured": "2026-12-01T15:22:40Z",
+  "exercisers_dispatched": [
+    "local"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "verdict": "not_run"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "text": "A request to http://www.jacops.pl/<path> reaches https://jacops.pl/<path> in at most two hops, each an HTTP 301 (HTTPS first, then the apex). The path and query are kept, and the chain ends on the https apex. (FR-029 AC4)",
+        "command": "xpm evidence record --surface local --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-92/.xpm/state/evidence/PS-92 -- bash /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-92/.xpm/state/evidence/PS-92/exercise-local.sh",
+        "paths": [
+          "scripts/live-check.py",
+          "scripts/live-check.test.py"
+        ],
+        "raw_artifact": "::xpm-ac AC1::\ntest_plain_http_www_link_keeps_its_path_and_query_to_the_apex (__main__.LiveCheck.test_plain_http_www_link_keeps_its_path_and_query_to_the_apex) ... ok\ntest_www_is_one_hop_and_http_at_most_two (__main__.LiveCheck.test_www_is_one_hop_and_http_at_most_two) ... ok\ntest_conforming_site_passes (__main__.LiveCheck.test_conforming_site_passes) ... ok\nRan 15 tests in 0.511s\n\nOK\nEXIT=0",
+        "verdict": "pass",
+        "no_visual_reason": "handler-contract claim proven by a unit runner; no rendered state",
+        "verdict_reason": "15 tests ran OK incl. the new path+query test, which asserts dropped path/query or a www landing fails the check and a conforming two-301 chain passes.",
+        "commit_sha": "011a2ee95dbb6d171ff031bc6c4d8a3c0380375e",
+        "media": [
+          {
+            "kind": "cast",
+            "path": "media/local/AC1/terminal.cast",
+            "bytes": 2495,
+            "sha256": "360a77c75250c6db43ab674883c20b6b07a0a71ace4d44eb9310be7da693c3d2",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "011a2ee95dbb6d171ff031bc6c4d8a3c0380375e"
+          }
+        ],
+        "crosscheck": "no-claims"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "A request to http://www.jacops.pl/<path> reaches https://jacops.pl/<path> in at most two hops, each an HTTP 301 (HTTPS first, then the apex). The path and query are kept, and the chain ends on the https apex. (FR-029 AC4)"
+    }
+  ],
+  "summary": {
+    "local": {
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "total": 1
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-92/acs.md",
+  "evidence_id": "PS-92"
+}

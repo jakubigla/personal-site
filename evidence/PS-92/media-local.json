@@ -1,0 +1,31 @@
+{
+ "surface": "local",
+ "planned": [
+  "cast"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC1": [
+   {
+    "kind": "cast",
+    "path": "media/local/AC1/terminal.cast",
+    "bytes": 2495,
+    "sha256": "360a77c75250c6db43ab674883c20b6b07a0a71ace4d44eb9310be7da693c3d2",
+    "status": "ok",
+    "duration_s": 0.6,
+    "commit_sha": "011a2ee95dbb6d171ff031bc6c4d8a3c0380375e"
+   }
+  ]
+ },
+ "unassigned": [],
+ "unavailable": {},
+ "warnings": [
+  "mp4: agg not on PATH - casts only (xpm doctor names the install)"
+ ],
+ "run_acs": [
+  "AC1"
+ ],
+ "recorders": {
+  "cast": "asciinema==2.4.0"
+ }
+}
