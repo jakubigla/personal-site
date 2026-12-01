@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "PS-92",
+  "ticket": "PS-92",
+  "title": "PS-92 acceptance criteria",
+  "kind": "tooling",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/96/files",
+  "feature_label": "PR #96 diff",
+  "frs": [],
+  "pr": 96,
+  "steps": [
+    {
+      "label": "Request http://www.jacops.pl/about?ref=live with curl -sI and note the status and Location of the first hop (301 to the https www URL)."
+    },
+    {
+      "label": "Request the Location it returned with curl -sI and note the second hop (301 to https://jacops.pl/about?ref=live)."
+    },
+    {
+      "label": "Request https://jacops.pl/about?ref=live and confirm it answers directly, so the chain is two hops with the path and query kept."
+    },
+    {
+      "label": "Run python3 scripts/live-check.py and confirm the plain-HTTP www probe passes and the script exits 0."
+    }
+  ],
+  "generated_at": "2026-12-01T15:26:47Z"
+}
