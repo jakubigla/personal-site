@@ -119,9 +119,13 @@ class LiveCheck(unittest.TestCase):
 
 
 class _Handler(BaseHTTPRequestHandler):
+    # The redirect target answers 200, so a fetch that followed the redirect would see 200, not 301.
     def do_HEAD(self):
-        self.send_response(301)
-        self.send_header("Location", "/cv.pdf")
+        if self.path == "/cv.pdf":
+            self.send_response(200)
+        else:
+            self.send_response(301)
+            self.send_header("Location", "/cv.pdf")
         self.end_headers()
 
     def log_message(self, *args):
