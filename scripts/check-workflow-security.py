@@ -12,7 +12,8 @@ run only bash or sh scripts and hold no OIDC token, since anything installed or 
 it could read it; package installs come from the lockfile with lifecycle scripts off; and the
 release artifact the deploy job publishes is uploaded by a job it needs; and the deploy job's
 post-deploy live check runs after the invalidation wait, from a SHA-pinned sparse checkout of the
-run's own commit, with every AWS and OIDC credential cleared and nothing installed (ADR-0018). The role's trust policy
+run's own commit, with every AWS and OIDC credential cleared and nothing installed, and no step of
+the job fetches code or unpacks the artifact over that script (ADR-0018). The role's trust policy
 gates only on the repository and the main branch, not on a workflow or job, so every workflow file
 is checked: the one that deploys with --require-deploy, every other with --forbid-deploy.
 
@@ -170,6 +171,15 @@ def live_check_failures(job):
                 bad.append(f"the live check step does not clear {name} (env -u {name})")
         if LIVE_FETCH.search(run) or INSTALL.search(run):
             bad.append(f"the live check step installs or fetches code: {run.strip().splitlines()[0]}")
+    # Any other step could overwrite the script the check runs without naming its path.
+    for i, step in enumerate(steps):
+        if i not in live and "run" in step and LIVE_FETCH.search(str(step["run"])):
+            bad.append(f"job {DEPLOY!r} fetches code beside the live check script: {str(step['run']).strip().splitlines()[0]}")
+        if str(step.get("uses", "")).startswith("actions/download-artifact@"):
+            path = str((step.get("with") or {}).get("path") or "").strip()
+            parts = os.path.normpath(path).split("/") if path else ["."]
+            if "$" in path or path.startswith(("/", "~")) or parts[0] in (".", "..", "scripts"):
+                bad.append(f"job {DEPLOY!r} unpacks an artifact into {path or 'the workspace root'!r}, over the live check script; give it a folder of its own")
     checkouts = [s for s in steps[:first] if str(s.get("uses", "")).startswith("actions/checkout@")]
     if not checkouts:
         bad.append(f"job {DEPLOY!r} does not check out the script the live check runs; it must be a sparse checkout of the run's own commit")

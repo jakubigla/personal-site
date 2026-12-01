@@ -150,6 +150,25 @@ $livestep"
 reject_live live-checkout-token "$inval
 ${checkout/persist-credentials: false/persist-credentials: true}
 $livestep"
+# Any earlier step of the deploy job could replace the script without naming it.
+reject_live live-earlier-fetch "$inval
+$checkout
+      - run: wget -q -O- https://example.test/lc.tar | tar -x -C scripts
+$livestep"
+reject_live live-earlier-git-fetch "$inval
+$checkout
+      - run: git fetch origin other && git checkout FETCH_HEAD -- scripts
+$livestep"
+# The artifact lands in a folder of its own: unpacked over the workspace root or the scripts folder,
+# it would replace the script the live check runs.
+for case in 'dot|.' 'dot-slash|./' 'scripts|scripts' 'scripts-sub|scripts/lib' 'climbs|site/../scripts' 'parent|..' 'absolute|/home/runner/work' 'expr|${{ github.workspace }}'; do
+  write "artifact-${case%%|*}" "" "" ""
+  sed -i.bak "/download-artifact/,/path: site/ s#path: site#path: ${case#*|}#" "$work/artifact-${case%%|*}.yml"
+  "$check" --require-deploy "$work/artifact-${case%%|*}.yml" >/dev/null 2>&1; expect "a deploy artifact path of ${case%%|*} is rejected" 1 $?
+done
+write artifact-no-path "" "" ""
+sed -i.bak '/path: site/d' "$work/artifact-no-path.yml"
+"$check" --require-deploy "$work/artifact-no-path.yml" >/dev/null 2>&1; expect "a deploy artifact without a path (the workspace root) is rejected" 1 $?
 write live-job-env "" "" ""
 awk '{print} /^  deploy:/{print "    env:"; print "      AWS_SESSION_TOKEN: x"}' "$work/live-job-env.yml" >"$work/live-job-env2.yml"
 "$check" --require-deploy "$work/live-job-env2.yml" >/dev/null 2>&1; expect "AWS credential in the deploy job env is rejected" 1 $?
