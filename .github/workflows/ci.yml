@@ -199,8 +199,29 @@ jobs:
         run: |
           id="$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" --query Invalidation.Id --output text)"
           aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$id"
+          # The wait prints nothing, so the log names the status the run relied on.
+          status="$(aws cloudfront get-invalidation --distribution-id "$DISTRIBUTION_ID" --id "$id" --query Invalidation.Status --output text)"
+          echo "CloudFront invalidation $id status: $status"
+          [ "$status" = "Completed" ] || { echo "the invalidation did not complete" >&2; exit 1; }
         env:
           DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
+      # Only the live check script, from this run's own commit, into a folder of its own (a checkout
+      # empties the folder it writes to, so never the workspace root, where the artifact sits). It
+      # runs directly before the check, so no step in between can replace the script.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: live-check
+          sparse-checkout: scripts/live-check.py
+          sparse-checkout-cone-mode: false
+      # Plain requests to the live site: the retired CV paths redirect, www reaches the apex, and the
+      # cache headers hold. A mismatch fails the run (and the failure email follows). The role's
+      # credentials and the OIDC token request are cleared for it: it needs neither (ADR-0018).
+      - name: Check the live site
+        run: |
+          env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_PROFILE \
+            -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL \
+            python3 -I live-check/scripts/live-check.py --expect-html site/index.html
 
   infra:
     name: infra

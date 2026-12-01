@@ -175,6 +175,6 @@ the site offline.
 ## 7. After the cut-over
 
 Raise the TTLs if you lowered them, and check the budget exists in AWS Budgets at 2 USD per
-month with alerts at 80% and 100% of actual spend. Later infrastructure changes follow steps
-1 and 3 only, without `-var serve_domain=false`: once the aliases have moved, the default
-keeps them and the records in place.
+month with alerts at 80% and 100% of actual spend. Later infrastructure changes follow
+`infra-change-apply.md`, without `-var serve_domain=false`: once the aliases have moved, the
+default keeps them and the records in place.

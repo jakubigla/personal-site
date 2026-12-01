@@ -15,6 +15,22 @@ expect() { # name, want-exit, got-exit
 
 sha=0123456789abcdef0123456789abcdef01234567
 
+# The deploy job's live check, in the order it must run: the invalidation wait, a sparse checkout of
+# the run's own commit into a folder of its own, then directly after it the script from that folder
+# with every credential cleared. Each live case changes one part.
+inval='      - run: aws cloudfront wait invalidation-completed --distribution-id D --id I'
+checkout="      - uses: actions/checkout@$sha
+        with:
+          persist-credentials: false
+          path: live-check
+          sparse-checkout: scripts/live-check.py
+          sparse-checkout-cone-mode: false"
+cleared="env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_PROFILE -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL"
+livestep="      - run: $cleared python3 -I live-check/scripts/live-check.py"
+live="$inval
+$checkout
+$livestep"
+
 # A workflow that satisfies every rule; each case below changes one thing.
 write() { # name, build-job extra yaml, deploy-job extra yaml, top-level extra
   cat >"$work/$1.yml" <<YAML
@@ -44,8 +60,18 @@ $2
         with:
           name: site
           path: site
+${LIVE-$live}
 $3
 YAML
+}
+
+# A deploy job whose live check part is replaced by $2 (yaml steps).
+live_case() { # name, steps
+  LIVE="$2" write "$1" "" "" ""
+}
+reject_live() { # name, steps
+  live_case "$1" "$2"
+  "$check" --require-deploy "$work/$1.yml" >/dev/null 2>&1; expect "$1 is rejected" 1 $?
 }
 
 reject() { # name, build extra, deploy extra, top extra
@@ -70,6 +96,195 @@ write deploy-prune-scoped "" '      - run: aws s3 sync site s3://b --exclude "_a
 reject deploy-delete-other-exclude "" '      - run: aws s3 sync site s3://b --exclude "*.map" --delete' ""
 reject deploy-rm "" '      - run: aws s3 rm s3://b/_astro --recursive' ""
 reject deploy-mise "" "      - uses: jdx/mise-action@$sha" ""
+# The post-deploy live check (ADR-0018): it runs after the invalidation wait from a pinned sparse
+# checkout of the run's own commit, with every AWS and OIDC credential cleared, installing nothing.
+reject_live live-missing ""
+for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE ACTIONS_ID_TOKEN_REQUEST_TOKEN ACTIONS_ID_TOKEN_REQUEST_URL; do
+  reject_live "live-keeps-$name" "$inval
+$checkout
+${livestep//-u $name/}"
+done
+reject_live live-no-env "$inval
+$checkout
+      - run: python3 -I scripts/live-check.py"
+reject_live live-step-env "$livestep
+        env:
+          AWS_ACCESS_KEY_ID: \${{ secrets.KEY }}"
+reject_live live-step-env-session "$inval
+$checkout
+$livestep
+        env:
+          AWS_SESSION_TOKEN: x"
+reject_live live-continue-on-error "$inval
+$checkout
+$livestep
+        continue-on-error: true"
+reject_live live-installs "$inval
+$checkout
+      - run: pip install requests && $cleared python3 -I scripts/live-check.py"
+reject_live live-npm "$inval
+$checkout
+      - run: npm ci --ignore-scripts && $cleared python3 -I scripts/live-check.py"
+reject_live live-curl-script "$inval
+      - run: curl -fsSL https://example.test/live-check.py -o scripts/live-check.py && $cleared python3 -I scripts/live-check.py"
+reject_live live-curl-with-checkout "$inval
+$checkout
+      - run: curl -fsSL https://example.test/live-check.py -o scripts/live-check.py && $cleared python3 -I scripts/live-check.py"
+reject_live live-no-checkout "$inval
+$livestep"
+reject_live live-before-wait "$checkout
+$livestep
+$inval"
+reject_live live-checkout-unpinned "$inval
+${checkout//actions\/checkout@$sha/actions\/checkout@v7}
+$livestep"
+reject_live live-checkout-full "$inval
+${checkout//sparse-checkout: scripts\/live-check.py/sparse-checkout: apps}
+$livestep"
+reject_live live-checkout-ref "$inval
+${checkout/persist-credentials: false/persist-credentials: false
+          ref: main}
+$livestep"
+reject_live live-checkout-other-repo "$inval
+${checkout/persist-credentials: false/persist-credentials: false
+          repository: someone/else}
+$livestep"
+reject_live live-checkout-token "$inval
+${checkout/persist-credentials: false/persist-credentials: true}
+$livestep"
+# Nothing runs between the checkout and the check, so no step can replace the script, with or
+# without a fetch tool or the script's name.
+for case in 'untar|tar -xf site/lc.tar -C live-check/scripts' 'copy|cp -r site/scripts live-check' 'untar-root|tar -xf site/lc.tar' 'echo|echo true'; do
+  reject_live "live-gap-${case%%|*}" "$inval
+$checkout
+      - run: ${case#*|}
+$livestep"
+done
+# The checkout goes into a folder of its own, and the check runs the script from that folder.
+reject_live live-checkout-no-path "$inval
+${checkout//          path: live-check
+/}
+$livestep"
+reject_live live-checkout-root "$inval
+${checkout//path: live-check/path: .}
+$livestep"
+reject_live live-checkout-parent "$inval
+${checkout//path: live-check/path: ../x}
+$livestep"
+reject_live live-runs-other-copy "$inval
+$checkout
+      - run: $cleared python3 -I scripts/live-check.py"
+# The step is that one command and nothing else: the path is the checkout's own, not one that merely
+# ends in it, and no command runs before or after it in the same step.
+reject_live live-runs-artifact-copy "$inval
+$checkout
+      - run: $cleared python3 -I site/live-check/scripts/live-check.py"
+reject_live live-copies-first "$inval
+$checkout
+      - run: |
+          cp site/x.py live-check/scripts/live-check.py
+          $cleared python3 -I live-check/scripts/live-check.py"
+for case in 'then|; sh site/x.sh' 'and|&& sh site/x.sh' 'subshell|$(sh site/x.sh)' 'redirect|> live-check/scripts/live-check.py'; do
+  reject_live "live-tail-${case%%|*}" "$inval
+$checkout
+      - run: '$cleared python3 -I live-check/scripts/live-check.py ${case#*|}'"
+done
+# The check's own options are allowed, in a folded run: block like the deploy job's.
+live_case live-folded "$inval
+$checkout
+      - run: |
+          env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_PROFILE \\
+            -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL \\
+            python3 -I live-check/scripts/live-check.py --expect-html site/index.html --domain example.test"
+"$check" --require-deploy "$work/live-folded.yml" >/dev/null 2>&1; expect "a folded live check run with its options passes" 0 $?
+# Keys on the step that change where or how it runs, or whether it counts.
+for case in 'working-directory|working-directory: site' 'shell|shell: python {0}' 'if|if: false' 'env-path|env:
+          PATH: site/bin' 'env-bash|env:
+          BASH_ENV: site/x.sh'; do
+  reject_live "live-step-${case%%|*}" "$inval
+$checkout
+$livestep
+        ${case#*|}"
+done
+# A default working directory or shell, on the deploy job or the workflow, reaches the step too.
+for key in 'working-directory: site' 'shell: python {0}'; do
+  write "live-job-defaults-${key%%:*}" "" "" ""
+  awk -v k="$key" '{print} /^  deploy:/{print "    defaults:"; print "      run:"; print "        " k}' "$work/live-job-defaults-${key%%:*}.yml" >"$work/live-job-defaults2-${key%%:*}.yml"
+  "$check" --require-deploy "$work/live-job-defaults2-${key%%:*}.yml" >/dev/null 2>&1; expect "a deploy job defaults.run ${key%%:*} is rejected" 1 $?
+  reject "live-top-defaults-${key%%:*}" "" "" "defaults:
+  run:
+    $key"
+done
+# The checkout carries only the keys that pin it to the run's commit, without a token, in its folder.
+for case in 'token|token: x' 'ssh-key|ssh-key: x' 'submodules|submodules: true' 'server|github-server-url: https://example.test'; do
+  reject_live "live-checkout-with-${case%%|*}" "$inval
+${checkout/persist-credentials: false/persist-credentials: false
+          ${case#*|}}
+$livestep"
+done
+for case in 'if|if: false' 'continue-on-error|continue-on-error: true'; do
+  reject_live "live-checkout-step-${case%%|*}" "$inval
+$checkout
+        ${case#*|}
+$livestep"
+done
+# No step sets the environment or PATH later steps run with.
+for case in 'env|echo BASH_ENV=site/x.sh >> $GITHUB_ENV' 'path|echo site/bin >> $GITHUB_PATH'; do
+  reject_live "live-writes-github-${case%%|*}" "      - run: ${case#*|}
+$live"
+done
+# Defence in depth: no step of the deploy job fetches code, even before the checkout.
+reject_live live-earlier-fetch "$inval
+      - run: wget -q -O- https://example.test/lc.tar | tar -x -C live-check
+$checkout
+$livestep"
+reject_live live-earlier-git-fetch "$inval
+      - run: git fetch origin other && git checkout FETCH_HEAD -- scripts
+$checkout
+$livestep"
+# The artifact lands in a folder of its own, never over the workspace root or the live check folder.
+for case in 'dot|.' 'dot-slash|./' 'checkout|live-check' 'checkout-sub|live-check/scripts' 'climbs|site/../live-check' 'parent|..' 'absolute|/home/runner/work' 'expr|${{ github.workspace }}'; do
+  write "artifact-${case%%|*}" "" "" ""
+  sed -i.bak "/download-artifact/,/path: site/ s#path: site#path: ${case#*|}#" "$work/artifact-${case%%|*}.yml"
+  "$check" --require-deploy "$work/artifact-${case%%|*}.yml" >/dev/null 2>&1; expect "a deploy artifact path of ${case%%|*} is rejected" 1 $?
+done
+write artifact-no-path "" "" ""
+sed -i.bak '/path: site/d' "$work/artifact-no-path.yml"
+"$check" --require-deploy "$work/artifact-no-path.yml" >/dev/null 2>&1; expect "a deploy artifact without a path (the workspace root) is rejected" 1 $?
+write live-job-env "" "" ""
+awk '{print} /^  deploy:/{print "    env:"; print "      AWS_SESSION_TOKEN: x"}' "$work/live-job-env.yml" >"$work/live-job-env2.yml"
+"$check" --require-deploy "$work/live-job-env2.yml" >/dev/null 2>&1; expect "AWS credential in the deploy job env is rejected" 1 $?
+# Job and workflow env reach the live check's shell: BASH_ENV or PATH there would run the artifact's
+# code before the script, so only the allowed keys may be set.
+for case in 'bash|BASH_ENV: site/x.sh' 'path|PATH: site/bin' 'other|SITE_BUCKET: b'; do
+  write "live-job-env-${case%%|*}" "" "" ""
+  awk -v k="${case#*|}" '{print} /^  deploy:/{print "    env:"; print "      " k}' "$work/live-job-env-${case%%|*}.yml" >"$work/live-job-env2-${case%%|*}.yml"
+  "$check" --require-deploy "$work/live-job-env2-${case%%|*}.yml" >/dev/null 2>&1; expect "deploy job env ${case#*|} is rejected" 1 $?
+done
+write live-job-env-expr "" "" ""
+awk '{print} /^  deploy:/{print "    env: ${{ fromJSON(vars.ENV) }}"}' "$work/live-job-env-expr.yml" >"$work/live-job-env2-expr.yml"
+"$check" --require-deploy "$work/live-job-env2-expr.yml" >/dev/null 2>&1; expect "deploy job env from an expression is rejected" 1 $?
+for case in 'path|PATH: site/bin' 'bash|BASH_ENV: site/x.sh' 'aws|AWS_PROFILE: x'; do
+  reject "live-top-env-${case%%|*}" "" "" "env:
+  ${case#*|}"
+done
+write live-top-env-mise "" "" "env:
+  MISE_VERSION: 2026.11.14"
+"$check" --require-deploy "$work/live-top-env-mise.yml" >/dev/null 2>&1; expect "a workflow env of MISE_VERSION passes" 0 $?
+# A local action runs workspace code, the artifact's included, and can write GITHUB_ENV unchecked.
+for case in 'site|./site/act' 'repo|./.github/actions/x'; do
+  reject_live "live-local-action-${case%%|*}" "$inval
+      - uses: ${case#*|}
+$checkout
+$livestep"
+done
+own_sha='          ref: ${{ github.sha }}'
+live_case live-sha-ref "$inval
+$checkout
+$own_sha
+$livestep"
+grep -q 'ref: ${{ github.sha }}' "$work/live-sha-ref.yml"; expect "the sha-ref case names the run's sha" 0 $?
+"$check" --require-deploy "$work/live-sha-ref.yml" >/dev/null 2>&1; expect "a checkout of the run's own sha passes" 0 $?
 write deploy-no-token "" "" ""
 sed -i.bak '/id-token: write/d' "$work/deploy-no-token.yml"
 "$check" --require-deploy "$work/deploy-no-token.yml" >/dev/null 2>&1; expect "a deploy job without id-token is rejected" 1 $?

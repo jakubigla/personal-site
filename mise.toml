@@ -110,7 +110,11 @@ run = "scripts/check-dependabot-cooldown.py .github/dependabot.yml"
 
 [tasks."repo:test"]
 description = "Behaviour tests for the repo's own scripts"
-run = ["bash scripts/denylist-check.test.sh", "bash scripts/pdf-text.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh", "bash scripts/dash-check.test.sh", "bash scripts/check-dependabot-cooldown.test.sh"]
+run = ["bash scripts/denylist-check.test.sh", "bash scripts/pdf-text.test.sh", "bash scripts/check-workflow-security.test.sh", "bash scripts/deploy-sync.test.sh", "bash scripts/deploy-invalidate.test.sh", "bash scripts/restamp-hashed-assets.test.sh", "python3 scripts/live-check.test.py", "bash scripts/dash-check.test.sh", "bash scripts/check-dependabot-cooldown.test.sh"]
+
+[tasks."live:check"]
+description = "Request the live site: retired CV paths redirect, www hops, cache headers (no AWS credential; run it after an attended apply)"
+run = "scripts/live-check.py"
 
 [tasks."repo:workflows"]
 description = "Only the deploy job holds the OIDC token, every action is SHA-pinned, installs are locked, the denylist secret never meets an install"
