@@ -11,9 +11,10 @@ nothing, run on a fresh GitHub-hosted machine, use no action but checkout and do
 run only bash or sh scripts and hold no OIDC token, since anything installed or left behind beside
 it could read it; package installs come from the lockfile with lifecycle scripts off; and the
 release artifact the deploy job publishes is uploaded by a job it needs; and the deploy job's
-post-deploy live check runs after the invalidation wait, from a SHA-pinned sparse checkout of the
-run's own commit, with every AWS and OIDC credential cleared and nothing installed, and no step of
-the job fetches code or unpacks the artifact over that script (ADR-0018). The role's trust policy
+post-deploy live check runs after the invalidation wait, directly after a SHA-pinned sparse checkout
+of the run's own commit into a folder of its own, with every AWS and OIDC credential cleared and
+nothing installed, and no step of the job fetches code or unpacks the artifact over that folder
+(ADR-0018). The role's trust policy
 gates only on the repository and the main branch, not on a workflow or job, so every workflow file
 is checked: the one that deploys with --require-deploy, every other with --forbid-deploy.
 
@@ -142,9 +143,24 @@ def foreign_scripts(run, base):
             yield cmd
 
 
+def own_folder(path):
+    """A path as a workspace folder of its own, or None for the workspace root, a parent, an absolute
+    path or an expression, any of which could cover files other steps rely on."""
+    path = str(path or "").strip()
+    if not path or "$" in path or path.startswith(("/", "~")):
+        return None
+    norm = os.path.normpath(path)
+    return None if norm.split("/")[0] in (".", "..") else norm
+
+
+def overlaps(a, b):
+    return a == b or a.startswith(b + "/") or b.startswith(a + "/")
+
+
 def live_check_failures(job):
-    """The live check step runs the checked-out script after the invalidation wait, with the AWS and
-    OIDC credentials cleared, and installs or fetches nothing."""
+    """The live check step runs the script a sparse checkout of the run's own commit put in a folder
+    of its own in the step directly before, so no step can replace it in between; it runs after the
+    invalidation wait, with the AWS and OIDC credentials cleared, and installs or fetches nothing."""
     bad = []
     steps = steps_of(job)
     live = [i for i, s in enumerate(steps) if LIVE_CHECK in str(s.get("run", ""))]
@@ -157,6 +173,7 @@ def live_check_failures(job):
     held = [k for k in (job.get("env") or {}) if str(k).upper().startswith("AWS_")]
     if held:
         bad.append(f"job {DEPLOY!r} sets {held[0]} for every step, so the live check would hold an AWS credential")
+    folders = set()
     for i in live:
         step = steps[i]
         run = str(step["run"])
@@ -171,20 +188,11 @@ def live_check_failures(job):
                 bad.append(f"the live check step does not clear {name} (env -u {name})")
         if LIVE_FETCH.search(run) or INSTALL.search(run):
             bad.append(f"the live check step installs or fetches code: {run.strip().splitlines()[0]}")
-    # Any other step could overwrite the script the check runs without naming its path.
-    for i, step in enumerate(steps):
-        if i not in live and "run" in step and LIVE_FETCH.search(str(step["run"])):
-            bad.append(f"job {DEPLOY!r} fetches code beside the live check script: {str(step['run']).strip().splitlines()[0]}")
-        if str(step.get("uses", "")).startswith("actions/download-artifact@"):
-            path = str((step.get("with") or {}).get("path") or "").strip()
-            parts = os.path.normpath(path).split("/") if path else ["."]
-            if "$" in path or path.startswith(("/", "~")) or parts[0] in (".", "..", "scripts"):
-                bad.append(f"job {DEPLOY!r} unpacks an artifact into {path or 'the workspace root'!r}, over the live check script; give it a folder of its own")
-    checkouts = [s for s in steps[:first] if str(s.get("uses", "")).startswith("actions/checkout@")]
-    if not checkouts:
-        bad.append(f"job {DEPLOY!r} does not check out the script the live check runs; it must be a sparse checkout of the run's own commit")
-    for step in checkouts:
-        with_ = step.get("with") or {}
+        before = steps[i - 1] if i > 0 else {}
+        if not str(before.get("uses", "")).startswith("actions/checkout@"):
+            bad.append(f"the live check step does not come directly after the sparse checkout of {LIVE_CHECK}, so a step in between could replace the script")
+            continue
+        with_ = before.get("with") or {}
         if LIVE_CHECK not in str(with_.get("sparse-checkout", "")).split():
             bad.append(f"the checkout before the live check is not a sparse checkout of {LIVE_CHECK}")
         if str(with_.get("ref", "${{ github.sha }}")).strip() != "${{ github.sha }}":
@@ -193,6 +201,22 @@ def live_check_failures(job):
             bad.append(f"the checkout before the live check fetches another repository ({with_['repository']})")
         if with_.get("persist-credentials") is not False:
             bad.append("the checkout before the live check leaves its token in the workspace (persist-credentials must be false)")
+        folder = own_folder(with_.get("path"))
+        if folder is None:
+            bad.append(f"the checkout before the live check writes to {with_.get('path') or 'the workspace root'!r}, not a folder of its own")
+            continue
+        folders.add(folder)
+        if f"{folder}/{LIVE_CHECK}" not in run:
+            bad.append(f"the live check step does not run {folder}/{LIVE_CHECK}, the script the checkout before it fetched")
+    # Defence in depth: no step fetches code, and the artifact lands in a folder of its own.
+    for i, step in enumerate(steps):
+        if i not in live and "run" in step and LIVE_FETCH.search(str(step["run"])):
+            bad.append(f"job {DEPLOY!r} fetches code beside the live check script: {str(step['run']).strip().splitlines()[0]}")
+        if str(step.get("uses", "")).startswith("actions/download-artifact@"):
+            path = (step.get("with") or {}).get("path")
+            folder = own_folder(path)
+            if folder is None or any(overlaps(folder, f) for f in folders):
+                bad.append(f"job {DEPLOY!r} unpacks an artifact into {path or 'the workspace root'!r}, over the live check script; give it a folder of its own")
     return bad
 
 

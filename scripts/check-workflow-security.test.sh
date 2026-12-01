@@ -16,15 +16,17 @@ expect() { # name, want-exit, got-exit
 sha=0123456789abcdef0123456789abcdef01234567
 
 # The deploy job's live check, in the order it must run: the invalidation wait, a sparse checkout of
-# the run's own commit, then the script with every credential cleared. Each live case changes one part.
+# the run's own commit into a folder of its own, then directly after it the script from that folder
+# with every credential cleared. Each live case changes one part.
 inval='      - run: aws cloudfront wait invalidation-completed --distribution-id D --id I'
 checkout="      - uses: actions/checkout@$sha
         with:
           persist-credentials: false
+          path: live-check
           sparse-checkout: scripts/live-check.py
           sparse-checkout-cone-mode: false"
 cleared="env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_PROFILE -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL"
-livestep="      - run: $cleared python3 -I scripts/live-check.py"
+livestep="      - run: $cleared python3 -I live-check/scripts/live-check.py"
 live="$inval
 $checkout
 $livestep"
@@ -150,18 +152,39 @@ $livestep"
 reject_live live-checkout-token "$inval
 ${checkout/persist-credentials: false/persist-credentials: true}
 $livestep"
-# Any earlier step of the deploy job could replace the script without naming it.
-reject_live live-earlier-fetch "$inval
+# Nothing runs between the checkout and the check, so no step can replace the script, with or
+# without a fetch tool or the script's name.
+for case in 'untar|tar -xf site/lc.tar -C live-check/scripts' 'copy|cp -r site/scripts live-check' 'untar-root|tar -xf site/lc.tar' 'echo|echo true'; do
+  reject_live "live-gap-${case%%|*}" "$inval
 $checkout
-      - run: wget -q -O- https://example.test/lc.tar | tar -x -C scripts
+      - run: ${case#*|}
+$livestep"
+done
+# The checkout goes into a folder of its own, and the check runs the script from that folder.
+reject_live live-checkout-no-path "$inval
+${checkout//          path: live-check
+/}
+$livestep"
+reject_live live-checkout-root "$inval
+${checkout//path: live-check/path: .}
+$livestep"
+reject_live live-checkout-parent "$inval
+${checkout//path: live-check/path: ../x}
+$livestep"
+reject_live live-runs-other-copy "$inval
+$checkout
+      - run: $cleared python3 -I scripts/live-check.py"
+# Defence in depth: no step of the deploy job fetches code, even before the checkout.
+reject_live live-earlier-fetch "$inval
+      - run: wget -q -O- https://example.test/lc.tar | tar -x -C live-check
+$checkout
 $livestep"
 reject_live live-earlier-git-fetch "$inval
-$checkout
       - run: git fetch origin other && git checkout FETCH_HEAD -- scripts
+$checkout
 $livestep"
-# The artifact lands in a folder of its own: unpacked over the workspace root or the scripts folder,
-# it would replace the script the live check runs.
-for case in 'dot|.' 'dot-slash|./' 'scripts|scripts' 'scripts-sub|scripts/lib' 'climbs|site/../scripts' 'parent|..' 'absolute|/home/runner/work' 'expr|${{ github.workspace }}'; do
+# The artifact lands in a folder of its own, never over the workspace root or the live check folder.
+for case in 'dot|.' 'dot-slash|./' 'checkout|live-check' 'checkout-sub|live-check/scripts' 'climbs|site/../live-check' 'parent|..' 'absolute|/home/runner/work' 'expr|${{ github.workspace }}'; do
   write "artifact-${case%%|*}" "" "" ""
   sed -i.bak "/download-artifact/,/path: site/ s#path: site#path: ${case#*|}#" "$work/artifact-${case%%|*}.yml"
   "$check" --require-deploy "$work/artifact-${case%%|*}.yml" >/dev/null 2>&1; expect "a deploy artifact path of ${case%%|*} is rejected" 1 $?
