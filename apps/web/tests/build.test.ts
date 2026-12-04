@@ -608,13 +608,18 @@ describe("static build", () => {
       "order",
       on.replace(
         /^section_order:.*$/m,
-        "section_order: [how_i_deliver, hero, proof_strip, selected_work, how_i_can_help, timeline, credentials, motion_demo]",
+        "section_order: [how_i_deliver, hero, proof_strip, selected_work, how_i_can_help, timeline, credentials]",
       ),
     );
     expect(swapped.run.status).toBe(0);
     expect(swapped.html.indexOf('id="how-i-deliver"')).toBeLessThan(
       swapped.html.indexOf('id="hero"'),
     );
+  });
+
+  it("carries no motion demo section", () => {
+    expect(base.run.status).toBe(0);
+    expect(base.html).not.toMatch(/motion-demo|Motion engine demo/);
   });
 
   it("leaves no empty gap where a switched-off section would be", () => {

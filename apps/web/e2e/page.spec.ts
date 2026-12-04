@@ -65,7 +65,4 @@ test("every motion act renders in its final state with JavaScript off", async ({
     expect(await act.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
     expect(await act.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
   }
-  await expect(
-    page.getByRole("heading", { name: "One scroll position, one calm statement." }),
-  ).toBeVisible();
 });

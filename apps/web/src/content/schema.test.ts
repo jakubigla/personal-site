@@ -17,6 +17,10 @@ describe("content file", () => {
     );
   });
 
+  it("rejects a motion demo entry and names it", () => {
+    expect(() => parseContent(`${valid}motion_demo:\n  title: Any\n`)).toThrow(/motion_demo/);
+  });
+
   it("keeps the How I deliver flag present and off", () => {
     expect(parseContent(valid).sections.how_i_deliver).toBe(false);
   });
@@ -183,7 +187,7 @@ describe("content file", () => {
     expect(() => parseContent(broken)).toThrow(/section_order/);
     const repeated = valid.replace(
       /^section_order:.*$/m,
-      "section_order: [hero, proof_strip, selected_work, how_i_can_help, how_i_deliver, timeline, credentials, motion_demo, hero]",
+      "section_order: [hero, proof_strip, selected_work, how_i_can_help, how_i_deliver, timeline, credentials, hero]",
     );
     expect(() => parseContent(repeated)).toThrow(/section_order/);
   });

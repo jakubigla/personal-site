@@ -34,14 +34,6 @@ const withoutNativeTimeline = (page: Page) =>
 
 const lastIndex = async (page: Page) => (await acts(page).count()) - 1;
 
-// Where the demo marker sits along its line: 0 at the start, 1 at the end.
-const markerShare = (page: Page) =>
-  page
-    .locator("#motion-demo .marker")
-    .evaluate(
-      (el) => (el as HTMLElement).offsetLeft / (el.parentElement as HTMLElement).clientWidth,
-    );
-
 const countFrames = (page: Page) =>
   page.addInitScript(() => {
     const w = window as unknown as { __frames: number };
@@ -57,7 +49,7 @@ const framesSoFar = (page: Page) =>
   page.evaluate(() => (window as never as { __frames: number }).__frames);
 
 for (const native of [true, false]) {
-  test(`the demo animates with scroll progress ${native ? "with" : "without"} native timelines`, async ({
+  test(`an act animates with scroll progress ${native ? "with" : "without"} native timelines`, async ({
     page,
   }) => {
     if (!native) await withoutNativeTimeline(page);
@@ -69,13 +61,10 @@ for (const native of [true, false]) {
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect.poll(() => opacityOf(page, last)).toBeLessThan(0.5);
-    await expect.poll(() => markerShare(page)).toBeLessThan(1);
 
     await acts(page).nth(last).scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollBy(0, 800));
     await expect.poll(() => opacityOf(page, last)).toBe(1);
-    // Both drivers bring the marker to the same final place.
-    await expect.poll(() => markerShare(page)).toBeCloseTo(1, 2);
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect.poll(() => opacityOf(page, last)).toBeLessThan(0.5);
@@ -105,7 +94,6 @@ test("prefers-reduced-motion shows final states with no transitions or animation
     expect(style.name).toBe("none");
     expect(parseFloat(style.dur)).toBe(0);
   }
-  expect(await markerShare(page)).toBeCloseTo(1, 2);
 });
 
 for (const [name, init] of [
@@ -139,8 +127,8 @@ test("a frame time over budget for a second switches to the reduced variant", as
 });
 
 test("a section hash lands on that section with its act in the final state", async ({ page }) => {
-  await page.goto("/#motion-demo");
-  const section = page.locator("#motion-demo");
+  await page.goto("/#work");
+  const section = page.locator("#work");
   const lastAct = acts(page).last();
   await expect
     .poll(() => section.evaluate((el) => el.getBoundingClientRect().top))

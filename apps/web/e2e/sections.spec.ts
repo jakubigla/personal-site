@@ -330,7 +330,7 @@ test("a section waits below the fold, then reveals the first time it enters the 
 test("each section title carries its own gradient accent", async ({ page }) => {
   await page.goto("/");
   const gradients = await page.evaluate(() =>
-    ["work", "help", "timeline", "credentials", "motion-demo"].map((id) => {
+    ["work", "help", "timeline", "credentials"].map((id) => {
       const h2 = document.querySelector(`#${id} h2`)!;
       return getComputedStyle(h2, "::after").backgroundImage;
     }),
