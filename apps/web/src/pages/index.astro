@@ -11,7 +11,6 @@ import SelectedWork from "../sections/SelectedWork.astro";
 import HowICanHelp from "../sections/HowICanHelp.astro";
 import Credentials from "../sections/Credentials.astro";
 import HowIDeliver from "../sections/HowIDeliver.astro";
-import MotionDemo from "../sections/MotionDemo.astro";
 import Footer from "../sections/Footer.astro";
 
 const content = loadContent();
@@ -31,7 +30,6 @@ const renderers = {
   credentials: { Component: Credentials, props: { section: content.credentials } },
   how_i_deliver: { Component: HowIDeliver, props: { section: content.how_i_deliver } },
   timeline: { Component: Timeline, props: { section: content.timeline } },
-  motion_demo: { Component: MotionDemo, props: { section: content.motion_demo } },
 } satisfies Record<(typeof MAIN_SECTIONS)[number], unknown>;
 
 // Astro files are not type-checked, so check up front, whatever the flags say, that every section

@@ -78,7 +78,11 @@ const {
         sections.how_i_can_help && (
           <section>
             <h2>{how_i_can_help.title}</h2>
-            <p>{how_i_can_help.result_line}</p>
+            <ul>
+              {how_i_can_help.items.map((item) => (
+                <li>{item.title}</li>
+              ))}
+            </ul>
           </section>
         )
       }
@@ -115,14 +119,7 @@ const {
               ))}
             </ul>
             <h2>{credentials.speaking.title}</h2>
-            {credentials.speaking.sessions.map((session) => (
-              <article>
-                <h3>
-                  {session.event}, {session.place}, {session.date}
-                </h3>
-                <p>{session.talk}</p>
-              </article>
-            ))}
+            <p>{credentials.speaking.line}</p>
           </section>
         )
       }
@@ -160,6 +157,29 @@ const {
   h2 {
     font-family: var(--font-heading);
     margin: 0 0 var(--space-2);
+  }
+  /* A document, not the stage: the name leads and section titles stay below it. */
+  h1 {
+    margin: 0;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: var(--text-lg);
+  }
+  header p {
+    margin: 0;
+  }
+  section {
+    margin-top: var(--space-5);
+  }
+  ul {
+    padding-left: var(--space-4);
+  }
+  /* The printed sheet takes its margin from @page; a screen needs its own. */
+  @media screen {
+    body {
+      padding: var(--space-5);
+    }
   }
   .headline {
     margin: 0;
