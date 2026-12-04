@@ -1,0 +1,4 @@
+# Known limitations
+
+One line per limitation a review deferred: what, where, guard, what would make it matter, issue. The reviewer reads this first; fix one and delete its line.
+- AC1 says 'The repo contains no Databricks logo or badge other than credential images issued to Jakub', but the guard runs `git ls-files --full-name` with cwd apps/web, so it lists only the apps/web subtree and never sees an image anywhere else in the repo (the docs/ and .xpm/ exclusions in repo-assets.ts are unreachable for the same reason). - where: `apps/web/tests/repo-assets.test.ts:24` - guard: none (deferred: pre-existing) - matters when: Commit assets/databricks-logo.png at the repo root (or anywhere outside apps/web). The test still passes because that path never reaches unadmittedBadgeImages, so a repo that breaks AC1 stays green. - issue: PS-105 <!-- apps/web/tests/repo-assets.test.ts|bug|d9970b8a -->
