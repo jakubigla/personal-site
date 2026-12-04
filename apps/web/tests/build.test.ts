@@ -39,7 +39,7 @@ const field = (label: string, value: string) =>
 const inlineScript = /<script(?![^>]* src=)(?![^>]* type="application\/ld\+json")/i;
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
 
-function build(name: string, contentText: string) {
+function build(name: string, contentText: string, extraEnv: Record<string, string> = {}) {
   const contentFile = join(work, `${name}.yaml`);
   const outDir = join(work, `${name}-dist`);
   writeFileSync(contentFile, contentText);
@@ -51,6 +51,7 @@ function build(name: string, contentText: string) {
       CONTENT_FILE: contentFile,
       PUBLIC_DIR: join(work, "public"),
       SKIP_BROWSER_RENDER: "1",
+      ...extraEnv,
     },
     encoding: "utf8",
   });
@@ -332,7 +333,8 @@ describe("static build", () => {
     expect(items.length).toBeGreaterThanOrEqual(4);
     expect(items.length).toBeLessThanOrEqual(6);
     expect(strip).toMatch(
-      /<li[^>]*>\s*<[^>]+>\s*20 years\s*<\/[^>]+>\s*<[^>]+>\s*in technology\s*</,
+      // The breakout item opens with its empty decorative panels before the value.
+      /<li[^>]*>\s*(<span[^>]*><\/span>\s*)*<[^>]+>\s*20 years\s*<\/[^>]+>\s*<[^>]+>\s*in technology\s*</,
     );
   });
 
@@ -350,11 +352,14 @@ describe("static build", () => {
     const moved = build(
       "proof-breakout-moved",
       committed
-        .replace(/^ {6}# The one scale figure.*\n {6}breakout: true\n/m, "")
-        .replace(/^( {4}- value: 20 years\n {6}label: .*\n)/m, "$1      breakout: true\n"),
+        .replace(/^ {6}# The one figure drawn as a bar.*\n {6}breakout: true\n/m, "")
+        .replace(/^( {4}- value: 6-7 years\n {6}label: .*\n)/m, "$1      breakout: true\n"),
     );
     expect(moved.run.status).toBe(0);
     expect(moved.html).toMatch(
+      /<li[^>]*class="[^"]*\bbreakout\b[^"]*"[^>]*>\s*(<span[^>]*><\/span>\s*)*<strong[^>]*>\s*6-7 years/,
+    );
+    expect(moved.html).not.toMatch(
       /<li[^>]*class="[^"]*\bbreakout\b[^"]*"[^>]*>\s*(<span[^>]*><\/span>\s*)*<strong[^>]*>\s*20 years/,
     );
     expect(moved.html.match(/class="[^"]*\bbreakout\b/g)).toHaveLength(1);
@@ -569,6 +574,38 @@ describe("static build", () => {
     );
     expect(missing.run.status).not.toBe(0);
     expect(missing.output).toMatch(/champion\.badge\.file/);
+  });
+
+  it("fails on a certification badge the page cannot link yet", () => {
+    addStandIns();
+    const unshown = build(
+      "cert-badge-unshown",
+      committed.replace(
+        /^( {6}- name: CKA)$/m,
+        `$1\n        badge: { file: /test-badge.png, verify_url: "https://www.credly.com/abc", alt: CKA badge, width: 64, height: 64 }`,
+      ),
+    );
+    expect(unshown.run.status).not.toBe(0);
+    expect(unshown.output).toMatch(
+      /credentials\.certifications\.items\.2\.badge: the page does not show this badge yet/,
+    );
+  });
+
+  it("builds with a shown certification badge only when its file exists", () => {
+    addStandIns();
+    const withFile = (name: string, file: string) =>
+      build(
+        name,
+        committed.replace(
+          /^( {6}- name: CKA)$/m,
+          `$1\n        badge: { file: ${file}, verify_url: "https://www.credly.com/abc", alt: CKA badge, width: 64, height: 64 }`,
+        ),
+        { CERTIFICATION_BADGES: "on" },
+      );
+    expect(withFile("cert-badge", "/test-badge.png").run.status).toBe(0);
+    const missing = withFile("cert-badge-missing", "/no-such-badge.png");
+    expect(missing.run.status).not.toBe(0);
+    expect(missing.output).toMatch(/credentials\.certifications\.items\.2\.badge\.file/);
   });
 
   it("shows an initials placeholder, not an image, until a portrait path is set", () => {

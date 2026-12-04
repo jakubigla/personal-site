@@ -10,10 +10,11 @@ test.describe("with script off", () => {
     request,
   }) => {
     const html = await (await request.get("/")).text();
-    for (const value of ["20 years", "6-7 years", "About 15"]) expect(html).toContain(value);
+    for (const value of ["20 years", "6-7 years", "RSA", "Large teams"])
+      expect(html).toContain(value);
 
     await page.goto("/");
-    await expect(page.locator("#proof")).toContainText("20 years");
+    await expect(page.locator("#proof .breakout")).toContainText("20 years");
     const bar = page.locator("#proof .breakout .bar");
     expect(await bar.evaluate((el) => el.getBoundingClientRect().right)).toBeGreaterThan(
       await rightEdge(card(page)),
@@ -100,7 +101,7 @@ test.describe("with script on", () => {
       const w = window as unknown as { __seen: string[] };
       w.__seen = [];
       addEventListener("DOMContentLoaded", () => {
-        const el = document.querySelector("#proof li:first-child .value");
+        const el = document.querySelector("#proof li:nth-child(2) .value");
         if (!el) return;
         new MutationObserver(() => {
           // The drawn copy while it counts, then the figure itself once it lands.
@@ -115,35 +116,39 @@ test.describe("with script on", () => {
     });
     await page.goto("/");
     // Only the drawn copy counts; what assistive tech reads keeps the final value throughout.
-    const counted = page.locator('#proof li:first-child .value [aria-hidden="true"]');
-    const first = page.getByRole("region", { name: "At a glance" }).getByRole("listitem").first();
+    const counted = page.locator('#proof li:nth-child(2) .value [aria-hidden="true"]');
+    const item = page.getByRole("region", { name: "At a glance" }).getByRole("listitem").nth(1);
     const copied = () =>
-      first.evaluate((el) => {
+      item.evaluate((el) => {
         getSelection()?.selectAllChildren(el);
         return getSelection()?.toString().replace(/\s+/g, " ").trim();
       });
-    await expect(counted).toHaveText("0 years");
-    expect(await first.ariaSnapshot()).toContain("20 years");
-    expect(await first.ariaSnapshot()).not.toMatch(/(^|\D)0 years/);
-    expect(await copied()).toBe("20 years in technology");
+    await expect(counted).toHaveText("0-0 years");
+    expect(await item.ariaSnapshot()).toContain("6-7 years");
+    expect(await item.ariaSnapshot()).not.toMatch(/0-0 years/);
+    expect(await copied()).toBe("6-7 years building on Databricks");
     await scrollToStrip(page);
     // Once landed, the figure is its plain final text again, as the server sent it.
-    await expect(page.locator("#proof li:first-child .value")).toHaveText("20 years");
+    await expect(page.locator("#proof li:nth-child(2) .value")).toHaveText("6-7 years");
     await expect(counted).toHaveCount(0);
-    expect(await first.ariaSnapshot()).not.toMatch(/(^|\D)0 years/);
-    expect(await copied()).toBe("20 years in technology");
+    expect(await item.ariaSnapshot()).not.toMatch(/0-0 years/);
+    expect(await copied()).toBe("6-7 years building on Databricks");
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await scrollToStrip(page);
     await page.waitForTimeout(300);
     const seen = await page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
     const numbers = seen.map((text) => parseInt(text, 10));
-    expect(numbers[0]).toBeLessThan(20);
+    expect(numbers[0]).toBeLessThan(6);
     expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
-    expect(numbers.at(-1)).toBe(20);
-    expect(numbers.filter((n) => n === 20)).toHaveLength(1);
-    // The breakout figure is drawn, not counted.
-    await expect(page.locator("#proof .breakout .value")).toHaveText("About 15");
+    expect(numbers.at(-1)).toBe(6);
+    expect(numbers.filter((n) => n === 6)).toHaveLength(1);
+    // The breakout figure is drawn, not counted, and an item in words is left alone.
+    await expect(page.locator("#proof .breakout .value")).toHaveText("20 years");
+    await expect(page.locator("#proof .breakout .value *")).toHaveCount(0);
+    const words = page.locator("#proof li", { hasText: "Large teams" });
+    await expect(words.locator(".value")).toHaveText("Large teams");
+    await expect(words.locator(".value *, .bar, .panel")).toHaveCount(0);
   });
 
   for (const hash of ["#proof", "#timeline"]) {
@@ -153,8 +158,8 @@ test.describe("with script on", () => {
       await page.goto(`/${hash}`);
       await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
       await expect(page.locator("#proof")).toHaveAttribute("data-act-state", "final");
-      await expect(page.locator("#proof li:first-child .value")).toHaveText("20 years");
-      await expect(page.locator("#proof li:first-child .value [aria-hidden]")).toHaveCount(0);
+      await expect(page.locator("#proof li:nth-child(2) .value")).toHaveText("6-7 years");
+      await expect(page.locator("#proof li:nth-child(2) .value [aria-hidden]")).toHaveCount(0);
       // Nothing is left waiting at its start: the bar is full length, the panels are in.
       expect(
         await page
@@ -173,7 +178,7 @@ test.describe("with script on", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
-    await expect(page.locator("#proof li:first-child .value")).toHaveText("20 years");
+    await expect(page.locator("#proof li:nth-child(2) .value")).toHaveText("6-7 years");
     expect(
       await page.locator("#proof .breakout .bar").evaluate((el) => getComputedStyle(el).transform),
     ).toBe("none");

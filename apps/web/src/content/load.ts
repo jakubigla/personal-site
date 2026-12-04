@@ -10,6 +10,27 @@ export class ContentError extends Error {
   }
 }
 
+// Every badge image the content configures, with the field that names it.
+export function badgeFiles(content: Content): (readonly [string, string])[] {
+  const badges = [
+    ["champion.badge.file", content.champion.badge] as const,
+    ...content.credentials.certifications.items.map(
+      (item, i) => [`credentials.certifications.items.${i}.badge.file`, item.badge] as const,
+    ),
+  ];
+  return badges.flatMap(([field, badge]) => (badge ? [[field, badge.file] as const] : []));
+}
+
+// The page does not show or link certification badges yet, and a badge without a link to its
+// verification page breaks the brand rule, so configuring one fails the build unless
+// CERTIFICATION_BADGES=on. The slice that renders them removes this flag.
+function unshownCertificationBadges(content: Content): string[] {
+  if (process.env.CERTIFICATION_BADGES === "on") return [];
+  return content.credentials.certifications.items.flatMap((item, i) =>
+    item.badge ? [`credentials.certifications.items.${i}.badge`] : [],
+  );
+}
+
 export function parseContent(source: string): Content {
   let data: unknown;
   try {
@@ -33,12 +54,16 @@ export function parseContent(source: string): Content {
 export function loadContent(): Content {
   const path = process.env.CONTENT_FILE ?? join(process.cwd(), "content/en.yaml");
   const content = parseContent(readFileSync(path, "utf8"));
+  const unshown = unshownCertificationBadges(content);
+  if (unshown.length) {
+    const lines = unshown.map((field) => `  - ${field}: the page does not show this badge yet`);
+    throw new ContentError(
+      `Content file configures a badge the page cannot link:\n${lines.join("\n")}`,
+    );
+  }
   // A named image that is not in public/ would ship as a broken image, so it fails the build.
   const publicDir = process.env.PUBLIC_DIR ?? join(process.cwd(), "public");
-  const files = [
-    ["champion.badge.file", content.champion.badge?.file],
-    ["portrait.path", content.portrait.path],
-  ] as const;
+  const files = [...badgeFiles(content), ["portrait.path", content.portrait.path]] as const;
   const missing = files.filter(([, file]) => file && !existsSync(join(publicDir, file)));
   if (missing.length) {
     const lines = missing.map(([field, file]) => `  - ${field}: no file public${file}`);

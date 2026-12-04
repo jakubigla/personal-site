@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "PS-105",
+  "ticket": "PS-105",
+  "title": "The badge rule admits each current certification's issued badge",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/110/files",
+  "feature_label": "Site home page - PR #110 diff (not deployed)",
+  "frs": [
+    "FR-013",
+    "FR-034"
+  ],
+  "pr": 110,
+  "steps": [
+    {
+      "label": "Open the home page and check that the Champion status reads as text with no badge image."
+    },
+    {
+      "label": "Scroll to the certifications list and check that each entry is text only, with no Databricks logo or badge."
+    },
+    {
+      "label": "Look through the image files under apps/web/public and confirm none is a Databricks logo or badge you were not issued."
+    }
+  ],
+  "generated_at": "2026-12-04T19:46:34Z"
+}
