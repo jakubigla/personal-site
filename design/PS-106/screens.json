@@ -1,0 +1,27 @@
+{
+  "ticket": "PS-106",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/YS55brr2YX6jtPDGVimWbz",
+  "screens": [
+    {
+      "name": "certifications-speaking",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC8"
+      ],
+      "png": "certifications-speaking@desktop.png",
+      "sha256": "7be9fe0df2722d581693c020b3e33aef67ecc958e3e94cb93f12325bf5ca8c61",
+      "mobile_png": "certifications-speaking@mobile.png",
+      "mobile_sha256": "ead9961dc62b249ebc72fe43e27ee05b78294d869b3fe4406c6e4ee2c7c62356",
+      "state": "Signed-out visitor, dark theme, section #credentials, built with CERTIFICATION stand-in badge files configured on the first three entries (Databricks Data Engineer Associate, Databricks Data Engineer Professional, CKA); the other five have no badge; no entry lapsed. The dashed squares stand for stand-in badge images, 48px high",
+      "prior": "PS-103",
+      "from_prior": [
+        "the single speaking line, no session card (PS-103)"
+      ]
+    }
+  ]
+}
