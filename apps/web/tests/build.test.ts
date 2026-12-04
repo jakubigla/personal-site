@@ -219,18 +219,11 @@ describe("static build", () => {
       });
     });
 
-    it("shows the result line from the content file and no rates, banner or date", () => {
-      expect(help()).toContain("RFP response that won a multi-million contract");
+    it("shows no result line, rates, banner or date", () => {
+      // The offer cards are the whole section: nothing follows them.
+      expect(help()).toMatch(/<\/article>\s*<\/div>\s*<\/section>$/);
+      expect(help()).not.toContain("multi-million");
       expect(help()).not.toMatch(/for hire|\bavailab|\brates?\b|\$|€|£|per day|per hour/i);
-      const changed = build(
-        "result-line",
-        committed.replace(
-          "RFP response that won a multi-million contract",
-          "A different result line",
-        ),
-      );
-      expect(changed.html).toContain("A different result line");
-      expect(changed.html).not.toContain("RFP response that won");
     });
   });
 

@@ -280,10 +280,9 @@ describe("content file", () => {
     expect(() => parseContent(stringify(parsed))).toThrow(/how_i_can_help\.items/);
   });
 
-  it("carries the pre-sales result line verbatim", () => {
-    expect(parseContent(valid).how_i_can_help.result_line).toBe(
-      "RFP response that won a multi-million contract",
-    );
+  it("rejects a result line under How I can help and names it", () => {
+    const broken = valid.replace(/^how_i_can_help:\n/m, "how_i_can_help:\n  result_line: Any\n");
+    expect(() => parseContent(broken)).toThrow(/result_line/);
   });
 
   it("lists the eight certifications and the one SQLDay Lite session", () => {

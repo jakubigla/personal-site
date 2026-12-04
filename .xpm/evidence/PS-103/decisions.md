@@ -1,0 +1,1 @@
+- CV PDF How I can help lists the four offer item titles instead of dropping the section (narrowest change that keeps the titled section non-empty). Speaking keeps its 'Speaking' heading with the one line under it.

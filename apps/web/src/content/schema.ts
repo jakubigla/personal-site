@@ -185,7 +185,6 @@ const contentFileSchema = z.strictObject({
     title: text,
     labels: z.strictObject({ for: text, get: text }),
     items: z.array(offerItem).length(4),
-    result_line: text,
   }),
   credentials: z.strictObject({
     certifications: z.strictObject({ title: text, items: z.array(certification).min(1) }),

@@ -78,7 +78,11 @@ const {
         sections.how_i_can_help && (
           <section>
             <h2>{how_i_can_help.title}</h2>
-            <p>{how_i_can_help.result_line}</p>
+            <ul>
+              {how_i_can_help.items.map((item) => (
+                <li>{item.title}</li>
+              ))}
+            </ul>
           </section>
         )
       }
