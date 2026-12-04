@@ -1,0 +1,1 @@
+- The breakout flag moved to '20 years in technology', so the e2e count-up checks now read the second item ('6-7 years'), the only counted number left. Proof items keep their order. Playwright specs were not run locally (shared-machine rule); CI runs them.
