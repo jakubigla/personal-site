@@ -158,6 +158,29 @@ const {
     font-family: var(--font-heading);
     margin: 0 0 var(--space-2);
   }
+  /* A document, not the stage: the name leads and section titles stay below it. */
+  h1 {
+    margin: 0;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: var(--text-lg);
+  }
+  header p {
+    margin: 0;
+  }
+  section {
+    margin-top: var(--space-5);
+  }
+  ul {
+    padding-left: var(--space-4);
+  }
+  /* The printed sheet takes its margin from @page; a screen needs its own. */
+  @media screen {
+    body {
+      padding: var(--space-5);
+    }
+  }
   .headline {
     margin: 0;
     font-weight: 600;
