@@ -1,0 +1,3 @@
+- Certification badge verify hosts: credentials.databricks.com, www.credly.com, learn.microsoft.com (exact hostname match). The Champion badge stays on credentials.databricks.com only, because FR-013 AC3 names that host.
+- Added the optional certification badge field to the content schema (no rendering, none configured), so the repo-assets rule and the file-existence check have something to read. Until the certification badges ticket renders it, a configured certification badge is validated but not shown or linked on the page.
+- The repo-assets rule now admits only the exact apps/web/public/<file> a badge configures (before: any path ending public/<file>).
