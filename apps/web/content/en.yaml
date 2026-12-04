@@ -168,6 +168,12 @@ how_i_can_help:
 
 # Add `url:` (an https verification or event page) to an item that has a public one; it then
 # renders as a link.
+# To show an issued badge instead, put the image under public/ and add to the item (no `url` then):
+# badge: { file: /<file>, verify_url: <https URL on credentials.databricks.com, www.credly.com or
+# learn.microsoft.com>, alt: <credential and issuer>, width: <px>, height: <px> }. Use the image
+# exactly as issued: resize only in proportion, never crop, recolour or redraw it.
+# `expiry:` takes a date (YYYY-MM-DD) or `never`. The build fails once the date has passed: remove
+# a lapsed certification, with its badge file.
 credentials:
   certifications:
     title: Certifications

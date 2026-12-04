@@ -204,6 +204,37 @@ describe("content file", () => {
     ).toThrow(/items\.2\.badge\.file/);
   });
 
+  const withCka = (line: string) => valid.replace(/^( {6}- name: CKA)$/m, `$1\n        ${line}`);
+
+  it("accepts a certification expiry that is a future date, today or never", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const expiry of ["2999-01-01", today, "never"]) {
+      const content = parseContent(withCka(`expiry: ${expiry}`));
+      expect(content.credentials.certifications.items[2]?.expiry).toBe(expiry);
+    }
+  });
+
+  it("rejects a passed certification expiry, naming the entry", () => {
+    const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    expect(() => parseContent(withCka(`expiry: ${yesterday}`))).toThrow(
+      `items.2.expiry: CKA expired on ${yesterday}`,
+    );
+  });
+
+  it("rejects an expiry that is neither an ISO date nor never", () => {
+    for (const bad of ["soon", "31/01/2999", "2999-02-30"]) {
+      expect(() => parseContent(withCka(`expiry: ${bad}`))).toThrow(/items\.2\.expiry/);
+    }
+  });
+
+  it("rejects a certification with both a url and a badge, which would give it two links", () => {
+    const both = certificationBadge("https://www.credly.com/abc").replace(
+      /^( {6}- name: CKA)$/m,
+      "$1\n        url: https://example.org/cka",
+    );
+    expect(() => parseContent(both)).toThrow(/items\.2\.url/);
+  });
+
   it("ships with no badge configured", () => {
     expect(parseContent(valid).champion.badge).toBeUndefined();
   });
