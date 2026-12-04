@@ -1,0 +1,69 @@
+{
+  "ticket": "PS-103",
+  "adapter": "claude-design",
+  "link": "https://claude.ai/artifact/S1nv7NBChhGY8SMAGd44wn",
+  "screens": [
+    {
+      "name": "hero",
+      "acs": [
+        "AC1",
+        "AC6"
+      ],
+      "png": "hero@desktop.png",
+      "sha256": "18bc83af2221a8ed68f48d8261e511b0c50f6b082352f235924e0b5cdcb5c570",
+      "mobile_png": "hero@mobile.png",
+      "mobile_sha256": "7813b5e3803b06d60d0064538cebe63c56f46f47f2c0299b06f8e6c608da7fbc",
+      "state": "Signed-out visitor, page after the opening sequence has ended or been skipped, dark theme; the hero shows the new value statement; the background graph is unchanged and not drawn here",
+      "prior": "PS-15"
+    },
+    {
+      "name": "offer-result",
+      "acs": [
+        "AC3"
+      ],
+      "png": "offer-result@desktop.png",
+      "sha256": "e6f6d58c827eda59b874cf268b1bf42cefa112fc964f03a18334ac9edb83c8ff",
+      "mobile_png": "offer-result@mobile.png",
+      "mobile_sha256": "36110f68c5903aa7bf2f974937743f35262bb765472a2767a879b3bc4ba0302d",
+      "state": "Signed-out visitor, dark theme, section #help with the four offer items and no result line",
+      "prior": "PS-15"
+    },
+    {
+      "name": "certifications-speaking",
+      "acs": [
+        "AC4",
+        "AC5"
+      ],
+      "png": "certifications-speaking@desktop.png",
+      "sha256": "0628f29f76227c84f6963af4dbd4cec153944fa6053b14cbc218327c788a3257",
+      "mobile_png": "certifications-speaking@mobile.png",
+      "mobile_sha256": "be28e646add4af1c95fbecca90784f71e85698c117723bdc22f067edd61a2837",
+      "state": "Signed-out visitor, dark theme, section #credentials: eight certifications and the one speaking line, no session card",
+      "prior": "PS-15"
+    },
+    {
+      "name": "og-card",
+      "acs": [
+        "AC2"
+      ],
+      "png": "og-card@desktop.png",
+      "sha256": "7a401e29c3f590dc6a7fe4c18e97a3bd3f5b36868f361c69fe9f5f6b29d36ad0",
+      "mobile_png": "og-card@mobile.png",
+      "mobile_sha256": "99c5d9876dd88de47881c63b39d60abaf0f7255fbed0ec61b3b12c4bddc4c2aa",
+      "state": "The built Open Graph image page",
+      "prior": "PS-12"
+    },
+    {
+      "name": "cv",
+      "acs": [
+        "AC2",
+        "AC3"
+      ],
+      "png": "cv@desktop.png",
+      "sha256": "930bc89c12494033590da3b3f1ba5e4a42b60322c501474dcf9cead6390fbeca",
+      "mobile_png": "cv@mobile.png",
+      "mobile_sha256": "15c0dd5c75b106d2ef06c6ae37bf90037c450b07f26314f7e1852ac270ce33eb",
+      "state": "The CV print page: header with the new value statement, How I can help listing the four item titles, one speaking line. Bracketed grey notes stand for sections left unchanged"
+    }
+  ]
+}

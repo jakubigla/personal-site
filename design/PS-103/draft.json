@@ -1,0 +1,7 @@
+{"link":"https://claude.ai/artifact/S1nv7NBChhGY8SMAGd44wn","notes":[],"screens":[
+{"name":"hero","acs":["AC1","AC6"],"state":"Signed-out visitor, page after the opening sequence has ended or been skipped, dark theme; the hero shows the new value statement; the background graph is unchanged and not drawn here"},
+{"name":"offer-result","acs":["AC3"],"state":"Signed-out visitor, dark theme, section #help with the four offer items and no result line"},
+{"name":"certifications-speaking","acs":["AC4","AC5"],"state":"Signed-out visitor, dark theme, section #credentials: eight certifications and the one speaking line, no session card"},
+{"name":"og-card","acs":["AC2"],"state":"The built Open Graph image page"},
+{"name":"cv","acs":["AC2","AC3"],"state":"The CV print page: header with the new value statement, How I can help listing the four item titles, one speaking line. Bracketed grey notes stand for sections left unchanged"}
+]}
