@@ -342,7 +342,8 @@ describe("static build", () => {
     expect(items.length).toBeGreaterThanOrEqual(4);
     expect(items.length).toBeLessThanOrEqual(6);
     expect(strip).toMatch(
-      /<li[^>]*>\s*<[^>]+>\s*20 years\s*<\/[^>]+>\s*<[^>]+>\s*in technology\s*</,
+      // The breakout item opens with its empty decorative panels before the value.
+      /<li[^>]*>\s*(<span[^>]*><\/span>\s*)*<[^>]+>\s*20 years\s*<\/[^>]+>\s*<[^>]+>\s*in technology\s*</,
     );
   });
 
@@ -360,11 +361,14 @@ describe("static build", () => {
     const moved = build(
       "proof-breakout-moved",
       committed
-        .replace(/^ {6}# The one scale figure.*\n {6}breakout: true\n/m, "")
-        .replace(/^( {4}- value: 20 years\n {6}label: .*\n)/m, "$1      breakout: true\n"),
+        .replace(/^ {6}# The one figure drawn as a bar.*\n {6}breakout: true\n/m, "")
+        .replace(/^( {4}- value: 6-7 years\n {6}label: .*\n)/m, "$1      breakout: true\n"),
     );
     expect(moved.run.status).toBe(0);
     expect(moved.html).toMatch(
+      /<li[^>]*class="[^"]*\bbreakout\b[^"]*"[^>]*>\s*(<span[^>]*><\/span>\s*)*<strong[^>]*>\s*6-7 years/,
+    );
+    expect(moved.html).not.toMatch(
       /<li[^>]*class="[^"]*\bbreakout\b[^"]*"[^>]*>\s*(<span[^>]*><\/span>\s*)*<strong[^>]*>\s*20 years/,
     );
     expect(moved.html.match(/class="[^"]*\bbreakout\b/g)).toHaveLength(1);
