@@ -54,7 +54,7 @@ contact:
 hero:
   name: Jakub Igla
   role: Principal Data Platform Architect
-  value_statement: I design data platforms on Databricks and lead the teams that run them.
+  value_statement: I design data platforms, mainly on Databricks, and lead the teams that run them.
   primary_link: # no label: the button shows contact.email
     to: email
   secondary_link:

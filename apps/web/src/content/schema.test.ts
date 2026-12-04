@@ -11,6 +11,12 @@ describe("content file", () => {
     expect(content.hero.role.length).toBeGreaterThan(0);
   });
 
+  it("states the hero value statement", () => {
+    expect(parseContent(valid).hero.value_statement).toBe(
+      "I design data platforms, mainly on Databricks, and lead the teams that run them.",
+    );
+  });
+
   it("keeps the How I deliver flag present and off", () => {
     expect(parseContent(valid).sections.how_i_deliver).toBe(false);
   });

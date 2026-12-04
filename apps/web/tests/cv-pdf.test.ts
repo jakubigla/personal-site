@@ -72,6 +72,19 @@ describe("CV PDF", () => {
     expect(baseText).toContain("jakub.igla@gmail.com");
   });
 
+  it("carries the hero value statement from the content file, as the page does", async () => {
+    const { value_statement } = parseContent(committed).hero;
+    expect(baseText).toContain(value_statement);
+    const changed = build(
+      "value-statement",
+      committed.replace(/^( {2}value_statement:).*$/m, "$1 A distinct value statement."),
+    );
+    expect(changed.run.status).toBe(0);
+    const text = await pdfText(changed.pdf);
+    expect(text).toContain("A distinct value statement.");
+    expect(text).not.toContain(value_statement);
+  });
+
   it("lists the career entries and the proof facts from the content file", async () => {
     expect(baseText).toContain("Experience");
     expect(baseText).toContain("Xebia");
