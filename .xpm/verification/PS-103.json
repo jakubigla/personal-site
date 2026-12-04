@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "PS-103",
+  "ticket": "PS-103",
+  "title": "The value line, offer and speaking read as Jakub's profile today",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/108/files",
+  "feature_label": "Home page on the preview server - PR #108 diff (not deployed)",
+  "frs": [
+    "FR-001",
+    "FR-008",
+    "FR-012",
+    "NFR-029"
+  ],
+  "pr": 108,
+  "steps": [
+    {
+      "label": "Open the home page and read the line under the headline: it says data platforms, mainly on Databricks."
+    },
+    {
+      "label": "View the page source and find the Person structured data: its description is that same line."
+    },
+    {
+      "label": "Scroll to How I can help: four items and no result line under them."
+    },
+    {
+      "label": "Scroll to the credentials section: Speaking is one line, with no session title, venue or date."
+    },
+    {
+      "label": "Scroll the whole page: there is no Motion engine demo section."
+    },
+    {
+      "label": "Download the CV from the footer link: it shows the new line, the four offer titles and the one speaking line."
+    }
+  ],
+  "generated_at": "2026-12-04T20:51:16Z"
+}

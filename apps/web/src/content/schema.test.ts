@@ -11,6 +11,16 @@ describe("content file", () => {
     expect(content.hero.role.length).toBeGreaterThan(0);
   });
 
+  it("states the hero value statement", () => {
+    expect(parseContent(valid).hero.value_statement).toBe(
+      "I design data platforms, mainly on Databricks, and lead the teams that run them.",
+    );
+  });
+
+  it("rejects a motion demo entry and names it", () => {
+    expect(() => parseContent(`${valid}motion_demo:\n  title: Any\n`)).toThrow(/motion_demo/);
+  });
+
   it("keeps the How I deliver flag present and off", () => {
     expect(parseContent(valid).sections.how_i_deliver).toBe(false);
   });
@@ -258,7 +268,7 @@ describe("content file", () => {
     expect(() => parseContent(broken)).toThrow(/section_order/);
     const repeated = valid.replace(
       /^section_order:.*$/m,
-      "section_order: [hero, proof_strip, selected_work, how_i_can_help, how_i_deliver, timeline, credentials, motion_demo, hero]",
+      "section_order: [hero, proof_strip, selected_work, how_i_can_help, how_i_deliver, timeline, credentials, hero]",
     );
     expect(() => parseContent(repeated)).toThrow(/section_order/);
   });
@@ -355,13 +365,12 @@ describe("content file", () => {
     expect(() => parseContent(stringify(parsed))).toThrow(/how_i_can_help\.items/);
   });
 
-  it("carries the pre-sales result line verbatim", () => {
-    expect(parseContent(valid).how_i_can_help.result_line).toBe(
-      "RFP response that won a multi-million contract",
-    );
+  it("rejects a result line under How I can help and names it", () => {
+    const broken = valid.replace(/^how_i_can_help:\n/m, "how_i_can_help:\n  result_line: Any\n");
+    expect(() => parseContent(broken)).toThrow(/result_line/);
   });
 
-  it("lists the eight certifications and the one SQLDay Lite session", () => {
+  it("lists the eight certifications and speaking as one line", () => {
     const { certifications, speaking } = parseContent(valid).credentials;
     expect(certifications.items.map((item) => item.name)).toEqual([
       "Databricks Data Engineer Associate",
@@ -373,14 +382,10 @@ describe("content file", () => {
       "Azure Administrator",
       "AWS Solutions Architect Associate",
     ]);
-    expect(speaking.sessions).toEqual([
-      {
-        event: "SQLDay Lite 2026",
-        place: "Gdansk",
-        date: "25 Sep 2026",
-        talk: "SQL Server to Databricks Migration - A Practical Guide Using GenAI",
-      },
-    ]);
+    expect(speaking).toEqual({
+      title: "Speaking",
+      line: "Public speaker at conferences, for example SQLDay.",
+    });
   });
 
   it("accepts a public https URL on a certification and rejects a plain http one", () => {

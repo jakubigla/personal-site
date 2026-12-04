@@ -183,7 +183,3 @@ a {
   --title-from: var(--hue-amber);
   --title-to: var(--hue-rose);
 }
-#motion-demo {
-  --title-from: var(--hue-violet);
-  --title-to: var(--hue-rose);
-}

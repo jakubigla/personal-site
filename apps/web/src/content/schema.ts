@@ -28,7 +28,6 @@ export const MAIN_SECTIONS = [
   "how_i_deliver",
   "timeline",
   "credentials",
-  "motion_demo",
 ] as const;
 
 // A file the content names lives under public/: a site path, never a protocol-relative URL
@@ -101,13 +100,6 @@ const certification = z
       });
     }
   });
-const session = z.strictObject({
-  event: text,
-  place: text,
-  date: text,
-  talk: text,
-  url: url.optional(),
-});
 
 // The Polish NIP checksum: the first nine digits weighted 6,5,7,2,3,4,5,6,7, sum mod 11 is the tenth.
 const NIP_WEIGHTS = [6, 5, 7, 2, 3, 4, 5, 6, 7];
@@ -141,7 +133,6 @@ const contentFileSchema = z.strictObject({
     credentials: z.boolean(),
     how_i_deliver: z.boolean(),
     timeline: z.boolean(),
-    motion_demo: z.boolean(),
     footer: z.boolean(),
   }),
   contact: z.strictObject({
@@ -216,11 +207,10 @@ const contentFileSchema = z.strictObject({
     title: text,
     labels: z.strictObject({ for: text, get: text }),
     items: z.array(offerItem).length(4),
-    result_line: text,
   }),
   credentials: z.strictObject({
     certifications: z.strictObject({ title: text, items: z.array(certification).min(1) }),
-    speaking: z.strictObject({ title: text, sessions: z.array(session).min(1) }),
+    speaking: z.strictObject({ title: text, line: text }),
   }),
   how_i_deliver: z.strictObject({
     title: text,
@@ -246,13 +236,6 @@ const contentFileSchema = z.strictObject({
           }),
       )
       .min(1),
-  }),
-  motion_demo: z.strictObject({
-    eyebrow: text,
-    title: text,
-    body: text,
-    track: z.strictObject({ start: text, end: text }),
-    steps: z.array(z.strictObject({ title: text, body: text })).min(1),
   }),
   footer: z.strictObject({
     entity: text,

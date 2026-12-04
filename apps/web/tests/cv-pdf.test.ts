@@ -8,8 +8,6 @@ import { parseContent } from "../src/content/load";
 
 const root = new URL("..", import.meta.url).pathname;
 const committed = readFileSync(join(root, "content/en.yaml"), "utf8");
-// Read from the committed content, never typed here.
-const resultLine = parseContent(committed).how_i_can_help.result_line;
 const work = mkdtempSync(join(tmpdir(), "cv-pdf-"));
 const localList = join(root, "../../.denylist.local");
 const denied = (
@@ -72,6 +70,19 @@ describe("CV PDF", () => {
     expect(baseText).toContain("jakub.igla@gmail.com");
   });
 
+  it("carries the hero value statement from the content file, as the page does", async () => {
+    const { value_statement } = parseContent(committed).hero;
+    expect(baseText).toContain(value_statement);
+    const changed = build(
+      "value-statement",
+      committed.replace(/^( {2}value_statement:).*$/m, "$1 A distinct value statement."),
+    );
+    expect(changed.run.status).toBe(0);
+    const text = await pdfText(changed.pdf);
+    expect(text).toContain("A distinct value statement.");
+    expect(text).not.toContain(value_statement);
+  });
+
   it("lists the career entries and the proof facts from the content file", async () => {
     expect(baseText).toContain("Experience");
     expect(baseText).toContain("Xebia");
@@ -94,7 +105,8 @@ describe("CV PDF", () => {
     expect(baseText).toContain("Certifications");
     expect(baseText).toContain("Terraform Associate");
     expect(baseText).toContain("Speaking");
-    expect(baseText).toContain("SQLDay Lite 2026");
+    expect(baseText).toContain("Public speaker at conferences, for example SQLDay.");
+    expect(baseText).not.toContain("SQLDay Lite");
     const changed = build(
       "credentials-changed",
       committed
@@ -115,26 +127,17 @@ describe("CV PDF", () => {
     expect(await pdfText(removed.pdf)).not.toContain("CKA");
   });
 
-  it("carries the pre-sales result line the page shows, and changes it with the page", async () => {
-    expect(baseText).toContain(resultLine);
-    const changed = build(
-      "result-line",
-      committed.replace(`result_line: ${resultLine}`, "result_line: A distinct result line"),
-    );
-    expect(changed.run.status).toBe(0);
-    const page = readFileSync(join(changed.outDir, "index.html"), "utf8");
-    const text = await pdfText(changed.pdf);
-    // One build, one fact: the page and the PDF must both carry the new line and drop the old.
-    for (const output of [page, text]) {
-      expect(output).toContain("A distinct result line");
-      expect(output).not.toContain(resultLine);
+  it("lists the offer item titles and no pre-sales result line", async () => {
+    for (const { title } of parseContent(committed).how_i_can_help.items) {
+      expect(baseText).toContain(title);
     }
+    expect(baseText).not.toContain("multi-million");
     const off = build(
       "help-off",
       committed.replace(/how_i_can_help: true/, "how_i_can_help: false"),
     );
     expect(off.run.status).toBe(0);
-    expect(await pdfText(off.pdf)).not.toContain(resultLine);
+    expect(await pdfText(off.pdf)).not.toContain("Pre-sales and RFP support");
   });
 
   it("lists a role's description in the PDF when the content file gives one", async () => {

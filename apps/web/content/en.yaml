@@ -8,13 +8,12 @@ sections:
   credentials: true
   how_i_deliver: false # reserved slot, switched on by a later change
   timeline: true
-  motion_demo: true # shows the scroll engine; switch off once real acts use it
   footer: true
 
 # Order of the main-column sections; the footer always comes last.
 # Kept on one line so tests can swap the order with a one-line replace.
 # prettier-ignore
-section_order: [hero, proof_strip, selected_work, how_i_can_help, how_i_deliver, timeline, credentials, motion_demo]
+section_order: [hero, proof_strip, selected_work, how_i_can_help, how_i_deliver, timeline, credentials]
 
 # Champion status always shows as text. To add the official badge, put the credential file under
 # public/ and add under `champion`: badge: { file: /<file>, verify_url: <credentials.databricks.com
@@ -54,7 +53,7 @@ contact:
 hero:
   name: Jakub Igla
   role: Principal Data Platform Architect
-  value_statement: I design data platforms on Databricks and lead the teams that run them.
+  value_statement: I design data platforms, mainly on Databricks, and lead the teams that run them.
   primary_link: # no label: the button shows contact.email
     to: email
   secondary_link:
@@ -163,8 +162,6 @@ how_i_can_help:
     - title: Advisory
       for: Teams working on access management, data products or AI-assisted delivery.
       get: Advice on those three areas.
-  # Names no client and states no figure.
-  result_line: RFP response that won a multi-million contract
 
 # Add `url:` (an https verification or event page) to an item that has a public one; it then
 # renders as a link.
@@ -188,11 +185,7 @@ credentials:
       - name: AWS Solutions Architect Associate
   speaking:
     title: Speaking
-    sessions:
-      - event: SQLDay Lite 2026
-        place: Gdansk
-        date: 25 Sep 2026
-        talk: SQL Server to Databricks Migration - A Practical Guide Using GenAI
+    line: Public speaker at conferences, for example SQLDay.
 
 how_i_deliver:
   title: How I deliver
@@ -217,20 +210,6 @@ timeline:
     - employer: Own software company
       start: 2010
       end: 2015
-motion_demo:
-  eyebrow: Motion engine demo
-  title: One scroll position, one calm statement.
-  body: This section scrolls with the page. Its marker below moves with scroll progress and rests in its final place when motion is off.
-  track:
-    start: Progress 0%
-    end: Progress 100%
-  steps:
-    - title: Full motion
-      body: Marker follows scroll. Cards fade up as they enter.
-    - title: Reduced variant
-      body: Marker rests at the end. Reveals use opacity only.
-    - title: No JavaScript
-      body: Every line of text is visible in its final state.
 
 footer:
   entity: Jakub Igla JacOps

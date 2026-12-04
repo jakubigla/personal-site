@@ -24,7 +24,7 @@ const baseTokens = (name: string) => cssToken(tokenCss, name);
 
 // A just-enough browser for the real motion engine and the graph: a frame queue the test steps
 // by hand, media queries it flips, and a canvas that records what is drawn. The page has no
-// acts, as when the motion demo is switched off.
+// acts.
 function fakeBrowser(
   opts: {
     reduced?: boolean;
