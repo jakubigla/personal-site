@@ -1,6 +1,6 @@
 # RAID Log
 
-Last updated: 2026-12-01
+Last updated: 2026-12-04
 
 ## Risks
 | ID | Date | Title | Likelihood | Impact | Mitigation | Owner | Status |
@@ -15,6 +15,7 @@ Last updated: 2026-12-01
 ## Assumptions
 | ID | Date | Title | Validation | Owner | Status |
 |---|---|---|---|---|---|
+| A-037 | 2026-12-04 | PO waived availability-and-recovery, scalability, data-retention-and-backup, observability, internationalisation, portability-and-deployment, cost, Q9 | elicitation 2026-12-04 Q9 | PO | confirmed |
 | A-036 | 2026-12-01 | Any request path ending in .pdf (any case), other than /cv.pdf, gets a 301 to the CV instead of the 404 page; FR-028 AC1 carves these paths out | Decided in e2e (autopilot decisions batch Q1): the catch-all .pdf redirect (FR-026 AC6, elicitation 2026-12-01 Q7) wins over the 404 rule; checked by the live check's .pdf redirect request | Jakub | confirmed (PO, Q1) |
 | A-035 | 2026-12-01 | PO waived internationalisation, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
 | A-034 | 2026-12-01 | PO waived accessibility, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
