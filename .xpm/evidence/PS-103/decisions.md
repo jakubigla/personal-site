@@ -1,1 +1,2 @@
 - CV PDF How I can help lists the four offer item titles instead of dropping the section (narrowest change that keeps the titled section non-empty). Speaking keeps its 'Speaking' heading with the one line under it.
+- The speaking line is the content field credentials.speaking.line, replacing sessions; per-session url support goes with it. The motion engine e2e specs that drove the removed demo now drive the work cards (hash test lands on #work); they were not run locally, CI runs them.
