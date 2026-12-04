@@ -14,6 +14,7 @@ export function buildSeo(content: Content, site: URL) {
     "@type": "Person",
     name: hero.name,
     jobTitle: hero.role,
+    description: hero.value_statement,
     url: canonical,
     sameAs: [contact.linkedin, contact.github],
   };

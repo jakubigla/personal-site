@@ -107,7 +107,7 @@ describe("link preview", () => {
     expect(statSync(file).size).toBeLessThan(5 * 1024 * 1024);
   });
 
-  it("ships a Person JSON-LD block with name, job title and LinkedIn and GitHub links", () => {
+  it("ships a Person JSON-LD block with name, job title, description and LinkedIn and GitHub links", () => {
     const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(base.html);
     expect(block).not.toBeNull();
     const person = JSON.parse((block as RegExpExecArray)[1] as string);
@@ -115,6 +115,7 @@ describe("link preview", () => {
     expect(person["@type"]).toBe("Person");
     expect(person.name).toBe(content.hero.name);
     expect(person.jobTitle).toBe(content.hero.role);
+    expect(person.description).toBe(content.hero.value_statement);
     expect(person.sameAs).toEqual([content.contact.linkedin, content.contact.github]);
   });
 

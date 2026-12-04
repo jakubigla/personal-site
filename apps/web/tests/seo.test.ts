@@ -28,15 +28,25 @@ describe("buildSeo", () => {
     expect([OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT]).toEqual([1200, 627]);
   });
 
-  it("describes a schema.org Person with name, job title and both profile links", () => {
+  it("describes a schema.org Person with name, job title, description and both profile links", () => {
     expect(seo.person).toEqual({
       "@context": "https://schema.org",
       "@type": "Person",
       name: content.hero.name,
       jobTitle: content.hero.role,
+      description: content.hero.value_statement,
       url: "https://example.test/",
       sameAs: [content.contact.linkedin, content.contact.github],
     });
+  });
+
+  it("reads the Person description from the hero value statement, not a copy of it", () => {
+    const restated = buildSeo(
+      { ...content, hero: { ...content.hero, value_statement: "A different value line." } },
+      site,
+    );
+    expect(restated.person.description).toBe("A different value line.");
+    expect(JSON.parse(restated.personJson).description).toBe("A different value line.");
   });
 
   it("serialises JSON-LD so content can never close the script element", () => {
