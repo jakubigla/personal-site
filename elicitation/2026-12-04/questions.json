@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "Q1",
+      "topic": "conflict",
+      "request": "RQ-003",
+      "text": "The hero line reads 'I design data platforms on Databricks and lead the teams that run them.' You said Databricks is your main platform but not your only one. Which wording should the hero use? The same line also feeds the link preview, the structured data and the CV PDF.",
+      "options": [
+        "I design data platforms, mainly on Databricks, and lead the teams that run them.",
+        "I design data platforms across clouds, Databricks first, and lead the teams that run them.",
+        "I design and run cloud data platforms, with Databricks as my main one, and lead the teams behind them."
+      ],
+      "recommended": "I design data platforms, mainly on Databricks, and lead the teams that run them.",
+      "why": "RQ-003 item 1; research: the certifications (two clouds, Kubernetes, IaC) back a multi-platform claim; smallest change to a decided first screen",
+      "touches": [
+        "FR-001",
+        "FR-024",
+        "FR-026"
+      ],
+      "picture": {
+        "type": "quotes",
+        "quotes": [
+          {
+            "text": "I don't only build databricks platform but yea bricks are my main platform",
+            "source": "Request RQ-003"
+          },
+          {
+            "text": "the certifications (two clouds, Kubernetes, IaC) already back a multi-platform claim",
+            "source": "Research - Codebase, platform focus"
+          }
+        ]
+      },
+      "answer": "I design data platforms, mainly on Databricks, and lead the teams that run them."
+    },
+    {
+      "id": "Q2",
+      "topic": "conflict",
+      "request": "RQ-003",
+      "text": "The proof strip says 'Former RSA', but you still hold the Resident Solutions Architect title. How should that item read? (The timeline shows Xebia as your current employer; type your own wording if the two should read together.)",
+      "options": [
+        "Value 'RSA', label 'Resident Solutions Architect, Databricks Professional Services' (drop 'Former' only)",
+        "Value 'Resident Solutions Architect', label 'Databricks Professional Services'",
+        "Value 'Databricks RSA', label 'Resident Solutions Architect, Professional Services'"
+      ],
+      "recommended": "Value 'RSA', label 'Resident Solutions Architect, Databricks Professional Services' (drop 'Former' only)",
+      "why": "RQ-003 item 2: 'still have this title'; FR-004 Capability text says 'former' and is corrected with it",
+      "touches": [
+        "FR-004"
+      ],
+      "picture": {
+        "type": "quotes",
+        "quotes": [
+          {
+            "text": "I'm not former RSA. still have this title.",
+            "source": "Request RQ-003"
+          },
+          {
+            "text": "former Resident Solutions Architect",
+            "source": "FR-004 - Capability"
+          }
+        ]
+      },
+      "answer": "Value 'RSA', label 'Resident Solutions Architect, Databricks Professional Services' (drop 'Former' only)"
+    },
+    {
+      "id": "Q3",
+      "topic": "conflict",
+      "request": "RQ-003",
+      "text": "'About 15 platform engineers led' becomes words about leading big teams. That item is also the one figure whose bar grows past its card (FR-005, Act 3). Which item takes over the bar, if any?",
+      "options": [
+        "Words (value 'Large teams', label 'platform teams and programs I lead'); the '20 years in technology' figure takes the breakout bar",
+        "Words as above; the '6-7 years building on Databricks' figure takes the breakout bar",
+        "Words as above and no breakout bar: every figure only counts up (FR-005 AC1 and AC2 retired)"
+      ],
+      "recommended": "Words (value 'Large teams', label 'platform teams and programs I lead'); the '20 years in technology' figure takes the breakout bar",
+      "why": "RQ-003 item 2 asks for words, not a number; research: FR-005 AC1 needs one numeric breakout item, and 20 is the strip's one clean single number",
+      "touches": [
+        "FR-004",
+        "FR-005"
+      ],
+      "picture": {
+        "type": "quotes",
+        "quotes": [
+          {
+            "text": "also the numerb of people is stupid, perhaps worth to mention. aboyt leading big teams",
+            "source": "Request RQ-003"
+          },
+          {
+            "text": "When the proof strip enters the viewport, the chosen figure's line or bar grows past the edge of its card.",
+            "source": "FR-005 - AC1"
+          }
+        ]
+      },
+      "answer": "Words (value 'Large teams', label 'platform teams and programs I lead'); the '20 years in technology' figure takes the breakout bar"
+    },
+    {
+      "id": "Q4",
+      "topic": "conflict",
+      "request": "RQ-003",
+      "text": "The line 'RFP response that won a multi-million contract' goes. Should anything take its place?",
+      "options": [
+        "Remove it with nothing in its place: FR-009 becomes wont and the result line field is dropped; the 'Pre-sales and RFP support' offer item stays",
+        "Replace it with a plain fact line: 'Pre-sales architect: architecture, proposals and estimates for RFP responses.'"
+      ],
+      "recommended": "Remove it with nothing in its place: FR-009 becomes wont and the result line field is dropped; the 'Pre-sales and RFP support' offer item stays",
+      "why": "RQ-003 item 3 'get rid of'; research: unquantified big-contract lines read as superlatives; the offer list already covers pre-sales",
+      "touches": [
+        "FR-009",
+        "NFR-015"
+      ],
+      "picture": {
+        "type": "quotes",
+        "quotes": [
+          {
+            "text": "get rid of that stupid big mult milion contract, ridiculous highlight",
+            "source": "Request RQ-003"
+          },
+          {
+            "text": "The page shows the line \"RFP response that won a multi-million contract\" read from the content file.",
+            "source": "FR-009 - AC1"
+          }
+        ]
+      },
+      "answer": "Remove it with nothing in its place: FR-009 becomes wont and the result line field is dropped; the 'Pre-sales and RFP support' offer item stays"
+    },
+    {
+      "id": "Q5",
+      "topic": "nfr-gap",
+      "area": "privacy-and-compliance",
+      "request": "RQ-003",
+      "text": "Badge images next to each certification: today NFR-027 and FR-013 AC4 allow only the Champion credential file. Which badges show, and what happens to a lapsed certification? You supply each issued badge file and verification URL; a certification without a file stays text only. Name any lapsed ones in your answer.",
+      "options": [
+        "Issued badge beside each current certification's name, self-hosted, linked to its verification page; a lapsed certification leaves the list (should)",
+        "Issued badges for current certifications as above; a lapsed one stays as text labelled 'expired', with no badge (should)",
+        "Badges for the two Databricks certifications only; the others stay text (could)"
+      ],
+      "recommended": "Issued badge beside each current certification's name, self-hosted, linked to its verification page; a lapsed certification leaves the list (should)",
+      "why": "RQ-003 item 4 ('would be nice' so should); research: issuers want the unaltered issued image, use stops when the credential lapses, embeds would add a runtime origin",
+      "touches": [
+        "FR-012",
+        "FR-013",
+        "NFR-027"
+      ],
+      "picture": {
+        "type": "coverage",
+        "rows": [
+          {
+            "area": "Badge files self-hosted, no badge-platform embed script",
+            "covered": true,
+            "by": "NFR-017"
+          },
+          {
+            "area": "Badge alt text and contrast",
+            "covered": true,
+            "by": "NFR-003"
+          },
+          {
+            "area": "Explicit badge size, no layout shift",
+            "covered": true,
+            "by": "NFR-001"
+          },
+          {
+            "area": "A badge image per certification is allowed",
+            "covered": false,
+            "risk": "NFR-027 bans any badge but the Champion one, so the change would break a must rule"
+          },
+          {
+            "area": "A lapsed certification is removed or labelled",
+            "covered": false,
+            "risk": "a lapsed badge shown as active is checkable by any reader on the issuer's page"
+          }
+        ]
+      },
+      "answer": "Issued badge beside each current certification's name, self-hosted, linked to its verification page; a lapsed certification leaves the list (should)"
+    },
+    {
+      "id": "Q6",
+      "topic": "conflict",
+      "request": "RQ-003",
+      "text": "Speaking becomes a short mention that you are a public speaker instead of the full SQLDay Lite 2026 session card. Where does it go and how does it read? Type any other events to name; only SQLDay is on record.",
+      "options": [
+        "One line in the credentials section, 'Public speaker at conferences, for example SQLDay.', replacing the session card",
+        "The same mention as a proof strip item near the top (value 'Speaker', label 'for example at SQLDay'), and the session card goes",
+        "Keep the session card and add the one line above it"
+      ],
+      "recommended": "One line in the credentials section, 'Public speaker at conferences, for example SQLDay.', replacing the session card",
+      "why": "RQ-003 item 5 'just mention'; research: one line with a named example is the common lightweight form; FR-012 AC3 pins the one session card",
+      "touches": [
+        "FR-012",
+        "FR-004"
+      ],
+      "picture": {
+        "type": "quotes",
+        "quotes": [
+          {
+            "text": "maybe just mention that i'm public speaker eg sql day etc?",
+            "source": "Request RQ-003"
+          },
+          {
+            "text": "Speaking shows SQLDay Lite 2026 (Gdansk, 25 Sep 2026), \"SQL Server to Databricks Migration - A Practical Guide Using GenAI\", and no other session.",
+            "source": "FR-012 - AC3"
+          }
+        ]
+      },
+      "answer": "One line in the credentials section, 'Public speaker at conferences, for example SQLDay.', replacing the session card"
+    },
+    {
+      "id": "Q7",
+      "topic": "conflict",
+      "request": "RQ-003",
+      "text": "The scroll thing is the 'Motion engine demo' section, a build scaffold no visitor needs (acts 1 to 6 now use the engine). How should it go?",
+      "options": [
+        "Delete the section, its content and its component; move its motion tests to a real act; EN-006 AC1 points at a real act",
+        "Switch it off with its content-file flag only and keep the code for engine tests"
+      ],
+      "recommended": "Delete the section, its content and its component; move its motion tests to a real act; EN-006 AC1 points at a real act",
+      "why": "RQ-003 item 6; research: no FR asks for the demo, it is not in the brief's section list, and its tests must move to a real act either way",
+      "touches": [
+        "NFR-029"
+      ],
+      "picture": {
+        "type": "quotes",
+        "quotes": [
+          {
+            "text": "what the hell is this scroll thing?",
+            "source": "Request RQ-003"
+          },
+          {
+            "text": "A demo section on the skeleton page animates with scroll progress using the engine, in a browser with and without native scroll-driven animation support.",
+            "source": "EN-006 - AC1"
+          }
+        ]
+      },
+      "answer": "Delete the section, its content and its component; move its motion tests to a real act; EN-006 AC1 points at a real act"
+    },
+    {
+      "id": "Q8",
+      "topic": "thin-fr",
+      "request": "RQ-003",
+      "text": "Your screenshots also show the background graph's practice-area labels sitting under headings and body text, one clipped behind a heading. Fix that here or separately?",
+      "options": [
+        "File it as a separate quick-fix bug against NFR-003, outside this content change",
+        "Fix it inside this change"
+      ],
+      "recommended": "File it as a separate quick-fix bug against NFR-003, outside this content change",
+      "why": "research side observation on NFR-003 contrast over the animated background; not one of the six asks, so it stays out of RQ-003's scope",
+      "touches": [
+        "NFR-003"
+      ],
+      "answer": "File it as a separate quick-fix bug against NFR-003, outside this content change"
+    },
+    {
+      "id": "Q9",
+      "topic": "nfr-gap",
+      "request": "RQ-003",
+      "areas": [
+        "availability-and-recovery",
+        "scalability",
+        "data-retention-and-backup",
+        "observability",
+        "internationalisation",
+        "portability-and-deployment",
+        "cost"
+      ],
+      "text": "These changes are copy edits, a few small self-hosted images and one removed section. Confirm these areas don't apply: availability and recovery, scalability, data retention and backup, observability, internationalisation, portability and deployment, cost.",
+      "options": [
+        "Confirm none of them apply",
+        "Some apply (name them)"
+      ],
+      "recommended": "Confirm none of them apply",
+      "why": "research NFR checklist marks all seven likely-n/a for content and copy changes",
+      "touches": [
+        "NFR-new"
+      ],
+      "answer": "Confirm none of them apply"
+    }
+  ]
+}
