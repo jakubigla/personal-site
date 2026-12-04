@@ -70,14 +70,14 @@ proof:
   items:
     - value: 20 years
       label: in technology
+      # The one figure drawn as a bar that outgrows its card; the other numbers count up.
+      breakout: true
     - value: 6-7 years
       label: building on Databricks
-    - value: Former RSA
+    - value: RSA
       label: Resident Solutions Architect, Databricks Professional Services
-    - value: About 15
-      label: platform engineers led in my practice
-      # The one scale figure drawn as a bar that outgrows its card; the others count up.
-      breakout: true
+    - value: Large teams
+      label: platform teams and programs I lead
   # The strip's name for screen readers; it has no visible heading.
   label: At a glance
 
