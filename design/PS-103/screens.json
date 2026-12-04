@@ -60,10 +60,10 @@
         "AC3"
       ],
       "png": "cv@desktop.png",
-      "sha256": "930bc89c12494033590da3b3f1ba5e4a42b60322c501474dcf9cead6390fbeca",
+      "sha256": "256bb7a0d2a85975cc11d13ef0084fee9ec31541bad32d88cd2ec5a1f3bb772e",
       "mobile_png": "cv@mobile.png",
-      "mobile_sha256": "15c0dd5c75b106d2ef06c6ae37bf90037c450b07f26314f7e1852ac270ce33eb",
-      "state": "The CV print page: header with the new value statement, How I can help listing the four item titles, one speaking line. Bracketed grey notes stand for sections left unchanged"
+      "mobile_sha256": "3ca3f6e73945003f1e57bca5762123474cfdedcd8c8a5ee5b7eaf1f6738dd0dd",
+      "state": "The CV print page: header with the new value statement, How I can help listing the four item titles, one speaking line. Proof items, selected work, experience and certifications are unchanged and left out of the drawing"
     }
   ]
 }
