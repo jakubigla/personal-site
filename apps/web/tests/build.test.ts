@@ -581,6 +581,22 @@ describe("static build", () => {
     expect(missing.output).toMatch(/champion\.badge\.file/);
   });
 
+  it("builds with a certification badge only when its file exists", () => {
+    addStandIns();
+    const withFile = (name: string, file: string) =>
+      build(
+        name,
+        committed.replace(
+          /^( {6}- name: CKA)$/m,
+          `$1\n        badge: { file: ${file}, verify_url: "https://www.credly.com/abc", alt: CKA badge, width: 64, height: 64 }`,
+        ),
+      );
+    expect(withFile("cert-badge", "/test-badge.png").run.status).toBe(0);
+    const missing = withFile("cert-badge-missing", "/no-such-badge.png");
+    expect(missing.run.status).not.toBe(0);
+    expect(missing.output).toMatch(/credentials\.certifications\.items\.2\.badge\.file/);
+  });
+
   it("shows an initials placeholder, not an image, until a portrait path is set", () => {
     expect(base.html).not.toMatch(/<img/i);
     expect(base.html).toMatch(

@@ -38,17 +38,21 @@ const sitePath = (example: string) =>
     .string()
     .regex(/^(?!\/\/)(?!.*(^|\/)\.\.(\/|$))\/[\w./-]+$/, `must be a site path such as ${example}`);
 
-// The badge is the official credential file only, so its link must go to Databricks' own
-// verification host rather than any URL the content happens to hold.
-const badge = z.strictObject({
-  file: sitePath("/champion.png"),
-  width: z.number().int().positive(),
-  height: z.number().int().positive(),
-  verify_url: url.refine((value) => new URL(value).hostname === "credentials.databricks.com", {
-    message: "must be a credentials.databricks.com URL",
-  }),
-  alt: text,
-});
+// A badge is an issued credential image, so its link must go to an issuer's own verification host
+// rather than any URL the content happens to hold.
+const badgeVerifiedOn = (hosts: readonly string[]) =>
+  z.strictObject({
+    file: sitePath("/champion.png"),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    verify_url: url.refine((value) => hosts.includes(new URL(value).hostname), {
+      message: `must be a URL on ${hosts.join(" or ")}`,
+    }),
+    alt: text,
+  });
+// The Champion credential is issued by Databricks alone; certifications come from several issuers.
+const CHAMPION_HOSTS = ["credentials.databricks.com"];
+const CERTIFICATION_HOSTS = [...CHAMPION_HOSTS, "www.credly.com", "learn.microsoft.com"];
 
 const workCard = z.strictObject({
   label: text,
@@ -69,7 +73,11 @@ const offerItem = z.strictObject({
 });
 
 // A public verification or event page; only items that have one carry it, and it renders as a link.
-const certification = z.strictObject({ name: text, url: url.optional() });
+const certification = z.strictObject({
+  name: text,
+  url: url.optional(),
+  badge: badgeVerifiedOn(CERTIFICATION_HOSTS).optional(),
+});
 const session = z.strictObject({
   event: text,
   place: text,
@@ -96,7 +104,7 @@ const contentFileSchema = z.strictObject({
     ),
   champion: z.strictObject({
     status: text,
-    badge: badge.optional(),
+    badge: badgeVerifiedOn(CHAMPION_HOSTS).optional(),
   }),
   // No path: the page shows an initials placeholder. A path swaps in the image, nothing else.
   portrait: z.strictObject({

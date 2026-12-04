@@ -10,6 +10,17 @@ export class ContentError extends Error {
   }
 }
 
+// Every badge image the content configures, with the field that names it.
+export function badgeFiles(content: Content): (readonly [string, string])[] {
+  const badges = [
+    ["champion.badge.file", content.champion.badge] as const,
+    ...content.credentials.certifications.items.map(
+      (item, i) => [`credentials.certifications.items.${i}.badge.file`, item.badge] as const,
+    ),
+  ];
+  return badges.flatMap(([field, badge]) => (badge ? [[field, badge.file] as const] : []));
+}
+
 export function parseContent(source: string): Content {
   let data: unknown;
   try {
@@ -35,10 +46,7 @@ export function loadContent(): Content {
   const content = parseContent(readFileSync(path, "utf8"));
   // A named image that is not in public/ would ship as a broken image, so it fails the build.
   const publicDir = process.env.PUBLIC_DIR ?? join(process.cwd(), "public");
-  const files = [
-    ["champion.badge.file", content.champion.badge?.file],
-    ["portrait.path", content.portrait.path],
-  ] as const;
+  const files = [...badgeFiles(content), ["portrait.path", content.portrait.path]] as const;
   const missing = files.filter(([, file]) => file && !existsSync(join(publicDir, file)));
   if (missing.length) {
     const lines = missing.map(([field, file]) => `  - ${field}: no file public${file}`);
