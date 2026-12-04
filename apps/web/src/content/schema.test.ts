@@ -176,6 +176,34 @@ describe("content file", () => {
     expect(() => parseContent(elsewhere)).toThrow(/champion\.badge\.verify_url/);
   });
 
+  const certificationBadge = (verifyUrl: string, file = "/test-badge.png") =>
+    valid.replace(
+      /^( {6}- name: CKA)$/m,
+      `$1\n        badge: { file: ${file}, verify_url: "${verifyUrl}", alt: CKA badge, width: 64, height: 64 }`,
+    );
+
+  it("accepts a certification badge verified on an allowed issuer host", () => {
+    for (const host of ["credentials.databricks.com", "www.credly.com", "learn.microsoft.com"]) {
+      const content = parseContent(certificationBadge(`https://${host}/abc`));
+      expect(content.credentials.certifications.items[2]?.badge?.verify_url).toBe(
+        `https://${host}/abc`,
+      );
+    }
+  });
+
+  it("rejects a certification badge verified anywhere else or not self-hosted", () => {
+    for (const bad of [
+      "https://example.org/abc",
+      "https://credentials.databricks.com.example.org/abc",
+      "http://www.credly.com/abc",
+    ]) {
+      expect(() => parseContent(certificationBadge(bad))).toThrow(/items\.2\.badge\.verify_url/);
+    }
+    expect(() =>
+      parseContent(certificationBadge("https://www.credly.com/abc", "//images.credly.com/a.png")),
+    ).toThrow(/items\.2\.badge\.file/);
+  });
+
   it("ships with no badge configured", () => {
     expect(parseContent(valid).champion.badge).toBeUndefined();
   });
