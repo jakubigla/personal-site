@@ -1,0 +1,92 @@
+
+Running 4 tests using 1 worker
+
+[1/4] ../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:66:1 › AC1: resident architect item
+../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:66:1 › AC1: resident architect item
+::xpm-ac AC1::
+
+HTTP/1.1 200 GET /
+
+item: {"value":"20 years","label":"in technology"}
+
+item: {"value":"6-7 years","label":"building on Databricks"}
+
+item: {"value":"RSA","label":"Resident Solutions Architect, Databricks Professional Services"}
+
+item: {"value":"Large teams","label":"platform teams and programs I lead"}
+
+items containing 'former' (any case): []
+
+served #proof HTML contains 'former': false
+
+[2/4] ../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:81:1 › AC2: team item
+../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:81:1 › AC2: team item
+::xpm-ac AC2::
+
+HTTP/1.1 200 GET /
+
+item: {"value":"20 years","label":"in technology"}
+
+item: {"value":"6-7 years","label":"building on Databricks"}
+
+item: {"value":"RSA","label":"Resident Solutions Architect, Databricks Professional Services"}
+
+item: {"value":"Large teams","label":"platform teams and programs I lead"}
+
+all items with a digit: ["20 years | in technology","6-7 years | building on Databricks"]
+
+served HTML contains 'About 15' / 'engineers led': [false,false]
+
+items with a spelled-out number: []
+
+[3/4] ../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:101:1 › AC3: 20 years is the breakout figure set in content
+../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:101:1 › AC3: 20 years is the breakout figure set in content
+::xpm-ac AC3::
+
+content/en.yaml proof block:
+proof:
+  items:
+    - value: 20 years
+      label: in technology
+      # The one figure drawn as a bar that outgrows its card; the other numbers count up.
+      breakout: true
+    - value: 6-7 years
+      label: building on Databricks
+    - value: RSA
+      label: Resident Solutions Architect, Databricks Professional Services
+    - value: Large teams
+      label: platform teams and programs I lead
+  # The strip's name for screen readers; it has no visible heading.
+  label: At a glance
+
+# Work is anonymized: every card label must be one of allowed_labels below, and no card may name
+# a client, a country or region finer than "European", or an internal codename. A cleared client
+# name is added to allowed_labels by Jakub only, one client at a time.
+
+src/sections/ProofStrip.astro names the figure: false
+
+src/proof/main.ts names the figure: false
+
+breakout items: [{"value":"20 years","label":"in technology","text":"20 yearsin technology","breakout":true,"bars":1,"panels":2,"counts":false}]
+
+bar transform before the strip is in view: "matrix(0, 0, 0, 1, 0, 0)"
+
+panel timings: [{"n":1,"enterAt":150,"enterEnd":750,"settleAt":900},{"n":2,"enterAt":300,"enterEnd":899.9999999999999,"settleAt":900}]
+
+bar right edge minus card right edge after settle (px): 15
+
+[4/4] ../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:147:1 › AC4: Large teams is words only
+../../.xpm/state/evidence/PS-104/exercise-web.spec.ts:147:1 › AC4: Large teams is words only
+::xpm-ac AC4::
+
+Large teams item: {"value":"Large teams","label":"platform teams and programs I lead","text":"Large teamsplatform teams and programs I lead","breakout":false,"bars":0,"panels":0,"counts":true}
+
+text changes observed on Large teams item: []
+
+control: text changes observed on 6-7 years item (first 5): ["0-0 years","0-0 years","0-0 years","1-1 years","1-1 years"]
+
+control: change count: 56
+
+elements inside its value: 0
+
+  4 passed (21.1s)

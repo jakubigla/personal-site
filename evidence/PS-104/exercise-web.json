@@ -1,0 +1,74 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "The resident architect proof item reads value \"RSA\" and label \"Resident Solutions Architect, Databricks Professional Services\". No proof item contains the word \"Former\". ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC5)",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web/node_modules PORT=61175 /usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104/playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro",
+    "apps/web/src/content/"
+   ],
+   "raw_artifact": "::xpm-ac AC1::\nHTTP/1.1 200 GET /\nitem: {\"value\":\"20 years\",\"label\":\"in technology\"}\nitem: {\"value\":\"6-7 years\",\"label\":\"building on Databricks\"}\nitem: {\"value\":\"RSA\",\"label\":\"Resident Solutions Architect, Databricks Professional Services\"}\nitem: {\"value\":\"Large teams\",\"label\":\"platform teams and programs I lead\"}\nitems containing 'former' (any case): []\nserved #proof HTML contains 'former': false",
+   "verdict": "pass",
+   "verdict_reason": "The RSA item has the exact value and label, and no item or served #proof HTML contains \"former\"."
+  },
+  {
+   "id": "AC2",
+   "text": "The team proof item reads value \"Large teams\" and label \"platform teams and programs I lead\". No proof item states a number of people led. ([FR-004](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-004.md) AC6)",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web/node_modules PORT=61175 /usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104/playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro",
+    "apps/web/src/content/"
+   ],
+   "raw_artifact": "::xpm-ac AC2::\nHTTP/1.1 200 GET /\nitem: {\"value\":\"20 years\",\"label\":\"in technology\"}\nitem: {\"value\":\"6-7 years\",\"label\":\"building on Databricks\"}\nitem: {\"value\":\"RSA\",\"label\":\"Resident Solutions Architect, Databricks Professional Services\"}\nitem: {\"value\":\"Large teams\",\"label\":\"platform teams and programs I lead\"}\nall items with a digit: [\"20 years | in technology\",\"6-7 years | building on Databricks\"]\nserved HTML contains 'About 15' / 'engineers led': [false,false]\nitems with a spelled-out number: []",
+   "verdict": "pass",
+   "verdict_reason": "The team item reads \"Large teams\" with the exact label; only the two year durations carry digits and no number is spelled out."
+  },
+  {
+   "id": "AC3",
+   "text": "The \"20 years in technology\" proof item is the breakout figure whose line or bar grows past its card (AC1, AC2), set in the content file (AC4). ([FR-005](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-005.md) AC6)",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web/node_modules PORT=61175 /usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104/playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro",
+    "apps/web/src/content/",
+    "apps/web/src/proof/",
+    "apps/web/src/motion/"
+   ],
+   "raw_artifact": "::xpm-ac AC3::\ncontent/en.yaml proof block:\nproof:\n  items:\n    - value: 20 years\n      label: in technology\n      # The one figure drawn as a bar that outgrows its card; the other numbers count up.\n      breakout: true\n    - value: 6-7 years\n      label: building on Databricks\n    - value: RSA\n      label: Resident Solutions Architect, Databricks Professional Services\n    - value: Large teams\n      label: platform teams and programs I lead\n  # The strip's name for screen readers; it has no visible heading.\n  label: At a glance\n# Work is anonymized: every card label must be one of allowed_labels below, and no card may name\n# a client, a country or region finer than \"European\", or an internal codename. A cleared client\n# name is added to allowed_labels by Jakub only, one client at a time.\nsrc/sections/ProofStrip.astro names the figure: false\nsrc/proof/main.ts names the figure: false\nbreakout items: [{\"value\":\"20 years\",\"label\":\"in technology\",\"text\":\"20 yearsin technology\",\"breakout\":true,\"bars\":1,\"panels\":2,\"counts\":false}]\nbar transform before the strip is in view: \"matrix(0, 0, 0, 1, 0, 0)\"\npanel timings: [{\"n\":1,\"enterAt\":150,\"enterEnd\":750,\"settleAt\":900},{\"n\":2,\"enterAt\":300,\"enterEnd\":899.9999999999999,\"settleAt\":900}]\nbar right edge minus card right edge after settle (px): 15",
+   "verdict": "pass",
+   "verdict_reason": "en.yaml sets breakout on \"20 years\" only, it is the one breakout card, and its bar goes from scale 0 to 15px past the card edge."
+  },
+  {
+   "id": "AC4",
+   "text": "The \"Large teams\" proof item is words only. It neither counts up nor breaks out. ([FR-005](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-005.md) AC7)",
+   "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web/node_modules PORT=61175 /usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/apps/web xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-104/.xpm/state/evidence/PS-104/playwright.exercise.config.ts --reporter=line",
+   "paths": [
+    "apps/web/content/en.yaml",
+    "apps/web/src/sections/ProofStrip.astro",
+    "apps/web/src/content/",
+    "apps/web/src/proof/",
+    "apps/web/src/motion/"
+   ],
+   "raw_artifact": "::xpm-ac AC4::\nLarge teams item: {\"value\":\"Large teams\",\"label\":\"platform teams and programs I lead\",\"text\":\"Large teamsplatform teams and programs I lead\",\"breakout\":false,\"bars\":0,\"panels\":0,\"counts\":true}\ntext changes observed on Large teams item: []\ncontrol: text changes observed on 6-7 years item (first 5): [\"0-0 years\",\"0-0 years\",\"0-0 years\",\"1-1 years\",\"1-1 years\"]\ncontrol: change count: 56\nelements inside its value: 0\n4 passed (21.1s)",
+   "verdict": "pass",
+   "verdict_reason": "Large teams had no text changes (control item had 56), is not breakout and has no bar or panel; its data-count attribute is inert because the value has no number."
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 4
+ },
+ "branch": "feature/PS-104-the-proof-strip-reads-rsa-and-large",
+ "commit_sha": "d7f3440770df541d6e9ec4d3a65a78f4cbb11e43",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}
