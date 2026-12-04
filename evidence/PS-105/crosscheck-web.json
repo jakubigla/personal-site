@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "surface": "web",
+ "acs": {
+  "AC1": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 65,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "c43f50d07233f613c4898c43b0cd6abbe5124415"
+  }
+ }
+}

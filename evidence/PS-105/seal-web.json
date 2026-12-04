@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "surface": "web",
+ "head": "c43f50d07233f613c4898c43b0cd6abbe5124415",
+ "sealed_at": "2026-12-04T19:45:03Z",
+ "files": [
+  {
+   "path": "media/web/AC1/video.webm",
+   "kind": "video",
+   "ac": "AC1",
+   "sha256": "982920d7d4f9a57eb6e166884bf1fcf7a8dd0d2cc295b7d770c17dcc382a9372",
+   "bytes": 24600,
+   "recorder": "playwright 1.65.1",
+   "head": "c43f50d07233f613c4898c43b0cd6abbe5124415",
+   "sealed_at": "2026-12-04T19:45:03Z",
+   "duration_s": 8.0
+  },
+  {
+   "path": "media/web/AC1/trace.zip",
+   "kind": "trace",
+   "ac": "AC1",
+   "sha256": "ea64f348309f31c40368bdd7940ba0e3c0d98fa21b81ba8292519743cd5b5338",
+   "bytes": 311946,
+   "recorder": "playwright 1.65.1",
+   "head": "c43f50d07233f613c4898c43b0cd6abbe5124415",
+   "sealed_at": "2026-12-04T19:45:03Z"
+  },
+  {
+   "path": "media/web/AC1/http.har",
+   "kind": "har",
+   "ac": "AC1",
+   "sha256": "05c74bcbb896e8f585f731c7f0808125103a79097be631fab55bc1b4f51e672e",
+   "bytes": 42135,
+   "recorder": "mitmproxy==11.0.2",
+   "head": "c43f50d07233f613c4898c43b0cd6abbe5124415",
+   "sealed_at": "2026-12-04T19:45:03Z"
+  },
+  {
+   "path": "media/web/_surface/http.har",
+   "kind": "har",
+   "ac": null,
+   "sha256": "c6b9b07f949da4740d87ad5509681e7f92266a6e701a04a848fe7a90928a1705",
+   "bytes": 4165,
+   "recorder": "mitmproxy==11.0.2",
+   "head": "c43f50d07233f613c4898c43b0cd6abbe5124415",
+   "sealed_at": "2026-12-04T19:45:03Z"
+  }
+ ],
+ "not_recorded": []
+}

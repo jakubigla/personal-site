@@ -1,0 +1,85 @@
+{
+  "ticket_key": "PS-105",
+  "branch": "feature/PS-105-the-badge-rule-admits-each-current",
+  "local_sha": "c43f50d07233f613c4898c43b0cd6abbe5124415",
+  "nonprd_sha": null,
+  "captured": "2026-12-04T19:45:23Z",
+  "exercisers_dispatched": [
+    "web"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "The repo contains no Databricks logo or badge other than credential images issued to Jakub: the Champion credential file and the issued badge of each current Databricks certification ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md)). Each one is self-hosted and linked to its verification page. ([FR-013](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-013.md) AC5)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-105/.xpm/state/evidence/PS-105 PORT=52302 /usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-105/apps/web xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-105/.xpm/state/evidence/PS-105 -- npx playwright test /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-105/.xpm/state/evidence/PS-105/exercise-web.spec.ts --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-105/.xpm/state/evidence/PS-105/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/src/content/",
+          "apps/web/src/sections/",
+          "apps/web/src/pages/",
+          "apps/web/src/opening/",
+          "apps/web/tests/",
+          "apps/web/content/en.yaml",
+          "docs/design/mockups/",
+          ".xpm/design/"
+        ],
+        "raw_artifact": "Running 1 test using 1 worker\n::xpm-ac AC1::\nHEAD c43f50d07233f613c4898c43b0cd6abbe5124415\ntracked files: 381; tracked image/pdf files: 12\n  d53e6ed867a3b419 .xpm/design/design-direction/direction@desktop.png\n  53fa9b1e5e2fbd9a .xpm/design/design-direction/direction@mobile.png\n  66f8f6de49c9bdc5 .xpm/design/design-direction/option-a@desktop.png\n  c21836354152483e .xpm/design/design-direction/option-a@mobile.png\n  758e272be3f46725 .xpm/design/design-direction/option-b@desktop.png\n  4ad5f2c2b72a8a87 .xpm/design/design-direction/option-b@mobile.png\n  3d6e4bda495da945 .xpm/design/design-direction/option-c@desktop.png\n  032206f6f1fafdea .xpm/design/design-direction/option-c@mobile.png\n  19f0126568aa3094 docs/design/mockups/hero@desktop.png\n  df0cdb01e5e83ef8 docs/design/mockups/hero@mobile.png\n  c5d96a6b45584456 docs/design/mockups/work-card@desktop.png\n  490bd8d76851ca48 docs/design/mockups/work-card@mobile.png\ngit grep data:image / <image in apps/web/src+content: []\ninline <svg in apps/web/src:\napps/web/src/opening/Opening.astro:20:      <svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\napps/web/src/opening/Opening.astro:23:      <svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\napps/web/src/opening/Opening.astro:26:      <svg viewBox=\"0 0 24 24\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\napps/web/src/pages/og.astro:23:      <svg class=\"graph\" viewBox={`0 0 ${OG_IMAGE_WIDTH} ${OG_IMAGE_HEIGHT}`} aria-hidden=\"true\">\napps/web/src/sections/Portrait.astro:22:    <svg class=\"portrait\" viewBox=\"0 0 240 240\" role=\"img\" aria-label={`Initials of ${name}`}>\napps/web/src/sections/SelectedWork.astro:33:              <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\">\nconfigured badge keys in content/en.yaml: []\nCERTIFICATION_BADGES mentions in tracked code/CI/config: [\napps/web/src/content/load.ts:26:// CERTIFICATION_BADGES=on. The slice that renders them removes this flag.\napps/web/src/content/load.ts:28:  if (process.env.CERTIFICATION_BADGES === \"on\") return [];\napps/web/tests/build.test.ts:609:        { CERTIFICATION_BADGES: \"on\" },\n]\nvitest exit 0\n \u2713 tests/build.test.ts > static build > shows champion status as text and ships no badge image when none is configured 1ms\n \u2713 tests/build.test.ts > static build > renders a configured badge linked to its verification page 953ms\n \u2713 tests/build.test.ts > static build > fails the build when the configured badge file is missing 1143ms\n \u2713 tests/build.test.ts > static build > fails on a certification badge the page cannot link yet 1023ms\n \u2713 tests/build.test.ts > static build > builds with a shown certification badge only when its file exists 1950ms\n \u2713 src/content/schema.test.ts > content file > accepts a badge only with a verification URL on credentials.databricks.com 23ms\n \u2713 src/content/schema.test.ts > content file > accepts a certification badge verified on an allowed issuer host 17ms\n \u2713 src/content/schema.test.ts > content file > rejects a certification badge verified anywhere else or not self-hosted 22ms\n \u2713 src/content/schema.test.ts > content file > ships with no badge configured 2ms\n \u2713 src/content/schema.test.ts > content file > accepts only site paths for the portrait and badge files 9ms\n \u2713 tests/repo-assets.test.ts > repository assets > holds no Databricks logo or badge besides the configured credential badges 13ms\n \u2713 tests/repo-assets.test.ts > repository assets > admits the configured Champion and certification badge files 0ms\n \u2713 tests/repo-assets.test.ts > repository assets > rejects a badge-like image the content file does not configure 3ms\n Test Files  3 passed (3)\n      Tests  13 passed | 84 skipped (97)\nHTTP/1.1 200 GET /\nbuilt page img srcs: []; champion line: \"DATABRICKS PARTNER CHAMPION\"\ncertification list items: [\"Databricks Data Engineer Associate\",\"Databricks Data Engineer Professional\",\"CKA\",\"Terraform Associate\",\"Azure Solutions Architect Expert\",\"Azure Security Engineer\",\"Azure Administrator\",\"AWS Solutions Architect Associate\"]\n  1 passed (13.2s)",
+        "verdict": "pass",
+        "verdict_reason": "The 12 tracked image/PDF files are all under design mockup paths, no badge is configured or built, the repo rule's admit and reject tests pass, and an unlinkable certification badge fails the build (certification badge rendering and linking is not yet implemented).",
+        "no_visual_reason": "Repository-content claim; with no badge configured there is no badge to photograph.",
+        "commit_sha": "c43f50d07233f613c4898c43b0cd6abbe5124415",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC1/video.webm",
+            "bytes": 24600,
+            "sha256": "982920d7d4f9a57eb6e166884bf1fcf7a8dd0d2cc295b7d770c17dcc382a9372",
+            "status": "ok",
+            "duration_s": 8.0,
+            "commit_sha": "c43f50d07233f613c4898c43b0cd6abbe5124415"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC1/trace.zip",
+            "bytes": 311946,
+            "sha256": "ea64f348309f31c40368bdd7940ba0e3c0d98fa21b81ba8292519743cd5b5338",
+            "status": "ok",
+            "commit_sha": "c43f50d07233f613c4898c43b0cd6abbe5124415"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC1/http.har",
+            "bytes": 42135,
+            "sha256": "05c74bcbb896e8f585f731c7f0808125103a79097be631fab55bc1b4f51e672e",
+            "status": "ok",
+            "requests": 17,
+            "commit_sha": "c43f50d07233f613c4898c43b0cd6abbe5124415"
+          }
+        ],
+        "crosscheck": "match"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The repo contains no Databricks logo or badge other than credential images issued to Jakub: the Champion credential file and the issued badge of each current Databricks certification ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md)). Each one is self-hosted and linked to its verification page. ([FR-013](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-013.md) AC5)"
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "total": 1
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-105/acs.md",
+  "evidence_id": "PS-105"
+}

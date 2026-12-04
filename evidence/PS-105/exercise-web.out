@@ -1,0 +1,77 @@
+
+Running 1 test using 1 worker
+
+[1/1] ../../.xpm/state/evidence/PS-105/exercise-web.spec.ts:11:1 › AC1: only issued credential images, self-hosted and linked
+../../.xpm/state/evidence/PS-105/exercise-web.spec.ts:11:1 › AC1: only issued credential images, self-hosted and linked
+::xpm-ac AC1::
+
+HEAD c43f50d07233f613c4898c43b0cd6abbe5124415
+
+tracked files: 381; tracked image/pdf files: 12
+
+  d53e6ed867a3b419 .xpm/design/design-direction/direction@desktop.png
+
+  53fa9b1e5e2fbd9a .xpm/design/design-direction/direction@mobile.png
+
+  66f8f6de49c9bdc5 .xpm/design/design-direction/option-a@desktop.png
+
+  c21836354152483e .xpm/design/design-direction/option-a@mobile.png
+
+  758e272be3f46725 .xpm/design/design-direction/option-b@desktop.png
+
+  4ad5f2c2b72a8a87 .xpm/design/design-direction/option-b@mobile.png
+
+  3d6e4bda495da945 .xpm/design/design-direction/option-c@desktop.png
+
+  032206f6f1fafdea .xpm/design/design-direction/option-c@mobile.png
+
+  19f0126568aa3094 docs/design/mockups/hero@desktop.png
+
+  df0cdb01e5e83ef8 docs/design/mockups/hero@mobile.png
+
+  c5d96a6b45584456 docs/design/mockups/work-card@desktop.png
+
+  490bd8d76851ca48 docs/design/mockups/work-card@mobile.png
+
+git grep data:image / <image in apps/web/src+content: []
+
+inline <svg in apps/web/src:
+apps/web/src/opening/Opening.astro:20:      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+apps/web/src/opening/Opening.astro:23:      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+apps/web/src/opening/Opening.astro:26:      <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+apps/web/src/pages/og.astro:23:      <svg class="graph" viewBox={`0 0 ${OG_IMAGE_WIDTH} ${OG_IMAGE_HEIGHT}`} aria-hidden="true">
+apps/web/src/sections/Portrait.astro:22:    <svg class="portrait" viewBox="0 0 240 240" role="img" aria-label={`Initials of ${name}`}>
+apps/web/src/sections/SelectedWork.astro:33:              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+
+configured badge keys in content/en.yaml: []
+
+CERTIFICATION_BADGES mentions in tracked code/CI/config: [
+apps/web/src/content/load.ts:26:// CERTIFICATION_BADGES=on. The slice that renders them removes this flag.
+apps/web/src/content/load.ts:28:  if (process.env.CERTIFICATION_BADGES === "on") return [];
+apps/web/tests/build.test.ts:609:        { CERTIFICATION_BADGES: "on" },
+]
+
+vitest exit 0
+ ✓ tests/build.test.ts > static build > shows champion status as text and ships no badge image when none is configured 1ms
+ ✓ tests/build.test.ts > static build > renders a configured badge linked to its verification page 953ms
+ ✓ tests/build.test.ts > static build > fails the build when the configured badge file is missing 1143ms
+ ✓ tests/build.test.ts > static build > fails on a certification badge the page cannot link yet 1023ms
+ ✓ tests/build.test.ts > static build > builds with a shown certification badge only when its file exists 1950ms
+ ✓ src/content/schema.test.ts > content file > accepts a badge only with a verification URL on credentials.databricks.com 23ms
+ ✓ src/content/schema.test.ts > content file > accepts a certification badge verified on an allowed issuer host 17ms
+ ✓ src/content/schema.test.ts > content file > rejects a certification badge verified anywhere else or not self-hosted 22ms
+ ✓ src/content/schema.test.ts > content file > ships with no badge configured 2ms
+ ✓ src/content/schema.test.ts > content file > accepts only site paths for the portrait and badge files 9ms
+ ✓ tests/repo-assets.test.ts > repository assets > holds no Databricks logo or badge besides the configured credential badges 13ms
+ ✓ tests/repo-assets.test.ts > repository assets > admits the configured Champion and certification badge files 0ms
+ ✓ tests/repo-assets.test.ts > repository assets > rejects a badge-like image the content file does not configure 3ms
+ Test Files  3 passed (3)
+      Tests  13 passed | 84 skipped (97)
+
+HTTP/1.1 200 GET /
+
+built page img srcs: []; champion line: "DATABRICKS PARTNER CHAMPION"
+
+certification list items: ["Databricks Data Engineer Associate","Databricks Data Engineer Professional","CKA","Terraform Associate","Azure Solutions Architect Expert","Azure Security Engineer","Azure Administrator","AWS Solutions Architect Associate"]
+
+  1 passed (13.2s)
