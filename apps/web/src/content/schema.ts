@@ -70,14 +70,6 @@ const offerItem = z.strictObject({
 
 // A public verification or event page; only items that have one carry it, and it renders as a link.
 const certification = z.strictObject({ name: text, url: url.optional() });
-const session = z.strictObject({
-  event: text,
-  place: text,
-  date: text,
-  talk: text,
-  url: url.optional(),
-});
-
 // The Polish NIP checksum: the first nine digits weighted 6,5,7,2,3,4,5,6,7, sum mod 11 is the tenth.
 const NIP_WEIGHTS = [6, 5, 7, 2, 3, 4, 5, 6, 7];
 function isValidNip(nip: string): boolean {
@@ -188,7 +180,7 @@ const contentFileSchema = z.strictObject({
   }),
   credentials: z.strictObject({
     certifications: z.strictObject({ title: text, items: z.array(certification).min(1) }),
-    speaking: z.strictObject({ title: text, sessions: z.array(session).min(1) }),
+    speaking: z.strictObject({ title: text, line: text }),
   }),
   how_i_deliver: z.strictObject({
     title: text,

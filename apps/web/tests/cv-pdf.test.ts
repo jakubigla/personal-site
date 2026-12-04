@@ -105,7 +105,8 @@ describe("CV PDF", () => {
     expect(baseText).toContain("Certifications");
     expect(baseText).toContain("Terraform Associate");
     expect(baseText).toContain("Speaking");
-    expect(baseText).toContain("SQLDay Lite 2026");
+    expect(baseText).toContain("Public speaker at conferences, for example SQLDay.");
+    expect(baseText).not.toContain("SQLDay Lite");
     const changed = build(
       "credentials-changed",
       committed

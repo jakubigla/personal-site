@@ -231,34 +231,31 @@ describe("static build", () => {
     const credentials = () =>
       /<section[^>]*id="credentials"[\s\S]*?<\/section>/.exec(base.html)?.[0] ?? "";
 
-    it("lists the eight certifications and only the SQLDay Lite session", () => {
+    it("lists the eight certifications and speaking as one line with no session card", () => {
       const html = credentials();
       const certs = /<ul class="certifications"[\s\S]*?<\/ul>/.exec(html)?.[0] ?? "";
       expect(certs.match(/<li[\s>]/g)).toHaveLength(8);
       expect(certs).toContain("AWS Solutions Architect Associate");
-      const sessions = html.match(/<article[\s\S]*?<\/article>/g) ?? [];
-      expect(sessions).toHaveLength(1);
-      expect(sessions[0]).toContain("SQLDay Lite 2026");
-      expect(sessions[0]).toContain("Gdansk");
-      expect(sessions[0]).toContain("25 Sep 2026");
-      expect(sessions[0]).toContain(
-        "SQL Server to Databricks Migration - A Practical Guide Using GenAI",
+      expect(html).toMatch(
+        new RegExp(`<p[^>]*>\\s*${inHtml(facts.credentials.speaking.line)}\\s*</p>`),
       );
+      expect(html).not.toContain("<article");
+      expect(base.html).not.toMatch(/SQLDay Lite|Gdansk|25 Sep 2026|Using GenAI|Using GenAI/i);
     });
 
     it("renders an item that has a public URL as a link and the rest as plain text", () => {
       expect(credentials()).not.toContain("<a ");
       const linked = build(
         "cert-url",
-        committed
-          .replace(/^( {6}- name: CKA)$/m, "$1\n        url: https://example.org/verify/cka")
-          .replace(/^( {8}talk: SQL.*)$/m, "$1\n        url: https://example.org/events/sqlday"),
+        committed.replace(
+          /^( {6}- name: CKA)$/m,
+          "$1\n        url: https://example.org/verify/cka",
+        ),
       );
       expect(linked.run.status).toBe(0);
       expect(linked.html).toMatch(
         /<a[^>]*href="https:\/\/example\.org\/verify\/cka"[^>]*>\s*CKA\s*<\/a>/,
       );
-      expect(linked.html).toMatch(/<a[^>]*href="https:\/\/example\.org\/events\/sqlday"/);
     });
   });
 

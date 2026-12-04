@@ -180,11 +180,7 @@ credentials:
       - name: AWS Solutions Architect Associate
   speaking:
     title: Speaking
-    sessions:
-      - event: SQLDay Lite 2026
-        place: Gdansk
-        date: 25 Sep 2026
-        talk: SQL Server to Databricks Migration - A Practical Guide Using GenAI
+    line: Public speaker at conferences, for example SQLDay.
 
 how_i_deliver:
   title: How I deliver
