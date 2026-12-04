@@ -346,22 +346,6 @@
       "sealed": true,
       "kept": false,
       "not_kept": "only AC videos are kept in the record; this file stays in the local evidence store"
-    },
-    {
-      "path": "og-built.png",
-      "sha256": "5ea66a0d36ff91329425a6eae31531802622cba7b2f8da37f39039cf18d3227a",
-      "bytes": 61334,
-      "location": ".xpm/state/evidence/PS-103/og-built.png",
-      "kind": "screenshot",
-      "ac": null
-    },
-    {
-      "path": "og-sentinel.png",
-      "sha256": "be47dc0a8369e09a96a4bf2167d12cd3bac140b9a4d943090dd5dca58b6529d4",
-      "bytes": 54902,
-      "location": ".xpm/state/evidence/PS-103/og-sentinel.png",
-      "kind": "screenshot",
-      "ac": null
     }
   ]
 }
