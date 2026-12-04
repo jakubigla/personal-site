@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "PS-104",
+  "ticket": "PS-104",
+  "title": "The proof strip reads RSA and Large teams; 20 years breaks out",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/109/files",
+  "feature_label": "Proof strip on the home page - PR #109 diff (not deployed)",
+  "frs": [
+    "FR-004",
+    "FR-005"
+  ],
+  "pr": 109,
+  "steps": [
+    {
+      "label": "Open the home page and scroll to the proof strip."
+    },
+    {
+      "label": "Read the architect item: it says RSA, Resident Solutions Architect, Databricks Professional Services, and no item says Former."
+    },
+    {
+      "label": "Read the team item: it says Large teams, platform teams and programs I lead, with no number of people."
+    },
+    {
+      "label": "Watch the strip as it comes into view: the line under 20 years grows past its card."
+    },
+    {
+      "label": "Watch the Large teams item: its words stay still and nothing grows past its card."
+    }
+  ],
+  "generated_at": "2026-12-04T19:43:49Z"
+}
