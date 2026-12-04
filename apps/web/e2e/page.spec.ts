@@ -13,7 +13,7 @@ test("the page reads top to bottom with JavaScript off", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 2, name: "Selected work" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "How I can help" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Certifications" })).toBeVisible();
-  await expect(page.getByText("RFP response that won a multi-million contract")).toBeVisible();
+  await expect(page.getByText("Public speaker at conferences, for example SQLDay.")).toBeVisible();
   // The hero repeats the LinkedIn link (design: secondary action), so scope to the footer.
   await expect(page.locator("#contact").getByRole("link", { name: "LinkedIn" })).toBeVisible();
   await expect(
