@@ -1,6 +1,6 @@
 # RAID Log
 
-Last updated: 2026-12-01
+Last updated: 2026-12-04
 
 ## Risks
 | ID | Date | Title | Likelihood | Impact | Mitigation | Owner | Status |
@@ -15,6 +15,7 @@ Last updated: 2026-12-01
 ## Assumptions
 | ID | Date | Title | Validation | Owner | Status |
 |---|---|---|---|---|---|
+| A-037 | 2026-12-04 | PO waived availability-and-recovery, scalability, data-retention-and-backup, observability, internationalisation, portability-and-deployment, cost, Q9 | elicitation 2026-12-04 Q9 | PO | confirmed |
 | A-036 | 2026-12-01 | Any request path ending in .pdf (any case), other than /cv.pdf, gets a 301 to the CV instead of the 404 page; FR-028 AC1 carves these paths out | Decided in e2e (autopilot decisions batch Q1): the catch-all .pdf redirect (FR-026 AC6, elicitation 2026-12-01 Q7) wins over the 404 rule; checked by the live check's .pdf redirect request | Jakub | confirmed (PO, Q1) |
 | A-035 | 2026-12-01 | PO waived internationalisation, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
 | A-034 | 2026-12-01 | PO waived accessibility, Q8 | elicitation 2026-12-01 Q8 | PO | confirmed |
@@ -60,6 +61,7 @@ Last updated: 2026-12-01
 ## Dependencies
 | ID | Date | Title | On | Needed by | Owner | Status |
 |---|---|---|---|---|---|---|
+| D-011 | 2026-12-04 | Issued badge files and verification URLs for each current certification, plus each issuer's badge-use policy; until Jakub supplies them a certification stays text only (FR-034, NFR-027) | Jakub: each issued badge image and its verification URL |  | Jakub | open |
 | D-010 | 2026-12-01 | PS-91: AC1's one-time re-stamp of hashed assets from earlier releases ('re-stamped once with a metadata-replacing copy') needs an attended run with the owner's own AWS credentials. The deploy role cannot read objects, so nothing in CI can do it. (env: an attended run of scripts/restamp-hashed-assets.sh with the owner's AWS credentials against the SITE_BUCKET bucket) | access an attended run of scripts/restamp-hashed-assets.sh with the owner's AWS credentials against the SITE_BUCKET bucket | AC1 | PO | open |
 | D-009 | 2026-12-01 | PS-91: AC3 fails on the live site: the merged router function has not been applied, so the retired CV paths answer 404 on the apex, and www only hops to the apex path, which then 404s. (env: attended terraform apply of infra/environments/prod publishing the router CloudFront Function to LIVE (ticket Pre-Requisites, NFR-037)) | service attended terraform apply of infra/environments/prod publishing the router CloudFront Function to LIVE (ticket Pre-Requisites, NFR-037) | AC3 | PO | open |
 | D-008 | 2026-11-30 | PS-11: The gate inputs list AC1-AC17 as 'infra: not_run - no reason given', but no infra exerciser was dispatched. The dispatched web and local exercisers recorded AC1-AC16 pass (exercise-web.json, 16 passed, run_state complete) and AC17 pass (exercise-local.json) on head 2a29268. The not_run rows are an aggregation fault in xpm's exercise step, not a code defect. (env: exercise verdict aggregation (spurious 'infra' surface)) | setting exercise verdict aggregation (spurious 'infra' surface) | PS-11 | autopilot | open |

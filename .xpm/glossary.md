@@ -33,6 +33,16 @@ _Avoid_: stat, KPI, metric
 One of the four "How I can help" entries: who it is for and what they get.
 _Avoid_: service, package, product
 
+**Certification**:
+A credential Jakub currently holds, listed with its expiry date; once that date passes the entry
+leaves the content file, and a build that still lists it fails.
+_Avoid_: cert, qualification, course
+
+**Issued badge**:
+The unaltered image an issuer issued to Jakub for a credential he holds, kept as a file in the
+repo and linked to its verification page; never copied from elsewhere, redrawn or loaded remotely.
+_Avoid_: logo, icon, embed, badge widget
+
 **Traceability rule**:
 The rule that no fact or combination of facts on the page or in the repo may identify a client.
 _Avoid_: anonymity policy, NDA rule

@@ -73,8 +73,7 @@ reads the CV PDF text the `web` job extracts), `deploy` (main only, needs `web`,
 `id-token: write`, no install, inert until the deploy role variable is set, always on a literal
 GitHub-hosted label, ADR-0017; after the invalidation wait it runs the live check from a pinned
 sparse checkout of its own commit with the AWS credentials cleared, ADR-0018), and `ci-ok`, the one
-required check. `repo`, `web`, `infra` and
-`ci-ok` may run on the self-hosted runner; `repo:workflows` enforces the runner and token rules.
+required check. `repo`, `web`, `infra` and `ci-ok` may run on the self-hosted runner; `repo:workflows` enforces the runner and token rules.
 Dependabot (`.github/dependabot.yml`) waits at least 7 days on every updates entry before a
 version-update PR (NFR-036), checked in the `repo` job; security updates stay immediate.
 
@@ -97,6 +96,8 @@ erDiagram
   SECTION ||--o{ WORK_CARD : "selected work holds"
   SECTION ||--o{ PROOF_FIGURE : "proof strip holds"
   SECTION ||--o{ OFFER_ITEM : "offer holds"
+  SECTION ||--o{ CERTIFICATION : "credentials holds"
+  CERTIFICATION ||--o| ISSUED_BADGE : "shown with"
   CONTENT_FILE ||--|| CV_PDF : "derives"
   CONTENT_FILE ||--|| LINK_PREVIEW : "derives"
   RELEASE ||--|| CONTENT_FILE : "built from one commit of"
@@ -105,7 +106,8 @@ erDiagram
 
 The content file is the system of record; the page, the link preview and the CV PDF are derived
 and rebuilt on every release. Work cards obey the traceability rule; the denylist is checked
-against every change. There is no visitor data: no cookies, no logs, no forms. The only client
+against every change. Each certification carries an expiry date and a build that still lists a
+passed one fails (ADR-0019); an issued badge is a file in the repo, never a remote embed. There is no visitor data: no cookies, no logs, no forms. The only client
 storage is a session flag that Act 1 has played.
 
 ## Walking skeleton
@@ -145,3 +147,4 @@ Locally, `mise run web:dev` serves the same page at http://localhost:4321.
 - [0016 - Main regression job](adr/0016-main-regression-job-ci-web.md): the `web` job of ci.yml.
 - [0017 - Deploy on a fresh GitHub-hosted runner](adr/0017-deploy-job-on-fresh-github-hosted-runner.md): never self-hosted.
 - [0018 - Post-deploy live check](adr/0018-post-deploy-live-check-stdlib-python-script.md): a standard-library Python script.
+- [0019 - Certification expiry fails the build](adr/0019-certification-expiry-date-fails-the-build.md): no scheduled check.
