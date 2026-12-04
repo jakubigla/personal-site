@@ -39,7 +39,7 @@ const field = (label: string, value: string) =>
 const inlineScript = /<script(?![^>]* src=)(?![^>]* type="application\/ld\+json")/i;
 const work = mkdtempSync(join(tmpdir(), "site-build-"));
 
-function build(name: string, contentText: string) {
+function build(name: string, contentText: string, extraEnv: Record<string, string> = {}) {
   const contentFile = join(work, `${name}.yaml`);
   const outDir = join(work, `${name}-dist`);
   writeFileSync(contentFile, contentText);
@@ -51,6 +51,7 @@ function build(name: string, contentText: string) {
       CONTENT_FILE: contentFile,
       PUBLIC_DIR: join(work, "public"),
       SKIP_BROWSER_RENDER: "1",
+      ...extraEnv,
     },
     encoding: "utf8",
   });
@@ -581,7 +582,22 @@ describe("static build", () => {
     expect(missing.output).toMatch(/champion\.badge\.file/);
   });
 
-  it("builds with a certification badge only when its file exists", () => {
+  it("fails on a certification badge the page cannot link yet", () => {
+    addStandIns();
+    const unshown = build(
+      "cert-badge-unshown",
+      committed.replace(
+        /^( {6}- name: CKA)$/m,
+        `$1\n        badge: { file: /test-badge.png, verify_url: "https://www.credly.com/abc", alt: CKA badge, width: 64, height: 64 }`,
+      ),
+    );
+    expect(unshown.run.status).not.toBe(0);
+    expect(unshown.output).toMatch(
+      /credentials\.certifications\.items\.2\.badge: the page does not show this badge yet/,
+    );
+  });
+
+  it("builds with a shown certification badge only when its file exists", () => {
     addStandIns();
     const withFile = (name: string, file: string) =>
       build(
@@ -590,6 +606,7 @@ describe("static build", () => {
           /^( {6}- name: CKA)$/m,
           `$1\n        badge: { file: ${file}, verify_url: "https://www.credly.com/abc", alt: CKA badge, width: 64, height: 64 }`,
         ),
+        { CERTIFICATION_BADGES: "on" },
       );
     expect(withFile("cert-badge", "/test-badge.png").run.status).toBe(0);
     const missing = withFile("cert-badge-missing", "/no-such-badge.png");
