@@ -64,8 +64,30 @@ describe("content file", () => {
       expect(items.filter((item) => item.breakout)).toHaveLength(1);
       const none = valid.replace(/^ {6}breakout: true\n/m, "");
       expect(parseContent(none).proof.items.some((item) => item.breakout)).toBe(false);
-      const two = valid.replace(/^( {4}- value: 20 years\n)/m, "$1      breakout: true\n");
+      const two = valid.replace(/^( {4}- value: 6-7 years\n)/m, "$1      breakout: true\n");
       expect(() => parseContent(two)).toThrow(/proof\.items/);
+    });
+
+    const shipped = () => parseContent(valid).proof.items;
+    const shippedItem = (value: string) => shipped().find((item) => item.value === value);
+
+    it("names the resident architect title as held today", () => {
+      expect(shippedItem("RSA")?.label).toBe(
+        "Resident Solutions Architect, Databricks Professional Services",
+      );
+      expect(JSON.stringify(shipped())).not.toMatch(/\bformer\b/i);
+    });
+
+    it("describes the teams led in words, with no headcount", () => {
+      expect(shippedItem("Large teams")?.label).toBe("platform teams and programs I lead");
+      expect(JSON.stringify(shippedItem("Large teams"))).not.toMatch(/\d/);
+      expect(JSON.stringify(shipped())).not.toMatch(/engineers led/i);
+    });
+
+    it("breaks out the years in technology and nothing else", () => {
+      expect(shipped().filter((item) => item.breakout)).toEqual([
+        { value: "20 years", label: "in technology", breakout: true },
+      ]);
     });
 
     it("gives every item a value and a label", () => {

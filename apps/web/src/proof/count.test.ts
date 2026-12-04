@@ -38,8 +38,8 @@ describe("countText", () => {
   });
 
   it("leaves text with no number alone", () => {
-    expect(countText("Former RSA", 0.3)).toBe("Former RSA");
-    expect(hasNumber("Former RSA")).toBe(false);
+    expect(countText("Large teams", 0.3)).toBe("Large teams");
+    expect(hasNumber("Large teams")).toBe(false);
     expect(hasNumber("About 15")).toBe(true);
   });
 });
