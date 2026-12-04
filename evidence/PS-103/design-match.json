@@ -1,0 +1,117 @@
+{
+  "key": "PS-103",
+  "judge_model": "sonnet",
+  "screens_sha256": "703bbcfe9eab56d2fd4dfbcf2063cd03e1af3fabc682ad889bdf6633e7fbd34a",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 1,
+    "mismatch": 4,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "hero",
+      "acs": [
+        "AC1",
+        "AC6"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built hero has an extra large rounded card on the right with a 'JI' monogram and two crossed lines. The mockup leaves that area empty, and this card does not appear to be the background graph the mockup omits.",
+        "desktop: The subheadline wraps differently: the build breaks after 'Architect.', while the mockup breaks after 'Databricks'.",
+        "desktop: The hero text block and buttons sit about 33px higher in the build than in the mockup.",
+        "mobile: Buttons are laid out differently: the mockup has a content-width email button with LinkedIn and GitHub side by side below it, while the build stacks all three as full-width buttons.",
+        "mobile: The build adds a large framed 'JI' monogram graphic with crossed lines below the buttons, which is not in the mockup.",
+        "mobile: The build adds a list of stats below the monogram ('20 years', '6-7 years', 'Former RSA', 'About 15' in a highlighted card with an accent bar), which is not in the mockup's hero.",
+        "mobile: The hero is top-aligned in the build, with the eyebrow about 100px from the top. The mockup centres it vertically in the first screen, with the eyebrow about 170px down and empty space below the buttons."
+      ],
+      "built": {
+        "desktop": "design-shots/hero@desktop.png",
+        "mobile": "design-shots/hero@mobile.png"
+      },
+      "side_by_side": "design/hero@side-by-side.png"
+    },
+    {
+      "name": "offer-result",
+      "acs": [
+        "AC3"
+      ],
+      "verdict": "minor",
+      "differences": [
+        "desktop: Card titles in 'How I can help' use a bold sans-serif font in the build, while the mockup uses a serif font like the section heading.",
+        "desktop: The two-line card title 'Architect-lead for a platform or data mesh program' has looser line spacing in the build, which makes the top row of cards slightly taller than in the mockup.",
+        "desktop: The built screenshot is a full-page capture with other sections around #help, while the mockup draws only #help. This was treated as capture scope, not as extra elements in the section.",
+        "mobile: In the #help section, the four card titles are set in a bold sans-serif in the build, while the mockup uses a serif that matches the 'How I can help' heading."
+      ],
+      "built": {
+        "desktop": "design-shots/offer-result@desktop.png",
+        "mobile": "design-shots/offer-result@mobile.png"
+      },
+      "side_by_side": "design/offer-result@side-by-side.png"
+    },
+    {
+      "name": "certifications-speaking",
+      "acs": [
+        "AC4",
+        "AC5"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The build adds a short gradient accent underline below the 'Certifications' heading, which the mockup does not have.",
+        "desktop: The build adds a short gradient accent underline below the 'Speaking' heading, which the mockup does not have.",
+        "desktop: The gap between each heading and its content is about 15px larger in the build than in the mockup.",
+        "mobile: The built UI has a short accent underline below the 'Certifications' heading, which the mockup does not have."
+      ],
+      "built": {
+        "desktop": "design-shots/certifications-speaking@desktop.png",
+        "mobile": "design-shots/certifications-speaking@mobile.png"
+      },
+      "side_by_side": "design/certifications-speaking@side-by-side.png"
+    },
+    {
+      "name": "og-card",
+      "acs": [
+        "AC2"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built network graphic has small circle nodes at its vertices and line ends; the mockup draws only plain lines.",
+        "desktop: Relative to the card, the name, job title and description sit higher in the build (by about 18px, 12px and 6px), so the gaps between them and below the description are slightly larger.",
+        "desktop: The built card is centred on a near-black page background, while the mockup places it at the top left with white space to the right and below. This is likely due to how the image was viewed rather than the card design.",
+        "mobile: The line graphic in the built card has small dots at its vertices; the mockup shows plain lines with no dots.",
+        "mobile: The built screenshot shows the card scaled down and centred in a tall, narrow viewport with dark bars above and below, while the mockup shows it at full width at the top with white below. This appears to come from how the image was captured or viewed, as the card's own layout, copy and colours ma..."
+      ],
+      "built": {
+        "desktop": "design-shots/og-card@desktop.png",
+        "mobile": "design-shots/og-card@mobile.png"
+      },
+      "side_by_side": "design/og-card@side-by-side.png"
+    },
+    {
+      "name": "cv",
+      "acs": [
+        "AC2",
+        "AC3"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built page ends with a contact block (Email, LinkedIn and GitHub lines) after Speaking. The mockup does not draw it, and it is not among the sections listed as deliberately left out (it may be existing content, but the mockup and its description do not show that).",
+        "desktop: Type and spacing differ slightly: the built page has a smaller top margin, a tighter gap under the name, slightly larger section headings and smaller list bullet indentation.",
+        "mobile: The built page has a contact block after Speaking (Email, LinkedIn and GitHub lines) that the mockup does not draw, and it is not among the sections the mockup says were left out.",
+        "mobile: The gap above the Speaking heading is visibly tighter after the Certifications list than the gaps above the other section headings. The mockup shows a full section gap above Speaking, though there it follows How I can help."
+      ],
+      "built": {
+        "desktop": "design-shots/cv@desktop.png",
+        "mobile": "design-shots/cv@mobile.png"
+      },
+      "side_by_side": "design/cv@side-by-side.png"
+    }
+  ],
+  "at": "2026-12-04T19:43:36Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-12-04T20:26:34Z"
+  }
+}

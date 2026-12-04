@@ -1,0 +1,365 @@
+{
+  "ticket_key": "PS-103",
+  "branch": "feature/PS-103-the-value-line-offer-and-speaking-read",
+  "local_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8",
+  "nonprd_sha": null,
+  "captured": "2026-12-04T20:37:08Z",
+  "exercisers_dispatched": [
+    "web"
+  ],
+  "critical_path_ac": null,
+  "matrix": [
+    {
+      "id": "AC1",
+      "web": {
+        "display_name": "Web",
+        "text": "The hero value statement reads \"I design data platforms, mainly on Databricks, and lead the teams that run them.\" as read from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC7)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 PORT=53751 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/sections/Hero.astro",
+          "apps/web/src/content/",
+          "apps/web/src/pages/index.astro"
+        ],
+        "verdict": "pass",
+        "raw_artifact": "::xpm-ac AC1::\nHTTP/1.1 200 OK  GET /\ncontent hero.value_statement: I design data platforms, mainly on Databricks, and lead the teams that run them.\n#hero .lede: I design data platforms, mainly on Databricks, and lead the teams that run them.\n#hero innerText: DATABRICKS PARTNER CHAMPION\nJakub Igla\nPrincipal Data Platform Architect. Databricks Partner Champion.\nI design data platforms, mainly on Databricks, and lead the teams that run them.\njakub.igla@gmail.com\nLinkedIn\nGitHub\nJI\nsentinel build (value_statement and speaking.line replaced in a temp content file) exit: 0\nsentinel build hero has ZZVALUE / committed line: [true,false]\ndesign shot hero@desktop exit: 0\ndesign shot hero@mobile exit: 0",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/design-shots/hero@desktop.png",
+        "verdict_reason": "The content field and the rendered hero lede both equal the required line, and a sentinel content build changes the hero.",
+        "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC1/video.webm",
+            "bytes": 279965,
+            "sha256": "4a885fad8ec8e48bce91b0477bd1c7aab42c70504f82e154634b57d6e43383d7",
+            "status": "ok",
+            "duration_s": 12.4,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC1/trace.zip",
+            "bytes": 419904,
+            "sha256": "51c0d05a250fadf6b6d3dd963a9e650aab06eaa6f02ccff0c6ce01531f481320",
+            "status": "ok",
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC1/http.har",
+            "bytes": 41399,
+            "sha256": "c743d71a65326b4fe348cfd65e5a3d193811e7e9b0006e411cc0f3d28a396a92",
+            "status": "ok",
+            "requests": 17,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          }
+        ],
+        "crosscheck": "match"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The hero value statement reads \"I design data platforms, mainly on Databricks, and lead the teams that run them.\" as read from the content file. ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC7)"
+    },
+    {
+      "id": "AC2",
+      "web": {
+        "display_name": "Web",
+        "text": "Every output built from the hero value statement shows the same line, taken from the same content-file field: the Open Graph image, the Person structured-data description and the CV PDF. None of them still reads \"I design data platforms on Databricks and lead the teams that run them.\" ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC8)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 PORT=53751 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/head/",
+          "apps/web/src/pages/",
+          "apps/web/src/content/",
+          "apps/web/astro.config.mjs",
+          "apps/web/src/design/"
+        ],
+        "verdict": "pass",
+        "raw_artifact": "::xpm-ac AC2::\nHTTP/1.1 200 OK  GET /\nPerson JSON-LD: {\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Jakub Igla\",\"jobTitle\":\"Principal Data Platform Architect\",\"description\":\"I design data platforms, mainly on Databricks, and lead the teams that run them.\",\"url\":\"https://jacops.pl/\",\"sameAs\":[\"https://www.linkedin.com/in/jakubigla\",\"https://github.com/jacops\"]}\nmeta description: I design data platforms, mainly on Databricks, and lead the teams that run them.\nog:description: I design data platforms, mainly on Databricks, and lead the teams that run them.\nHTTP/1.1 200 OK  GET /og.png\nHTTP/1.1 200 OK  GET /cv.pdf\ncv.pdf text: Jakub Igla Principal Data Platform Architect. Databricks Partner Champion. I design data platforms, mainly on Databricks, and lead the teams that run them. 20 years in technology 6-7 years building on Databricks RSA Resident Solutions Archi [...] How I can help Platform audit and target architecture Architect-lead for a platform or data mesh program Pre-sales and RFP support Advisory Experience Xebia, 2025-now GetInData, 2021-2025 Zuhlke, 2020-2021 Valtech London, 2014-2020 Own software company, 2010-2015 Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional CKA Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate Speaking Public speaker at conferences, for example SQLDay. Email: jakub.igla@gmail.com LinkedIn: https://www.linkedin.com/in/jakubigla GitHub: https://github.com/jacops\ncv has new line: true\ncv has old line: false\nsentinel cv.pdf has ZZVALUE: true\nog.png sha256 committed content: 5ea66a0d36ff9132\nog.png sha256 sentinel content: be47dc0a8369e09a\nsentinel build Person JSON-LD: {\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Jakub Igla\",\"jobTitle\":\"Principal Data Platform Architect\",\"description\":\"ZZVALUE sentinel statement.\",\"url\":\"https://jacops.pl/\",\"sameAs\":[\"https://www.linkedin.com/in/jakubigla\",\"https://github.com/jacops\"]}\ngit grep old line in src/content exit (1 = none): 1\nbuilt text files holding old line: []\nog.astro value_statement lines: apps/web/src/head/seo.ts:17:    description: hero.value_statement,\napps/web/src/head/seo.ts:23:    description: hero.value_statement,\napps/web/src/pages/cv.astro:36:            <p>{hero.value_statement}</p>\napps/web/src/pages/og.astro:32:      <p class=\"statement\">{hero.value_statement}</p>\ndesign shot og-card@desktop exit: 0\ndesign shot og-card@mobile exit: 0\ndesign shot cv@desktop exit: 0\ndesign shot cv@mobile exit: 0",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/design-shots/og-card@desktop.png",
+        "verdict_reason": "Person description and CV PDF carry the new line, both follow a sentinel value (as does the og.png hash), og.astro reads value_statement, and no old line is found in source or built text.",
+        "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC2/video.webm",
+            "bytes": 408321,
+            "sha256": "84dcfe2a2ab869cbdd523c8a26a766f26be7021ff3f92a20688b1e899f8e4655",
+            "status": "ok",
+            "duration_s": 19.1,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC2/trace.zip",
+            "bytes": 741061,
+            "sha256": "548f5e29c93a4a536c6fb2db159ad9b477f6bc3770217aba2a370c7f751a21e1",
+            "status": "ok",
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC2/http.har",
+            "bytes": 39815,
+            "sha256": "736c66d138ab2863047dc99d69d1d405df984d4552edd93f3decaed9416d9295",
+            "status": "ok",
+            "requests": 15,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          }
+        ],
+        "crosscheck": "match"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Every output built from the hero value statement shows the same line, taken from the same content-file field: the Open Graph image, the Person structured-data description and the CV PDF. None of them still reads \"I design data platforms on Databricks and lead the teams that run them.\" ([FR-001](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-001.md) AC8)"
+    },
+    {
+      "id": "AC3",
+      "web": {
+        "display_name": "Web",
+        "text": "The How I can help section and the CV PDF show no pre-sales result line, and the content file has no result line field (how_i_can_help.result_line). The four offer items, including \"Pre-sales and RFP support\", stay unchanged. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC4)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 PORT=53751 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/sections/HowICanHelp.astro",
+          "apps/web/src/pages/cv.astro",
+          "apps/web/src/content/"
+        ],
+        "verdict": "pass",
+        "raw_artifact": "::xpm-ac AC3::\nHTTP/1.1 200 OK  GET /\nmain branch result_line: RFP response that won a multi-million contract\nhow_i_can_help keys: [\"title\",\"labels\",\"items\"]\nitems equal to main: true\n#help text: How I can help Platform audit and target architecture For. Teams on Databricks that need a view of Unity Catalog and governance. You get. An audit and a target architecture. Architect-lead for a platform or data mesh program For. A platform or data mesh program. You get. An architect who also leads the team. Pre-sales and RFP support For. Consultancies. You get. Solution architecture, estimates and the proposal. Advisory For. Teams working on access management, data products or AI-assisted delivery. You get. Advice on those three areas.\n#help item titles: [\"Platform audit and target architecture\",\"Architect-lead for a platform or data mesh program\",\"Pre-sales and RFP support\",\"Advisory\"]\ncv.pdf text: Jakub Igla Principal Data Platform Architect. Databricks Partner Champion. I design data platforms, mainly on Databricks, and lead the teams that run them. 20 years in technology 6-7 years building on Databricks RSA Resident Solutions Archi [...] How I can help Platform audit and target architecture Architect-lead for a platform or data mesh program Pre-sales and RFP support Advisory Experience Xebia, 2025-now GetInData, 2021-2025 Zuhlke, 2020-2021 Valtech London, 2014-2020 Own software company, 2010-2015 Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional CKA Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate Speaking Public speaker at conferences, for example SQLDay. Email: jakub.igla@gmail.com LinkedIn: https://www.linkedin.com/in/jakubigla GitHub: https://github.com/jacops\npage / cv contain old result line: [false,false]\n#help children besides heading and items: 0\ndesign shot offer-result@desktop exit: 0\ndesign shot offer-result@mobile exit: 0",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/design-shots/offer-result@desktop.png",
+        "verdict_reason": "No result_line key, the old result line is absent from page and CV, and the four items equal origin/main.",
+        "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC3/video.webm",
+            "bytes": 174137,
+            "sha256": "f3c02ce3715ea7284c2475c24c45ce503259038ee2050d3be9aebe9b9c8cbbd7",
+            "status": "ok",
+            "duration_s": 6.5,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC3/trace.zip",
+            "bytes": 319441,
+            "sha256": "5b2b05d18094c2e7a77f966746585bdc491944e08720d74f095149572d1745c0",
+            "status": "ok",
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC3/http.har",
+            "bytes": 36364,
+            "sha256": "47be0fa38494d73c4af02b7c7a93a3554b92704185f494b8bcdb8b2264e3136c",
+            "status": "ok",
+            "requests": 15,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          }
+        ],
+        "crosscheck": "match"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The How I can help section and the CV PDF show no pre-sales result line, and the content file has no result line field (how_i_can_help.result_line). The four offer items, including \"Pre-sales and RFP support\", stay unchanged. ([FR-008](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-008.md) AC4)"
+    },
+    {
+      "id": "AC4",
+      "web": {
+        "display_name": "Web",
+        "text": "Speaking is one line in the credentials section, \"Public speaker at conferences, for example SQLDay.\", read from the content file. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC4)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 PORT=53751 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/sections/Credentials.astro",
+          "apps/web/src/content/",
+          "apps/web/src/pages/index.astro"
+        ],
+        "verdict": "pass",
+        "raw_artifact": "::xpm-ac AC4::\nHTTP/1.1 200 OK  GET /\ncontent credentials.speaking: {\"title\":\"Speaking\",\"line\":\"Public speaker at conferences, for example SQLDay.\"}\n#credentials innerText: Certifications\nDatabricks Data Engineer Associate\nDatabricks Data Engineer Professional\nCKA\nTerraform Associate\nAzure Solutions Architect Expert\nAzure Security Engineer\nAzure Administrator\nAWS Solutions Architect Associate\nSpeaking\nPublic speaker at conferences, for example SQLDay.\n#credentials paragraphs: [\"Public speaker at conferences, for example SQLDay.\"]\nsentinel build page has ZZSPEAK / committed line: [true,false]\ndesign shot certifications-speaking@desktop exit: 0\ndesign shot certifications-speaking@mobile exit: 0",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/design-shots/certifications-speaking@desktop.png",
+        "verdict_reason": "The only #credentials paragraph is the required line, equal to the content field, and a sentinel build replaces it.",
+        "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC4/video.webm",
+            "bytes": 168918,
+            "sha256": "dd5cde5ee4d289af9becb615b50383cacbbf35dadce7e74ffe40584f61c68cd8",
+            "status": "ok",
+            "duration_s": 5.7,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC4/trace.zip",
+            "bytes": 338903,
+            "sha256": "7d438a5be528c4a0cc52c9a468f4cf0049dfa612f6da43978b80c6a6daa70f5d",
+            "status": "ok",
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC4/http.har",
+            "bytes": 39408,
+            "sha256": "d0aa71b17edc4272b2710c32ee305cbe0e4736e1a8f2548161d8276f4d04695e",
+            "status": "ok",
+            "requests": 16,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          }
+        ],
+        "crosscheck": "match"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "Speaking is one line in the credentials section, \"Public speaker at conferences, for example SQLDay.\", read from the content file. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC4)"
+    },
+    {
+      "id": "AC5",
+      "web": {
+        "display_name": "Web",
+        "text": "The page shows no speaking session card: no session title, venue or date. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC5)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 PORT=53751 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/sections/Credentials.astro",
+          "apps/web/src/pages/index.astro"
+        ],
+        "verdict": "pass",
+        "raw_artifact": "::xpm-ac AC5::\nHTTP/1.1 200 OK  GET /\nmain branch sessions: [{\"event\":\"SQLDay Lite 2026\",\"place\":\"Gdansk\",\"date\":\"25 Sep 2026\",\"talk\":\"SQL Server to Databricks Migration - A Practical Guide Using GenAI\"}]\ncontent speaking keys: [\"title\",\"line\"]\nold session values present in page HTML: [[\"SQL Server to Databricks Migration - A Practical Guide Using GenAI\",false],[\"Gdansk\",false],[\"25 Sep 2026\",false],[\"SQLDay Lite 2026\",false]]\n#credentials article/time/h3 count: 0",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/design-shots/certifications-speaking@desktop.png",
+        "verdict_reason": "None of the old session title, venue, date or event is in the page HTML, and #credentials has no article, time or h3.",
+        "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC5/video.webm",
+            "bytes": 61339,
+            "sha256": "72aad30cb9aabb56e6984de5974556471fc72acaf74fbc1dc1bffb58b63ee1ba",
+            "status": "ok",
+            "duration_s": 0.6,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC5/trace.zip",
+            "bytes": 204863,
+            "sha256": "97bc460a0c8815ebca33940e7cd4953b54ec79db5db493e6eb36a0ddec32e0e3",
+            "status": "ok",
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC5/http.har",
+            "bytes": 16674,
+            "sha256": "3cc1d6f5fb87b99d585e45d7535344e0cdf8b06983ca28c402e872978e124482",
+            "status": "ok",
+            "requests": 6,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          }
+        ],
+        "crosscheck": "match"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The page shows no speaking session card: no session title, venue or date. ([FR-012](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-012.md) AC5)"
+    },
+    {
+      "id": "AC6",
+      "web": {
+        "display_name": "Web",
+        "text": "The page carries no section that no FR asks for. The \"Motion engine demo\" section (motion_demo, id motion-demo), its content-file entry and its component are absent from the page, the content file and the source. ([NFR-029](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/nfr/NFR-029.md) AC4)",
+        "command": "XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 PORT=53751 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/exercise-web.config.ts --reporter=line",
+        "paths": [
+          "apps/web/content/en.yaml",
+          "apps/web/src/"
+        ],
+        "verdict": "pass",
+        "raw_artifact": "::xpm-ac AC6::\nHTTP/1.1 200 OK  GET /\npage sections: [\"header#hero.\",\"section#proof.section\",\"section#work.section\",\"section#help.section\",\"section#timeline.section\",\"section#credentials.section\",\"footer#contact.\"]\nmain h2 headings: [\"Selected work\",\"How I can help\",\"Experience\",\"Certifications\",\"Speaking\"]\ncontent sections flags: {\"hero\":true,\"proof_strip\":true,\"selected_work\":true,\"how_i_can_help\":true,\"credentials\":true,\"how_i_deliver\":false,\"timeline\":true,\"footer\":true}\ncontent section_order: [\"hero\",\"proof_strip\",\"selected_work\",\"how_i_can_help\",\"how_i_deliver\",\"timeline\",\"credentials\"]\ncontent top-level keys: [\"sections\",\"section_order\",\"champion\",\"portrait\",\"opening\",\"graph\",\"contact\",\"hero\",\"proof\",\"selected_work\",\"how_i_can_help\",\"credentials\",\"how_i_deliver\",\"timeline\",\"footer\"]\n#motion-demo count: 0\npage mentions 'Motion engine demo': false\ngit grep motion demo in src/content, test files excluded, exit (1 = none): 1\ngit grep output:\ntest files naming the demo: apps/web/src/content/schema.test.ts:20:  it(\"rejects a motion demo entry and names it\", () => {\napps/web/src/content/schema.test.ts:21:    expect(() => parseContent(`${valid}motion_demo:\\n  title: Any\\n`)).toThrow(/motion_demo/);\napps/web/tests/build.test.ts:657:  it(\"carries no motion demo section\", () => {\napps/web/tests/build.test.ts:659:    expect(base.html).not.toMatch(/motion-demo|Motion engine demo/);\nsrc/sections files: [\"ChampionStatus.astro\",\"Credentials.astro\",\"Footer.astro\",\"Hero.astro\",\"HowICanHelp.astro\",\"HowIDeliver.astro\",\"Portrait.astro\",\"ProofStrip.astro\",\"SelectedWork.astro\",\"Timeline.astro\"]\nsection hero asked for by FR-001: title: \"Show the hero with name, role and primary call to action\"\nsection proof_strip asked for by FR-004: title: \"Show the proof strip of key numbers and facts\"\nsection selected_work asked for by FR-006: title: \"Show selected work as anonymized glass cards\"\nsection how_i_can_help asked for by FR-008: title: \"Show the How I can help offer\"\nsection credentials asked for by FR-012: title: \"List certifications and speaking\"\nsection how_i_deliver asked for by FR-023: title: \"Reserve a flagged-off How I deliver section\"\nsection timeline asked for by FR-010: title: \"Show the experience timeline\"\nsection footer asked for by FR-021: title: \"Show the legal entity and privacy note in the footer\"\nmain children / enabled main sections: [6,6]\ndesign shot hero@desktop exit: 0\ndesign shot hero@mobile exit: 0\n  6 passed (56.7s)",
+        "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-103/.xpm/state/evidence/PS-103/design-shots/hero@desktop.png",
+        "verdict_reason": "Every enabled section maps to an FR, and #motion-demo, its content entry, component and source references are absent (only tests asserting its absence name it).",
+        "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8",
+        "media": [
+          {
+            "kind": "video",
+            "path": "media/web/AC6/video.webm",
+            "bytes": 128468,
+            "sha256": "8aca3979ae202e29334a672bcfae1dde4be9bda5bc947bec715455cb587cfabb",
+            "status": "ok",
+            "duration_s": 5.3,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "trace",
+            "path": "media/web/AC6/trace.zip",
+            "bytes": 275224,
+            "sha256": "a18d123742fb5dd63fa983aa4f8f118785b6c0fda0d11a25ffd2eca358597874",
+            "status": "ok",
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          },
+          {
+            "kind": "har",
+            "path": "media/web/AC6/http.har",
+            "bytes": 39723,
+            "sha256": "bcafa9b668a0fc7fbb7a57b851f8cd553721f65269a3e94ce3a615a2c82df5e1",
+            "status": "ok",
+            "requests": 16,
+            "commit_sha": "09c8eebf8b43250c991df7aa326277a4cb9916f8"
+          }
+        ],
+        "crosscheck": "match"
+      },
+      "local": {
+        "display_name": "Local tooling",
+        "verdict": "not_run"
+      },
+      "infra": {
+        "display_name": "Infrastructure (static checks)",
+        "verdict": "not_run"
+      },
+      "text": "The page carries no section that no FR asks for. The \"Motion engine demo\" section (motion_demo, id motion-demo), its content-file entry and its component are absent from the page, the content file and the source. ([NFR-029](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/nfr/NFR-029.md) AC4)"
+    }
+  ],
+  "summary": {
+    "web": {
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "total": 6
+    }
+  },
+  "spec_path": ".xpm/evidence/PS-103/acs.md",
+  "evidence_id": "PS-103"
+}

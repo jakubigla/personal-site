@@ -1,0 +1,207 @@
+
+Running 6 tests using 1 worker
+
+[1/6] ../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:81:1 › AC1: hero value statement from the content file
+../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:81:1 › AC1: hero value statement from the content file
+::xpm-ac AC1::
+
+HTTP/1.1 200 OK  GET /
+
+content hero.value_statement: I design data platforms, mainly on Databricks, and lead the teams that run them.
+
+#hero .lede: I design data platforms, mainly on Databricks, and lead the teams that run them.
+
+#hero innerText: DATABRICKS PARTNER CHAMPION
+
+Jakub Igla
+
+Principal Data Platform Architect. Databricks Partner Champion.
+
+I design data platforms, mainly on Databricks, and lead the teams that run them.
+
+jakub.igla@gmail.com
+LinkedIn
+GitHub
+
+JI
+
+sentinel build (value_statement and speaking.line replaced in a temp content file) exit: 0
+
+sentinel build hero has ZZVALUE / committed line: [true,false]
+
+design shot hero@desktop exit: 0
+
+design shot hero@mobile exit: 0
+
+[2/6] ../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:98:1 › AC2: outputs built from the value statement
+../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:98:1 › AC2: outputs built from the value statement
+::xpm-ac AC2::
+
+HTTP/1.1 200 OK  GET /
+
+Person JSON-LD: {"@context":"https://schema.org","@type":"Person","name":"Jakub Igla","jobTitle":"Principal Data Platform Architect","description":"I design data platforms, mainly on Databricks, and lead the teams that run them.","url":"https://jacops.pl/","sameAs":["https://www.linkedin.com/in/jakubigla","https://github.com/jacops"]}
+
+meta description: I design data platforms, mainly on Databricks, and lead the teams that run them.
+
+og:description: I design data platforms, mainly on Databricks, and lead the teams that run them.
+
+HTTP/1.1 200 OK  GET /og.png
+
+HTTP/1.1 200 OK  GET /cv.pdf
+
+cv.pdf text: Jakub Igla Principal Data Platform Architect. Databricks Partner Champion. I design data platforms, mainly on Databricks, and lead the teams that run them. 20 years in technology 6-7 years building on Databricks RSA Resident Solutions Architect, Databricks Professional Services Large teams platform teams and programs I lead Selected work Large European retailer, 2022-2026 Problem. Data access to govern across several countries. Built. Unity Catalog rollout plus self-service access management. Outcome. Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform. Unity Catalog, Terraform Same retailer, streaming, 2023-2025 Problem. Streaming workloads spread across Kafka clusters. Built. A streaming paved road. Outcome. About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters. Kafka European energy utility, 2026 Problem. An enterprise lakehouse that needed review and a target architecture. Built. Lakehouse review and a data product framework. Outcome. Target architecture recorded in 25 ADRs. Databricks, Lakehouse Greenfield data mesh (two clients), 2025-2026 Problem. Starting from zero. Built. A governed data mesh. Outcome. Zero to a governed mesh in 13 months; new domains onboard self-service. Data mesh Logistics company, 2022-2023 Problem. A platform that needed an audit. Built. Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code. Outcome. Access as code before Unity Catalog existed. Hub-and-spoke, Access as code Engineering firm, 2026 Problem. A Microsoft-only environment. Built. A secure-by-default lakehouse as code. Outcome. Secure by default, delivered as code. Azure, Lakehouse How I can help Platform audit and target architecture Architect-lead for a platform or data mesh program Pre-sales and RFP support Advisory Experience Xebia, 2025-now GetInData, 2021-2025 Zuhlke, 2020-2021 Valtech London, 2014-2020 Own software company, 2010-2015 Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional CKA Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate Speaking Public speaker at conferences, for example SQLDay. Email: jakub.igla@gmail.com LinkedIn: https://www.linkedin.com/in/jakubigla GitHub: https://github.com/jacops
+
+cv has new line: true
+
+cv has old line: false
+
+sentinel cv.pdf has ZZVALUE: true
+
+og.png sha256 committed content: 5ea66a0d36ff9132
+
+og.png sha256 sentinel content: be47dc0a8369e09a
+
+sentinel build Person JSON-LD: {"@context":"https://schema.org","@type":"Person","name":"Jakub Igla","jobTitle":"Principal Data Platform Architect","description":"ZZVALUE sentinel statement.","url":"https://jacops.pl/","sameAs":["https://www.linkedin.com/in/jakubigla","https://github.com/jacops"]}
+
+git grep old line in src/content exit (1 = none): 1
+
+built text files holding old line: []
+
+og.astro value_statement lines: apps/web/src/head/seo.ts:17:    description: hero.value_statement,
+apps/web/src/head/seo.ts:23:    description: hero.value_statement,
+apps/web/src/pages/cv.astro:36:            <p>{hero.value_statement}</p>
+apps/web/src/pages/og.astro:32:      <p class="statement">{hero.value_statement}</p>
+
+
+design shot og-card@desktop exit: 0
+
+design shot og-card@mobile exit: 0
+
+design shot cv@desktop exit: 0
+
+design shot cv@mobile exit: 0
+
+[3/6] ../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:145:1 › AC3: no pre-sales result line
+../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:145:1 › AC3: no pre-sales result line
+::xpm-ac AC3::
+
+HTTP/1.1 200 OK  GET /
+
+main branch result_line: RFP response that won a multi-million contract
+
+how_i_can_help keys: ["title","labels","items"]
+
+items equal to main: true
+
+#help text: How I can help Platform audit and target architecture For. Teams on Databricks that need a view of Unity Catalog and governance. You get. An audit and a target architecture. Architect-lead for a platform or data mesh program For. A platform or data mesh program. You get. An architect who also leads the team. Pre-sales and RFP support For. Consultancies. You get. Solution architecture, estimates and the proposal. Advisory For. Teams working on access management, data products or AI-assisted delivery. You get. Advice on those three areas.
+
+#help item titles: ["Platform audit and target architecture","Architect-lead for a platform or data mesh program","Pre-sales and RFP support","Advisory"]
+
+cv.pdf text: Jakub Igla Principal Data Platform Architect. Databricks Partner Champion. I design data platforms, mainly on Databricks, and lead the teams that run them. 20 years in technology 6-7 years building on Databricks RSA Resident Solutions Architect, Databricks Professional Services Large teams platform teams and programs I lead Selected work Large European retailer, 2022-2026 Problem. Data access to govern across several countries. Built. Unity Catalog rollout plus self-service access management. Outcome. Every grant has a legal ground on record. Access is requested self-service, approved in chat and applied by Terraform. Unity Catalog, Terraform Same retailer, streaming, 2023-2025 Problem. Streaming workloads spread across Kafka clusters. Built. A streaming paved road. Outcome. About 250 streams on 9 clusters; zero-loss migration of 100 feeds between Kafka clusters. Kafka European energy utility, 2026 Problem. An enterprise lakehouse that needed review and a target architecture. Built. Lakehouse review and a data product framework. Outcome. Target architecture recorded in 25 ADRs. Databricks, Lakehouse Greenfield data mesh (two clients), 2025-2026 Problem. Starting from zero. Built. A governed data mesh. Outcome. Zero to a governed mesh in 13 months; new domains onboard self-service. Data mesh Logistics company, 2022-2023 Problem. A platform that needed an audit. Built. Platform audit, then a governed rebuild: hub-and-spoke workspaces, access as code. Outcome. Access as code before Unity Catalog existed. Hub-and-spoke, Access as code Engineering firm, 2026 Problem. A Microsoft-only environment. Built. A secure-by-default lakehouse as code. Outcome. Secure by default, delivered as code. Azure, Lakehouse How I can help Platform audit and target architecture Architect-lead for a platform or data mesh program Pre-sales and RFP support Advisory Experience Xebia, 2025-now GetInData, 2021-2025 Zuhlke, 2020-2021 Valtech London, 2014-2020 Own software company, 2010-2015 Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional CKA Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate Speaking Public speaker at conferences, for example SQLDay. Email: jakub.igla@gmail.com LinkedIn: https://www.linkedin.com/in/jakubigla GitHub: https://github.com/jacops
+
+page / cv contain old result line: [false,false]
+
+#help children besides heading and items: 0
+
+design shot offer-result@desktop exit: 0
+
+design shot offer-result@mobile exit: 0
+
+[4/6] ../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:180:1 › AC4: speaking is one line in credentials
+../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:180:1 › AC4: speaking is one line in credentials
+::xpm-ac AC4::
+
+HTTP/1.1 200 OK  GET /
+
+content credentials.speaking: {"title":"Speaking","line":"Public speaker at conferences, for example SQLDay."}
+
+#credentials innerText: Certifications
+Databricks Data Engineer Associate
+Databricks Data Engineer Professional
+CKA
+Terraform Associate
+Azure Solutions Architect Expert
+Azure Security Engineer
+Azure Administrator
+AWS Solutions Architect Associate
+Speaking
+
+Public speaker at conferences, for example SQLDay.
+
+#credentials paragraphs: ["Public speaker at conferences, for example SQLDay."]
+
+sentinel build page has ZZSPEAK / committed line: [true,false]
+
+design shot certifications-speaking@desktop exit: 0
+
+design shot certifications-speaking@mobile exit: 0
+
+[5/6] ../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:196:1 › AC5: no speaking session card
+../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:196:1 › AC5: no speaking session card
+::xpm-ac AC5::
+
+HTTP/1.1 200 OK  GET /
+
+main branch sessions: [{"event":"SQLDay Lite 2026","place":"Gdansk","date":"25 Sep 2026","talk":"SQL Server to Databricks Migration - A Practical Guide Using GenAI"}]
+
+content speaking keys: ["title","line"]
+
+old session values present in page HTML: [["SQL Server to Databricks Migration - A Practical Guide Using GenAI",false],["Gdansk",false],["25 Sep 2026",false],["SQLDay Lite 2026",false]]
+
+#credentials article/time/h3 count: 0
+
+[6/6] ../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:213:1 › AC6: no section no FR asks for; motion demo gone
+../../.xpm/state/evidence/PS-103/exercise-web.spec.ts:213:1 › AC6: no section no FR asks for; motion demo gone
+::xpm-ac AC6::
+
+HTTP/1.1 200 OK  GET /
+
+page sections: ["header#hero.","section#proof.section","section#work.section","section#help.section","section#timeline.section","section#credentials.section","footer#contact."]
+
+main h2 headings: ["Selected work","How I can help","Experience","Certifications","Speaking"]
+
+content sections flags: {"hero":true,"proof_strip":true,"selected_work":true,"how_i_can_help":true,"credentials":true,"how_i_deliver":false,"timeline":true,"footer":true}
+
+content section_order: ["hero","proof_strip","selected_work","how_i_can_help","how_i_deliver","timeline","credentials"]
+
+content top-level keys: ["sections","section_order","champion","portrait","opening","graph","contact","hero","proof","selected_work","how_i_can_help","credentials","how_i_deliver","timeline","footer"]
+
+#motion-demo count: 0
+
+page mentions 'Motion engine demo': false
+
+git grep motion demo in src/content, test files excluded, exit (1 = none): 1
+
+git grep output:
+
+test files naming the demo: apps/web/src/content/schema.test.ts:20:  it("rejects a motion demo entry and names it", () => {
+apps/web/src/content/schema.test.ts:21:    expect(() => parseContent(`${valid}motion_demo:\n  title: Any\n`)).toThrow(/motion_demo/);
+apps/web/tests/build.test.ts:657:  it("carries no motion demo section", () => {
+apps/web/tests/build.test.ts:659:    expect(base.html).not.toMatch(/motion-demo|Motion engine demo/);
+
+
+src/sections files: ["ChampionStatus.astro","Credentials.astro","Footer.astro","Hero.astro","HowICanHelp.astro","HowIDeliver.astro","Portrait.astro","ProofStrip.astro","SelectedWork.astro","Timeline.astro"]
+
+section hero asked for by FR-001: title: "Show the hero with name, role and primary call to action"
+
+section proof_strip asked for by FR-004: title: "Show the proof strip of key numbers and facts"
+
+section selected_work asked for by FR-006: title: "Show selected work as anonymized glass cards"
+
+section how_i_can_help asked for by FR-008: title: "Show the How I can help offer"
+
+section credentials asked for by FR-012: title: "List certifications and speaking"
+
+section how_i_deliver asked for by FR-023: title: "Reserve a flagged-off How I deliver section"
+
+section timeline asked for by FR-010: title: "Show the experience timeline"
+
+section footer asked for by FR-021: title: "Show the legal entity and privacy note in the footer"
+
+main children / enabled main sections: [6,6]
+
+design shot hero@desktop exit: 0
+
+design shot hero@mobile exit: 0
+
+  6 passed (56.7s)
