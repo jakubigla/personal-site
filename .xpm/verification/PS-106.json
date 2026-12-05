@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "PS-106",
+  "ticket": "PS-106",
+  "title": "Each current certification shows its issued, verifiable badge",
+  "kind": "product",
+  "feature_url": "https://github.com/jakubigla/personal-site/pull/112/files",
+  "feature_label": "Certifications list - PR #112 diff (not deployed) - PR #112 diff (not deployed)",
+  "frs": [
+    "['FR-034']"
+  ],
+  "pr": 112,
+  "steps": [
+    {
+      "label": "Open the home page, scroll to Certifications and check that every entry without a badge reads as text only, with no broken image or empty box."
+    },
+    {
+      "label": "Add one of your issued badge files and its verification link to a certification in the content file, rebuild, and check the badge sits beside the name."
+    },
+    {
+      "label": "Click that badge and check it opens the issuer's verification page for that certification."
+    },
+    {
+      "label": "Compare the badge file with the one the issuer sent you: unaltered, resized only in proportion."
+    },
+    {
+      "label": "Give one entry an expiry date in the past, build, and check the build stops and names that certification."
+    }
+  ],
+  "generated_at": "2026-12-05T09:59:45Z"
+}
