@@ -120,6 +120,13 @@ describe("CV PDF", () => {
     expect(text).not.toContain("A streaming paved road.");
   });
 
+  it("drops a removed certification from the PDF", async () => {
+    expect(baseText).toContain("CKA");
+    const removed = build("cert-removed", committed.replace(/^ {6}- name: CKA\n/m, ""));
+    expect(removed.run.status).toBe(0);
+    expect(await pdfText(removed.pdf)).not.toContain("CKA");
+  });
+
   it("lists the offer item titles and no pre-sales result line", async () => {
     for (const { title } of parseContent(committed).how_i_can_help.items) {
       expect(baseText).toContain(title);

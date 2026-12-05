@@ -576,36 +576,60 @@ describe("static build", () => {
     expect(missing.output).toMatch(/champion\.badge\.file/);
   });
 
-  it("fails on a certification badge the page cannot link yet", () => {
+  const withCkaBadge = (file: string) =>
+    committed.replace(
+      /^( {6}- name: CKA)$/m,
+      `$1\n        badge: { file: ${file}, verify_url: "https://www.credly.com/abc", alt: "CKA, issued by CNCF", width: 120, height: 100 }`,
+    );
+  const certificationItems = (html: string) =>
+    (/<ul class="certifications"[\s\S]*?<\/ul>/.exec(html)?.[0] ?? "").match(
+      /<li[\s\S]*?<\/li>/g,
+    ) ?? [];
+
+  it("shows a certification's badge beside its name, linked to the issuer, and no other image", () => {
     addStandIns();
-    const unshown = build(
-      "cert-badge-unshown",
-      committed.replace(
-        /^( {6}- name: CKA)$/m,
-        `$1\n        badge: { file: /test-badge.png, verify_url: "https://www.credly.com/abc", alt: CKA badge, width: 64, height: 64 }`,
-      ),
+    const shown = build("cert-badge", withCkaBadge("/test-badge.png"));
+    expect(shown.run.status).toBe(0);
+    const items = certificationItems(shown.html);
+    const cka = items[2] ?? "";
+    // The name is text outside the one link, and the link holds only the image.
+    expect(cka).toMatch(
+      /<li[^>]*>\s*<span[^>]*>CKA<\/span>\s*<a[^>]*href="https:\/\/www\.credly\.com\/abc"[^>]*>\s*<img[^>]*>\s*<\/a>\s*<\/li>/,
     );
-    expect(unshown.run.status).not.toBe(0);
-    expect(unshown.output).toMatch(
-      /credentials\.certifications\.items\.2\.badge: the page does not show this badge yet/,
-    );
+    const image = /<img[^>]*>/.exec(cka)?.[0] ?? "";
+    expect(image).toContain('src="/test-badge.png"');
+    expect(image).toContain('alt="CKA, issued by CNCF"');
+    expect(image).toContain('width="120"');
+    expect(image).toContain('height="100"');
+    // Text-only entries get no image, link or placeholder element, and nothing remote is embedded.
+    for (const item of items.filter((_, i) => i !== 2)) expect(item).not.toMatch(/<(a|img|span)\b/);
+    expect(shown.html.match(/<img/gi)).toHaveLength(1);
+    expect(shown.html).not.toMatch(/<script[^>]* src="(https?:)?\/\//i);
+    expect(shown.html).not.toMatch(/<iframe/i);
   });
 
-  it("builds with a shown certification badge only when its file exists", () => {
-    addStandIns();
-    const withFile = (name: string, file: string) =>
-      build(
-        name,
-        committed.replace(
-          /^( {6}- name: CKA)$/m,
-          `$1\n        badge: { file: ${file}, verify_url: "https://www.credly.com/abc", alt: CKA badge, width: 64, height: 64 }`,
-        ),
-        { CERTIFICATION_BADGES: "on" },
-      );
-    expect(withFile("cert-badge", "/test-badge.png").run.status).toBe(0);
-    const missing = withFile("cert-badge-missing", "/no-such-badge.png");
+  it("fails the build when a certification badge file is missing", () => {
+    const missing = build("cert-badge-missing", withCkaBadge("/no-such-badge.png"));
     expect(missing.run.status).not.toBe(0);
     expect(missing.output).toMatch(/credentials\.certifications\.items\.2\.badge\.file/);
+  });
+
+  it("drops a removed certification from the page", () => {
+    const removed = build("cert-removed", committed.replace(/^ {6}- name: CKA\n/m, ""));
+    expect(removed.run.status).toBe(0);
+    expect(certificationItems(removed.html)).toHaveLength(7);
+    expect(removed.html).not.toMatch(/>\s*CKA\s*</);
+  });
+
+  it("fails the build on a passed expiry date, naming the entry", () => {
+    const lapsed = build(
+      "cert-lapsed",
+      committed.replace(/^( {6}- name: CKA)$/m, "$1\n        expiry: 2020-01-31"),
+    );
+    expect(lapsed.run.status).not.toBe(0);
+    expect(lapsed.output).toMatch(
+      /credentials\.certifications\.items\.2\.expiry: CKA expired on 2020-01-31/,
+    );
   });
 
   it("shows an initials placeholder, not an image, until a portrait path is set", () => {

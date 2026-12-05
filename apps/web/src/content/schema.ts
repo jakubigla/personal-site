@@ -71,12 +71,35 @@ const offerItem = z.strictObject({
   get: text,
 });
 
-// A public verification or event page; only items that have one carry it, and it renders as a link.
-const certification = z.strictObject({
-  name: text,
-  url: url.optional(),
-  badge: badgeVerifiedOn(CERTIFICATION_HOSTS).optional(),
-});
+// `url` is a public verification or event page, shown as a link on the name. A badge brings its own
+// link, and an entry carries only one.
+const certification = z
+  .strictObject({
+    name: text,
+    url: url.optional(),
+    badge: badgeVerifiedOn(CERTIFICATION_HOSTS).optional(),
+    expiry: z
+      .union([z.iso.date(), z.literal("never")], { error: "must be a date (YYYY-MM-DD) or never" })
+      .optional(),
+  })
+  .superRefine(({ name, url, badge, expiry }, context) => {
+    if (url && badge) {
+      context.addIssue({
+        code: "custom",
+        path: ["url"],
+        message: "leave out url when there is a badge: the badge's verify_url is the one link",
+      });
+    }
+    // A lapsed credential must never be published as current, so the build stops here. It is still
+    // valid on its expiry date; days are compared in UTC.
+    if (expiry && expiry !== "never" && expiry < new Date().toISOString().slice(0, 10)) {
+      context.addIssue({
+        code: "custom",
+        path: ["expiry"],
+        message: `${name} expired on ${expiry}: remove the entry`,
+      });
+    }
+  });
 
 // The Polish NIP checksum: the first nine digits weighted 6,5,7,2,3,4,5,6,7, sum mod 11 is the tenth.
 const NIP_WEIGHTS = [6, 5, 7, 2, 3, 4, 5, 6, 7];
