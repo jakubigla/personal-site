@@ -1,0 +1,151 @@
+{
+ "exerciser": "web",
+ "display_name": "Web",
+ "acs": [
+  {
+   "id": "AC1",
+   "text": "A certification whose content-file entry configures a badge file and a verification URL shows its badge image beside its name, and the name stays real HTML text. ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md) AC1)",
+   "command": "/usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web/node_modules XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 PORT=56433 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-106/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-106/exercise-web.config.ts",
+    "apps/web/src/sections/Credentials.astro",
+    "apps/web/src/pages/index.astro",
+    "apps/web/src/layouts/",
+    "apps/web/src/design/"
+   ],
+   "raw_artifact": "::xpm-ac AC1::\nHTTP/1.1 200 GET http://127.0.0.1:56703/#credentials\nli[0] text=\"Databricks Data Engineer Associate\" name box x=96 y=151 w=262 h=24; img box x=370 y=139 w=48.0 h=48.0\nli[1] text=\"Databricks Data Engineer Professional\" name box x=96 y=224 w=281 h=24; img box x=389 y=212 w=48.0 h=48.0\nli[2] text=\"CKA\" name box x=96 y=297 w=31 h=24; img box x=139 y=285 w=57.6 h=48.0\n390px li[0] Databricks Data Engineer Associate: name x=24 y=410 w=262 h=24; img x=298 y=398 w=48.0 h=48.0\n390px li[1] Databricks Data Engineer Professional: name x=24 y=483 w=281 h=24; img x=317 y=471 w=48.0 h=48.0\n390px li[2] CKA: name x=24 y=556 w=31 h=24; img x=67 y=544 w=57.6 h=48.0",
+   "verdict": "pass",
+   "verdict_reason": "All three badged items show a visible, loaded image to the right of the real-text name at both widths.",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png"
+  },
+  {
+   "id": "AC2",
+   "text": "Each badge image links to its certification's verification page on the issuer's site. ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md) AC2)",
+   "command": "/usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web/node_modules XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 PORT=56433 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-106/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-106/exercise-web.config.ts",
+    "apps/web/src/sections/Credentials.astro",
+    "apps/web/src/pages/index.astro",
+    "apps/web/src/layouts/",
+    "apps/web/src/design/"
+   ],
+   "raw_artifact": "::xpm-ac AC2::\nHTTP/1.1 200 GET http://127.0.0.1:56703/#credentials\nli[0] a count=1 href=https://credentials.databricks.com/ps106-a wraps img=/ps106-standin-a.svg\nli[1] a count=1 href=https://credentials.databricks.com/ps106-b wraps img=/ps106-standin-b.svg\nli[2] a count=1 href=https://www.credly.com/badges/ps106-c wraps img=/ps106-standin-c.svg\nclick on CKA badge image navigated to https://www.credly.com/badges/ps106-c (stubbed)\n$ CONTENT_FILE=bad-url-offhost.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:57:48 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.verify_url: must be a URL on credentials.databricks.com or www.credly.com or learn.microsoft.com\n$ CONTENT_FILE=bad-url-http.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:57:49 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.verify_url: Invalid URL",
+   "verdict": "pass",
+   "verdict_reason": "Each badge sits in one link to its configured verify_url, a click navigates there, and off-issuer or http URLs fail the build.",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png"
+  },
+  {
+   "id": "AC3",
+   "text": "Each badge image is served from the site's own origin. The page loads no badge-platform embed script and no remotely hosted badge image. ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md) AC3)",
+   "command": "/usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web/node_modules XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 PORT=56433 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-106/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-106/exercise-web.config.ts",
+    "apps/web/src/sections/Credentials.astro",
+    "apps/web/src/pages/index.astro",
+    "apps/web/src/layouts/",
+    "apps/web/src/design/",
+    "apps/web/src/content/load.ts",
+    "apps/web/src/head/"
+   ],
+   "raw_artifact": "::xpm-ac AC3::\nHTTP/1.1 200 GET http://127.0.0.1:56703/\nHTTP/1.1 200 GET http://127.0.0.1:56703/ps106-standin-c.svg content-type=image/svg+xml\nHTTP/1.1 200 GET http://127.0.0.1:56703/ps106-standin-a.svg content-type=image/svg+xml\nHTTP/1.1 200 GET http://127.0.0.1:56703/ps106-standin-b.svg content-type=image/svg+xml\n{\n \"img\": [\n  \"/ps106-standin-a.svg -> http://127.0.0.1:56703/ps106-standin-a.svg natural=96x96 srcset=null\",\n  \"/ps106-standin-b.svg -> http://127.0.0.1:56703/ps106-standin-b.svg natural=96x96 srcset=null\",\n  \"/ps106-standin-c.svg -> http://127.0.0.1:56703/ps106-standin-c.svg natural=120x100 srcset=null\"\n ],\n \"scripts\": [\n  \"/_astro/gate.B7_vYgHk.js\",\n  \"inline type=application/ld+json\",\n  \"/_astro/Base.astro_astro_type_script_index_0_lang.BYeFs7fR.js\"\n ],\n \"frames\": 0\n}\nrequests total=11 off-origin=[]\n$ CONTENT_FILE=remote-file-https.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:57:54 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.file: must be a site path such as /champion.png\n$ CONTENT_FILE=remote-file-protorel.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:57:55 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.file: must be a site path such as /champion.png",
+   "verdict": "pass",
+   "verdict_reason": "All badge images load from the preview origin, off-origin requests are empty, and remote or protocol-relative files fail the build."
+  },
+  {
+   "id": "AC4",
+   "text": "Each badge image has an explicit width and height and alt text that names the credential and its issuer. ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md) AC4)",
+   "command": "/usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web/node_modules XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 PORT=56433 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-106/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-106/exercise-web.config.ts",
+    "apps/web/src/sections/Credentials.astro",
+    "apps/web/src/pages/index.astro",
+    "apps/web/src/layouts/",
+    "apps/web/src/design/"
+   ],
+   "raw_artifact": "::xpm-ac AC4::\nHTTP/1.1 200 GET http://127.0.0.1:56703/#credentials\nli[0] attrs={\"alt\":\"Databricks Data Engineer Associate, issued by Databricks\",\"width\":\"96\",\"height\":\"96\"} rendered=48.0x48.0\nli[1] attrs={\"alt\":\"Databricks Data Engineer Professional, issued by Databricks\",\"width\":\"96\",\"height\":\"96\"} rendered=48.0x48.0\nli[2] attrs={\"alt\":\"CKA, issued by CNCF\",\"width\":\"120\",\"height\":\"100\"} rendered=57.6x48.0\nnegative: badge: { file: /ps106-standin-c.svg, verify_url: \"https://www.credly.com/badges/ps106-c\", width: 120, height: 100 }\n$ CONTENT_FILE=no-alt-123.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:57:57 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.alt: Invalid input: expected string, received undefined\nnegative: badge: { file: /ps106-standin-c.svg, verify_url: \"https://www.credly.com/badges/ps106-c\", alt: \"  \", width: 120, height: 100 }\n$ CONTENT_FILE=no-alt-134.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:57:58 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.alt: Too small: expected string to have >=1 characters\nnegative: badge: { file: /ps106-standin-c.svg, verify_url: \"https://www.credly.com/badges/ps106-c\", alt: \"CKA, issued by CNCF\", height: 100 }\n$ CONTENT_FILE=no-width-139.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:57:59 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.width: Invalid input: expected number, received undefined\nnegative: badge: { file: /ps106-standin-c.svg, verify_url: \"https://www.credly.com/badges/ps106-c\", alt: \"CKA, issued by CNCF\", width: 120 }\n$ CONTENT_FILE=no-height-138.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:58:00 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.badge.height: Invalid input: expected number, received undefined",
+   "verdict": "pass",
+   "verdict_reason": "Each image has width, height and the credential-and-issuer alt, and omitting or blanking any fails the build.",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png"
+  },
+  {
+   "id": "AC5",
+   "text": "A certification with no badge file configured renders as text only, with no broken image and no empty placeholder. ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md) AC5)",
+   "command": "/usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web/node_modules XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 PORT=56433 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-106/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-106/exercise-web.config.ts",
+    "apps/web/src/sections/Credentials.astro",
+    "apps/web/src/pages/index.astro",
+    "apps/web/src/layouts/",
+    "apps/web/src/design/"
+   ],
+   "raw_artifact": "::xpm-ac AC5::\nHTTP/1.1 200 GET http://127.0.0.1:56703/#credentials\nfixture li[0]: <span>Databricks Data Engineer Associate</span><a href=\"https://credentials.databricks.com/ps106-a\" rel=\"noopener\"><img src=\"/ps106-standin-a.svg\" alt=\"Databricks Data Engineer Associate, issued by Databricks\" width=\"96\" height=\"96\"></a>\nfixture li[1]: <span>Databricks Data Engineer Professional</span><a href=\"https://credentials.databricks.com/ps106-b\" rel=\"noopener\"><img src=\"/ps106-standin-b.svg\" alt=\"Databricks Data Engineer Professional, issued by Databricks\" width=\"96\" height=\"96\"></a>\nfixture li[2]: <span>CKA</span><a href=\"https://www.credly.com/badges/ps106-c\" rel=\"noopener\"><img src=\"/ps106-standin-c.svg\" alt=\"CKA, issued by CNCF\" width=\"120\" height=\"100\"></a>\nfixture li[3]: Terraform Associate\nfixture li[4]: Azure Solutions Architect Expert\nfixture li[5]: Azure Security Engineer\nfixture li[6]: Azure Administrator\nfixture li[7]: AWS Solutions Architect Associate\nHTTP/1.1 200 GET http://127.0.0.1:56433/#credentials\ncommitted content (no badge configured): [\"Databricks Data Engineer Associate\",\"Databricks Data Engineer Professional\",\"CKA\",\"Terraform Associate\",\"Azure Solutions Architect Expert\",\"Azure Security Engineer\",\"Azure Administrator\",\"AWS Solutions Architect Associate\"]; img on page=0",
+   "verdict": "pass",
+   "verdict_reason": "The five unbadged entries are bare text, and the committed page with no badges has zero images.",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png"
+  },
+  {
+   "id": "AC6",
+   "text": "A lapsed certification is removed from the content file and does not appear on the page or in the CV PDF. No lapsed certification is ever shown as current. ([FR-034](https://github.com/jakubigla/personal-site/blob/main/.xpm/catalog/fr/FR-034.md) AC6)",
+   "command": "/usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web/node_modules XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 PORT=56433 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-106/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-106/exercise-web.config.ts",
+    "apps/web/src/sections/Credentials.astro",
+    "apps/web/src/pages/index.astro",
+    "apps/web/src/layouts/",
+    "apps/web/src/design/",
+    "apps/web/src/pages/cv.astro",
+    "apps/web/src/print/"
+   ],
+   "raw_artifact": "::xpm-ac AC6::\n$ CONTENT_FILE=with-cka.yaml astro build -> exit 0; index.html true; cv.pdf true\npage items=8 page has CKA=true; pdf has CKA=true; pdf section: Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional CKA Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate\n$ CONTENT_FILE=cka-removed.yaml astro build -> exit 0; index.html true; cv.pdf true\npage items=7 page has CKA=false; pdf has CKA=false; pdf section: Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate\n$ CONTENT_FILE=cka-lapsed.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:58:08 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.expiry: CKA expired on 2020-01-31: remove the entry\nHTTP/1.1 200 GET http://127.0.0.1:56703/#credentials\ncommitted content entries with expiry: 0",
+   "verdict": "pass",
+   "verdict_reason": "Removing CKA removes it from page and CV PDF, and listing it as lapsed fails the build with no page or PDF.",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png"
+  },
+  {
+   "id": "AC8",
+   "text": "A certification entry may carry an expiry field holding an ISO date or the literal `never`; a build whose content file lists a passed date exits non-zero and the error names that entry; a future date builds, and `never` builds. (ADR-0019)",
+   "command": "/usr/bin/env -C /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web NODE_PATH=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/apps/web/node_modules XPM_EVIDENCE_DIR=/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 PORT=56433 xpm evidence record --surface web --evidence-dir /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106 -- npx playwright test --config /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/exercise-web.config.ts --reporter=line",
+   "paths": [
+    "apps/web/src/content/schema.ts",
+    "apps/web/content/en.yaml",
+    ".xpm/state/evidence/PS-106/exercise-web.spec.ts",
+    ".xpm/state/evidence/PS-106/exercise-web.config.ts",
+    "apps/web/src/content/load.ts"
+   ],
+   "raw_artifact": "::xpm-ac AC8::\ntoday (UTC) = 2026-12-05\ncase past: CKA expiry: 2020-01-31\n$ CONTENT_FILE=expiry-past.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:58:09 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.expiry: CKA expired on 2020-01-31: remove the entry\ncase yesterday: CKA expiry: 2026-12-04\n$ CONTENT_FILE=expiry-yesterday.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:58:10 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.expiry: CKA expired on 2026-12-04: remove the entry\ncase future: CKA expiry: 2999-01-01\n$ CONTENT_FILE=expiry-future.yaml astro build -> exit 0; index.html true; cv.pdf false\ncase never: CKA expiry: never\n$ CONTENT_FILE=expiry-never.yaml astro build -> exit 0; index.html true; cv.pdf false\ncase today: CKA expiry: 2026-12-05\n$ CONTENT_FILE=expiry-today.yaml astro build -> exit 0; index.html true; cv.pdf false\ncase word: CKA expiry: soon\n$ CONTENT_FILE=expiry-word.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:58:14 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.expiry: Invalid ISO date\ncase impossible: CKA expiry: 2999-02-30\n$ CONTENT_FILE=expiry-impossible.yaml astro build -> exit 1; index.html false; cv.pdf false\n10:58:15 [ERROR] ContentError: Content file is invalid:\n  - credentials.certifications.items.2.expiry: Invalid ISO date",
+   "verdict": "pass",
+   "verdict_reason": "Past and yesterday dates exit 1 naming CKA; future, never and today build; invalid values are rejected.",
+   "screenshot_path": "/Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png"
+  }
+ ],
+ "summary": {
+  "passed": 7,
+  "failed": 0,
+  "pending": 0,
+  "skipped": 0,
+  "total": 7
+ },
+ "branch": "feature/PS-106-each-current-certification-shows-its",
+ "commit_sha": "9105570cb280096d502be622010ea921433f6eee",
+ "deployed_sha": null,
+ "deploy_run_id": null,
+ "run_state": "complete"
+}

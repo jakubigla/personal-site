@@ -1,0 +1,272 @@
+
+Running 8 tests using 1 worker
+
+[1/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:85:1 › AC1: badge beside the name, name is real text
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:85:1 › AC1: badge beside the name, name is real text
+$ CONTENT_FILE=fixture.yaml astro build -> exit 0; index.html true; cv.pdf false
+
+fixture preview http://127.0.0.1:56703 (three SVG stand-in badges in apps/web/public, removed afterwards)
+
+::xpm-ac AC1::
+
+HTTP/1.1 200 GET http://127.0.0.1:56703/#credentials
+
+li[0] text="Databricks Data Engineer Associate" name box x=96 y=151 w=262 h=24; img box x=370 y=139 w=48.0 h=48.0
+
+li[1] text="Databricks Data Engineer Professional" name box x=96 y=224 w=281 h=24; img box x=389 y=212 w=48.0 h=48.0
+
+li[2] text="CKA" name box x=96 y=297 w=31 h=24; img box x=139 y=285 w=57.6 h=48.0
+
+390px li[0] Databricks Data Engineer Associate: name x=24 y=410 w=262 h=24; img x=298 y=398 w=48.0 h=48.0
+
+390px li[1] Databricks Data Engineer Professional: name x=24 y=483 w=281 h=24; img x=317 y=471 w=48.0 h=48.0
+
+390px li[2] CKA: name x=24 y=556 w=31 h=24; img x=67 y=544 w=57.6 h=48.0
+
+[2/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:121:1 › AC2: each badge links to its verification page
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:121:1 › AC2: each badge links to its verification page
+::xpm-ac AC2::
+
+HTTP/1.1 200 GET http://127.0.0.1:56703/#credentials
+
+li[0] a count=1 href=https://credentials.databricks.com/ps106-a wraps img=/ps106-standin-a.svg
+
+li[1] a count=1 href=https://credentials.databricks.com/ps106-b wraps img=/ps106-standin-b.svg
+
+li[2] a count=1 href=https://www.credly.com/badges/ps106-c wraps img=/ps106-standin-c.svg
+
+click on CKA badge image navigated to https://www.credly.com/badges/ps106-c (stubbed)
+
+$ CONTENT_FILE=bad-url-offhost.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:57:48 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.verify_url: must be a URL on credentials.databricks.com or www.credly.com or learn.microsoft.com
+10:57:48 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.verify_url: must be a URL on credentials.databricks.com or www.credly.com or learn.microsoft.com
+Content file is invalid:
+
+$ CONTENT_FILE=bad-url-http.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:57:49 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.verify_url: Invalid URL
+10:57:49 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.verify_url: Invalid URL
+Content file is invalid:
+
+[3/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:145:1 › AC3: badge images are same-origin, no embed script or remote image
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:145:1 › AC3: badge images are same-origin, no embed script or remote image
+::xpm-ac AC3::
+
+HTTP/1.1 200 GET http://127.0.0.1:56703/
+
+HTTP/1.1 200 GET http://127.0.0.1:56703/ps106-standin-c.svg content-type=image/svg+xml
+HTTP/1.1 200 GET http://127.0.0.1:56703/ps106-standin-a.svg content-type=image/svg+xml
+HTTP/1.1 200 GET http://127.0.0.1:56703/ps106-standin-b.svg content-type=image/svg+xml
+
+{
+ "img": [
+  "/ps106-standin-a.svg -> http://127.0.0.1:56703/ps106-standin-a.svg natural=96x96 srcset=null",
+  "/ps106-standin-b.svg -> http://127.0.0.1:56703/ps106-standin-b.svg natural=96x96 srcset=null",
+  "/ps106-standin-c.svg -> http://127.0.0.1:56703/ps106-standin-c.svg natural=120x100 srcset=null"
+ ],
+ "scripts": [
+  "/_astro/gate.B7_vYgHk.js",
+  "inline type=application/ld+json",
+  "/_astro/Base.astro_astro_type_script_index_0_lang.BYeFs7fR.js"
+ ],
+ "frames": 0
+}
+
+requests total=11 off-origin=[]
+
+$ CONTENT_FILE=remote-file-https.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:57:54 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.file: must be a site path such as /champion.png
+10:57:54 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.file: must be a site path such as /champion.png
+Content file is invalid:
+
+$ CONTENT_FILE=remote-file-protorel.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:57:55 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.file: must be a site path such as /champion.png
+10:57:55 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.file: must be a site path such as /champion.png
+Content file is invalid:
+
+[4/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:181:1 › AC4: explicit width, height and alt naming credential and issuer
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:181:1 › AC4: explicit width, height and alt naming credential and issuer
+::xpm-ac AC4::
+
+HTTP/1.1 200 GET http://127.0.0.1:56703/#credentials
+
+li[0] attrs={"alt":"Databricks Data Engineer Associate, issued by Databricks","width":"96","height":"96"} rendered=48.0x48.0
+
+li[1] attrs={"alt":"Databricks Data Engineer Professional, issued by Databricks","width":"96","height":"96"} rendered=48.0x48.0
+
+li[2] attrs={"alt":"CKA, issued by CNCF","width":"120","height":"100"} rendered=57.6x48.0
+
+negative: badge: { file: /ps106-standin-c.svg, verify_url: "https://www.credly.com/badges/ps106-c", width: 120, height: 100 }
+
+$ CONTENT_FILE=no-alt-123.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:57:57 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.alt: Invalid input: expected string, received undefined
+10:57:57 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.alt: Invalid input: expected string, received undefined
+Content file is invalid:
+
+negative: badge: { file: /ps106-standin-c.svg, verify_url: "https://www.credly.com/badges/ps106-c", alt: "  ", width: 120, height: 100 }
+
+$ CONTENT_FILE=no-alt-134.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:57:58 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.alt: Too small: expected string to have >=1 characters
+10:57:58 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.alt: Too small: expected string to have >=1 characters
+Content file is invalid:
+
+negative: badge: { file: /ps106-standin-c.svg, verify_url: "https://www.credly.com/badges/ps106-c", alt: "CKA, issued by CNCF", height: 100 }
+
+$ CONTENT_FILE=no-width-139.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:57:59 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.width: Invalid input: expected number, received undefined
+10:57:59 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.width: Invalid input: expected number, received undefined
+Content file is invalid:
+
+negative: badge: { file: /ps106-standin-c.svg, verify_url: "https://www.credly.com/badges/ps106-c", alt: "CKA, issued by CNCF", width: 120 }
+
+$ CONTENT_FILE=no-height-138.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:58:00 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.height: Invalid input: expected number, received undefined
+10:58:00 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.badge.height: Invalid input: expected number, received undefined
+Content file is invalid:
+
+[5/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:208:1 › AC5: an entry with no badge is text only
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:208:1 › AC5: an entry with no badge is text only
+::xpm-ac AC5::
+
+HTTP/1.1 200 GET http://127.0.0.1:56703/#credentials
+
+fixture li[0]: <span>Databricks Data Engineer Associate</span><a href="https://credentials.databricks.com/ps106-a" rel="noopener"><img src="/ps106-standin-a.svg" alt="Databricks Data Engineer Associate, issued by Databricks" width="96" height="96"></a>
+
+fixture li[1]: <span>Databricks Data Engineer Professional</span><a href="https://credentials.databricks.com/ps106-b" rel="noopener"><img src="/ps106-standin-b.svg" alt="Databricks Data Engineer Professional, issued by Databricks" width="96" height="96"></a>
+
+fixture li[2]: <span>CKA</span><a href="https://www.credly.com/badges/ps106-c" rel="noopener"><img src="/ps106-standin-c.svg" alt="CKA, issued by CNCF" width="120" height="100"></a>
+
+fixture li[3]: Terraform Associate
+
+fixture li[4]: Azure Solutions Architect Expert
+
+fixture li[5]: Azure Security Engineer
+
+fixture li[6]: Azure Administrator
+
+fixture li[7]: AWS Solutions Architect Associate
+
+HTTP/1.1 200 GET http://127.0.0.1:56433/#credentials
+
+committed content (no badge configured): ["Databricks Data Engineer Associate","Databricks Data Engineer Professional","CKA","Terraform Associate","Azure Solutions Architect Expert","Azure Security Engineer","Azure Administrator","AWS Solutions Architect Associate"]; img on page=0
+
+[6/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:225:1 › AC6: a lapsed certification is gone from page and CV PDF, never shown as current
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:225:1 › AC6: a lapsed certification is gone from page and CV PDF, never shown as current
+::xpm-ac AC6::
+
+$ CONTENT_FILE=with-cka.yaml astro build -> exit 0; index.html true; cv.pdf true
+
+page items=8 page has CKA=true; pdf has CKA=true; pdf section: Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional CKA Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate
+
+$ CONTENT_FILE=cka-removed.yaml astro build -> exit 0; index.html true; cv.pdf true
+
+page items=7 page has CKA=false; pdf has CKA=false; pdf section: Certifications Databricks Data Engineer Associate Databricks Data Engineer Professional Terraform Associate Azure Solutions Architect Expert Azure Security Engineer Azure Administrator AWS Solutions Architect Associate
+
+$ CONTENT_FILE=cka-lapsed.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:58:08 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: CKA expired on 2020-01-31: remove the entry
+10:58:08 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: CKA expired on 2020-01-31: remove the entry
+Content file is invalid:
+
+HTTP/1.1 200 GET http://127.0.0.1:56703/#credentials
+
+committed content entries with expiry: 0
+
+[7/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:252:1 › AC8: expiry holds an ISO date or never; a passed date fails naming the entry
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:252:1 › AC8: expiry holds an ISO date or never; a passed date fails naming the entry
+::xpm-ac AC8::
+
+today (UTC) = 2026-12-05
+
+case past: CKA expiry: 2020-01-31
+
+$ CONTENT_FILE=expiry-past.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:58:09 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: CKA expired on 2020-01-31: remove the entry
+10:58:09 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: CKA expired on 2020-01-31: remove the entry
+Content file is invalid:
+
+case yesterday: CKA expiry: 2026-12-04
+
+$ CONTENT_FILE=expiry-yesterday.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:58:10 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: CKA expired on 2026-12-04: remove the entry
+10:58:10 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: CKA expired on 2026-12-04: remove the entry
+Content file is invalid:
+
+case future: CKA expiry: 2999-01-01
+
+$ CONTENT_FILE=expiry-future.yaml astro build -> exit 0; index.html true; cv.pdf false
+
+case never: CKA expiry: never
+
+$ CONTENT_FILE=expiry-never.yaml astro build -> exit 0; index.html true; cv.pdf false
+
+case today: CKA expiry: 2026-12-05
+
+$ CONTENT_FILE=expiry-today.yaml astro build -> exit 0; index.html true; cv.pdf false
+
+case word: CKA expiry: soon
+
+$ CONTENT_FILE=expiry-word.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:58:14 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: Invalid ISO date
+10:58:14 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: Invalid ISO date
+Content file is invalid:
+
+case impossible: CKA expiry: 2999-02-30
+
+$ CONTENT_FILE=expiry-impossible.yaml astro build -> exit 1; index.html false; cv.pdf false
+
+10:58:15 [ERROR] ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: Invalid ISO date
+10:58:15 [ERROR] [build] Caught error rendering /404: ContentError: Content file is invalid:
+  - credentials.certifications.items.2.expiry: Invalid ISO date
+Content file is invalid:
+
+[8/8] ../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:275:1 › design shots: certifications-speaking
+../../.xpm/state/evidence/PS-106/exercise-web.spec.ts:275:1 › design shots: certifications-speaking
+Navigating to http://127.0.0.1:56703/#credentials
+
+Capturing screenshot into /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png
+
+shot /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@desktop.png exists=true
+
+Navigating to http://127.0.0.1:56703/#credentials
+
+Capturing screenshot into /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@mobile.png
+
+shot /Users/jakubigla/Project-Repositories/Personal/personal-site/.claude/worktrees/PS-106/.xpm/state/evidence/PS-106/design-shots/certifications-speaking@mobile.png exists=true
+
+  8 passed (42.1s)

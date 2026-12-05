@@ -1,0 +1,227 @@
+{
+ "surface": "web",
+ "planned": [
+  "video",
+  "trace",
+  "har"
+ ],
+ "skipped": [],
+ "acs": {
+  "AC1": [
+   {
+    "kind": "video",
+    "path": "media/web/AC1/video.webm",
+    "bytes": 111406,
+    "sha256": "76fd3b15cf6fbc823027cafb2e2cc645ea585abf19bd9d7b9fd470176120cb2c",
+    "status": "ok",
+    "duration_s": 2.7,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC1/trace.zip",
+    "bytes": 270774,
+    "sha256": "42e50fd3c20b1b8eb182e8306387d81bf5ece81da8166bd998170b05d9671ea0",
+    "status": "ok",
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC1/http.har",
+    "bytes": 24521,
+    "sha256": "cb6a26b2b400a7d78945c568af73d03d61d478bd6674071382fb11f8c9ae7002",
+    "status": "ok",
+    "requests": 9,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   }
+  ],
+  "AC2": [
+   {
+    "kind": "video",
+    "path": "media/web/AC2/video.webm",
+    "bytes": 30683,
+    "sha256": "8e0ff526f5573edcc974ff025e08403df6aa0a5492af42cc30523ae202ec2939",
+    "status": "ok",
+    "duration_s": 3.0,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC2/trace.zip",
+    "bytes": 145041,
+    "sha256": "a3645c61a4cc5b7f0733fa9e8d6e8ac53408d0b5065bf43200f634b806b64633",
+    "status": "ok",
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC2/http.har",
+    "bytes": 32491,
+    "sha256": "83e1c3ff5756085ef777aa0e755ea330304e1054f7088a6848776a55d73c559f",
+    "status": "ok",
+    "requests": 13,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   }
+  ],
+  "AC3": [
+   {
+    "kind": "trace",
+    "path": "media/web/AC3/trace.zip",
+    "bytes": 2748459,
+    "sha256": "73b4cf0161555ffccd2b03eccd2850b56e2a927af190593cd195cf3165524913",
+    "status": "ok",
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC3/http.har",
+    "bytes": 40859,
+    "sha256": "8f1d4d750957d82ec346a70165fe9628bf517ef79d1f98d22a162d85a0f074fc",
+    "status": "ok",
+    "requests": 15,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   }
+  ],
+  "AC4": [
+   {
+    "kind": "video",
+    "path": "media/web/AC4/video.webm",
+    "bytes": 87944,
+    "sha256": "a1a935650d10b4a8c3b70cde2668137264f8c2c15eeb4e4a4ec358f0046f95a0",
+    "status": "ok",
+    "duration_s": 5.4,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC4/trace.zip",
+    "bytes": 203955,
+    "sha256": "c1e84561eb9539b80f10ae15e1eafb79d59d560391a43b17c6074dbf40a3f428",
+    "status": "ok",
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC4/http.har",
+    "bytes": 43497,
+    "sha256": "3a134458b748233ba4470f1b610168c4517b2b6bda59528b939ad693f2690606",
+    "status": "ok",
+    "requests": 18,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   }
+  ],
+  "AC5": [
+   {
+    "kind": "video",
+    "path": "media/web/AC5/video.webm",
+    "bytes": 88465,
+    "sha256": "a604d18e832b109bdc510262363d7ec2dc31008358e5dbb53366e10a9a573179",
+    "status": "ok",
+    "duration_s": 0.9,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC5/trace.zip",
+    "bytes": 262017,
+    "sha256": "845cd04aa63cb4ed0ceb8962b85ab7e909c08ba970782becb254b60aab858a27",
+    "status": "ok",
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC5/http.har",
+    "bytes": 38011,
+    "sha256": "1e2d8fa797b9991c519f30c29935a13842feccf1811431a0e7efc07a09c5c0c6",
+    "status": "ok",
+    "requests": 14,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   }
+  ],
+  "AC6": [
+   {
+    "kind": "video",
+    "path": "media/web/AC6/video.webm",
+    "bytes": 78155,
+    "sha256": "77bfdc0d06918e785241e80c1a3eb9c8985dacd018fcfadbd744db3932c63887",
+    "status": "ok",
+    "duration_s": 6.5,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "trace",
+    "path": "media/web/AC6/trace.zip",
+    "bytes": 213160,
+    "sha256": "c76cb6f5eeeebd3c690aa0425305211f40f144f11186c73cf7225430f07fcf46",
+    "status": "ok",
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC6/http.har",
+    "bytes": 32533,
+    "sha256": "d13c15ade6432a2e80c3e46d34b6a3f5df7a67ae8cd2c04bf3ec7921aa743da6",
+    "status": "ok",
+    "requests": 13,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   }
+  ],
+  "AC8": [
+   {
+    "kind": "trace",
+    "path": "media/web/AC8/trace.zip",
+    "bytes": 7298,
+    "sha256": "0e14f385385db52332b163f1af60898b6cc69a226a47d6c6124f6dd931ace13f",
+    "status": "ok",
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   },
+   {
+    "kind": "har",
+    "path": "media/web/AC8/http.har",
+    "bytes": 28715,
+    "sha256": "82e8e0a136458f02b08163cc66c0a4c5b895e5847c5ac6cfc3eaf97e5f4708e4",
+    "status": "ok",
+    "requests": 13,
+    "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+   }
+  ]
+ },
+ "unassigned": [
+  {
+   "kind": "trace",
+   "path": "media/web/_surface/trace.zip",
+   "bytes": 6625,
+   "sha256": "e0af3befce8426db4581777481d16724b3ed7baac1bc804d190bfc1c03db2e7c",
+   "status": "ok",
+   "ac": null,
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  },
+  {
+   "kind": "har",
+   "path": "media/web/_surface/http.har",
+   "bytes": 8176,
+   "sha256": "52ba7f0eb954edccb8b371031a0549014f9fc907b9e18adaedfb7b8f743cd053",
+   "status": "ok",
+   "requests": 4,
+   "ac": null,
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  }
+ ],
+ "unavailable": {},
+ "warnings": [
+  "Playwright test 'design shots: certifications-speaking' has no AC id in its title - its media is kept under the surface"
+ ],
+ "run_acs": [
+  "AC1",
+  "AC2",
+  "AC3",
+  "AC4",
+  "AC5",
+  "AC6",
+  "AC8"
+ ],
+ "recorders": {
+  "playwright": "1.65.1",
+  "har": "mitmproxy==11.0.2"
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "key": "PS-106",
+  "judge_model": "sonnet",
+  "screens_sha256": "1490a11c5b1e2c6b81c9abf82e3d378ee811a32d6f63d48b790e98499ae22925",
+  "round": 2,
+  "next": "done",
+  "summary": {
+    "match": 0,
+    "minor": 0,
+    "mismatch": 1,
+    "unverified": 0
+  },
+  "screens": [
+    {
+      "name": "certifications-speaking",
+      "acs": [
+        "AC1",
+        "AC2",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC8"
+      ],
+      "verdict": "mismatch",
+      "differences": [
+        "desktop: The built UI has a short gradient accent underline under the 'Certifications' and 'Speaking' headings; the mockup has none.",
+        "desktop: The built UI shows a faint background network graphic of lines and dots behind the section, with text labels such as 'Self-service platforms from declarative config', 'Streaming platforms', 'Infrastructure as code' and 'AI-assisted engineering and delivery'. The mockup has a plain background. Som...",
+        "mobile: Built shows a faint stray line of text (it appears to begin \"Self-service platforms\") at the right side, just above the Certifications heading and running to the screen edge. The mockup has no such element. It is hard to read at the screenshot's downscaled size.",
+        "mobile: Built shows a small faint text fragment at the right edge beside the Speaking heading, which is not in the mockup. It is also hard to read at this size.",
+        "mobile: Built has a short accent underline below the Certifications and Speaking headings, which the mockup does not have."
+      ],
+      "built": {
+        "desktop": "design-shots/certifications-speaking@desktop.png",
+        "mobile": "design-shots/certifications-speaking@mobile.png"
+      },
+      "side_by_side": "design/certifications-speaking@side-by-side.png"
+    }
+  ],
+  "at": "2026-12-04T20:42:33Z",
+  "accepted": {
+    "by": "po",
+    "at": "2026-12-05T09:50:19Z"
+  }
+}

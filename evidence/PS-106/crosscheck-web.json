@@ -1,0 +1,158 @@
+{
+ "version": 1,
+ "surface": "web",
+ "acs": {
+  "AC1": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  },
+  "AC2": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  },
+  "AC3": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    },
+    {
+     "source": "status",
+     "line": 4,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    },
+    {
+     "source": "status",
+     "line": 5,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    },
+    {
+     "source": "status",
+     "line": 6,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  },
+  "AC4": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  },
+  "AC5": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 2,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    },
+    {
+     "source": "status",
+     "line": 20,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  },
+  "AC6": {
+   "result": "match",
+   "claims": [
+    {
+     "source": "status",
+     "line": 18,
+     "method": null,
+     "path": null,
+     "status": 200,
+     "matched": true,
+     "log_lines": []
+    }
+   ],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  },
+  "AC8": {
+   "result": "no-claims",
+   "claims": [],
+   "contradiction": null,
+   "warnings": [],
+   "source": "out",
+   "commit_sha": "9105570cb280096d502be622010ea921433f6eee"
+  }
+ }
+}
